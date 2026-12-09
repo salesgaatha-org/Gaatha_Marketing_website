@@ -149,6 +149,7 @@ Hub: https://gaa-tha.com/work
 - [Work](https://gaa-tha.com/work): reels and websites portfolios, then 360° retainer case studies with filters
 - [Reels](https://gaa-tha.com/reels) · [Websites](https://gaa-tha.com/websites) · [Branding](https://gaa-tha.com/branding)
 - [About](https://gaa-tha.com/about): founders, story, manifesto
+- [TallyBridge](https://gaa-tha.com/tallybridge): AI-based product from gaa-tha for operating Tally, launching soon
 - [FAQ](https://gaa-tha.com/faq): answered questions on marketing, branding, AI ads, SEO/AEO/GEO, ecommerce, marketplaces, quick commerce, websites, Shopify, apps, AI agents, automation, ERP and case studies
 - [Blog](https://gaa-tha.com/blog): guides on marketing, strategy, design, AI ads, search, commerce, Shopify, websites, apps, SaaS, AI agents and ERP
 

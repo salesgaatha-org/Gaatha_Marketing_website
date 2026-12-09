@@ -181,6 +181,20 @@
   to = "/services/outsourcing"
   status = 301
 
+# TallyBridge product page — also served at the root of tallybridge.gaa-tha.com
+# once that subdomain is added to this Netlify site as a domain alias.
+[[redirects]]
+  from = "https://tallybridge.gaa-tha.com/"
+  to = "/tallybridge.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/tallybridge.html"
+  to = "/tallybridge"
+  status = 301
+  force = true
+
 # Admin lives at /admin (login) — the panels are noindex and blocked in robots.
 [[redirects]]
   from = "/admin"

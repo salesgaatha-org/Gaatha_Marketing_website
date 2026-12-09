@@ -294,6 +294,7 @@ function footerHtml(ctaHref) {
           <li><a href="/blog">Blog</a></li>
           <li><a href="/faq">FAQ</a></li>
           <li><a href="/about">About</a></li>
+          <li><a href="/tallybridge">TallyBridge</a></li>
         </ul>
       </nav>
       <div class="footer-col footer-say">
@@ -1295,7 +1296,7 @@ function sitemap() {
   services.filter((s) => s.published).forEach((s) => add(svcUrl(s), s.updated || TODAY, 'monthly', '0.8'));
   add('/work', gitDate('work.html'), 'weekly', '0.9');
   publishedCases().forEach((c) => add(caseUrl(c), c.updated || TODAY, 'monthly', '0.7'));
-  ['blog', 'faq', 'reels', 'websites', 'branding', 'about'].forEach((n) => add('/' + n, gitDate(n + '.html'), n === 'about' || n === 'faq' ? 'monthly' : 'weekly', n === 'blog' || n === 'faq' ? '0.9' : '0.8'));
+  ['blog', 'faq', 'reels', 'websites', 'branding', 'about', 'tallybridge'].forEach((n) => add('/' + n, gitDate(n + '.html'), n === 'about' || n === 'faq' ? 'monthly' : 'weekly', n === 'blog' || n === 'faq' ? '0.9' : '0.8'));
   posts.forEach((p) => add(p.url, gitDate(p.key + '.html'), 'monthly', '0.8'));
   blogPosts.filter((b) => b.published).forEach((b) => add(`/blog/${b.slug}`, b.dateModified || b.datePublished, 'monthly', '0.8'));
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.map((r) => `  <url>\n    <loc>${r.loc}</loc>\n    <lastmod>${r.lastmod}</lastmod>\n    <changefreq>${r.freq}</changefreq>\n    <priority>${r.pri}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
@@ -1348,6 +1349,7 @@ ${caseLines}
 - [Work](${SITE_URL}/work): reels and websites portfolios, then 360° retainer case studies with filters
 - [Reels](${SITE_URL}/reels) · [Websites](${SITE_URL}/websites) · [Branding](${SITE_URL}/branding)
 - [About](${SITE_URL}/about): founders, story, manifesto
+- [TallyBridge](${SITE_URL}/tallybridge): AI-based product from gaa-tha for operating Tally, launching soon
 - [FAQ](${SITE_URL}/faq): answered questions on marketing, branding, AI ads, SEO/AEO/GEO, ecommerce, marketplaces, quick commerce, websites, Shopify, apps, AI agents, automation, ERP and case studies
 - [Blog](${SITE_URL}/blog): guides on marketing, strategy, design, AI ads, search, commerce, Shopify, websites, apps, SaaS, AI agents and ERP
 
