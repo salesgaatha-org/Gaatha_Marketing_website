@@ -3,7 +3,76 @@
   <url>
     <loc>https://pontai.gaa-tha.com/</loc>
     <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/faqs/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/how-to-automate-tally/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/how-to-use-claude-for-accounting/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/how-to-automate-billing/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/how-to-automate-accounting/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/how-to-use-claude-for-billing/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/chatgpt-for-accounting/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/excel-to-tally/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/how-to-optimize-tally/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/how-to-improve-billing-system/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/how-to-optimize-accounting/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pontai.gaa-tha.com/blogs/automate-tally-for-ca-firms/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

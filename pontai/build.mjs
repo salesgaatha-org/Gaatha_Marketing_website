@@ -4,7 +4,8 @@
  *
  *   node pontai/build.mjs
  *
- * Writes pontai/index.html, pontai/404.html and pontai/sitemap.xml.
+ * Writes pontai/index.html, 404.html, blogs/ (index, one folder per post,
+ * feed.xml), faqs/index.html, sitemap.xml, llms.txt and llms-full.txt.
  * No dependencies: plain Node 18+. Copy lives in src/site.mjs; this file only
  * holds markup. Netlify serves the output at pontai.gaa-tha.com through the
  * host rules at the top of netlify.toml.
@@ -15,6 +16,8 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import * as S from './src/site.mjs';
+import * as B from './src/blog.mjs';
+import { faqPage as FP, faqGroups } from './src/faqs.mjs';
 import ICONS from './src/icons.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -154,11 +157,14 @@ function checksVoucher() {
 const tickSvg = () => `<svg class="tick" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle class="tick-ring" cx="16" cy="16" r="14.5" pathLength="1"/><path class="tick-mark" d="M10 16.5l4 4 8-9" pathLength="1"/></svg>`;
 
 /* ------------------------------------------------------------ sections */
-function header() {
+/** Site header. On the landing page nav links are in-page anchors; elsewhere they lead back to it. */
+function header({ home = true, active = '' } = {}) {
+  const items = home ? S.nav : S.navContent;
+  const link = (n, cls = '') => `<a href="${n.href}"${cls}${active && n.href === active ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`;
   return `<header class="site-header" data-header>
   <div class="wrap hdr">
-    <a class="brand" href="#top" aria-label="${esc(S.ui.homeLabel)}">${inlineLogo('brand/pont-ai-logo.svg', 'logo')}</a>
-    <nav class="nav" aria-label="${esc(S.ui.mainNav)}"><ul>${S.nav.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}</ul></nav>
+    <a class="brand" href="${home ? '#top' : '/'}" aria-label="${esc(S.ui.homeLabel)}">${inlineLogo('brand/pont-ai-logo.svg', 'logo')}</a>
+    <nav class="nav" aria-label="${esc(S.ui.mainNav)}"><ul>${items.map((n) => `<li>${link(n)}</li>`).join('')}</ul></nav>
     <div class="hdr-cta">${btnDemo('btn-sm')}
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" data-menu-open><span class="sr-only">${esc(S.ui.menu)}</span>${icon('menu')}</button>
     </div>
@@ -166,7 +172,7 @@ function header() {
 </header>
 <div class="sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="${esc(S.ui.menu)}" hidden>
     <div class="sheet-top">${inlineLogo('brand/pont-ai-logo.svg', 'logo')}<button class="menu-close" type="button" data-menu-close><span class="sr-only">${esc(S.ui.closeMenu)}</span>${icon('x')}</button></div>
-    <nav aria-label="${esc(S.ui.mobileNav)}"><ul>${S.nav.map((n) => `<li><a href="${n.href}" data-sheet-link>${esc(n.label)}</a></li>`).join('')}</ul></nav>
+    <nav aria-label="${esc(S.ui.mobileNav)}"><ul>${items.map((n) => `<li>${link(n, ' data-sheet-link')}</li>`).join('')}</ul></nav>
     ${btnDemo('btn-lg')}
 </div>`;
 }
@@ -428,7 +434,7 @@ function faqSec() {
   const f = S.faq;
   return `<section class="faq" id="faq">
   <div class="wrap faq-grid">
-    <div class="sec-head"><h2 class="h2 split">${split(f.h2)}</h2></div>
+    <div class="sec-head"><h2 class="h2 split">${split(f.h2)}</h2><a class="btn btn-ghost faq-more" href="${f.moreHref}"><span>${esc(f.more)}</span>${icon('arrow-right')}</a></div>
     <div class="acc">${f.items.map(([q, a], i) => `<div class="acc-item">
       <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-${i}" aria-expanded="false" aria-controls="faq-a-${i}"><span>${esc(q)}</span><span class="acc-ic" aria-hidden="true">${icon('plus')}</span></button></h3>
       <div class="acc-a" id="faq-a-${i}" role="region" aria-labelledby="faq-q-${i}"><div class="acc-in"><p>${esc(a)}</p></div></div>
@@ -474,20 +480,28 @@ function cta() {
 </section>`;
 }
 
-function footer() {
+function footer({ home = true } = {}) {
   const f = S.footer;
+  const base = home ? '' : '/';
+  const guides = B.footerPosts.map((slug) => POSTS.find((p) => p.slug === slug)).filter(Boolean);
+  const col = (title, links) => `<div class="ft-col"><p class="ft-h">${esc(title)}</p><ul>${links.map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join('')}</ul></div>`;
   return `<footer class="site-footer">
   <div class="wrap">
     <div class="ft-top">
       <div class="ft-brand">
-        <a href="#top" aria-label="${esc(S.ui.homeLabel)}">${inlineLogo('brand/pont-ai-logo-dark.svg', 'logo')}</a>
+        <a href="${home ? '#top' : '/'}" aria-label="${esc(S.ui.homeLabel)}">${inlineLogo('brand/pont-ai-logo-dark.svg', 'logo')}</a>
         <p class="ft-tag">${esc(f.tagline)}</p>
         <p class="ft-about">${esc(f.about)}</p>
+        <ul class="ft-contact">
+          <li><a href="mailto:${S.contact.email}">${icon('mail')}${esc(S.contact.email)}</a></li>
+          ${S.contact.phones.map((p) => `<li><a href="${p.href}">${icon('phone')}${nb(p.label)}</a></li>`).join('')}
+        </ul>
       </div>
-      <ul class="ft-contact">
-        <li><a href="mailto:${S.contact.email}">${icon('mail')}${esc(S.contact.email)}</a></li>
-        ${S.contact.phones.map((p) => `<li><a href="${p.href}">${icon('phone')}${nb(p.label)}</a></li>`).join('')}
-      </ul>
+      <nav class="ft-cols" aria-label="${esc(f.navLabel)}">
+        ${col(f.productTitle, f.product.map((l) => ({ label: l.label, href: l.href.startsWith('#') ? base + l.href : l.href })))}
+        ${col(f.learnTitle, f.learn)}
+        ${col(f.guidesTitle, guides.map((p) => ({ label: p.short || p.title, href: p.path })))}
+      </nav>
     </div>
     <!-- TODO(legal): uncomment once the lawyer's pages exist.
     <ul class="ft-legal"><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms</a></li></ul>
@@ -510,35 +524,225 @@ function extras() {
 </dialog>`;
 }
 
+/* ------------------------------------------------------------ blog posts */
+const SITE = 'https://pontai.gaa-tha.com';
+const BP = B.blogPage;
+const CATS = new Map(B.categories.map((c) => [c.name, c]));
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
+const slugify = (s) => s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-').slice(0, 64).replace(/-$/, '');
+
+/** Last commit date of a file (or folder), so rebuilding alone never changes dates. */
+function gitDate(rel) {
+  try {
+    const out = execSync(`git log -1 --format=%cs -- "${rel}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) return out;
+  } catch (e) { /* not a git checkout */ }
+  return '';
+}
+
+/** Front matter: `key: value` lines, `- item` lists, and `- q:` / `  a:` pairs. */
+function parseFront(src, file) {
+  const m = src.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) throw new Error(`${file}: missing front matter`);
+  const front = {};
+  let key = null;
+  for (const line of m[1].split('\n')) {
+    if (!line.trim()) continue;
+    let k;
+    if ((k = line.match(/^([a-z]+):\s*(.*)$/))) { key = k[1]; front[key] = k[2] === '' ? [] : k[2].trim(); continue; }
+    if ((k = line.match(/^- q:\s*(.+)$/))) { front[key].push({ q: k[1].trim(), a: '' }); continue; }
+    if ((k = line.match(/^\s+a:\s*(.+)$/))) { front[key][front[key].length - 1].a = k[1].trim(); continue; }
+    if ((k = line.match(/^- (.+)$/))) { front[key].push(k[1].trim()); continue; }
+    throw new Error(`${file}: cannot read front matter line: ${line}`);
+  }
+  return { front, body: m[2] };
+}
+
+/** Inline Markdown: **bold** and [links](/path/). */
+const inline = (s) => esc(s)
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}">${t}</a>`);
+
+function ctaBlock() {
+  return `<aside class="post-cta">
+  <div class="pcta-p">${pDivs('pcta-mark', 'pcta-bar', 'pcta-cur')}</div>
+  <div class="pcta-copy">
+    <p class="pcta-t">${esc(BP.ctaTitle)}</p>
+    <p class="pcta-b">${esc(BP.ctaBody)}</p>
+    <div class="actions">${btnDemo()}<a class="btn btn-ghost-dark" href="/#how-it-works"><span>${esc(BP.ctaSecondary)}</span></a></div>
+  </div>
+</aside>`;
+}
+
+function chatBlock(lines) {
+  const msgs = lines.map((l) => {
+    const m = l.match(/^(you|pontai):\s*(.+)$/i);
+    if (!m) throw new Error(`chat line must start with "you:" or "pontai:": ${l}`);
+    return m[1].toLowerCase() === 'you'
+      ? `<div class="cx cx-you"><span class="cx-who">${esc(BP.you)}</span><p>${inline(m[2])}</p></div>`
+      : `<div class="cx cx-pa"><span class="cx-badge" aria-hidden="true">${pMini()}</span><div><span class="cx-who">${esc(BP.pontai)}</span><p>${inline(m[2])}</p></div></div>`;
+  });
+  return `<figure class="chat-ex"><figcaption class="cx-cap">${icon('message-square')}<span>${esc(BP.example)}</span></figcaption>${msgs.join('')}</figure>`;
+}
+
+/** The Markdown subset described in pontai/README.md. */
+function md(body, file) {
+  const lines = body.replace(/\r\n/g, '\n').split('\n');
+  const out = [], toc = [], ids = new Set();
+  let para = [], words = 0;
+  const flush = () => { if (para.length) { const t = para.join(' '); words += t.split(/\s+/).length; out.push(`<p>${inline(t)}</p>`); para = []; } };
+  const uid = (t) => { let id = slugify(t), n = 2; while (ids.has(id)) id = `${slugify(t)}-${n++}`; ids.add(id); return id; };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const t = line.trim();
+    if (!t) { flush(); continue; }
+    let m;
+    if (/^#\s/.test(t)) throw new Error(`${file}: no h1 in the body, the title is the h1`);
+    if ((m = t.match(/^##\s+(.+)$/))) { flush(); const id = uid(m[1]); toc.push({ id, text: m[1] }); words += m[1].split(/\s+/).length; out.push(`<h2 id="${id}">${inline(m[1])}</h2>`); continue; }
+    if ((m = t.match(/^###\s+(.+)$/))) { flush(); words += m[1].split(/\s+/).length; out.push(`<h3 id="${uid(m[1])}">${inline(m[1])}</h3>`); continue; }
+    if (t === ':::cta') { flush(); out.push(ctaBlock()); continue; }
+    if ((m = t.match(/^:::(chat|note)$/))) {
+      flush();
+      const inner = [];
+      while (++i < lines.length && lines[i].trim() !== ':::') if (lines[i].trim()) inner.push(lines[i].trim());
+      if (i >= lines.length) throw new Error(`${file}: unclosed :::${m[1]}`);
+      words += inner.join(' ').split(/\s+/).length;
+      out.push(m[1] === 'chat' ? chatBlock(inner) : `<aside class="note">${icon('info')}<div>${inner.map((p) => `<p>${inline(p)}</p>`).join('')}</div></aside>`);
+      continue;
+    }
+    if (/^[-*]\s/.test(t) || /^\d+\.\s/.test(t)) {
+      flush();
+      const ordered = /^\d+\./.test(t);
+      const items = [];
+      for (; i < lines.length && (ordered ? /^\d+\.\s/ : /^[-*]\s/).test(lines[i].trim()); i++) items.push(lines[i].trim().replace(/^([-*]|\d+\.)\s+/, ''));
+      i--;
+      words += items.join(' ').split(/\s+/).length;
+      out.push(`<${ordered ? 'ol' : 'ul'}>${items.map((it) => `<li>${inline(it)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`);
+      continue;
+    }
+    if (t.startsWith('|')) {
+      flush();
+      const rows = [];
+      for (; i < lines.length && lines[i].trim().startsWith('|'); i++) rows.push(lines[i].trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+      i--;
+      const [headRow, sep, ...rest] = rows;
+      if (!sep || !sep.every((c) => /^:?-{2,}:?$/.test(c))) throw new Error(`${file}: a table needs a |---| line under its header`);
+      words += rows.flat().join(' ').split(/\s+/).length;
+      out.push(`<div class="tbl" tabindex="0" role="region" aria-label="${esc(headRow.join(', '))}"><table><thead><tr>${headRow.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rest.map((r) => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
+    if (t.startsWith(':::')) throw new Error(`${file}: unknown block ${t}`);
+    para.push(t);
+  }
+  flush();
+  return { html: out.join('\n'), toc, words };
+}
+
+function loadPosts() {
+  const dir = path.join(ROOT, 'content/blogs');
+  if (!fs.existsSync(dir)) return [];
+  const posts = fs.readdirSync(dir).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => {
+    const rel = `content/blogs/${f}`;
+    const { front, body } = parseFront(read(rel), f);
+    for (const k of ['title', 'description', 'category', 'date', 'summary']) if (!front[k]) throw new Error(`${f}: missing ${k}`);
+    if (!CATS.has(front.category)) throw new Error(`${f}: unknown category "${front.category}"`);
+    const slug = f.replace(/\.md$/, '');
+    const r = md(body, f);
+    return {
+      ...front, slug, body,
+      keywords: front.keywords || '',
+      takeaways: front.takeaways || [],
+      faq: front.faq || [],
+      related: String(front.related || '').split(',').map((x) => x.trim()).filter(Boolean),
+      path: `/blogs/${slug}/`, url: `${SITE}/blogs/${slug}/`,
+      short: front.title.match(/^[^:?]+\??/)[0],
+      cat: CATS.get(front.category),
+      html: r.html, toc: r.toc, words: r.words, minutes: Math.max(1, Math.round(r.words / 210)),
+      modified: front.updated || [gitDate(rel), front.date].sort().pop(),
+      og: fs.existsSync(path.join(ROOT, `og/blogs/${slug}.png`)) ? `${SITE}/og/blogs/${slug}.png` : S.meta.ogImage,
+    };
+  });
+  const rank = (p) => { const i = B.order.indexOf(p.slug); return i < 0 ? 1e3 : i; };
+  return posts.sort((a, b) => rank(a) - rank(b) || b.date.localeCompare(a.date));
+}
+const POSTS = loadPosts();
+
+/* ------------------------------------------------------------ shared bits */
+/** Decorative cover art in brand colours, built from the P's bars. */
+function cover(p, cls = '') {
+  const c = p.cat;
+  const v = [...p.slug].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 3;
+  const inner = {
+    tally: '<span class="cc-h"></span><span class="cc-r"><i></i><b></b></span><span class="cc-r"><i></i><b></b></span><span class="cc-r"><i></i><b></b></span><span class="cc-t"><i></i><b></b></span>',
+    automation: '<span class="cc-flow"><i></i><i></i><i></i><i></i></span><span class="cc-r"><i></i><b></b></span><span class="cc-r"><i></i><b></b></span>',
+    billing: '<span class="cc-h"></span><span class="cc-r"><i></i><b></b></span><span class="cc-r"><i></i><b></b></span><span class="cc-t"><i></i><b></b></span><span class="cc-tear"></span>',
+    ai: '<span class="cc-b cc-bu"></span><span class="cc-b cc-ba"></span><span class="cc-b cc-ba2"></span><span class="cc-ok"></span>',
+  }[c.key];
+  return `<div class="cover cov-${c.key} cov-v${v}${cls ? ' ' + cls : ''}" aria-hidden="true">${pDivs('cov-p', 'cov-bar', 'cov-cur')}<div class="cov-card">${inner}<span class="cov-icon">${icon(c.icon)}</span></div></div>`;
+}
+
+const catChip = (p) => `<span class="cat-chip cat-${p.cat.key}">${icon(p.cat.icon)}${esc(p.category)}</span>`;
+const postMeta = (p, { long = false } = {}) => `<p class="post-meta">${long ? `<span>${esc(BP.by)}</span>` : ''}<span>${icon('calendar')}<time datetime="${p.modified}">${long && p.modified !== p.date ? esc(BP.updated) + ' ' : ''}${fmtDate(p.modified)}</time></span><span>${icon('clock-3')}${p.minutes} ${esc(BP.minRead)}</span></p>`;
+
+function postCard(p, { featured = false, heading = 'h3' } = {}) {
+  return `<article class="bcard${featured ? ' bcard-feat' : ''}" data-cat="${p.cat.key}">
+  <a class="bcard-cover" href="${p.path}" tabindex="-1" aria-hidden="true">${cover(p)}</a>
+  <div class="bcard-body">
+    ${featured ? `<p class="feat-k">${esc(BP.featured)}</p>` : ''}${catChip(p)}
+    <${heading} class="bcard-t"><a href="${p.path}">${esc(p.title)}</a></${heading}>
+    <p class="bcard-d">${esc(featured ? p.summary : p.description)}</p>
+    ${postMeta(p)}
+  </div>
+</article>`;
+}
+
+function crumbs(list) {
+  return `<nav class="crumbs" aria-label="${esc(BP.breadcrumb)}"><ol>${list.map((c, i) => `<li>${i < list.length - 1 ? `<a href="${c.href}">${esc(c.label)}</a>${icon('chevron-right')}` : `<span aria-current="page">${esc(c.label)}</span>`}</li>`).join('')}</ol></nav>`;
+}
+const crumbLd = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: SITE + c.href })) });
+
+function accItem(prefix, id, q, a, { copy = false } = {}) {
+  return `<div class="acc-item" id="${prefix}${id}">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="${prefix}${id}-q" aria-expanded="false" aria-controls="${prefix}${id}-a"><span>${esc(q)}</span><span class="acc-ic" aria-hidden="true">${icon('plus')}</span></button></h3>
+      <div class="acc-a" id="${prefix}${id}-a" role="region" aria-labelledby="${prefix}${id}-q"><div class="acc-in"><p>${inline(a)}</p>${copy ? `<button type="button" class="copy-link" data-copy="${prefix}${id}" data-done="${esc(FP.copied)}">${icon('link')}<span class="sr-only">${esc(FP.copyLink)}</span></button>` : ''}</div></div>
+    </div>`;
+}
+
+const ORG = { '@type': 'Organization', '@id': S.meta.publisherUrl + '/#org', name: S.meta.publisher, alternateName: 'gaa-tha', url: S.meta.publisherUrl, email: S.contact.email, telephone: S.contact.phones[0].href.replace('tel:', '') };
+const WEBSITE = { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'PONT AI', inLanguage: 'en-IN', publisher: { '@id': ORG['@id'] } };
+const APP_REF = { '@id': S.meta.url + '#app' };
+const ld = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+
 /* ------------------------------------------------------------ document */
 function jsonLd() {
   const m = S.meta;
-  const graph = [
+  return ld([
     {
-      '@type': 'SoftwareApplication',
-      '@id': m.url + '#app',
-      name: m.appName,
-      url: m.url,
-      description: m.description,
-      applicationCategory: m.appCategory,
-      operatingSystem: m.operatingSystem,
-      image: m.ogImage,
-      publisher: { '@id': m.publisherUrl + '/#org' },
+      '@type': 'SoftwareApplication', '@id': m.url + '#app', name: m.appName, url: m.url, description: m.description,
+      applicationCategory: m.appCategory, operatingSystem: m.operatingSystem, image: m.ogImage, publisher: { '@id': ORG['@id'] },
     },
-    { '@type': 'Organization', '@id': m.publisherUrl + '/#org', name: m.publisher, alternateName: 'gaa-tha', url: m.publisherUrl, email: S.contact.email, telephone: S.contact.phones[0].href.replace('tel:', '') },
-    {
-      '@type': 'FAQPage',
-      '@id': m.url + '#faq',
-      mainEntity: S.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-    },
-  ];
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+    ORG, WEBSITE,
+    { '@type': 'FAQPage', '@id': m.url + '#faq', mainEntity: S.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ]);
 }
 
-function head({ title, description, canonical, noindex = false, ld = '' }) {
+/** CSS sections of pontai.css by their divider name, so content pages skip the landing page's motion styles. */
+function cssSections(names) {
+  const src = read('assets/pontai.css');
+  const parts = src.split(/\/\* -{20,} ([^*]+?) \*\//);
+  const out = [];
+  for (let i = 1; i < parts.length; i += 2) if (names.includes(parts[i].trim())) out.push(parts[i + 1]);
+  return out.join('\n');
+}
+const minify = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
+const LANDING_CSS = () => minify(read('assets/pontai.css'));
+const CONTENT_CSS = () => minify(cssSections(['fonts', 'tokens', 'base', 'type', 'buttons', 'header', 'faq', 'footer', 'mobile cta + film']) + read('assets/content.css'));
+const LANDING_BOOT = `<script>(function(d){var h=d.documentElement,r=matchMedia('(prefers-reduced-motion: reduce)').matches;h.classList.remove('no-js');h.classList.add('js',r?'rm':'motion');try{if(!r&&!sessionStorage.getItem('pa-intro')&&!/[?&]nointro/.test(location.search))h.classList.add('intro')}catch(e){}setTimeout(function(){if(!window.__pa)h.classList.remove('motion','intro')},3500)})(document)</script>`;
+const CONTENT_BOOT = `<script>document.documentElement.classList.replace('no-js','js')</script>`;
+
+function head({ title, description, canonical, noindex = false, ld: data = '', css = LANDING_CSS(), boot = LANDING_BOOT, og = S.meta.ogImage, ogAlt = S.meta.ogImageAlt, type = 'website', article = null, preload = ['poppins-700', 'poppins-400'] }) {
   const m = S.meta;
-  // The stylesheet is inlined: one request fewer before first paint on a one-page site.
-  const css = read('assets/pontai.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
   return `<!doctype html>
 <html lang="en-IN" class="no-js">
 <head>
@@ -547,32 +751,36 @@ function head({ title, description, canonical, noindex = false, ld = '' }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">
-<meta name="robots" content="index, follow, max-image-preview:large">`}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">`}
 <meta name="theme-color" content="${m.themeColor}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="PONT AI">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${m.ogImage}">
+<meta property="og:image" content="${og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(m.ogImageAlt)}">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta property="og:locale" content="en_IN">
-<meta name="twitter:card" content="summary_large_image">
+${article ? `<meta property="article:published_time" content="${article.date}">
+<meta property="article:modified_time" content="${article.modified}">
+<meta property="article:section" content="${esc(article.category)}">
+${article.keywords.split(',').map((k) => k.trim()).filter(Boolean).map((k) => `<meta property="article:tag" content="${esc(k)}">`).join('\n')}
+` : ''}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${m.ogImage}">
-<meta name="twitter:image:alt" content="${esc(m.ogImageAlt)}">
+<meta name="twitter:image" content="${og}">
+<meta name="twitter:image:alt" content="${esc(ogAlt)}">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="${esc(BP.feedTitle)}" href="${SITE}/blogs/feed.xml">
+${preload.map((f) => `<link rel="preload" href="/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <style>${css}</style>
-<script>(function(d){var h=d.documentElement,r=matchMedia('(prefers-reduced-motion: reduce)').matches;h.classList.remove('no-js');h.classList.add('js',r?'rm':'motion');try{if(!r&&!sessionStorage.getItem('pa-intro')&&!/[?&]nointro/.test(location.search))h.classList.add('intro')}catch(e){}setTimeout(function(){if(!window.__pa)h.classList.remove('motion','intro')},3500)})(document)</script>
-${ld ? `<script type="application/ld+json">${ld}</script>` : ''}
+${boot}
+${data ? `<script type="application/ld+json">${data}</script>` : ''}
 </head>`;
 }
 
@@ -584,6 +792,8 @@ function scripts() {
 <script defer src="${v('lenis.min.js')}"></script>
 <script defer src="${js}"></script>`;
 }
+const contentScript = () => `<script defer src="/assets/content.js?v=${hash('assets/content.js')}"></script>`;
+const mcta = () => `<div class="mcta" data-mcta>${btnDemo()}<a class="mcta-call" href="${S.contact.phones[0].href}" aria-label="${esc(S.ui.call)}">${icon('phone')}</a></div>`;
 
 function page() {
   return `${head({ title: S.meta.title, description: S.meta.description, canonical: S.meta.url, ld: jsonLd() })}
@@ -614,9 +824,199 @@ ${scripts()}
 `;
 }
 
+/** Shell shared by the blog and FAQ pages. */
+function contentPage({ head: h, active, body, bodyCls = '' }) {
+  return `${head({ ...h, css: CONTENT_CSS(), boot: CONTENT_BOOT })}
+<body class="cp${bodyCls ? ' ' + bodyCls : ''}">
+<a class="skip" href="#main">${esc(S.ui.skip)}</a>
+<div class="dots" aria-hidden="true"></div>
+${header({ home: false, active })}
+<main id="main">
+${body}
+</main>
+${footer({ home: false })}
+${mcta()}
+${contentScript()}
+</body>
+</html>
+`;
+}
+
+function ctaBand() {
+  return `<div class="wrap band-wrap">${ctaBlock().replace('class="post-cta"', 'class="post-cta post-cta-band"')}</div>`;
+}
+
+/* ------------------------------------------------------------ blog index */
+function blogIndexPage() {
+  const list = [{ label: BP.home, href: '/' }, { label: BP.blogs, href: '/blogs/' }];
+  const [feat, ...rest] = POSTS;
+  const count = (c) => POSTS.filter((p) => p.cat.key === c.key).length;
+  const popular = faqGroups.flatMap((g) => g.items.slice(0, 1)).slice(0, 6);
+  const og = fs.existsSync(path.join(ROOT, 'og/blogs.png')) ? `${SITE}/og/blogs.png` : S.meta.ogImage;
+  const data = ld([
+    { '@type': 'Blog', '@id': BP.url + '#blog', url: BP.url, name: BP.feedTitle, description: BP.description, inLanguage: 'en-IN', publisher: { '@id': ORG['@id'] }, isPartOf: { '@id': WEBSITE['@id'] }, about: APP_REF,
+      blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', '@id': p.url + '#article', headline: p.title, url: p.url, datePublished: p.date, dateModified: p.modified, description: p.description, image: p.og })) },
+    crumbLd(list), ORG, WEBSITE,
+  ]);
+  const body = `<div class="b-hero">
+  <div class="wrap">
+    ${crumbs(list)}
+    <p class="kicker">${esc(BP.kicker)}</p>
+    <h1 class="b-h1">${esc(BP.h1)}</h1>
+    <p class="sub">${esc(BP.sub)}</p>
+    <div class="filters" role="group" aria-label="${esc(BP.filterLabel)}">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">${icon('list')}<span>${esc(BP.all)}</span><small>${POSTS.length}</small></button>
+      ${B.categories.filter(count).map((c) => `<button type="button" class="filter" data-filter="${c.key}" aria-pressed="false">${icon(c.icon)}<span>${esc(c.name)}</span><small>${count(c)}</small></button>`).join('\n      ')}
+    </div>
+  </div>
+</div>
+<div class="b-list">
+  <div class="wrap">
+    ${feat ? postCard(feat, { featured: true, heading: 'h2' }) : ''}
+    <div class="bgrid">${rest.map((p) => postCard(p, { heading: 'h2' })).join('\n')}</div>
+    <p class="b-empty" data-filter-empty hidden>${esc(BP.noPosts)}</p>
+  </div>
+</div>
+<div class="wrap">
+  <div class="faq-band">
+    <div class="fb-copy">
+      <p class="fb-t">${esc(BP.faqBandTitle)}</p>
+      <p class="fb-b">${esc(BP.faqBandBody.replace('{n}', faqGroups.reduce((n, g) => n + g.items.length, 0)))}</p>
+      <a class="btn btn-primary" href="/faqs/"><span>${esc(BP.faqBandCta)}</span>${icon('arrow-right')}</a>
+    </div>
+    <ul class="fb-qs">${popular.map((q) => `<li><a href="/faqs/#q-${q.id}">${icon('message-circle-question')}<span>${esc(q.q)}</span>${icon('arrow-up-right')}</a></li>`).join('')}</ul>
+  </div>
+</div>
+${ctaBand()}`;
+  return contentPage({ head: { title: BP.title, description: BP.description, canonical: BP.url, ld: data, og }, active: '/blogs/', body, bodyCls: 'blog-index' });
+}
+
+/* ------------------------------------------------------------ blog post */
+function postPage(p) {
+  const list = [{ label: BP.home, href: '/' }, { label: BP.blogs, href: '/blogs/' }, { label: p.short, href: p.path }];
+  const related = p.related.map((s) => POSTS.find((x) => x.slug === s)).filter(Boolean);
+  for (const x of POSTS) { if (related.length >= 3) break; if (x !== p && !related.includes(x) && x.cat === p.cat) related.push(x); }
+  for (const x of POSTS) { if (related.length >= 3) break; if (x !== p && !related.includes(x)) related.push(x); }
+  const faqId = 'questions';
+  const toc = [...p.toc, ...(p.faq.length ? [{ id: faqId, text: BP.faqTitle }] : [])];
+  const tocList = `<ol>${toc.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ol>`;
+  const graph = [
+    {
+      '@type': 'BlogPosting', '@id': p.url + '#article', headline: p.title, description: p.description, abstract: p.summary,
+      image: p.og, datePublished: p.date, dateModified: p.modified, inLanguage: 'en-IN', url: p.url, mainEntityOfPage: p.url,
+      articleSection: p.category, keywords: p.keywords, wordCount: p.words,
+      author: { '@type': 'Organization', name: BP.author, url: SITE + '/' }, publisher: { '@id': ORG['@id'] },
+      isPartOf: { '@id': BP.url + '#blog' }, about: APP_REF,
+    },
+    crumbLd(list), ORG, WEBSITE,
+  ];
+  if (p.faq.length) graph.push({ '@type': 'FAQPage', '@id': p.url + '#questions', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '') } })) });
+  const body = `<div class="progress" aria-hidden="true"><i data-progress></i></div>
+<article class="post" data-article>
+  <header class="post-hero">
+    <div class="wrap">
+      ${crumbs(list)}
+      ${catChip(p)}
+      <h1 class="post-h1">${esc(p.title)}</h1>
+      ${postMeta(p, { long: true })}
+    </div>
+  </header>
+  <div class="wrap post-grid">
+    <div class="post-main">
+      <div class="answer-box"><p class="ab-k">${icon('zap')}${esc(BP.quickAnswer)}</p><p class="ab-t">${inline(p.summary)}</p></div>
+      ${cover(p, 'cover-lg')}
+      ${p.takeaways.length ? `<div class="takeaways"><h2 class="tk-h">${esc(BP.takeaways)}</h2><ul>${p.takeaways.map((t) => `<li>${icon('check')}<span>${inline(t)}</span></li>`).join('')}</ul></div>` : ''}
+      <details class="toc-m"><summary>${icon('list')}<span>${esc(BP.onThisPage)}</span>${icon('chevron-down')}</summary><nav aria-label="${esc(BP.onThisPage)}">${tocList}</nav></details>
+      <div class="prose">
+${p.html}
+      </div>
+      ${p.faq.length ? `<section class="post-faq" aria-labelledby="${faqId}">
+        <h2 id="${faqId}" class="pf-h">${esc(BP.faqTitle)}</h2>
+        <div class="acc">${p.faq.map((f, i) => accItem('faq-', i + 1, f.q, f.a)).join('')}</div>
+        <p class="pf-more"><a href="/faqs/">${esc(BP.faqBandCta)}</a>${icon('arrow-right')}</p>
+      </section>` : ''}
+      <div class="share"><span>${esc(BP.share)}</span><button type="button" class="btn btn-ghost btn-sm" data-copy="" data-done="${esc(BP.copied)}">${icon('link')}<span class="sr-only">${esc(BP.copyLink)}</span><span aria-hidden="true">${esc(BP.copyLink)}</span></button></div>
+    </div>
+    <aside class="post-side">
+      <div class="side-sticky">
+        <nav class="toc" data-toc aria-label="${esc(BP.onThisPage)}"><p class="toc-h">${esc(BP.onThisPage)}</p>${tocList}</nav>
+        <div class="side-card">
+          <span class="sc-mark">${pMini()}</span>
+          <p class="sc-t">${esc(BP.sideCardTitle)}</p>
+          <p class="sc-b">${esc(BP.sideCardBody)}</p>
+          ${btnDemo('btn-sm')}
+        </div>
+      </div>
+    </aside>
+  </div>
+</article>
+<section class="related" aria-labelledby="related-h">
+  <div class="wrap">
+    <h2 id="related-h" class="rel-h">${esc(BP.relatedTitle)}</h2>
+    <div class="bgrid">${related.slice(0, 3).map((x) => postCard(x)).join('\n')}</div>
+  </div>
+</section>`;
+  return contentPage({ head: { title: `${p.title} | PONT AI`, description: p.description, canonical: p.url, ld: ld(graph), og: p.og, ogAlt: p.title, type: 'article', article: p }, active: '/blogs/', body, bodyCls: 'blog-post' });
+}
+
+/* ------------------------------------------------------------ faq page */
+function faqHubPage() {
+  const list = [{ label: BP.home, href: '/' }, { label: FP.kicker, href: '/faqs/' }];
+  const total = faqGroups.reduce((n, g) => n + g.items.length, 0);
+  const og = fs.existsSync(path.join(ROOT, 'og/faqs.png')) ? `${SITE}/og/faqs.png` : S.meta.ogImage;
+  const ids = new Set();
+  for (const g of faqGroups) for (const it of g.items) { if (ids.has(it.id)) throw new Error(`faqs.mjs: duplicate id ${it.id}`); ids.add(it.id); }
+  const data = ld([
+    { '@type': 'FAQPage', '@id': FP.url + '#faq', url: FP.url, name: FP.title, inLanguage: 'en-IN', about: APP_REF, isPartOf: { '@id': WEBSITE['@id'] },
+      mainEntity: faqGroups.flatMap((g) => g.items.map((it) => ({ '@type': 'Question', '@id': `${FP.url}#q-${it.id}`, name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } }))) },
+    crumbLd(list), ORG, WEBSITE,
+  ]);
+  const guides = POSTS.slice(0, 4);
+  const body = `<div class="f-hero">
+  <div class="wrap">
+    ${crumbs(list)}
+    <p class="kicker">${esc(FP.kicker)}</p>
+    <h1 class="f-h1">${esc(FP.h1)}</h1>
+    <p class="sub">${esc(FP.sub)}</p>
+    <form class="f-search" role="search">
+      <label for="faq-q" class="sr-only">${esc(FP.searchLabel)}</label>
+      ${icon('search')}
+      <input id="faq-q" type="search" placeholder="${esc(FP.searchPlaceholder)}" autocomplete="off" data-faq-search>
+      <output class="f-count" for="faq-q" data-faq-count data-one="${esc(FP.countOne)}" data-many="${esc(FP.countMany)}" aria-live="polite">${total} ${esc(FP.countMany)}</output>
+    </form>
+  </div>
+</div>
+<div class="wrap f-grid">
+  <nav class="f-cats" aria-label="${esc(FP.allLabel)}">
+    <ul>${faqGroups.map((g) => `<li><a href="#${g.id}" data-cat-link>${icon(g.icon)}<span>${esc(g.title)}</span><small>${g.items.length}</small></a></li>`).join('')}</ul>
+  </nav>
+  <div class="faq-hub">
+    ${faqGroups.map((g) => `<section class="f-group" id="${g.id}" data-group aria-labelledby="${g.id}-h">
+      <h2 class="f-gh" id="${g.id}-h"><span class="f-gi">${icon(g.icon)}</span>${esc(g.title)}</h2>
+      <div class="acc">${g.items.map((it) => accItem('q-', it.id, it.q, it.a, { copy: true })).join('')}</div>
+    </section>`).join('\n    ')}
+    <div class="f-none" data-faq-none hidden>${icon('search-x')}<p>${esc(FP.noResults)}</p><a class="btn btn-ghost" href="mailto:${S.contact.email}">${icon('mail')}<span>${esc(S.contact.email)}</span></a></div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="f-still">
+    <div class="fs-copy">
+      <h2 class="fs-t">${esc(FP.stillTitle)}</h2>
+      <p class="fs-b">${esc(FP.stillBody)}</p>
+      <div class="actions">${btnDemo()}<a class="btn btn-ghost-dark" href="mailto:${S.contact.email}">${icon('mail')}<span>${esc(S.contact.email)}</span></a><a class="btn btn-ghost-dark" href="${S.contact.phones[0].href}">${icon('phone')}<span>${nb(S.contact.phones[0].label)}</span></a></div>
+    </div>
+    <div class="fs-guides">
+      <p class="fs-gh">${esc(FP.guidesTitle)}</p>
+      <ul>${guides.map((p) => `<li><a href="${p.path}">${catChip(p)}<span>${esc(p.title)}</span></a></li>`).join('')}</ul>
+    </div>
+  </div>
+</div>`;
+  return contentPage({ head: { title: FP.title, description: FP.description, canonical: FP.url, ld: data, og }, active: '/faqs/', body, bodyCls: 'faq-page' });
+}
+
 function notFoundPage() {
   const n = S.notFound;
-  return `${head({ title: n.title, description: S.meta.description, canonical: S.meta.url, noindex: true })}
+  return `${head({ title: n.title, description: S.meta.description, canonical: S.meta.url, noindex: true, css: CONTENT_CSS(), boot: CONTENT_BOOT, preload: [] })}
 <body class="nf">
 <a class="skip" href="#main">${esc(S.ui.skip)}</a>
 <div class="dots" aria-hidden="true"></div>
@@ -624,50 +1024,171 @@ function notFoundPage() {
   <a href="/" class="brand" aria-label="${esc(S.ui.homeLabel)}">${inlineLogo('brand/pont-ai-logo.svg', 'logo')}</a>
   <h1 class="h2">${esc(n.h1)}</h1>
   <p class="sub">${esc(n.sub)}</p>
-  <div class="actions"><a class="btn btn-ghost" href="/">${esc(n.home)}</a>${btnDemo()}</div>
+  <div class="actions"><a class="btn btn-ghost" href="/">${esc(n.home)}</a><a class="btn btn-ghost" href="/blogs/">${esc(BP.blogs)}</a><a class="btn btn-ghost" href="/faqs/">${esc(FP.kicker)}</a>${btnDemo()}</div>
 </main>
 </body>
 </html>
 `;
 }
 
+/* ------------------------------------------------------------ feeds and machine-readable files */
 function lastChanged() {
-  // Date of the last commit touching the page, so rebuilding alone never changes the sitemap.
-  try {
-    const out = execSync('git log -1 --format=%cs -- src build.mjs assets', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) return out;
-  } catch (e) { /* not a git checkout */ }
-  return new Date().toISOString().slice(0, 10);
+  return gitDate('src') && [gitDate('src'), gitDate('build.mjs'), gitDate('assets')].sort().pop() || new Date().toISOString().slice(0, 10);
 }
 
 function sitemap() {
   const d = lastChanged();
+  const newest = POSTS.map((p) => p.modified).sort().pop() || d;
+  const urls = [
+    [S.meta.url, d, '1.0'],
+    [BP.url, [d, newest].sort().pop(), '0.9'],
+    [FP.url, [d, gitDate('src/faqs.mjs') || d].sort().pop(), '0.9'],
+    ...POSTS.map((p) => [p.url, p.modified, '0.8']),
+  ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${S.meta.url}</loc>
-    <lastmod>${d}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+${urls.map(([u, lm, pr]) => `  <url>
+    <loc>${u}</loc>
+    <lastmod>${lm}</lastmod>
+    <priority>${pr}</priority>
+  </url>`).join('\n')}
 </urlset>
 `;
 }
 
+function rss() {
+  const rfc = (iso) => new Date(iso + 'T09:00:00+05:30').toUTCString();
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>${esc(BP.feedTitle)}</title>
+  <link>${BP.url}</link>
+  <atom:link href="${SITE}/blogs/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>${esc(BP.description)}</description>
+  <language>en-IN</language>
+  <lastBuildDate>${rfc(POSTS.map((p) => p.modified).sort().pop() || lastChanged())}</lastBuildDate>
+${[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `  <item>
+    <title>${esc(p.title)}</title>
+    <link>${p.url}</link>
+    <guid isPermaLink="true">${p.url}</guid>
+    <pubDate>${rfc(p.date)}</pubDate>
+    <category>${esc(p.category)}</category>
+    <description>${esc(p.summary)}</description>
+  </item>`).join('\n')}
+</channel>
+</rss>
+`;
+}
+
+/** Plain text for AI assistants and answer engines (llmstxt.org). */
+const plain = (s) => strip(s).replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => `${t} (${u.startsWith('/') ? SITE + u : u})`);
+function llms() {
+  const m = S.meta;
+  const facts = [
+    S.hero.sub,
+    ...S.features.tabs.map((t) => `${t.label}: ${t.items.join('; ')}.${t.soon ? ` Coming soon: ${t.soon.map((x) => x.label).join(', ')}.` : ''}`),
+    ...S.checks.items.map((c) => `${c.title} ${c.body}`),
+    ...S.checks.more.map((c) => `${c.title} ${c.body}`),
+    `Security: ${S.security.sub} ${S.security.tiles.map((t) => t.title).join(' ')}`,
+    `Setup: ${S.setup.sub} Needs: ${S.setup.need.map((n) => n.text).join('; ')}.`,
+    `Not yet supported: ${landingAnswer('What can\'t it do yet?')}`,
+  ];
+  return `# PONT AI
+
+> ${m.description}
+
+PONT AI is a product of gaa-tha (Gaatha Global Marketing Private Limited, Gujarat, India). It connects TallyPrime to Claude, so business owners, accountants, CAs and bookkeeping firms can post checked Tally entries and get answers from their books by typing in plain words or sending a bill photo. To see it working, book a demo.
+
+## Key facts
+
+${facts.map((f) => `- ${f}`).join('\n')}
+
+## Pages
+
+- [PONT AI home](${m.url}): what PONT AI does, how it works, checks, security, setup.
+- [FAQs](${FP.url}): ${FP.description}
+- [Blog](${BP.url}): ${BP.description}
+
+## Guides
+
+${POSTS.map((p) => `- [${p.title}](${p.url}): ${p.description}`).join('\n')}
+
+## Contact
+
+- Email: ${S.contact.email}
+- Phone: ${S.contact.phones.map((p) => p.label).join(', ')}
+- Book a demo: ${m.url}#demo
+
+## Full text
+
+- [llms-full.txt](${SITE}/llms-full.txt): every FAQ answer and every guide in plain text.
+`;
+}
+const landingAnswer = (q) => S.faq.items.find(([x]) => x === q)[1];
+
+function llmsFull() {
+  const faqs = faqGroups.map((g) => `## ${g.title}\n\n${g.items.map((it) => `### ${it.q}\n\n${it.a}\n\nLink: ${FP.url}#q-${it.id}`).join('\n\n')}`).join('\n\n');
+  const posts = POSTS.map((p) => {
+    const body = p.body.replace(/^:::cta\s*$/gm, '').replace(/^:::(chat|note)\s*$/gm, '').replace(/^:::\s*$/gm, '').replace(/^you:/gim, 'You:').replace(/^pontai:/gim, 'PONT AI:').replace(/\n{3,}/g, '\n\n').trim();
+    return `# ${p.title}\n\nURL: ${p.url}\nCategory: ${p.category}\nUpdated: ${p.modified}\n\nQuick answer: ${p.summary}\n\n${plain(body)}\n\n## Questions\n\n${p.faq.map((f) => `### ${f.q}\n\n${plain(f.a)}`).join('\n\n')}`;
+  }).join('\n\n---\n\n');
+  return `${llms()}\n---\n\n# PONT AI FAQs\n\n${faqs}\n\n---\n\n${posts}\n`;
+}
+
 /* ------------------------------------------------------------ checks */
 function lint(html, name) {
-  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<!--[\s\S]*?-->/g, '');
   const problems = [];
-  if (/\u2014/.test(html)) problems.push('em dash found');
+  if (/[\u2013\u2014]/.test(html)) problems.push('em or en dash found');
   if (/tallybridge/i.test(html)) problems.push('"TallyBridge" found');
   if (/(₹|Rs\.?)\s?\d+(\.\d+)?\s?\/\s?(mo|month|year)|pricing|free trial|\bfree\b/i.test(text)) problems.push('pricing language found');
-  if ((html.match(/<h1[\s>]/g) || []).length !== 1) problems.push('page must have exactly one h1');
+  if (/bank-grade|military-grade|100% secure|zero impact|maker-checker|approval workflow/i.test(text)) problems.push('banned claim found');
+  if (name.endsWith('.html') && (html.match(/<h1[\s>]/g) || []).length !== 1) problems.push('page must have exactly one h1');
   if (problems.length) { console.error(`${name}: ${problems.join('; ')}`); process.exitCode = 1; }
 }
 
-const out = { 'index.html': page(), '404.html': notFoundPage(), 'sitemap.xml': sitemap() };
-for (const [f, html] of Object.entries(out)) {
-  if (f.endsWith('.html')) lint(html, f);
-  fs.writeFileSync(path.join(ROOT, f), html);
-  console.log(`pontai: wrote ${f} (${(html.length / 1024).toFixed(1)} KB)`);
+/** Every internal link must reach a page or an anchor that exists. */
+function checkLinks(files) {
+  const pages = new Map();
+  for (const [f, html] of Object.entries(files)) {
+    if (!f.endsWith('.html')) continue;
+    const route = f === '404.html' ? '/404' : '/' + f.replace(/index\.html$/, '');
+    pages.set(route, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+  }
+  const ok = new Set(['/blogs/feed.xml', '/llms.txt', '/llms-full.txt', '/sitemap.xml']);
+  for (const [f, html] of Object.entries(files)) {
+    if (!f.endsWith('.html')) continue;
+    const self = f === '404.html' ? '/404' : '/' + f.replace(/index\.html$/, '');
+    for (const [, href] of html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<a [^>]*href="([^"]+)"/g)) {
+      if (/^(https?:|mailto:|tel:)/.test(href)) continue;
+      const [p, h] = href.split('#');
+      const route = p || self;
+      if (ok.has(route)) continue;
+      if (!pages.has(route)) { console.error(`${f}: broken link ${href}`); process.exitCode = 1; continue; }
+      if (h && h !== 'top' && h !== 'main' && !pages.get(route).has(h)) { console.error(`${f}: missing anchor ${href}`); process.exitCode = 1; }
+    }
+  }
 }
+
+/* ------------------------------------------------------------ write */
+const out = {
+  'index.html': page(),
+  '404.html': notFoundPage(),
+  'blogs/index.html': blogIndexPage(),
+  ...Object.fromEntries(POSTS.map((p) => [`blogs/${p.slug}/index.html`, postPage(p)])),
+  'faqs/index.html': faqHubPage(),
+  'blogs/feed.xml': rss(),
+  'sitemap.xml': sitemap(),
+  'llms.txt': llms(),
+  'llms-full.txt': llmsFull(),
+};
+// Remove pages of posts that no longer exist.
+const blogDir = path.join(ROOT, 'blogs');
+if (fs.existsSync(blogDir)) for (const d of fs.readdirSync(blogDir, { withFileTypes: true })) if (d.isDirectory() && !POSTS.some((p) => p.slug === d.name)) fs.rmSync(path.join(blogDir, d.name), { recursive: true });
+for (const [f, txt] of Object.entries(out)) lint(txt, f);
+checkLinks(out);
+for (const [f, txt] of Object.entries(out)) {
+  fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, f), txt);
+}
+console.log(`pontai: wrote ${Object.keys(out).length} files (${POSTS.length} blog posts, ${faqGroups.reduce((n, g) => n + g.items.length, 0)} FAQs)`);

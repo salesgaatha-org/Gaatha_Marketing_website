@@ -521,6 +521,7 @@ section { position: relative; padding-block: var(--sec); scroll-margin-top: 0; }
 
 /* ------------------------------------------------------------ faq */
 .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.faq-more { margin-top: 32px; }
 .faq .sec-head { position: sticky; top: calc(var(--hdr) + 32px); }
 .acc { border-top: 1px solid var(--ink-12); }
 .acc-item { border-bottom: 1px solid var(--ink-12); }
@@ -579,10 +580,17 @@ section { position: relative; padding-block: var(--sec); scroll-margin-top: 0; }
 .site-footer .logo { height: 30px; }
 .ft-tag { margin-top: 18px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
 .ft-about { margin-top: 10px; font-size: 15px; color: var(--mist-70); max-width: 34em; }
-.ft-contact { display: flex; flex-direction: column; gap: 6px; }
+.ft-brand { max-width: 30em; }
+.ft-contact { display: flex; flex-direction: column; gap: 2px; margin-top: 18px; }
 .ft-contact a { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-weight: 500; border-radius: 6px; }
 .ft-contact a:hover { color: var(--teal); }
 .ft-contact .i { width: 18px; height: 18px; color: var(--teal); }
+.ft-cols { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 32px clamp(32px, 5vw, 80px); }
+.ft-h { margin-bottom: 12px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mist-70); }
+.ft-cols li { max-width: 17em; }
+.ft-cols a { display: inline-block; padding: 6px 0; font-size: 15px; line-height: 1.4; border-radius: 4px; transition: color .2s; }
+.ft-cols a:hover { color: var(--teal); }
+@media (max-width: 899px) { .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; } .ft-cols .ft-col:last-child { grid-column: 1 / -1; } }
 .ft-small { margin-top: 28px; font-size: 13px; color: var(--mist-70); max-width: 60em; }
 .ft-copy { margin-top: 10px; font-size: 13px; color: var(--mist-70); }
 

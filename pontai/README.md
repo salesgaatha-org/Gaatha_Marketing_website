@@ -1,7 +1,8 @@
-# PONT AI landing page (pontai.gaa-tha.com)
+# PONT AI site (pontai.gaa-tha.com)
 
-A one-page static site plus a 404, living in this folder of the gaa-tha
-marketing repo and deployed by the same Netlify site.
+A static site living in this folder of the gaa-tha marketing repo and
+deployed by the same Netlify site: the landing page, a blog
+(`/blogs/`), an FAQ page (`/faqs/`) and a 404.
 
 ## Edit the copy
 
@@ -12,13 +13,94 @@ rebuild:
 node pontai/build.mjs
 ```
 
-That writes `index.html`, `404.html` and `sitemap.xml` in this folder (commit
-them). The build has no dependencies (Node 18 or newer). It also refuses
-copy that breaks the house rules: it flags em dashes, "TallyBridge", pricing
-words and anything other than exactly one `h1`.
+That writes `index.html`, `404.html`, `blogs/`, `faqs/`, `sitemap.xml`,
+`llms.txt` and `llms-full.txt` in this folder (commit them). The build has no
+dependencies (Node 18 or newer). It also refuses copy that breaks the house
+rules: it flags em and en dashes, "TallyBridge", pricing words, banned claims
+("bank-grade", "100% secure" and so on), anything other than exactly one `h1`,
+and any internal link that points at a page or anchor that doesn't exist.
 
 Inline markup in the copy: `[[words]]` gives the teal marker highlight and
 `{{words}}` the red emphasis (problem section only).
+
+## Write a blog post
+
+Posts are Markdown files in **`content/blogs/<slug>.md`**. The file name is
+the address: `content/blogs/excel-to-tally.md` becomes
+`pontai.gaa-tha.com/blogs/excel-to-tally/`. Copy an existing post and keep
+its shape:
+
+```
+---
+title: How to automate Tally: a practical guide to faster, checked entries
+description: 140 to 158 characters for Google, main phrase near the start.
+category: Tally
+keywords: automate tally, tally automation, ai for tally
+date: 2026-12-14
+summary: A 40 to 60 word direct answer, shown as the "Quick answer" box.
+takeaways:
+- Short takeaway.
+related: how-to-use-claude-for-accounting, excel-to-tally, is-ai-safe-for-accounting
+faq:
+- q: A question people ask?
+  a: A 1 to 3 sentence answer.
+---
+Body in Markdown: ## and ### headings, paragraphs, - and 1. lists,
+**bold**, [links](/blogs/slug/), | tables |, and three blocks:
+
+:::chat
+you: cash deposit 5 lakh city bank
+pontai: Done. Contra voucher no. 4 posted in ABC International Pvt Ltd.
+:::
+
+:::note
+A short tip.
+:::
+
+:::cta
+```
+
+- `category` is one of the names in `src/blog.mjs` (Tally, Accounting
+  automation, Billing, AI for accounting).
+- Add `updated: YYYY-MM-DD` when you revise a post; otherwise the date of the
+  file's last commit is used.
+- Order on the blog page and the footer's "Popular guides" are set in
+  `src/blog.mjs`. New posts not listed there appear after the listed ones,
+  newest first.
+- Each post gets a share image if `og/blogs/<slug>.png` exists. Make them
+  with `node pontai/build.mjs && node pontai/tools/make-blog-og.cjs && node pontai/build.mjs`
+  (needs Playwright). Without one, the post uses the main `og.png`.
+- Same rules as the landing page: only claims that `src/site.mjs` supports,
+  no pricing, no em dashes, invented names only (`DEMO_NAMES`).
+
+## Edit the FAQs
+
+All questions on `/faqs/` live in **`src/faqs.mjs`**, grouped by topic. Each
+question has an `id` that becomes its link (`/faqs/#q-<id>`), so keep the id
+when you reword a question. Answers marked `landing(...)` reuse the landing
+page's FAQ answer word for word.
+
+## Search engines and AI assistants (SEO, AEO, GEO)
+
+What the build produces for them, all from the same sources:
+
+- A canonical URL, description, Open Graph and Twitter tags on every page;
+  `article:` tags on posts.
+- Structured data (JSON-LD): `SoftwareApplication`, `Organization` and
+  `WebSite` on the home page; `Blog` on `/blogs/`; `BlogPosting`,
+  `BreadcrumbList` and `FAQPage` on each post; `FAQPage` with all questions
+  on `/faqs/`.
+- `sitemap.xml` with every page and its last-changed date, and an RSS feed
+  at `/blogs/feed.xml`.
+- `llms.txt` (a short summary and every page link for AI assistants) and
+  `llms-full.txt` (every FAQ answer and every guide in plain text).
+- `robots.txt` that allows every crawler, AI crawlers named explicitly.
+- Answer-first writing: each post opens with a "Quick answer", each heading
+  is a question and its first lines answer it.
+
+After each deploy that adds pages, submit `https://pontai.gaa-tha.com/sitemap.xml`
+in Google Search Console and Bing Webmaster Tools (one-time setup: verify the
+domain in each).
 
 ## Run it locally
 
@@ -35,7 +117,14 @@ also plays only once per browser session.
 
 | Path | What it is |
 |---|---|
-| `src/site.mjs` | All copy, contact details, media flags |
+| `src/site.mjs` | All landing page copy, contact details, media flags |
+| `src/blog.mjs` | Blog page copy, categories, post order |
+| `src/faqs.mjs` | Every question on the FAQ page |
+| `content/blogs/` | The blog posts (Markdown) |
+| `blogs/`, `faqs/` | Built pages (do not edit by hand) |
+| `og/` | Share images for the blog and FAQ pages, made by `tools/make-blog-og.cjs` |
+| `llms.txt`, `llms-full.txt` | Built summaries for AI assistants |
+| `assets/content.css`, `assets/content.js` | Styles and the small script for the blog and FAQ pages (no animation libraries) |
 | `src/icons.mjs` | The Lucide line icons the page uses (inner SVG only) |
 | `build.mjs` | Turns the copy into HTML; every illustration is built in code |
 | `assets/pontai.css` | Styles (inlined into the page at build time) |
@@ -55,9 +144,12 @@ Nothing extra to run. The repo's GitHub Actions workflow
 
 Routing happens in `netlify.toml`, in the block at the top of the redirects:
 
-- On the host `pontai.gaa-tha.com`, `/` serves `pontai/index.html`, and
-  `/assets`, `/brand`, `/media`, the icons, `robots.txt` and `sitemap.xml`
-  map into this folder. Any other path gets `pontai/404.html`.
+- On the host `pontai.gaa-tha.com`, `/` serves `pontai/index.html`;
+  `/blogs/`, `/blogs/<slug>/` and `/faqs/` serve the built pages; and
+  `/assets`, `/brand`, `/media`, `/og`, the icons, `robots.txt`,
+  `sitemap.xml`, `llms.txt`, `llms-full.txt` and `/blogs/feed.xml` map into
+  this folder. `/blog`, `/faq`, `/FAQs` and `/FAQ` redirect to the canonical
+  addresses. Any other path gets `pontai/404.html`.
 - On the main domain, `gaa-tha.com/pontai` redirects to the subdomain, and
   `src/`, `tools/`, the build script and these notes are never served.
 
@@ -102,4 +194,4 @@ Add the files to `media/` and switch the flags on in `src/site.mjs`:
 | `TODO(content)` | `src/site.mjs` → `who.roles` | How Super Admin differs from Admin |
 | `TODO(content)` | `src/site.mjs` → `faq.h2` | FAQ heading ("Questions, answered.") was not in the brief |
 
-Also see `CLAIMS.md`.
+Also see `CLAIMS.md`, which lists claims in the blog posts to confirm as well.

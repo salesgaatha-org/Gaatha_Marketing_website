@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>PONT AI Blog</title>
+  <link>https://pontai.gaa-tha.com/blogs/</link>
+  <atom:link href="https://pontai.gaa-tha.com/blogs/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Practical guides for Indian businesses, CAs and accountants: automate Tally entries, billing and GST, and use Claude for accounting, safely.</description>
+  <language>en-IN</language>
+  <lastBuildDate>Mon, 14 Dec 2026 03:30:00 GMT</lastBuildDate>
+  <item>
+    <title>How to automate Tally: a practical guide to faster, checked entries</title>
+    <link>https://pontai.gaa-tha.com/blogs/how-to-automate-tally/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/how-to-automate-tally/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>Tally</category>
+    <description>To automate Tally, start with the tools you already have (voucher keys and voucher classes), move repeat data through clean Excel or XML imports, and consider add-ons or AI through a connector for the rest. Whatever you pick, insist on exact ledger names, tax worked out from your masters, no duplicates and a check after every entry is saved.</description>
+  </item>
+  <item>
+    <title>How to use Claude for accounting: a guide for Tally users</title>
+    <link>https://pontai.gaa-tha.com/blogs/how-to-use-claude-for-accounting/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/how-to-use-claude-for-accounting/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>AI for accounting</category>
+    <description>You can use Claude for accounting in two ways. On its own, Claude explains accounting and GST, analyses a sheet you upload and drafts emails and notes. Connected to TallyPrime through PONT AI, it posts checked entries, answers balance and ageing questions and builds ledgers and registers from your real books.</description>
+  </item>
+  <item>
+    <title>How to automate billing in Tally: sales invoices, purchase bills and GST</title>
+    <link>https://pontai.gaa-tha.com/blogs/how-to-automate-billing/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/how-to-automate-billing/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>Billing</category>
+    <description>To automate billing in Tally, describe each invoice in plain words or attach a photo of the bill, and let a connected tool match it to your own masters, work out GST, post it and read it back. PONT AI does this through Claude for sales invoices, purchase bills, credit notes and debit notes.</description>
+  </item>
+  <item>
+    <title>Is it safe to let AI post entries in Tally? The checks that matter</title>
+    <link>https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>AI for accounting</category>
+    <description>AI can be safe for accounting when it is wrapped in the right checks. The AI should only understand your request: names, tax and totals must come from your own Tally masters, every entry should be read back after posting, duplicates blocked and past entries left alone. Your Tally data should stay on your own computer.</description>
+  </item>
+  <item>
+    <title>How to automate accounting for a small business in India</title>
+    <link>https://pontai.gaa-tha.com/blogs/how-to-automate-accounting/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/how-to-automate-accounting/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>Accounting automation</category>
+    <description>You can automate most small business bookkeeping in India: entries from bills and simple instructions, routine receipts and payments, and reports like ledger statements and ageing on demand. Judgement, review and GST filing still need a person. Clean your masters, start with one high-volume entry type, check the results, then widen.</description>
+  </item>
+  <item>
+    <title>How to use Claude for billing: from a bill photo to a posted invoice</title>
+    <link>https://pontai.gaa-tha.com/blogs/how-to-use-claude-for-billing/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/how-to-use-claude-for-billing/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>Billing</category>
+    <description>On its own, Claude can read a bill photo, list its items, rates and tax, and explain GST in plain words, but it cannot see or change your Tally books. To use Claude for billing end to end, connect it to TallyPrime with PONT AI, which checks each bill against your masters, posts it and reads it back.</description>
+  </item>
+  <item>
+    <title>Can you use ChatGPT for accounting? What AI chat can and can't do with your books</title>
+    <link>https://pontai.gaa-tha.com/blogs/chatgpt-for-accounting/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/chatgpt-for-accounting/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>AI for accounting</category>
+    <description>Yes, you can use ChatGPT for accounting work such as explaining rules, drafting emails and analysing a file you upload. Treat its numbers and ledger names as suggestions, because copying them into Tally by hand risks wrong figures and names. Posting into live books safely needs a connector that checks your masters and verifies after posting.</description>
+  </item>
+  <item>
+    <title>How to import Excel data into Tally without mistakes</title>
+    <link>https://pontai.gaa-tha.com/blogs/excel-to-tally/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/excel-to-tally/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>Tally</category>
+    <description>To import Excel data into Tally without mistakes, prepare a clean sheet: one row per voucher line, ledger and item names exactly as they appear in Tally, real dates, GST rates and a reference number on every row. Then import through a method that matches names exactly, blocks duplicates and lets you check each entry after it is posted.</description>
+  </item>
+  <item>
+    <title>How to optimize Tally: cleaner masters, faster entries, quicker answers</title>
+    <link>https://pontai.gaa-tha.com/blogs/how-to-optimize-tally/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/how-to-optimize-tally/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>Tally</category>
+    <description>To optimize Tally, keep ledger and item masters clean with exact, consistent names, put GSTIN and state on every party, use voucher keys instead of menus, keep one company per business, back up on a fixed routine and pull outstanding and ageing reports when you need them. Clean data makes every entry and every automation faster.</description>
+  </item>
+  <item>
+    <title>How to improve your billing system: a checklist for Tally users</title>
+    <link>https://pontai.gaa-tha.com/blogs/how-to-improve-billing-system/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/how-to-improve-billing-system/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>Billing</category>
+    <description>To improve a billing system, keep party masters complete with GSTIN and state, keep item names and HSN exact, check rates, block duplicate and wrong-GSTIN bills, verify every bill after saving, track receivables with ageing, and control who can post. Each step works in any Tally office, and PONT AI runs most as automatic checks.</description>
+  </item>
+  <item>
+    <title>How to optimize your accounting process: a practical plan for Tally users</title>
+    <link>https://pontai.gaa-tha.com/blogs/how-to-optimize-accounting/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/how-to-optimize-accounting/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>Accounting automation</category>
+    <description>To optimize your accounting process, first map where the time goes, then fix the causes in order: clean your masters, capture bills at the source with a photo, post entries daily instead of at month end, give each person a clear role with an activity log, and get answers on demand instead of exporting reports.</description>
+  </item>
+  <item>
+    <title>How CA and accounting firms can automate client entries in Tally</title>
+    <link>https://pontai.gaa-tha.com/blogs/automate-tally-for-ca-firms/</link>
+    <guid isPermaLink="true">https://pontai.gaa-tha.com/blogs/automate-tally-for-ca-firms/</guid>
+    <pubDate>Mon, 14 Dec 2026 03:30:00 GMT</pubDate>
+    <category>Accounting automation</category>
+    <description>CA and accounting firms can automate client entries in Tally by turning bills, sentences and spreadsheets into checked vouchers posted into the right client's company. Start with consistent client names, clean masters per client and clear staff roles. PONT AI adds a company named per chat, refusals when the client is unclear, and an activity log.</description>
+  </item>
+</channel>
+</rss>
