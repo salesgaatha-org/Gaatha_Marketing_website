@@ -1,0 +1,5 @@
+# PONT AI (pontai.gaa-tha.com)
+User-agent: *
+Allow: /
+
+Sitemap: https://pontai.gaa-tha.com/sitemap.xml
