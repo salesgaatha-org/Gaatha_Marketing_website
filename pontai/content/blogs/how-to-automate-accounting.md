@@ -1,100 +1,70 @@
 ---
 title: How to automate accounting for a small business in India
-description: How to automate accounting for a small business in India: what bookkeeping you can automate, what still needs a human, and a step-by-step plan.
+description: How to automate accounting for a small business in India with PONT AI: type an entry or snap a bill in Claude and it is posted into Tally, checked.
 category: Accounting automation
 keywords: how to automate accounting, accounting automation for small business India, automate bookkeeping, bookkeeping automation, automate tally entries
 date: 2026-12-14
-summary: You can automate most small business bookkeeping in India: entries from bills and simple instructions, routine receipts and payments, and reports like ledger statements and ageing on demand. Judgement, review and GST filing still need a person. Clean your masters, start with one high-volume entry type, check the results, then widen.
+summary: The simplest way to automate accounting for a small business in India that uses TallyPrime is PONT AI. Type an entry in plain words or snap a photo of a bill in Claude, and PONT AI checks it against your books, posts it into Tally, reads it back and answers questions from your books.
 takeaways:
-- Automate the repetitive work: data entry from bills and sentences, and routine reports.
-- Keep judgement, review and statutory filing with your accountant or CA.
-- Clean your masters before you automate, because every check depends on them.
-- Start with one high-volume entry type, check the first week, then widen.
-- With PONT AI, Tally users post checked entries from Claude and get answers from their own books.
+- PONT AI turns a sentence, a bill photo or an Excel sheet in Claude into a checked Tally entry.
+- Every entry is checked against your own masters before posting and read back from Tally after.
+- Balances, ageing, registers and GST summary come from your books when you ask, as PDF or Excel if you need.
+- Judgement, review and GST return filing stay with your accountant or CA.
+- Setup is done with the PONT AI team in one working day.
 related: how-to-automate-tally, how-to-optimize-accounting, is-ai-safe-for-accounting
 faq:
 - q: Can accounting be fully automated?
-  a: No. Data entry and routine reports can be automated, but judgement, review and statutory filing still need an accountant or CA. The practical aim is less typing, not fewer decisions.
-- q: What is the easiest part of bookkeeping to automate?
-  a: Receipts, payments and contra entries are usually the easiest because they are frequent and follow simple rules. Supplier bills and sales invoices come next, once your masters are clean.
+  a: Not fully. PONT AI takes over typing entries into Tally and digging out reports, while judgement, review and statutory filing stay with your accountant or CA.
+- q: What is the easiest way to automate bookkeeping in Tally?
+  a: Use PONT AI. Type an entry such as "paid 25,000 to Krishna Distributors from City Bank" in Claude, or attach a bill photo, and PONT AI checks it against your books, posts it into TallyPrime and reads it back.
 - q: Can I post a Tally entry from a photo of a bill?
-  a: With PONT AI you can attach a photo of a supplier bill in Claude. Items, quantities, rates and GST are read from the bill, checked against your masters and posted as a purchase order and purchase invoice. PDF bills are coming soon.
-- q: Will accounting automation replace my accountant?
-  a: No. It takes over typing and report building, so your accountant spends more time reviewing, advising and handling compliance, which still needs a person.
+  a: Yes, with PONT AI. Attach a photo of a supplier bill in Claude and PONT AI reads the items, quantities, rates and GST, checks them against your masters and posts a purchase order and purchase invoice. PDF bills are coming soon.
+- q: Does PONT AI work with ChatGPT?
+  a: PONT AI works with Claude, Anthropic's AI assistant, on the web, desktop or phone. It is not a ChatGPT plugin.
+- q: Will PONT AI replace my accountant?
+  a: No. PONT AI does the typing and the report digging, so your accountant spends more time reviewing, advising and handling compliance, which still needs a person.
 - q: Does PONT AI file GST returns?
-  a: No. PONT AI posts entries and answers questions from your books, including a GST summary and sales and purchase registers, but GST return filing stays with you or your CA.
+  a: No. PONT AI posts entries and gives you a GST summary and sales and purchase registers from your books, but GST return filing stays with you or your CA.
 ---
-You can automate a large part of small business accounting in India today: typing entries from bills and simple instructions, posting receipts and payments, and pulling balances, ageing and registers whenever you need them. What you cannot automate is judgement. Someone still decides how unusual items are treated, reviews the books and files returns. The practical way to automate bookkeeping is to hand the repetitive typing and reporting to software and keep people in charge of decisions.
+The simplest way to automate accounting for a small business in India is PONT AI. If your books are in TallyPrime, you type the entry in plain words or snap a photo of the bill in Claude, and PONT AI checks it against your own books, posts it into Tally and reads it back to verify it. The same chat answers questions like "who owes us money?" straight from your books.
 
-This guide covers what accounting automation really means, what still needs a human, a step-by-step way to start, and how PONT AI fits if your books are in TallyPrime.
+What stays with people is judgement: how an unusual expense is treated, the month-end review and GST filing. This guide shows what PONT AI automates, how it works from your side, what it checks for you and how to get started.
 
-## What does accounting automation mean for a small business?
+## Why does small business accounting take so long?
 
-Accounting automation means letting software do the repetitive parts of bookkeeping that follow clear rules, so people spend their time on checking and decisions. For most small businesses in India, that means data entry, routine postings and reports, not the accountant's judgement.
+Because most of it is typing. Supplier bills arrive on paper, as PDFs and as WhatsApp photos, and each one becomes a voucher keyed in field by field: party, ledger, items, quantity, rate, GST, total, save. A single cash deposit or purchase bill can take a minute or more by hand.
 
-Think about a normal week. Supplier bills arrive on paper, as PDFs and as WhatsApp photos. Customers pay into the bank. Someone deposits cash. Each of these becomes a voucher in Tally, typed field by field: party, ledger, items, quantity, rate, GST, total, save.
+Then the owner asks, "How much does Sunrise Traders owe us?" and someone opens reports, filters, exports and sends a screenshot. Mistakes creep in along the way: a wrong ledger picked from a long list, two digits swapped, tax keyed for the wrong state, or the same bill entered twice in the month-end rush. PONT AI is built to take that typing and digging off your desk.
 
-Then the owner asks, "How much does Sunrise Traders owe us?" and someone opens reports, filters, exports and sends a screenshot. None of that work needs judgement once the rules are clear. That is the part worth automating. The goal is not fewer accountants. It is accountants who spend less time typing and more time reviewing.
+## What accounting work can PONT AI automate?
 
-## What parts of accounting can you automate today?
+PONT AI automates the entries you key in every day and the questions you ask of your books. Here is what you do, and what you get back.
 
-You can automate most data entry that starts from a document or a clear instruction, and most reports that answer a routine question. Here is a realistic view for a small business using TallyPrime.
-
-| Task | Can it be automated? | What it looks like |
+| Task | What you do in Claude | What PONT AI does |
 |---|---|---|
-| Entering supplier bills | Yes, mostly | Items, quantities, rates and GST read from a photo of the bill, then posted |
-| Receipts, payments, contra and journals | Yes | Posted from one line, such as "paid 25,000 to Krishna Distributors from City Bank" |
-| Sales invoices | Yes, for routine invoices | Items, quantities and rates in, GST worked out from your masters |
-| Bulk entries from a spreadsheet | Yes | A checked Excel or CSV import |
-| Ledger statements, outstanding and ageing | Yes | Ask a question, get the answer from your books |
-| Deciding how an unusual expense is treated | No | Needs an accountant's judgement |
-| Reviewing the books before closing | No | Needs a person who knows the business |
-| GST returns and other compliance | No, not by an entry tool | Stays with your accountant or CA |
+| Receipts, payments, contra and journals | Type one line, such as "cash deposit 5 lakh city bank" | Posts the voucher against a bill, as a new reference, as an advance or on account |
+| Supplier bills | Snap a photo of the bill | Reads items, quantities, rates and GST, and posts a purchase order and purchase invoice with the supplier's invoice number and date |
+| Sales invoices and credit notes | Type the party, items, quantities and rates | Works out GST from your masters and posts the voucher |
+| Sales and purchase orders | Type or attach the order | Posts the order |
+| New customers and suppliers | Give the name, GSTIN and state | Creates the party with GSTIN, registration type and state |
+| Many rows at once | Attach an Excel or CSV sheet | Checks the rows against your masters and posts them |
+| Reports | Ask in plain words | Ledger statements, receivables and payables with ageing, registers and GST summary, as PDF or Excel |
 
-The first five rows are where most of the hours go in a small office. They are also where mistakes creep in by hand: a wrong ledger picked from a long list, two digits swapped, or tax keyed for the wrong state.
+Shorthand and Indian number formats are welcome, so "5lac" and "2.5 cr" are understood. Long vouchers are fine too: up to 1,000 item lines in one voucher.
 
-### Data entry from bills and sentences
+An AI chat by itself can't reach or post into your Tally books. PONT AI is what connects Claude, Anthropic's AI assistant, to TallyPrime, so the answers and entries are your real books, not a guess.
 
-The biggest win is turning the source document straight into an entry. Instead of reading a bill and retyping it, the bill itself, or a short sentence describing the transaction, becomes the input.
+## How do you automate accounting with PONT AI, step by step?
 
-Good automation does not guess, though. It should check every name against your existing ledgers and items, and refuse to post when something does not match.
+Once PONT AI is set up, the daily routine is short. Here is what it looks like from your side.
 
-### Reports and ageing on demand
+1. **Open Claude** on the web, desktop or phone app, with PONT AI added.
+2. **Type the entry or attach the document.** A sentence in plain English, a photo of a bill, or an Excel or CSV sheet.
+3. **Read the reply.** PONT AI posts a checked entry straight away and shows you what went in: voucher number, every line, tax, total and a reference.
+4. **Answer if it asks.** When something is unclear, such as which of several bank ledgers you meant, PONT AI asks before it posts.
+5. **Ask your questions in the same chat.** Balances, ageing, registers and statements come straight from your books.
 
-The second win is answers. Receivables with ageing, a party's ledger for the year, a purchase register for the month: these are routine questions with exact answers already sitting in your books. Automating them means asking in plain words instead of working through menus and exporting files.
-
-## What still needs a human accountant?
-
-Judgement, review and filing still need a person. Software can post a checked entry, but it cannot decide whether a large repair is capital or revenue, whether a disputed bill needs a provision, or whether your GST return is ready to file.
-
-Keep these firmly with your accountant or CA:
-
-- Classification of unusual or one-off transactions
-- Month-end and year-end review: does each balance make sense for the business?
-- Corrections to past entries, made deliberately in Tally by someone who knows why
-- GST returns, TDS and other statutory compliance
-- Conversations with your auditor, your bank and your tax advisers
-
-Automation still helps here, indirectly. When entries are posted the same day and reports are available instantly, review becomes a regular habit rather than a year-end rush. For more on keeping control when software posts entries, read [is it safe to let AI post entries in Tally](/blogs/is-ai-safe-for-accounting/).
-
-## How do you automate accounting step by step?
-
-Start small with your highest-volume work, and widen once you trust the results. This order works for most small businesses on TallyPrime.
-
-1. **Count your entries for one month.** Note roughly how many purchase bills, sales invoices, receipts, payments and journals you post. The biggest pile is your first target.
-2. **Clean your masters.** Merge duplicate ledgers, fix party names, add GSTIN, registration type and state for every customer and supplier, and check item GST details. Automation is only as reliable as the names and rates it checks against.
-3. **Decide who posts and who only looks.** Write down which staff enter vouchers and who only needs balances and reports.
-4. **Capture documents at the source.** Ask whoever receives a bill to photograph it on the spot, so it does not sit in a drawer until month end.
-5. **Automate one entry type first.** Receipts and payments are a good start because they are simple and frequent. Check the first week's entries in Tally yourself.
-6. **Add bills and invoices.** Once routine entries run smoothly, move supplier bills and sales invoices across.
-7. **Replace report exports with questions.** Stop exporting the outstanding report every week. Ask for it when you need it.
-8. **Keep a weekly review.** Set a fixed time for your accountant to look over what was posted, using the activity history and reports.
-
-The order matters. Cleaning masters first saves you from a flood of "no matching ledger" problems, and starting with one entry type builds trust before you hand over the harder ones. Our guide on [how to optimize your accounting process](/blogs/how-to-optimize-accounting/) goes deeper into steps 2 to 4.
-
-## How does PONT AI automate accounting for Tally users?
-
-PONT AI connects TallyPrime to Claude, Anthropic's AI assistant. You type an entry in plain words or attach a photo of a bill or an Excel sheet in Claude, on the web, desktop or phone. PONT AI checks it against your own books, posts it into Tally and reads it back to verify it.
+All of it, from your request to the verified result, takes under 30 seconds. Here is a receipt followed by a question:
 
 :::chat
 you: received 1.18 lakh from sunrise traders in city bank against bill 212
@@ -103,24 +73,43 @@ you: what does sunrise traders owe us now, with ageing?
 pontai: Sunrise Traders owes ₹2,78,700. 0 to 30 days ₹1,42,000, 31 to 60 days ₹86,500, 61 to 90 days ₹38,200, over 90 days ₹12,000. Oldest bill: 96 days.
 :::
 
-Here is what sits behind those two replies:
+If you keep more than one company in Tally, name it once in the chat, for example "continue in Mehta Traders", and every entry in that chat goes there until you name another. For a Tally-focused walkthrough, read [how to automate Tally](/blogs/how-to-automate-tally/).
 
-- **Entries from words, photos and sheets.** Receipts, payments, contra and journals; sales invoices with items and GST worked out; credit notes; sales and purchase orders; purchase invoices against a purchase order, with the supplier's invoice number and date; debit notes; and new customers and suppliers with GSTIN, registration type and state.
-- **Checks before posting.** Every ledger, item and voucher type must match Tally exactly, or nothing posts and you get the closest matches. Tax and totals are recalculated from your own masters, with CGST and SGST or IGST worked out from your state and the party's state. Debits must equal credits.
-- **Verification after posting.** Each entry is read back from Tally and compared line by line. Any difference is reported plainly, never quietly "fixed".
+## What does PONT AI check before and after each entry?
+
+Every entry is checked against your own books before it posts, and verified after. These checks are part of PONT AI, so there is nothing for you to set up.
+
+- **Exact names only.** Every ledger, item, godown and voucher type must match Tally exactly. If not, nothing is posted, and you get the closest matches to choose from.
+- **Numbers from Tally, not from the AI.** Tax and totals are recalculated from your own masters, with CGST and SGST or IGST worked out from your state and the party's state.
+- **Rate check.** Rates are compared with the item's price in Tally, with a warning when they are far off.
+- **Debits equal credits.** Always, before anything is posted.
+- **Read-back after saving.** Every entry is read back from Tally and compared line by line. If anything differs, you are told plainly. It is never quietly "fixed".
 - **No duplicates.** The same request, document or supplier invoice is never posted twice.
-- **Answers from your books.** Ledger statements for any period, receivables and payables with ageing from 0 to 30 up to over 180 days, sales and purchase registers, GST summary and pending purchase orders, turned into a PDF or Excel in Claude when you need one.
+- **Wrong-GSTIN guard.** A bill made out to a GSTIN that isn't yours is refused.
+- **Past entries are never touched.** PONT AI never edits, cancels or deletes existing vouchers.
 
-PONT AI posts a checked entry straight away and shows you exactly what went in. It only stops to ask when something is unclear, such as which of four HDFC ledgers you meant. It never edits, cancels or deletes past entries, so corrections stay in your hands, in Tally.
+Your Tally data stays on your computer, and nothing on your network is opened to the internet. See our [checks](/#checks) and [security](/#security) for more, or read [is it safe to let AI post entries in Tally](/blogs/is-ai-safe-for-accounting/).
 
-It is worth being clear about the limits. Today PONT AI does not post purchase invoices without a purchase order, stock journals, delivery or receipt notes, batch-wise items, RCM, TDS or TCS, and it does not file GST returns. Voice notes, PDF bills, and Hindi and Gujarati are coming soon. Those gaps line up with the human column of the table above: compliance stays with your accountant.
+## What still needs your accountant?
 
-Setup is done with the PONT AI team in one working day, about 4 to 5 hours. You need TallyPrime on Windows with the company open, internet on the Tally computer, and a Claude account. Your Tally data stays on your own computer: the PONT AI agent does the checking and posting there, and the PONT AI cloud only relays requests. See [how it works](/#how-it-works) for the full picture, or read [how to automate Tally](/blogs/how-to-automate-tally/) for a Tally-specific walkthrough.
+Judgement, review and filing. PONT AI posts checked entries, but it does not decide whether a large repair is capital or revenue, whether a disputed bill needs a provision, or whether your return is ready to file. Corrections to past entries also stay with your accountant, made deliberately in Tally.
+
+What changes is the review. When entries go in the day they happen and reports are a question away, your accountant can look over the books every week instead of untangling them at year end.
+
+PONT AI is honest about its limits. Today it does not post purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, RCM, TDS or TCS, and it does not create stock items, change prices or file GST returns. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+
+## How do you get started with PONT AI?
+
+Book a demo, and we will show PONT AI posting entries on sample books. If it suits you, setup is done with our team in one working day, about 4 to 5 hours. You need:
+
+- TallyPrime running on Windows, with your company open
+- An internet connection on the Tally computer
+- A Claude account
+
+PONT AI also works with Tally on a server used over Remote Desktop: staff should disconnect rather than sign out, so Tally keeps running. Tell us your Tally version and we will confirm it before setup. See [how it works](/#how-it-works) for the full picture.
 
 ## Where should a small business start?
 
-Start with the work you repeat most and the questions you ask most. Clean your masters, pick one entry type, check the first week's results, then widen. Keep judgement, review and filing with your accountant, and let software handle the typing and the report digging.
-
-Automating accounting is less about a single tool and more about a habit: entries posted the day they happen, checked against your books, and answers ready when the owner asks. If your books are in TallyPrime and you would like to see that habit in action, book a demo and we will show PONT AI posting on sample books. More answers are on our [FAQ page](/faqs/).
+Start with the entries you repeat most, usually receipts, payments and supplier bills, and the questions the owner asks every week. Let PONT AI handle the typing and the report digging, and keep judgement, review and filing with your accountant. Our guide on [how to optimize your accounting process](/blogs/how-to-optimize-accounting/) shows how to plan the first month, and more answers are on our [FAQ page](/faqs/).
 
 :::cta

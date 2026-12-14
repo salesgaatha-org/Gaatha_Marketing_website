@@ -36,5 +36,6 @@ slightly beyond the landing page and are worth a look:
 | E-invoices and e-way bills "aren't on PONT AI's list of supported entries" | `how-to-automate-billing.md` (FAQ and limits list) | The landing page doesn't mention them either way. Confirm, or say what is supported |
 | Excel and CSV rows are checked against the client's masters, with duplicates blocked | `excel-to-tally.md`, `automate-tally-for-ca-firms.md`, FAQ `excel-import` | Inferred from "checked import" on the landing page |
 | Exact reply wording in the `:::chat` examples | every post | The behaviour matches the landing page; the wording of each reply is illustrative, not copied from the product |
-| "Custom connectors work on every Claude plan" | FAQ `why-claude`, Claude posts | Same claim as the landing page; Anthropic can change its plans |
-| General Tally advice (voucher classes, backup and restore, Alt+C) | `how-to-optimize-tally.md`, `how-to-automate-tally.md` | General TallyPrime facts, kept free of menu paths and release numbers |
+| "Works with every Claude plan" | FAQ `why-claude`, Claude posts | Same claim as the landing page; Anthropic can change its plans |
+| Each request stays in the company named in that chat | `how-to-optimize-tally.md`, `automate-tally-for-ca-firms.md` | Taken from the multi-company copy on the landing page |
+| "Keep item prices current in Tally" so the rate check works well | `how-to-optimize-tally.md`, `how-to-improve-billing-system.md` | Advice built on the rate warning on the landing page |

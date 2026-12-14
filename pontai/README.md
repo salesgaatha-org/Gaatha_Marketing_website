@@ -28,7 +28,13 @@ Inline markup in the copy: `[[words]]` gives the teal marker highlight and
 Posts are Markdown files in **`content/blogs/<slug>.md`**. The file name is
 the address: `content/blogs/excel-to-tally.md` becomes
 `pontai.gaa-tha.com/blogs/excel-to-tally/`. Copy an existing post and keep
-its shape:
+its shape.
+
+Every post answers its question with PONT AI. Never teach readers how to do
+it themselves with ChatGPT or Claude (no prompts, no do-it-yourself steps),
+never explain how PONT AI is built inside (no agents, connections, ports or
+encryption details), and don't write "what to look for in any tool"
+checklists. Tally tips stay only where they help PONT AI match first time.
 
 ```
 ---
