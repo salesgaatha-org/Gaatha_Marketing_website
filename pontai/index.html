@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="en-IN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PONT AI | Tally entries from plain words and bill photos</title>
+<meta name="description" content="PONT AI connects TallyPrime to Claude. Type an entry in plain words or snap a photo of a bill. It checks it against your books, posts it into Tally and reads it back.">
+<link rel="canonical" href="https://pontai.gaa-tha.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#08313A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PONT AI">
+<meta property="og:title" content="PONT AI | Tally entries from plain words and bill photos">
+<meta property="og:description" content="PONT AI connects TallyPrime to Claude. Type an entry in plain words or snap a photo of a bill. It checks it against your books, posts it into Tally and reads it back.">
+<meta property="og:url" content="https://pontai.gaa-tha.com/">
+<meta property="og:image" content="https://pontai.gaa-tha.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PONT AI logo with the line: Type it. Snap it. Tally's done.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PONT AI | Tally entries from plain words and bill photos">
+<meta name="twitter:description" content="PONT AI connects TallyPrime to Claude. Type an entry in plain words or snap a photo of a bill. It checks it against your books, posts it into Tally and reads it back.">
+<meta name="twitter:image" content="https://pontai.gaa-tha.com/og.png">
+<meta name="twitter:image:alt" content="PONT AI logo with the line: Type it. Snap it. Tally's done.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 300; font-display: swap; src: url(/assets/fonts/poppins-300.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/poppins-400.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/poppins-500.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/poppins-600.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/poppins-700.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins Fallback'; src: local('Arial'), local('Helvetica'); ascent-override: 93.62%; descent-override: 31.21%; line-gap-override: 8.92%; size-adjust: 112.16%; }
+:root {
+--ink: #08313A;
+--mist: #EEF6F4;
+--teal: #12B5A6;
+--warn: #D4472F;
+--peach: #FAE8DF;
+--white: #FFFFFF;
+--ink-6: rgba(8, 49, 58, .06);
+--ink-12: rgba(8, 49, 58, .12);
+--ink-60: rgba(8, 49, 58, .6);
+--ink-70: rgba(8, 49, 58, .72);
+--teal-10: rgba(18, 181, 166, .10);
+--teal-20: rgba(18, 181, 166, .20);
+--teal-35: rgba(18, 181, 166, .35);
+--mist-12: rgba(238, 246, 244, .12);
+--mist-20: rgba(238, 246, 244, .20);
+--mist-70: rgba(238, 246, 244, .74);
+--font: 'Poppins', 'Poppins Fallback', system-ui, sans-serif;
+--fs-display: clamp(72px, 4.6vw + 30px, 120px);
+--fs-h2: clamp(44px, 1.9vw + 26px, 64px);
+--fs-h3: clamp(24px, .5vw + 20px, 30px);
+--fs-body: clamp(17px, .17vw + 16.4px, 19px);
+--fs-small: 14px;
+--wrap: 1240px;
+--pad: clamp(20px, 5vw, 48px);
+--sec: clamp(96px, 11vw, 176px);
+--r: 22px;
+--r-sm: 14px;
+--hdr: 72px;
+--shadow: 0 1px 2px rgba(8, 49, 58, .05), 0 12px 24px -10px rgba(8, 49, 58, .10), 0 48px 96px -32px rgba(8, 49, 58, .22);
+--shadow-sm: 0 1px 2px rgba(8, 49, 58, .05), 0 10px 30px -14px rgba(8, 49, 58, .18);
+--ease: cubic-bezier(.16, 1, .3, 1);
+}
+@media (min-width: 1600px) { :root { --wrap: 1400px; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr) + 16px); }
+html.rm, html.no-js { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html.rm { scroll-behavior: auto; } }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+margin: 0; background: var(--mist); color: var(--ink);
+font-family: var(--font); font-size: var(--fs-body); line-height: 1.6; font-weight: 400;
+-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+overflow-x: clip;
+}
+img, svg, video { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+.num, .timer-val { font-variant-numeric: tabular-nums lining-nums; }
+[tabindex="-1"]:focus { outline: none; }
+.fx .fade { opacity: 0; transition: opacity .7s ease; }
+.fx .fade.in { opacity: 1; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+.skip { position: fixed; left: 16px; top: -60px; z-index: 200; background: var(--ink); color: var(--mist); padding: 10px 18px; border-radius: 999px; font-weight: 600; transition: top .2s; }
+.skip:focus { top: 16px; }
+.i { width: 20px; height: 20px; flex: none; color: inherit; }
+.wrap { width: 100%; max-width: calc(var(--wrap) + var(--pad) * 2); margin-inline: auto; padding-inline: var(--pad); }
+section { position: relative; padding-block: var(--sec); scroll-margin-top: 0; }
+.dots {
+position: fixed; inset: -56px; z-index: -1; pointer-events: none;
+background-image: radial-gradient(circle at center, var(--ink-12) 1.1px, transparent 1.6px);
+background-size: 28px 28px;
+-webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
+mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
+animation: drift 40s linear infinite;
+}
+@keyframes drift { to { transform: translate3d(56px, 28px, 0); } }
+.rm .dots { animation: none; }
+.display { font-size: var(--fs-display); line-height: .98; font-weight: 700; letter-spacing: -.03em; }
+.h2 { font-size: var(--fs-h2); line-height: 1.04; font-weight: 700; letter-spacing: -.028em; text-wrap: balance; }
+.h3 { font-size: var(--fs-h3); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+.sub, .lead { font-size: clamp(18px, .4vw + 16.5px, 22px); line-height: 1.6; color: var(--ink-70); max-width: 40em; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-70); margin-bottom: 20px; }
+.kicker::before { content: ''; width: 8px; height: 18px; background: var(--teal); border-radius: 1px; }
+.sec-head { margin-bottom: clamp(48px, 6vw, 88px); }
+.sec-head .sub { margin-top: 24px; }
+.sec-head.center { text-align: center; }
+.sec-head.center .sub { margin-inline: auto; }
+.split .line { display: block; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .02em .12em; margin: -.06em -.02em -.12em; }
+.wi { display: inline-block; transform-origin: 0% 100%; }
+.wi.warn, em.warn { color: var(--warn); font-style: normal; }
+.hl { position: relative; background: none; color: inherit; padding: 0 .12em; margin: 0 -.06em; isolation: isolate; white-space: nowrap; }
+.hl::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: .14em; bottom: .06em; background: var(--teal-35); border-radius: .2em; transform-origin: 0 50%; transition: transform .8s var(--ease) .1s; }
+.motion .hl:not(.on)::before { transform: scaleX(0); }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-size: 16px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; transition: background-color .25s, box-shadow .25s, color .25s; will-change: transform; }
+.btn .i { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.btn:hover .i { transform: translateX(3px); }
+.btn-primary { background: var(--teal); color: var(--ink); box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 10px 24px -10px rgba(18, 181, 166, .7); }
+.btn-primary:hover { background: #1BC4B4; box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 14px 32px -10px rgba(18, 181, 166, .85); }
+.btn-ghost { background: rgba(255, 255, 255, .6); color: var(--ink); box-shadow: 0 0 0 1px var(--ink-12) inset; }
+.btn-film { padding-left: 8px; }
+.btn-ghost:hover { background: var(--white); }
+.btn-ghost:hover .i { transform: none; }
+.btn-ghost-dark { background: transparent; color: var(--mist); box-shadow: 0 0 0 1px var(--mist-20) inset; }
+.btn-ghost-dark:hover { background: var(--mist-12); }
+.btn-sm { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.btn-lg { min-height: 58px; padding: 0 32px; font-size: 17px; }
+.film-thumb { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--mist); overflow: hidden; }
+.film-thumb .i { width: 15px; height: 15px; margin-left: 2px; fill: currentColor; }
+.ft-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .75; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.site-header { position: fixed; inset: 0 0 auto; z-index: 60; height: var(--hdr); transition: background-color .35s, box-shadow .35s, -webkit-backdrop-filter .35s, backdrop-filter .35s; }
+.site-header.scrolled { background: rgba(238, 246, 244, .8); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); box-shadow: 0 1px 0 var(--ink-12); }
+.hdr { height: 100%; display: flex; align-items: center; gap: 24px; }
+.brand { display: inline-flex; flex: none; border-radius: 6px; }
+.logo { height: 26px; width: auto; }
+.nav { margin-left: auto; }
+.nav ul { display: flex; gap: 4px; }
+.nav a { display: block; padding: 8px 14px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--ink-70); transition: color .2s, background-color .2s; }
+.nav a:hover { color: var(--ink); background: var(--ink-6); }
+.hdr-cta { display: flex; align-items: center; gap: 8px; }
+.menu-btn, .menu-close { display: none; width: 44px; height: 44px; border-radius: 50%; place-items: center; }
+.menu-btn:hover, .menu-close:hover { background: var(--ink-6); }
+.menu-btn .i, .menu-close .i { width: 24px; height: 24px; }
+.sheet { position: fixed; inset: 0; z-index: 80; background: var(--mist); padding: 16px var(--pad) 32px; display: flex; flex-direction: column; gap: 28px; overflow-y: auto; }
+.sheet[hidden] { display: none; }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; height: 40px; }
+.sheet nav a { display: block; padding: 14px 0; font-size: 28px; font-weight: 600; letter-spacing: -.02em; border-bottom: 1px solid var(--ink-12); }
+.sheet .btn { align-self: stretch; }
+.sheet .menu-close { display: grid; }
+@media (max-width: 1023px) {
+.nav { display: none; }
+.hdr-cta { margin-left: auto; }
+.menu-btn { display: grid; }
+}
+@media (max-width: 380px) { .hdr-cta .btn-sm { padding: 0 14px; font-size: 14px; } .logo { height: 22px; } }
+.intro-overlay { display: none; }
+.intro .intro-overlay {
+display: grid; place-items: center; position: fixed; inset: 0; z-index: 120; background: var(--mist);
+animation: introFailsafe 0s linear 3s forwards;
+}
+.intro-logo { width: min(64vw, 440px); height: auto; overflow: visible; }
+.intro .ib, .intro .il, .intro .ic { opacity: 0; }
+@keyframes introFailsafe { to { visibility: hidden; opacity: 0; } }
+.hero { padding-top: calc(var(--hdr) + clamp(40px, 6vw, 96px)); padding-bottom: clamp(72px, 8vw, 128px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(40px, 5vw, 88px); align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1px var(--ink-12) inset, var(--shadow-sm); font-size: var(--fs-small); font-weight: 600; margin-bottom: 28px; }
+.chip-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+.chip-dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--teal); opacity: 0; animation: ping 2.4s var(--ease) infinite; }
+@keyframes ping { 0% { transform: scale(.4); opacity: .9; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+.rm .chip-dot::after, .paused .chip-dot::after { animation: none; }
+.hero-h1 { margin-bottom: 28px; }
+.hero .lead { margin-bottom: 36px; max-width: 34em; }
+.trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 32px; font-size: var(--fs-small); color: var(--ink-70); }
+.trust li { display: inline-flex; align-items: center; gap: 8px; }
+.trust .i { width: 17px; height: 17px; color: var(--teal); }
+.trust li + li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-12); margin-right: 14px; display: none; }
+.hero-visual { perspective: 1400px; }
+.chat { position: relative; background: var(--white); border-radius: 26px; box-shadow: var(--shadow); transform-style: preserve-3d; }
+.chat-inner { position: relative; display: flex; flex-direction: column; min-height: 100%; }
+.chat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--ink-6); }
+.chat-title { font-size: 14px; font-weight: 600; color: var(--ink-70); }
+.co-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: var(--mist); font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.co-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex: none; }
+.chat-body { position: relative; padding: 22px 20px 8px; display: flex; flex-direction: column; gap: 14px; }
+.msg p { font-size: 15px; line-height: 1.55; }
+.msg-user { align-self: flex-end; max-width: 85%; background: var(--ink); color: var(--mist); padding: 10px 16px; border-radius: 18px 18px 4px 18px; }
+.msg-ai { display: flex; gap: 12px; align-items: flex-start; }
+.ai-badge { flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--ink); display: grid; place-items: center; }
+.p-mini { width: 14px; height: auto; fill: var(--mist); }
+.p-mini .pm-cur { fill: var(--teal); }
+.ai-text { display: flex; flex-direction: column; gap: 2px; padding-top: 3px; min-width: 0; }
+.typing { display: none; gap: 4px; padding: 10px 0; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-60); animation: blinkDot 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blinkDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.msg.sm p { font-size: 13.5px; }
+.msg-user.sm { padding: 8px 14px; }
+.chat-input { display: flex; align-items: center; gap: 12px; margin: 10px 14px 14px; padding: 8px 8px 8px 16px; border-radius: 18px; background: var(--mist); box-shadow: 0 0 0 1px var(--ink-6) inset; }
+.ci-clip { color: var(--ink-60); display: grid; }
+.ci-clip .i { width: 18px; height: 18px; }
+.ci-text { flex: 1; min-width: 0; font-size: 15px; color: var(--ink-70); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ci-text.typed { color: var(--ink); }
+.ci-text.typed::after { content: ''; display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -.18em; background: var(--teal); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.ci-send { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: var(--mist); }
+.ci-send .i { width: 18px; height: 18px; }
+.ci-send.pulse { box-shadow: 0 0 0 0 var(--teal-35); }
+.hero-p { display: none; position: absolute; left: 50%; top: 46%; width: clamp(120px, 14vw, 170px); aspect-ratio: 78 / 115; transform: translate(-50%, -50%); pointer-events: none; }
+.hp-bar, .hp-cur, .fb, .fc { position: absolute; border-radius: 3px / 22%; background: var(--ink); }
+.hp-cur, .fc { background: var(--teal); border-radius: 1px; }
+.motion .hero-p { display: block; }
+.motion .hero .hh { opacity: 0; }
+.motion .hero-done .hh { opacity: 1; }
+.motion .hero-done .hero-p { display: none; }
+.voucher { background: var(--white); border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--ink-12) inset; padding: 14px 16px; font-size: 13.5px; }
+.voucher-mini { margin-left: 42px; box-shadow: 0 0 0 1px var(--ink-12) inset, var(--shadow-sm); }
+.v-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.v-head { padding-bottom: 8px; }
+.v-type { font-weight: 700; }
+.v-no { color: var(--ink-70); font-weight: 500; }
+.v-date { font-size: 12.5px; color: var(--ink-70); }
+.v-co { font-size: 12.5px; color: var(--ink-70); padding-bottom: 8px; border-bottom: 1px dashed var(--ink-12); margin-bottom: 4px; justify-content: flex-start; }
+.v-line { padding: 6px 0; display: grid; grid-template-columns: 1fr auto 92px; gap: 12px; border-bottom: 1px solid var(--ink-6); }
+.v-side { font-size: 11.5px; font-weight: 700; color: var(--ink-70); padding: 1px 7px; border-radius: 6px; background: var(--mist); }
+.v-amt { text-align: right; }
+.v-total { padding: 10px 0 8px; font-weight: 700; }
+.v-foot { align-items: center; padding-top: 8px; border-top: 1px dashed var(--ink-12); }
+.v-ref { font-size: 12px; color: var(--ink-70); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .02em; }
+.stamp { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: var(--teal-20); color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: .02em; transform: rotate(-4deg); box-shadow: 0 0 0 1.5px var(--teal) inset; }
+.stamp .i { width: 14px; height: 14px; stroke-width: 2.6; color: var(--ink); }
+.problem { overflow: clip; }
+.peach-layer { position: absolute; inset: 0; background: var(--peach); opacity: 0; pointer-events: none;
+-webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); }
+.problem .wrap { position: relative; }
+.problem .h2 { max-width: 12em; }
+.clock-stage { display: grid; gap: clamp(56px, 8vw, 96px); margin-top: clamp(48px, 6vw, 80px); }
+.cstep { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.timer { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
+.timer-label { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-small); font-weight: 600; color: var(--ink-70); letter-spacing: .04em; text-transform: uppercase; }
+.timer-label .i { width: 18px; height: 18px; }
+.timer-val { display: flex; font-size: clamp(88px, 10vw, 168px); line-height: .9; font-weight: 700; letter-spacing: -.02em; color: var(--ink); transition: color .2s; }
+.timer-val .td { display: inline-block; width: .64em; text-align: center; }
+.timer-val .tc { display: inline-block; width: .3em; text-align: center; }
+.timer.frozen .timer-val { color: var(--warn); }
+.timer.blink .timer-val { animation: freezeBlink .9s steps(1) 1; }
+@keyframes freezeBlink { 0%, 50% { opacity: 1; } 25%, 75% { opacity: .15; } }
+.cap { font-size: clamp(17px, .5vw + 15px, 21px); line-height: 1.6; color: var(--ink-70); max-width: 30em; }
+.cap-label { display: block; font-size: var(--fs-small); font-weight: 700; color: var(--ink); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 8px; }
+.entry-card { background: var(--white); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+.ec-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: var(--ink); color: var(--mist); font-weight: 600; font-size: 15px; }
+.ec-dots { display: flex; gap: 6px; }
+.ec-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--mist-20); }
+.ec-rows { position: relative; padding: 10px 20px; }
+.ec-focus { position: absolute; left: 10px; right: 10px; top: 10px; height: 44px; border-radius: 10px; background: var(--peach); box-shadow: 0 0 0 1.5px rgba(212, 71, 47, .45) inset; opacity: 0; }
+.er { position: relative; display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--ink-6); font-size: 15px; }
+.er:last-child { border-bottom: 0; }
+.er-k { color: var(--ink-70); font-size: 14px; }
+.er-v { font-weight: 500; }
+.er-total .er-v, .er-total .er-k { font-weight: 700; color: var(--ink); }
+.ec-foot { display: flex; justify-content: flex-end; padding: 12px 20px 18px; }
+.ec-save { padding: 8px 22px; border-radius: 10px; background: var(--mist); font-weight: 600; font-size: 14px; box-shadow: 0 0 0 1px var(--ink-12) inset; }
+.ec-save.press { background: var(--ink); color: var(--mist); }
+.statement { margin-top: clamp(72px, 9vw, 128px); font-size: clamp(24px, 1.2vw + 18px, 36px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.big { margin-top: 18px; font-size: clamp(48px, 5vw + 18px, 104px); font-weight: 700; line-height: 1; letter-spacing: -.035em; max-width: 12em; }
+.small-line { margin-top: 32px; max-width: 38em; color: var(--ink-70); font-size: clamp(17px, .3vw + 16px, 20px); }
+.pin-mode .clock-stage { position: relative; display: block; height: min(560px, calc(100vh - var(--hdr) - 80px)); margin-top: clamp(40px, 4vw, 64px); }
+.pin-mode .cstep { position: absolute; inset: 0; }
+.pin-mode .cstep[data-step="1"] { opacity: 0; visibility: hidden; }
+.answer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); perspective: 1400px; }
+.acard { display: flex; flex-direction: column; background: var(--white); border-radius: var(--r); box-shadow: var(--shadow); padding: clamp(24px, 2.4vw, 34px); transform-style: preserve-3d; }
+.acard-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.acard-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--teal-10); color: var(--ink); }
+.acard-icon .i { width: 22px; height: 22px; color: rgba(8, 49, 58, .8); }
+.acard-prompt { font-weight: 600; font-size: 17px; line-height: 1.4; margin-bottom: 8px; }
+.acard-body { color: var(--ink-70); font-size: 16px; margin-bottom: 24px; }
+.acard-illo { flex: 1; justify-content: center; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: var(--r-sm); background: var(--mist); }
+.mini-input { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 14px; background: var(--white); box-shadow: 0 0 0 1px var(--ink-6) inset; }
+.mi-text { flex: 1; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-input .ci-send { width: 30px; height: 30px; border-radius: 10px; }
+.mini-result { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--white); font-size: 13.5px; font-weight: 600; box-shadow: 0 0 0 1px var(--teal-35) inset; }
+.mini-result .i { width: 17px; height: 17px; color: var(--teal); }
+.acard-illo .msg-user { align-self: flex-end; }
+.ageing { display: grid; gap: 8px; background: var(--white); border-radius: 12px; padding: 12px 14px; }
+.ag { display: grid; grid-template-columns: 4.6em 1fr auto; gap: 10px; align-items: center; font-size: 12.5px; }
+.ag-k { color: var(--ink-70); }
+.ag-bar { height: 8px; border-radius: 99px; background: var(--ink-6); overflow: hidden; }
+.ag-bar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--teal); transform-origin: 0 50%; transform: scaleX(var(--v)); }
+.ag-v { font-weight: 600; }
+.bill { position: relative; transform: rotate(-2deg); }
+.bill-in { position: relative; background: #fffdf9; border-radius: 6px 6px 0 0; padding: 14px 14px 18px; font-size: 11.5px; line-height: 1.4; box-shadow: 0 1px 0 var(--ink-6), 0 14px 28px -14px rgba(8, 49, 58, .35); }
+.bill-top { display: flex; flex-direction: column; gap: 1px; padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--ink-12); }
+.bill-top b { font-size: 13px; letter-spacing: .01em; }
+.bill-top span { color: var(--ink-70); font-size: 10.5px; }
+.bill-row { display: grid; grid-template-columns: 1.6fr .9fr .6fr 1fr; gap: 6px; padding: 4px 0; }
+.bill-row > :not(:first-child) { text-align: right; }
+.bill-row small { display: block; color: var(--ink-70); font-size: 9.5px; }
+.bill-th { color: var(--ink-70); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px dashed var(--ink-12); }
+.bill-tax { color: var(--ink-70); }
+.bill-total { font-weight: 700; border-top: 1px solid var(--ink-12); margin-top: 2px; padding-top: 6px; }
+.bill-tear { position: absolute; left: 0; right: 0; bottom: -7px; height: 8px; background: radial-gradient(circle at 5px -1px, transparent 5px, #fffdf9 5.5px) 0 0 / 10px 8px repeat-x; }
+.chapter-dark { background: var(--ink); color: var(--mist); isolation: isolate; }
+.chapter-dark::before, .chapter-dark::after { content: ''; position: absolute; left: 0; right: 0; height: clamp(56px, 7vw, 120px); pointer-events: none; z-index: -1; }
+.chapter-dark::before { bottom: 100%; background: linear-gradient(to bottom, rgba(8, 49, 58, 0), var(--ink)); }
+.chapter-dark::after { top: 100%; background: linear-gradient(to top, rgba(8, 49, 58, 0), var(--ink)); }
+.chapter-dark .kicker { color: var(--teal); }
+.chapter-dark .sub { color: var(--mist-70); }
+.chapter-dark .dots-in { position: absolute; inset: 0; }
+.chapter-dark > .wrap { position: relative; }
+.chapter-dark > .wrap::before { content: ''; position: absolute; inset: calc(var(--sec) * -1) 0; z-index: -1; pointer-events: none; background-image: radial-gradient(circle at center, var(--mist-12) 1px, transparent 1.5px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000, transparent 80%); mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000, transparent 80%); }
+.flow-stage { position: relative; }
+.flow { position: relative; }
+.flow-track { position: absolute; z-index: 2; left: 12.5%; right: 12.5%; top: 36px; height: 2px; }
+.flow-line { position: absolute; inset: 0; background: var(--mist-20); border-radius: 2px; overflow: hidden; }
+.flow-fill, .flow-back { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(1); }
+.flow-fill { background: linear-gradient(90deg, var(--teal), #6FE3D7); }
+.flow-back { background: var(--mist); transform-origin: 100% 50%; transform: scaleX(0); opacity: .9; }
+.packet { position: absolute; left: 0; top: 1px; display: none; }
+.packet-dot { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #8FF0E6; box-shadow: 0 0 0 6px rgba(18, 181, 166, .25), 0 0 24px 6px rgba(18, 181, 166, .65); }
+.packet-label { position: absolute; left: 0; top: -66px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--teal); }
+.pl-back { display: none; color: var(--mist); }
+.packet.back .pl-out { display: none; }
+.packet.back .pl-back { display: inline; }
+.packet.back .packet-dot { background: var(--mist); box-shadow: 0 0 0 6px var(--mist-12), 0 0 24px 6px rgba(238, 246, 244, .45); }
+.nodes { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.node { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.node-icon { position: relative; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 22px; background: #0C3F4A; box-shadow: 0 0 0 1px var(--mist-20) inset, 0 20px 40px -20px rgba(0, 0, 0, .6); margin-bottom: 22px; transition: background-color .4s, box-shadow .4s; }
+.node-icon .i { width: 30px; height: 30px; color: var(--mist); }
+.node.on .node-icon { background: #0E4C57; box-shadow: 0 0 0 1.5px var(--teal) inset, 0 0 32px -4px rgba(18, 181, 166, .6); }
+.ripple { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 2px var(--teal); opacity: 0; pointer-events: none; }
+.node-title { font-size: clamp(20px, .6vw + 16px, 24px); font-weight: 700; letter-spacing: -.015em; margin-bottom: 10px; }
+.node-body { font-size: 15.5px; line-height: 1.6; color: var(--mist-70); max-width: 17em; }
+.flow-meta { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: clamp(48px, 5vw, 72px); text-align: center; }
+.t-chip { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; background: #0C3F4A; box-shadow: 0 0 0 1px var(--mist-20) inset; font-size: 14px; font-weight: 600; overflow: hidden; }
+.t-chip .i { width: 18px; height: 18px; color: var(--teal); }
+.t-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
+.t-prog i { display: block; height: 100%; background: var(--teal); transform-origin: 0 50%; transform: scaleX(1); }
+.timer-cap { font-size: clamp(28px, 1.8vw + 18px, 44px); font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
+.flow-note { display: flex; align-items: flex-start; justify-content: center; gap: 10px; margin-top: 32px; font-size: 15px; color: var(--mist-70); text-align: left; }
+.flow-note .i { width: 18px; height: 18px; color: var(--teal); margin-top: 3px; }
+.tablist { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1px var(--ink-12) inset; width: fit-content; max-width: 100%; margin-bottom: clamp(28px, 3vw, 44px); }
+.tab { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--ink-70); transition: color .25s, background-color .25s; text-align: left; }
+.tab small { display: block; font-size: 12px; font-weight: 500; color: inherit; opacity: .8; line-height: 1.1; }
+.tab .i { width: 18px; height: 18px; }
+.tab:hover { color: var(--ink); background: var(--ink-6); }
+.tab[aria-selected="true"] { color: var(--mist); background: var(--ink); }
+.no-js .tablist { display: none; }
+.tabpanel { border-radius: 26px; }
+.tabpanel:focus-visible { outline-offset: 6px; }
+.js .tabpanel[data-inactive] { display: none; }
+.panel-title { font-size: var(--fs-h3); font-weight: 700; letter-spacing: -.02em; margin-bottom: 20px; }
+.js .panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.no-js .tabpanel + .tabpanel { margin-top: 48px; }
+.feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.feat { display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; background: var(--white); border-radius: 18px; box-shadow: var(--shadow-sm); font-size: 16.5px; line-height: 1.55; }
+.feat .i { width: 22px; height: 22px; color: var(--teal); margin-top: 1px; }
+.soon { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.soon-k { font-size: var(--fs-small); font-weight: 600; color: var(--ink-70); }
+.soon-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px dashed var(--ink-60); font-size: 13.5px; font-weight: 500; color: var(--ink-70); }
+.soon-chip .i { width: 16px; height: 16px; }
+.checks-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
+.check-list { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 40px); }
+.check { display: flex; gap: 14px; align-items: flex-start; position: relative; z-index: 1; }
+.check p { font-size: 15px; line-height: 1.55; color: var(--ink-70); }
+.check-title { font-size: 18px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; margin-bottom: 6px; }
+.tick { flex: none; width: 32px; height: 32px; }
+.tick-ring { fill: var(--white); stroke: var(--teal); stroke-width: 1.75; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.tick-mark { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.checks-voucher { perspective: 1200px; position: relative; z-index: 1; }
+.voucher-big { padding: 22px 24px; font-size: 14.5px; border-radius: var(--r); box-shadow: var(--shadow); }
+.voucher-big .v-row { position: relative; padding: 8px 6px; margin: 0 -6px; border-radius: 8px; }
+.voucher-big .v-row[data-t]::before, .v-rate::before { content: ''; position: absolute; inset: 0; border-radius: 8px; background: var(--teal-20); box-shadow: 0 0 0 1.5px var(--teal) inset; opacity: 0; transition: opacity .4s; z-index: -1; }
+.voucher-big [data-t] { isolation: isolate; }
+.voucher-big .v-row[data-t].on::before, .voucher-big .v-rate.on::before { opacity: 1; }
+.v-refs { display: flex; flex-direction: column; line-height: 1.45; }
+.v-k { color: var(--ink-70); font-size: 13px; }
+.v-party, .v-sinv, .v-purch { justify-content: flex-start; gap: 14px; }
+.v-party .v-k, .v-sinv .v-k, .v-purch .v-k { width: 4.4em; flex: none; }
+.v-refs span { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+.v-items { margin: 8px 0; padding: 6px 0; border-top: 1px dashed var(--ink-12); border-bottom: 1px dashed var(--ink-12); }
+.v-ith, .v-it { display: grid; grid-template-columns: 1.4fr .9fr .6fr 1fr; gap: 10px; }
+.v-ith { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-70); }
+.v-it > :not(:first-child), .v-ith > :not(:first-child) { text-align: right; }
+.v-rate { position: relative; isolation: isolate; border-radius: 6px; padding: 0 4px; margin-right: -4px; }
+.v-total small { display: block; font-size: 11.5px; font-weight: 500; color: var(--ink-70); }
+.v-rb { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-70); }
+.v-rb .i { width: 15px; height: 15px; }
+.check-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+.check-lines path { fill: none; stroke: var(--teal); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.check-lines circle { fill: var(--teal); }
+.more-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(48px, 6vw, 80px); }
+.more { display: flex; gap: 16px; align-items: flex-start; padding: 24px 26px; background: var(--white); border-radius: 20px; box-shadow: var(--shadow-sm); }
+.more > .i { width: 26px; height: 26px; color: var(--teal); }
+.more p { font-size: 15.5px; color: var(--ink-70); }
+.side-note { display: flex; gap: 12px; align-items: flex-start; justify-content: center; margin-top: 32px; font-size: 16px; color: var(--ink-70); }
+.side-note .i { color: var(--teal); margin-top: 3px; }
+.tabs-who .tablist { border-radius: 24px; }
+.who-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 80px); align-items: center; background: var(--white); border-radius: 28px; box-shadow: var(--shadow); padding: clamp(28px, 4vw, 56px); }
+.pain { font-size: clamp(17px, .3vw + 16px, 19px); color: var(--ink-70); padding-left: 18px; border-left: 3px solid var(--ink-12); margin-bottom: 22px; }
+.fit { font-size: clamp(22px, .9vw + 17px, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.3; margin-bottom: 28px; }
+.bullets { display: grid; gap: 12px; }
+.bullets li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; }
+.bullets .i { width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--teal-20); color: var(--ink); stroke-width: 2.6; margin-top: 3px; }
+.who-illo { display: grid; place-items: center; padding: clamp(20px, 3vw, 40px); border-radius: 22px; background: var(--mist); min-height: 340px; }
+.muted-line { margin-top: 24px; font-size: 15px; color: var(--ink-70); }
+.phone { width: 250px; padding: 32px 14px 18px; border-radius: 34px; background: var(--white); box-shadow: 0 0 0 8px var(--ink), var(--shadow); display: flex; flex-direction: column; gap: 12px; position: relative; }
+.phone-notch { position: absolute; top: 10px; left: 50%; width: 70px; height: 8px; border-radius: 9px; background: var(--ink); transform: translateX(-50%); }
+.phone .msg-ai p { font-size: 13px; }
+.ageing-sm { padding: 10px; background: var(--mist); }
+.ageing-sm .ag { grid-template-columns: 4.6em 1fr; }
+.switcher { width: min(100%, 380px); display: flex; flex-direction: column; gap: 14px; }
+.sw-pill { display: flex; align-items: center; gap: 10px; align-self: flex-start; padding: 6px 16px 6px 6px; border-radius: 999px; background: var(--white); box-shadow: var(--shadow-sm); font-size: 14px; font-weight: 600; }
+.sw-label { padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--mist); font-size: 12px; }
+.sw-name-wrap { display: inline-block; overflow: hidden; height: 1.6em; }
+.sw-name { display: inline-block; }
+.switcher .msg-ai { background: var(--white); padding: 12px; border-radius: 16px; }
+.sw-list { display: grid; gap: 6px; padding: 10px; border-radius: 16px; background: var(--white); }
+.sw-list li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 14px; color: var(--ink-70); transition: background-color .4s, color .4s; }
+.sw-list li .i { width: 17px; height: 17px; }
+.sw-list li.on { background: var(--teal-20); color: var(--ink); font-weight: 600; }
+.clients, .roles { width: min(100%, 380px); display: grid; gap: 10px; }
+.cl-row, .role-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--white); font-size: 14.5px; box-shadow: var(--shadow-sm); }
+.cl-row .i { width: 18px; height: 18px; color: var(--ink-60); }
+.cl-row.on { box-shadow: 0 0 0 1.5px var(--teal) inset, var(--shadow-sm); font-weight: 600; }
+.cl-row.on .i { color: var(--ink); }
+.cl-row em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--teal-20); }
+.cl-row:not(.on) { opacity: .7; }
+.role-badge { flex: none; min-width: 7.6em; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--mist); font-size: 12.5px; font-weight: 600; text-align: center; }
+.role-row:last-child .role-badge { background: var(--mist); color: var(--ink); box-shadow: 0 0 0 1px var(--ink-12) inset; }
+.svc { margin: 0; width: min(100%, 360px); }
+.svc .v-line { grid-template-columns: 1fr 0 auto; }
+@media (min-width: 900px) {
+.js .tabs-who { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; }
+.tabs-who .tablist { flex-direction: column; flex-wrap: nowrap; width: auto; margin: 0; padding: 8px; border-radius: 24px; position: sticky; top: calc(var(--hdr) + 24px); }
+.tabs-who .tab { width: 100%; min-height: 58px; border-radius: 16px; padding: 10px 16px; }
+}
+.pc-voucher .voucher-mini { margin: 0; }
+.security .sec-head { max-width: 46em; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tile { padding: 28px 24px; border-radius: 22px; background: #0B3B45; box-shadow: 0 0 0 1px var(--mist-12) inset; }
+.tile-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: rgba(18, 181, 166, .14); margin-bottom: 22px; }
+.tile-icon .i { width: 26px; height: 26px; color: var(--teal); }
+.tile-title { font-size: 18.5px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; margin-bottom: 8px; }
+.tile p { font-size: 15px; line-height: 1.6; color: var(--mist-70); }
+.sec-note { display: flex; gap: 12px; align-items: flex-start; margin-top: 40px; font-size: 15px; color: var(--mist-70); max-width: 52em; }
+.sec-note .i { color: var(--teal); margin-top: 3px; }
+.proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); perspective: 1400px; }
+.pcard { display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 2.4vw, 32px); background: var(--white); border-radius: var(--r); box-shadow: var(--shadow); transform-style: preserve-3d; }
+.pc-k { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-70); margin-bottom: 8px; }
+.pc-prompt { display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; border-radius: 14px; background: var(--ink); color: var(--mist); font-size: 15.5px; font-weight: 500; }
+.pc-prompt .i { width: 18px; height: 18px; margin-top: 3px; color: var(--teal); }
+.pc-result { font-size: 18px; font-weight: 600; letter-spacing: -.01em; line-height: 1.4; }
+.pc-detail { margin-top: 6px; color: var(--ink-70); font-size: 15px; }
+.pc-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--ink-6); }
+.pc-photo { padding: 8px 18px 4px; }
+.bill-xs .bill-in { font-size: 10.5px; padding: 10px 12px 14px; }
+.pdf-stack { position: relative; height: 150px; display: grid; place-items: center; }
+.pdf-stack > span { position: absolute; width: 112px; height: 140px; border-radius: 10px; background: var(--white); box-shadow: 0 0 0 1px var(--ink-12) inset, var(--shadow-sm); }
+.pdf-stack > span:nth-child(1) { transform: translate(-22px, 6px) rotate(-8deg); }
+.pdf-stack > span:nth-child(2) { transform: translate(18px, 4px) rotate(6deg); }
+.pdf-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; }
+.pdf-front .i { width: 28px; height: 28px; color: var(--teal); margin-bottom: 4px; }
+.pdf-front b { font-size: 14px; }
+.pdf-front small { font-size: 11.5px; color: var(--ink-70); }
+.timeline { position: relative; }
+.tl-line { position: absolute; left: 10%; right: 10%; top: 31px; height: 2px; background: var(--ink-12); border-radius: 2px; overflow: hidden; }
+.tl-line i { position: absolute; inset: 0; background: var(--teal); transform-origin: 0 50%; }
+.tl-steps { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.tl-step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tl-dot { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: var(--white); box-shadow: 0 0 0 1px var(--ink-12) inset, var(--shadow-sm); margin-bottom: 18px; transition: background-color .4s, box-shadow .4s; }
+.tl-dot .i { width: 26px; height: 26px; color: rgba(8, 49, 58, .7); }
+.tl-step.on .tl-dot { background: var(--ink); box-shadow: 0 0 0 3px var(--teal-35), var(--shadow-sm); }
+.tl-step.on .tl-dot .i { color: var(--teal); }
+.tl-n { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-70); margin-bottom: 6px; }
+.tl-step p { font-size: 15.5px; line-height: 1.55; max-width: 14em; }
+.need { margin-top: clamp(56px, 6vw, 88px); padding: clamp(28px, 3vw, 40px); border-radius: 24px; background: var(--white); box-shadow: var(--shadow); }
+.need .h3 { margin-bottom: 20px; }
+.need ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; }
+.need li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
+.need .i { color: var(--teal); margin-top: 3px; }
+.faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.faq .sec-head { position: sticky; top: calc(var(--hdr) + 32px); }
+.acc { border-top: 1px solid var(--ink-12); }
+.acc-item { border-bottom: 1px solid var(--ink-12); }
+.acc-h { font-size: inherit; }
+.acc-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 4px; text-align: left; font-size: clamp(17px, .3vw + 16px, 20px); font-weight: 600; letter-spacing: -.01em; line-height: 1.4; border-radius: 10px; }
+.acc-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 1px var(--ink-12) inset; transition: transform .45s var(--ease), background-color .3s; }
+.acc-ic .i { width: 18px; height: 18px; }
+.acc-btn[aria-expanded="true"] .acc-ic { transform: rotate(45deg); background: var(--teal); box-shadow: none; }
+.acc-a { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s var(--ease); }
+.js .acc-a { grid-template-rows: 0fr; }
+.js .acc-a.open { grid-template-rows: 1fr; }
+.acc-in { overflow: hidden; }
+.acc-in p { padding: 0 64px 24px 4px; color: var(--ink-70); font-size: 16.5px; }
+.js .acc-a:not(.open) .acc-in { visibility: hidden; transition: visibility 0s .45s; }
+.cta { padding-bottom: clamp(64px, 7vw, 112px); }
+.cta-panel { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding: clamp(32px, 5vw, 80px); border-radius: clamp(24px, 3vw, 40px); background: var(--ink); color: var(--mist); overflow: hidden; isolation: isolate; }
+.cta-panel::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(circle at center, var(--mist-12) 1px, transparent 1.5px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 80% 50%, #000, transparent 80%); mask-image: radial-gradient(ellipse 60% 70% at 80% 50%, #000, transparent 80%); }
+.cta .sub { color: var(--mist-70); margin: 20px 0 32px; }
+.contact-big { display: flex; flex-direction: column; gap: 4px; margin-top: 28px; }
+.contact-big a { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; font-size: clamp(20px, .9vw + 15px, 26px); font-weight: 600; letter-spacing: -.015em; border-radius: 8px; transition: color .2s; }
+.contact-big a:hover { color: var(--teal); }
+.contact-big .i { width: 22px; height: 22px; color: var(--teal); }
+.demo-form { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--mist-20); }
+.form-title { font-weight: 600; margin-bottom: 16px; }
+.fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; color: var(--mist-70); }
+.field input, .field select { min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--mist-20); background: rgba(238, 246, 244, .06); color: var(--mist); font-size: 16px; }
+.field select option { color: var(--ink); }
+.field input:focus, .field select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(18, 181, 166, .3); }
+.field input[aria-invalid="true"] { border-color: #F08A78; }
+.fhint { font-size: 12.5px; color: var(--mist-70); }
+.ferr { font-size: 13px; color: #F7A797; min-height: 0; }
+.ferr:empty { display: none; }
+.form-note { margin-top: 12px; font-size: 13px; color: var(--mist-70); }
+.cta-visual { display: flex; flex-direction: column; align-items: center; gap: 28px; align-self: start; position: sticky; top: calc(var(--hdr) + 40px); padding-top: clamp(0px, 2vw, 24px); }
+.fold-stage { position: relative; width: min(100%, 360px); display: grid; place-items: center; }
+.answer-card { width: 100%; padding: 22px 24px; border-radius: 22px; background: var(--white); color: var(--ink); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); display: flex; flex-direction: column; gap: 4px; }
+.al { position: relative; font-size: 15px; line-height: 1.75; }
+.al-bar { position: absolute; left: 0; top: 50%; width: 100%; height: 10px; margin-top: -5px; border-radius: 3px; background: var(--mist); opacity: 0; }
+.al-text { position: relative; }
+.al:nth-child(1) .al-text, .al:nth-child(2) .al-text { font-weight: 600; }
+.fold-p { position: absolute; left: 50%; top: 50%; width: 140px; aspect-ratio: 78 / 115; transform: translate(-50%, -50%); display: none; }
+.fold-p .fb { background: var(--mist); opacity: 0; }
+.fold-p .fc { opacity: 0; }
+.motion .fold-p { display: block; }
+.tagline-type { font-size: clamp(22px, 1vw + 16px, 30px); font-weight: 700; letter-spacing: -.02em; text-align: center; min-height: 1.4em; }
+.tt-cursor { display: inline-block; width: .5em; height: .18em; margin-left: .08em; background: var(--teal); vertical-align: -.02em; animation: caret 1s steps(1) infinite; }
+.paused .tt-cursor, .rm .tt-cursor { animation: none; }
+.site-footer { background: var(--ink); color: var(--mist); padding: clamp(56px, 6vw, 88px) 0 calc(40px + env(safe-area-inset-bottom)); margin-top: clamp(64px, 7vw, 112px); }
+.ft-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid var(--mist-12); }
+.site-footer .logo { height: 30px; }
+.ft-tag { margin-top: 18px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.ft-about { margin-top: 10px; font-size: 15px; color: var(--mist-70); max-width: 34em; }
+.ft-contact { display: flex; flex-direction: column; gap: 6px; }
+.ft-contact a { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-weight: 500; border-radius: 6px; }
+.ft-contact a:hover { color: var(--teal); }
+.ft-contact .i { width: 18px; height: 18px; color: var(--teal); }
+.ft-small { margin-top: 28px; font-size: 13px; color: var(--mist-70); max-width: 60em; }
+.ft-copy { margin-top: 10px; font-size: 13px; color: var(--mist-70); }
+.mcta { display: none; }
+@media (max-width: 899px) {
+.mcta { display: flex; gap: 10px; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 55; padding: 8px; border-radius: 999px; background: rgba(8, 49, 58, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 20px 40px -12px rgba(8, 49, 58, .5); transform: translateY(160%); transition: transform .5s var(--ease); }
+.mcta.show { transform: none; }
+.mcta .btn { flex: 1; min-height: 48px; }
+.mcta-call { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--mist-12); color: var(--mist); }
+.mcta-call .i { width: 20px; height: 20px; }
+}
+.film-modal { width: min(1100px, 92vw); max-height: 90vh; padding: 0; border: 0; border-radius: 22px; background: var(--ink); color: var(--mist); overflow: hidden; }
+.film-modal::backdrop { background: rgba(8, 49, 58, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.film-modal[open] { animation: modalIn .5s var(--ease); }
+@keyframes modalIn { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.film-frame { aspect-ratio: 16 / 9; display: grid; place-items: center; }
+.film-video { width: 100%; height: 100%; background: #000; }
+.film-soon { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 32px; text-align: center; max-width: 30em; }
+.film-soon .p-mini { width: 40px; }
+.film-close { position: absolute; top: 12px; right: 12px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--mist-12); color: var(--mist); }
+.film-close:hover { background: var(--mist-20); }
+.nf-main { min-height: 100vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; width: 100%; max-width: 820px; margin: 0 auto; padding: 48px var(--pad); }
+.nf-main .logo { height: 30px; margin-bottom: 24px; }
+@media (max-width: 1100px) {
+.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.checks-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 899px) {
+:root { --hdr: 64px; }
+.hero-grid, .cstep, .who-panel, .faq-grid, .cta-panel { grid-template-columns: minmax(0, 1fr); }
+.hero-visual { max-width: 520px; width: 100%; margin-inline: auto; }
+.answer-grid, .proof-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
+.feat-grid, .more-checks, .need ul, .fgrid { grid-template-columns: minmax(0, 1fr); }
+.timer { flex-direction: row; align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+.timer-val { font-size: clamp(64px, 18vw, 96px); }
+.clock-stage { gap: 64px; }
+.nodes { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.node { flex-direction: row; align-items: flex-start; text-align: left; gap: 20px; display: grid; grid-template-columns: 64px 1fr; }
+.node-icon { width: 64px; height: 64px; margin: 0; grid-row: span 2; }
+.node-title { margin: 4px 0 6px; }
+.node-body { max-width: none; }
+.flow-track { left: 31px; right: auto; top: 32px; bottom: 32px; width: 2px; height: auto; }
+.flow-fill { transform-origin: 50% 0; }
+.flow-back, .packet { display: none !important; }
+.checks-stage { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.checks-voucher { order: -1; max-width: 520px; width: 100%; margin-inline: auto; }
+.check-lines { display: none; }
+.tl-steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.tl-step { display: grid; grid-template-columns: 64px 1fr; gap: 4px 20px; text-align: left; align-items: start; }
+.tl-dot { grid-row: span 2; margin: 0; }
+.tl-n { margin-top: 6px; }
+.tl-step p { max-width: none; }
+.tl-line { left: 31px; right: auto; top: 32px; bottom: 32px; width: 2px; height: auto; }
+.tl-line i { transform-origin: 50% 0; }
+.faq .sec-head { position: static; margin-bottom: 8px; }
+.acc-in p { padding-right: 8px; }
+.cta-visual { order: -1; position: static; }
+.tablist { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; border-radius: 999px; }
+.tablist::-webkit-scrollbar { display: none; }
+.tab { flex: none; }
+.tabs-who .tablist { border-radius: 24px; }
+.who-illo { min-height: 0; }
+.site-footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 560px) {
+.tiles { grid-template-columns: minmax(0, 1fr); }
+.trust { flex-direction: column; gap: 10px; }
+.actions .btn { flex: 1 1 auto; }
+.chat-head { padding: 14px 16px; }
+.chat-body { padding: 18px 14px 6px; }
+.voucher-mini { margin-left: 0; }
+.v-line { grid-template-columns: 1fr auto 78px; }
+.er { grid-template-columns: 7.4em 1fr; font-size: 14px; }
+.cl-row em { display: none; }
+}</style>
+<script>(function(d){var h=d.documentElement,r=matchMedia('(prefers-reduced-motion: reduce)').matches;h.classList.remove('no-js');h.classList.add('js',r?'rm':'motion');try{if(!r&&!sessionStorage.getItem('pa-intro')&&!/[?&]nointro/.test(location.search))h.classList.add('intro')}catch(e){}setTimeout(function(){if(!window.__pa)h.classList.remove('motion','intro')},3500)})(document)</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://pontai.gaa-tha.com/#app","name":"PONT AI","url":"https://pontai.gaa-tha.com/","description":"PONT AI connects TallyPrime to Claude. Type an entry in plain words or snap a photo of a bill. It checks it against your books, posts it into Tally and reads it back.","applicationCategory":"BusinessApplication","operatingSystem":"Windows","image":"https://pontai.gaa-tha.com/og.png","publisher":{"@id":"https://gaa-tha.com/#org"}},{"@type":"Organization","@id":"https://gaa-tha.com/#org","name":"Gaatha Global Marketing Private Limited","alternateName":"gaa-tha","url":"https://gaa-tha.com","email":"it@gaa-tha.com","telephone":"+917781818981"},{"@type":"FAQPage","@id":"https://pontai.gaa-tha.com/#faq","mainEntity":[{"@type":"Question","name":"Is my Tally data safe?","acceptedAnswer":{"@type":"Answer","text":"Your Tally data stays on your own computer or server. The PONT AI cloud only relays requests and doesn't store your books. The agent connects outward, so no port on your network is opened."}},{"@type":"Question","name":"Will AI mess up my books?","acceptedAnswer":{"@type":"Answer","text":"Every name must match Tally exactly, tax and totals are recalculated from your own masters, and every entry is read back and compared after posting. If anything is unclear, PONT AI asks first."}},{"@type":"Question","name":"Does it post straight away, or ask me to approve?","acceptedAnswer":{"@type":"Answer","text":"It posts a checked entry straight away and shows you exactly what was entered. It only stops to ask when something is unclear, like which bank ledger you meant."}},{"@type":"Question","name":"Can it edit or delete old entries?","acceptedAnswer":{"@type":"Answer","text":"No, by design. PONT AI never edits, cancels or deletes existing vouchers. Make those changes directly in Tally."}},{"@type":"Question","name":"What if the same bill gets sent twice?","acceptedAnswer":{"@type":"Answer","text":"Every entry carries a unique reference. The same request, document or supplier invoice is never posted twice."}},{"@type":"Question","name":"Does Tally need to be open?","acceptedAnswer":{"@type":"Answer","text":"Yes. TallyPrime must be running with your company open on the computer where the agent is installed."}},{"@type":"Question","name":"Does it work with Tally on a server and Remote Desktop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Install the agent on the server, next to Tally. Staff should disconnect their Remote Desktop session rather than sign out, so Tally keeps running."}},{"@type":"Question","name":"I handle many companies. How do I stop entries landing in the wrong one?","acceptedAnswer":{"@type":"Answer","text":"Name the company and every request in that chat goes there. A request with no company, a wrong name or a company that isn't open is refused, and nothing is posted."}},{"@type":"Question","name":"Can my team use it?","acceptedAnswer":{"@type":"Answer","text":"Yes, with roles: Super Admin, Admin, User and Viewer. Viewers can look but can't post, and admins see everyone's activity."}},{"@type":"Question","name":"Which Claude plan do I need?","acceptedAnswer":{"@type":"Answer","text":"PONT AI connects to Claude as a custom connector, which works on every Claude plan. We'll help you pick the right one in the demo."}},{"@type":"Question","name":"Which Tally versions are supported?","acceptedAnswer":{"@type":"Answer","text":"PONT AI works with TallyPrime. Tell us your version and we'll confirm before setup."}},{"@type":"Question","name":"How long does setup take?","acceptedAnswer":{"@type":"Answer","text":"About 4 to 5 hours, done with our team, in one working day."}},{"@type":"Question","name":"Does Tally slow down while PONT AI works?","acceptedAnswer":{"@type":"Answer","text":"Tally pauses briefly while it answers a request, usually a second or two, and a few seconds for very long vouchers."}},{"@type":"Question","name":"What can't it do yet?","acceptedAnswer":{"@type":"Answer","text":"Purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing. Voice notes and PDF bills are coming soon."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="intro-overlay" aria-hidden="true"><svg class="intro-logo" viewBox="0 0 556.2 116" aria-hidden="true" focusable="false"><rect class="ib" data-i="0" x="4" y="4" width="60" height="10" rx="2.5" fill="#08313A"/><rect class="ib" data-i="1" x="4" y="19" width="24" height="10" rx="2.5" fill="#08313A"/><rect class="ib" data-i="2" x="51" y="19" width="23" height="10" rx="2.5" fill="#08313A"/><rect class="ib" data-i="3" x="4" y="34" width="24" height="10" rx="2.5" fill="#08313A"/><rect class="ib" data-i="4" x="51" y="34" width="23" height="10" rx="2.5" fill="#08313A"/><rect class="ib" data-i="5" x="4" y="49" width="60" height="10" rx="2.5" fill="#08313A"/><rect class="ib" data-i="6" x="4" y="64" width="24" height="10" rx="2.5" fill="#08313A"/><rect class="ib" data-i="7" x="4" y="79" width="24" height="10" rx="2.5" fill="#08313A"/><rect class="ib" data-i="8" x="4" y="94" width="24" height="10" rx="2.5" fill="#08313A"/><rect class="ic" x="35" y="87" width="9" height="24" fill="#12B5A6"/><path class="il" data-i="0" d="M 86,54 A 51.6,51.6 0 1 0 189.2,54 A 51.6,51.6 0 1 0 86,54 Z M 107,54 A 30.6,32.7 0 1 0 168.2,54 A 30.6,32.7 0 1 0 107,54 Z" fill="#08313A" fill-rule="evenodd"/><path class="il" data-i="1" d="M 199.2,4 L 220.2,4 L 220.2,104 L 199.2,104 Z M 199.2,4 L 224.24,4 L 289.2,104 L 264.16,104 Z M 268.2,4 L 289.2,4 L 289.2,104 L 268.2,104 Z" fill="#08313A"/><path class="il" data-i="2" d="M 299.2,4 L 383.2,4 L 383.2,22.9 L 299.2,22.9 Z M 330.7,4 L 351.7,4 L 351.7,104 L 330.7,104 Z" fill="#08313A"/><path class="il" data-i="3" d="M 417.2,104 L 459.75,4 L 478.65,4 L 521.2,104 L 498.38,104 L 491.1,86.9 L 447.3,86.9 L 440.02,104 Z M 469.2,35.43 L 483.06,68 L 455.34,68 Z" fill="#08313A" fill-rule="evenodd"/><path class="il" data-i="4" d="M 531.2,4 L 552.2,4 L 552.2,104 L 531.2,104 Z" fill="#08313A"/></svg></div>
+<div class="dots" aria-hidden="true"></div>
+<header class="site-header" data-header>
+  <div class="wrap hdr">
+    <a class="brand" href="#top" aria-label="PONT AI home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556.2 116" class="logo" aria-hidden="true" focusable="false"><path d="M 6.5,4 H 61.5 A 2.5,2.5 0 0 1 64,6.5 V 11.5 A 2.5,2.5 0 0 1 61.5,14 H 6.5 A 2.5,2.5 0 0 1 4,11.5 V 6.5 A 2.5,2.5 0 0 1 6.5,4 Z M 6.5,19 H 25.5 A 2.5,2.5 0 0 1 28,21.5 V 26.5 A 2.5,2.5 0 0 1 25.5,29 H 6.5 A 2.5,2.5 0 0 1 4,26.5 V 21.5 A 2.5,2.5 0 0 1 6.5,19 Z M 53.5,19 H 71.5 A 2.5,2.5 0 0 1 74,21.5 V 26.5 A 2.5,2.5 0 0 1 71.5,29 H 53.5 A 2.5,2.5 0 0 1 51,26.5 V 21.5 A 2.5,2.5 0 0 1 53.5,19 Z M 6.5,34 H 25.5 A 2.5,2.5 0 0 1 28,36.5 V 41.5 A 2.5,2.5 0 0 1 25.5,44 H 6.5 A 2.5,2.5 0 0 1 4,41.5 V 36.5 A 2.5,2.5 0 0 1 6.5,34 Z M 53.5,34 H 71.5 A 2.5,2.5 0 0 1 74,36.5 V 41.5 A 2.5,2.5 0 0 1 71.5,44 H 53.5 A 2.5,2.5 0 0 1 51,41.5 V 36.5 A 2.5,2.5 0 0 1 53.5,34 Z M 6.5,49 H 61.5 A 2.5,2.5 0 0 1 64,51.5 V 56.5 A 2.5,2.5 0 0 1 61.5,59 H 6.5 A 2.5,2.5 0 0 1 4,56.5 V 51.5 A 2.5,2.5 0 0 1 6.5,49 Z M 6.5,64 H 25.5 A 2.5,2.5 0 0 1 28,66.5 V 71.5 A 2.5,2.5 0 0 1 25.5,74 H 6.5 A 2.5,2.5 0 0 1 4,71.5 V 66.5 A 2.5,2.5 0 0 1 6.5,64 Z M 6.5,79 H 25.5 A 2.5,2.5 0 0 1 28,81.5 V 86.5 A 2.5,2.5 0 0 1 25.5,89 H 6.5 A 2.5,2.5 0 0 1 4,86.5 V 81.5 A 2.5,2.5 0 0 1 6.5,79 Z M 6.5,94 H 25.5 A 2.5,2.5 0 0 1 28,96.5 V 101.5 A 2.5,2.5 0 0 1 25.5,104 H 6.5 A 2.5,2.5 0 0 1 4,101.5 V 96.5 A 2.5,2.5 0 0 1 6.5,94 Z" fill="#08313A"/><path d="M 35,87 L 44,87 L 44,111 L 35,111 Z" fill="#12B5A6"/><path d="M 86,54 A 51.6,51.6 0 1 0 189.2,54 A 51.6,51.6 0 1 0 86,54 Z M 107,54 A 30.6,32.7 0 1 0 168.2,54 A 30.6,32.7 0 1 0 107,54 Z" fill="#08313A" fill-rule="evenodd"/><path d="M 199.2,4 L 220.2,4 L 220.2,104 L 199.2,104 Z M 199.2,4 L 224.24,4 L 289.2,104 L 264.16,104 Z M 268.2,4 L 289.2,4 L 289.2,104 L 268.2,104 Z" fill="#08313A"/><path d="M 299.2,4 L 383.2,4 L 383.2,22.9 L 299.2,22.9 Z M 330.7,4 L 351.7,4 L 351.7,104 L 330.7,104 Z" fill="#08313A"/><path d="M 417.2,104 L 459.75,4 L 478.65,4 L 521.2,104 L 498.38,104 L 491.1,86.9 L 447.3,86.9 L 440.02,104 Z M 469.2,35.43 L 483.06,68 L 455.34,68 Z" fill="#08313A" fill-rule="evenodd"/><path d="M 531.2,4 L 552.2,4 L 552.2,104 L 531.2,104 Z" fill="#08313A"/></svg></a>
+    <nav class="nav" aria-label="Main"><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#who">Who it's for</a></li><li><a href="#security">Security</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+    <div class="hdr-cta"><a class="btn btn-primary magnetic btn-sm" href="mailto:it@gaa-tha.com?subject=PONT%20AI%20demo%20request"><span>Book a demo</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" data-menu-open><span class="sr-only">Menu</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="sheet-top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556.2 116" class="logo" aria-hidden="true" focusable="false"><path d="M 6.5,4 H 61.5 A 2.5,2.5 0 0 1 64,6.5 V 11.5 A 2.5,2.5 0 0 1 61.5,14 H 6.5 A 2.5,2.5 0 0 1 4,11.5 V 6.5 A 2.5,2.5 0 0 1 6.5,4 Z M 6.5,19 H 25.5 A 2.5,2.5 0 0 1 28,21.5 V 26.5 A 2.5,2.5 0 0 1 25.5,29 H 6.5 A 2.5,2.5 0 0 1 4,26.5 V 21.5 A 2.5,2.5 0 0 1 6.5,19 Z M 53.5,19 H 71.5 A 2.5,2.5 0 0 1 74,21.5 V 26.5 A 2.5,2.5 0 0 1 71.5,29 H 53.5 A 2.5,2.5 0 0 1 51,26.5 V 21.5 A 2.5,2.5 0 0 1 53.5,19 Z M 6.5,34 H 25.5 A 2.5,2.5 0 0 1 28,36.5 V 41.5 A 2.5,2.5 0 0 1 25.5,44 H 6.5 A 2.5,2.5 0 0 1 4,41.5 V 36.5 A 2.5,2.5 0 0 1 6.5,34 Z M 53.5,34 H 71.5 A 2.5,2.5 0 0 1 74,36.5 V 41.5 A 2.5,2.5 0 0 1 71.5,44 H 53.5 A 2.5,2.5 0 0 1 51,41.5 V 36.5 A 2.5,2.5 0 0 1 53.5,34 Z M 6.5,49 H 61.5 A 2.5,2.5 0 0 1 64,51.5 V 56.5 A 2.5,2.5 0 0 1 61.5,59 H 6.5 A 2.5,2.5 0 0 1 4,56.5 V 51.5 A 2.5,2.5 0 0 1 6.5,49 Z M 6.5,64 H 25.5 A 2.5,2.5 0 0 1 28,66.5 V 71.5 A 2.5,2.5 0 0 1 25.5,74 H 6.5 A 2.5,2.5 0 0 1 4,71.5 V 66.5 A 2.5,2.5 0 0 1 6.5,64 Z M 6.5,79 H 25.5 A 2.5,2.5 0 0 1 28,81.5 V 86.5 A 2.5,2.5 0 0 1 25.5,89 H 6.5 A 2.5,2.5 0 0 1 4,86.5 V 81.5 A 2.5,2.5 0 0 1 6.5,79 Z M 6.5,94 H 25.5 A 2.5,2.5 0 0 1 28,96.5 V 101.5 A 2.5,2.5 0 0 1 25.5,104 H 6.5 A 2.5,2.5 0 0 1 4,101.5 V 96.5 A 2.5,2.5 0 0 1 6.5,94 Z" fill="#08313A"/><path d="M 35,87 L 44,87 L 44,111 L 35,111 Z" fill="#12B5A6"/><path d="M 86,54 A 51.6,51.6 0 1 0 189.2,54 A 51.6,51.6 0 1 0 86,54 Z M 107,54 A 30.6,32.7 0 1 0 168.2,54 A 30.6,32.7 0 1 0 107,54 Z" fill="#08313A" fill-rule="evenodd"/><path d="M 199.2,4 L 220.2,4 L 220.2,104 L 199.2,104 Z M 199.2,4 L 224.24,4 L 289.2,104 L 264.16,104 Z M 268.2,4 L 289.2,4 L 289.2,104 L 268.2,104 Z" fill="#08313A"/><path d="M 299.2,4 L 383.2,4 L 383.2,22.9 L 299.2,22.9 Z M 330.7,4 L 351.7,4 L 351.7,104 L 330.7,104 Z" fill="#08313A"/><path d="M 417.2,104 L 459.75,4 L 478.65,4 L 521.2,104 L 498.38,104 L 491.1,86.9 L 447.3,86.9 L 440.02,104 Z M 469.2,35.43 L 483.06,68 L 455.34,68 Z" fill="#08313A" fill-rule="evenodd"/><path d="M 531.2,4 L 552.2,4 L 552.2,104 L 531.2,104 Z" fill="#08313A"/></svg><button class="menu-close" type="button" data-menu-close><span class="sr-only">Close menu</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></div>
+    <nav aria-label="Mobile"><ul><li><a href="#how-it-works" data-sheet-link>How it works</a></li><li><a href="#features" data-sheet-link>Features</a></li><li><a href="#who" data-sheet-link>Who it's for</a></li><li><a href="#security" data-sheet-link>Security</a></li><li><a href="#faq" data-sheet-link>FAQ</a></li></ul></nav>
+    <a class="btn btn-primary magnetic btn-lg" href="mailto:it@gaa-tha.com?subject=PONT%20AI%20demo%20request"><span>Book a demo</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+</div>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="chip hr"><span class="chip-dot" aria-hidden="true"></span>Now live for TallyPrime</p>
+      <h1 class="display split hero-h1"><span class="line"><span class="w"><span class="wi">Type</span></span> <span class="w"><span class="wi">it.</span></span></span> <span class="line"><span class="w"><span class="wi">Snap</span></span> <span class="w"><span class="wi">it.</span></span></span> <span class="line"><span class="w"><span class="wi">Tally's</span></span> <span class="w"><span class="wi">done.</span></span></span></h1>
+      <p class="lead hr">PONT AI connects TallyPrime to Claude. Type an entry in plain words or snap a photo of a bill. PONT AI checks it against your own books, posts it into Tally and reads it back to you.</p>
+      <div class="actions hr"><a class="btn btn-primary magnetic" href="mailto:it@gaa-tha.com?subject=PONT%20AI%20demo%20request"><span>Book a demo</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a><button class="btn btn-ghost btn-film" type="button" data-film-open><span class="film-thumb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></span><span>Watch the film</span></button></div>
+      <ul class="trust hr"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16h.01" /><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /><path d="M21.946 12.013H2.054" /><path d="M6 16h.01" /></svg><span>Your Tally data stays on your computer</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg><span>Hosted on AWS, Mumbai</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg><span>Every entry verified after posting</span></li></ul>
+    </div>
+    <div class="hero-visual"><figure class="chat tilt">
+  <figcaption class="sr-only">Example: you type &quot;cash deposit 5 lakh city bank&quot; and PONT AI replies: Done. Contra voucher no. 4 posted in ABC International Pvt Ltd. City Bank Ltd Dr ₹5,00,000, Cash Cr ₹5,00,000. Read back from Tally and verified.</figcaption>
+  <div class="chat-inner" aria-hidden="true">
+    <div class="chat-head"><span class="chat-title">New chat</span><span class="co-pill"><span class="co-dot"></span>ABC International Pvt Ltd</span></div>
+    <div class="chat-body">
+      <div class="msg msg-user hh"><p>cash deposit 5 lakh city bank</p></div>
+      <div class="msg msg-ai">
+        <span class="ai-badge hh"><svg viewBox="0 0 78 115" class="p-mini" aria-hidden="true" focusable="false"><rect x="4" y="4" width="60" height="10" rx="2.5"/><rect x="4" y="19" width="24" height="10" rx="2.5"/><rect x="51" y="19" width="23" height="10" rx="2.5"/><rect x="4" y="34" width="24" height="10" rx="2.5"/><rect x="51" y="34" width="23" height="10" rx="2.5"/><rect x="4" y="49" width="60" height="10" rx="2.5"/><rect x="4" y="64" width="24" height="10" rx="2.5"/><rect x="4" y="79" width="24" height="10" rx="2.5"/><rect x="4" y="94" width="24" height="10" rx="2.5"/><rect class="pm-cur" x="35" y="87" width="9" height="24"/></svg></span>
+        <div class="ai-text"><span class="typing hh"><i></i><i></i><i></i></span><p class="rl hh">Done. <mark class="hl">Contra voucher no. 4</mark> posted in ABC International Pvt Ltd.</p><p class="rl hh">City Bank Ltd Dr ₹5,00,000, Cash Cr ₹5,00,000.</p><p class="rl hh">Read back from Tally and <mark class="hl">verified</mark>.</p></div>
+      </div>
+      <div class="voucher voucher-mini hh">
+  <div class="v-head v-row"><div><span class="v-type">Contra</span> <span class="v-no">No. 4</span></div><span class="v-date">14 Dec 2026</span></div>
+  <div class="v-co v-row">ABC International Pvt Ltd</div>
+  <div class="v-lines"><div class="v-line v-row"><span class="v-ledger">City Bank Ltd</span><span class="v-side v-dr">Dr</span><span class="v-amt num">5,00,000</span></div><div class="v-line v-row"><span class="v-ledger">Cash</span><span class="v-side v-cr">Cr</span><span class="v-amt num">5,00,000</span></div></div>
+  <div class="v-total v-row"><span>Total</span><span class="num">₹5,00,000</span></div>
+  <div class="v-foot v-row"><span class="v-ref">Ref PA-7KX2M9QD</span><span class="stamp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Verified</span></span></div>
+</div>
+    </div>
+    <div class="chat-input"><span class="ci-clip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg></span><span class="ci-text" data-placeholder="Type an entry or attach a bill" data-prompt="cash deposit 5 lakh city bank">Type an entry or attach a bill</span><span class="ci-send"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></span></div>
+    <div class="hero-p" aria-hidden="true"><span class="hp-bar" data-i="0" style="left:5.128%;top:3.478%;width:76.923%;height:8.696%"></span><span class="hp-bar" data-i="1" style="left:5.128%;top:16.522%;width:30.769%;height:8.696%"></span><span class="hp-bar" data-i="2" style="left:65.385%;top:16.522%;width:29.487%;height:8.696%"></span><span class="hp-bar" data-i="3" style="left:5.128%;top:29.565%;width:30.769%;height:8.696%"></span><span class="hp-bar" data-i="4" style="left:65.385%;top:29.565%;width:29.487%;height:8.696%"></span><span class="hp-bar" data-i="5" style="left:5.128%;top:42.609%;width:76.923%;height:8.696%"></span><span class="hp-bar" data-i="6" style="left:5.128%;top:55.652%;width:30.769%;height:8.696%"></span><span class="hp-bar" data-i="7" style="left:5.128%;top:68.696%;width:30.769%;height:8.696%"></span><span class="hp-bar" data-i="8" style="left:5.128%;top:81.739%;width:30.769%;height:8.696%"></span><span class="hp-cur" style="left:44.872%;top:75.652%;width:11.538%;height:20.870%"></span></div>
+  </div>
+</figure></div>
+  </div>
+</section>
+<section class="problem" id="problem">
+  <div class="peach-layer" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">The problem</p>
+    <h2 class="h2 split"><span class="w"><span class="wi">Still</span></span> <span class="w"><span class="wi">typing</span></span> <span class="w"><span class="wi">every</span></span> <span class="w"><span class="wi">entry</span></span> <span class="w"><span class="wi"><em class="warn">by</em></span></span> <span class="w"><span class="wi"><em class="warn">hand</em>?</span></span></h2>
+    <div class="clock-stage">
+      <div class="cstep" data-step="0">
+        <div class="cstep-copy">
+          <div class="timer" data-seconds="64" role="img" aria-label="Time taken: 1:04">
+            <span class="timer-label" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>Time taken</span>
+            <span class="timer-val" aria-hidden="true"><span class="td">1</span><span class="tc">:</span><span class="td">0</span><span class="td">4</span></span>
+          </div>
+          <p class="cap"><span class="cap-label">Entry 1 of 2</span>One cash deposit in Tally: open the voucher, find the bank ledger, select cash, type the amount, count the notes, check the total, save.</p>
+        </div>
+        <div class="entry-card" aria-hidden="true">
+          <div class="ec-head"><span>Contra voucher</span><span class="ec-dots"><i></i><i></i><i></i></span></div>
+          <div class="ec-rows"><span class="ec-focus"></span><div class="er"><span class="er-k">Voucher</span><span class="er-v num">Contra</span></div><div class="er"><span class="er-k">Account</span><span class="er-v num">City Bank Ltd</span></div><div class="er"><span class="er-k">Particulars</span><span class="er-v num">Cash</span></div><div class="er"><span class="er-k">Amount</span><span class="er-v num">₹5,00,000</span></div><div class="er"><span class="er-k">Notes</span><span class="er-v num">₹500 × 800 = ₹4,00,000</span></div><div class="er"><span class="er-k"></span><span class="er-v num">₹200 × 500 = ₹1,00,000</span></div><div class="er er-total"><span class="er-k">Total</span><span class="er-v num">₹5,00,000</span></div></div>
+          <div class="ec-foot"><span class="ec-save">Save</span></div>
+        </div>
+      </div><div class="cstep" data-step="1">
+        <div class="cstep-copy">
+          <div class="timer" data-seconds="90" role="img" aria-label="Time taken: 1:30">
+            <span class="timer-label" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>Time taken</span>
+            <span class="timer-val" aria-hidden="true"><span class="td">1</span><span class="tc">:</span><span class="td">3</span><span class="td">0</span></span>
+          </div>
+          <p class="cap"><span class="cap-label">Entry 2 of 2</span>One purchase invoice: create the item, enter HSN, set GST, pick party and ledger, type quantity and rate, add CGST and SGST, check every total.</p>
+        </div>
+        <div class="entry-card" aria-hidden="true">
+          <div class="ec-head"><span>Purchase invoice</span><span class="ec-dots"><i></i><i></i><i></i></span></div>
+          <div class="ec-rows"><span class="ec-focus"></span><div class="er"><span class="er-k">Item</span><span class="er-v num">Liquid Glucose (new)</span></div><div class="er"><span class="er-k">HSN</span><span class="er-v num">1702</span></div><div class="er"><span class="er-k">GST</span><span class="er-v num">5%</span></div><div class="er"><span class="er-k">Party</span><span class="er-v num">Patel Pharma Distributors</span></div><div class="er"><span class="er-k">Qty × Rate</span><span class="er-v num">1,000 kg × ₹47</span></div><div class="er"><span class="er-k">CGST / SGST</span><span class="er-v num">₹1,175 + ₹1,175</span></div><div class="er er-total"><span class="er-k">Total</span><span class="er-v num">₹49,350</span></div></div>
+          <div class="ec-foot"><span class="ec-save">Save</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="statement r">A minute or more. For every single entry.</p>
+    <p class="big split"><span class="w"><span class="wi">It's</span></span> <span class="w"><span class="wi">not</span></span> <span class="w"><span class="wi">just</span></span> <span class="w"><span class="wi">time.</span></span> <span class="w"><span class="wi">It's</span></span> <span class="w"><span class="wi"><em class="warn">effort</em>.</span></span></p>
+    <p class="small-line r">Every minute on that clock is someone's full attention, typing field by field from paper, PDFs and WhatsApp photos. And every question means digging through menus and exporting reports.</p>
+  </div>
+</section>
+<section class="answer" id="answer">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2 class="h2 split"><span class="w"><span class="wi">What</span></span> <span class="w"><span class="wi">if</span></span> <span class="w"><span class="wi">you</span></span> <span class="w"><span class="wi">could</span></span> <span class="w"><span class="wi">just</span></span> <span class="w"><span class="wi">say</span></span> <span class="w"><span class="wi">it?</span></span></h2>
+      <p class="sub r">PONT AI is the bridge between Tally and Claude. Say it the way you'd tell your accountant. PONT AI does the typing, the checking and the double-checking.</p>
+    </div>
+    <div class="answer-grid"><article class="acard tilt r3">
+      <div class="acard-top"><span class="acard-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></svg></span><h3 class="h3">Type it.</h3></div>
+      <p class="acard-prompt">&quot;cash deposit 5 lakh city bank&quot;</p>
+      <p class="acard-body">One sentence, posted and verified.</p>
+      <div class="acard-illo"><div class="mini-input" aria-hidden="true"><span class="mi-text">cash deposit 5 lakh city bank</span><span class="ci-send"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></span></div><div class="mini-result" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg>Contra posted and verified</div></div>
+    </article><article class="acard tilt r3">
+      <div class="acard-top"><span class="acard-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg></span><h3 class="h3">Snap it.</h3></div>
+      <p class="acard-prompt">Photo of a supplier bill</p>
+      <p class="acard-body">Items, quantities, rates and GST read from the bill, then posted as a purchase order and purchase invoice.</p>
+      <div class="acard-illo"><div class="bill bill-sm" role="img" aria-label="An illustrated supplier bill from Krishna Distributors for 13,500 kg of Liquid Glucose at ₹47, IGST 5%, total ₹6,66,225">
+  <div class="bill-in" aria-hidden="true">
+    <div class="bill-top"><b>Krishna Distributors</b><span>Tax invoice KD/26-27/1187</span><span>12 Dec 2026 · Bill to ABC International Pvt Ltd</span></div>
+    <div class="bill-row bill-th"><span>Item</span><span>Qty</span><span>Rate</span><span>Amount</span></div>
+    <div class="bill-row"><span>Liquid Glucose<small>HSN 1702</small></span><span class="num">13,500 kg</span><span class="num">₹47</span><span class="num">₹6,34,500</span></div>
+    <div class="bill-row bill-tax"><span>IGST 5%</span><span></span><span></span><span class="num">₹31,725</span></div>
+    <div class="bill-row bill-total"><span>Total</span><span></span><span></span><span class="num">₹6,66,225</span></div>
+    <div class="bill-tear"></div>
+  </div>
+</div><div class="mini-result" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg>Purchase order and purchase invoice</div></div>
+    </article><article class="acard tilt r3">
+      <div class="acard-top"><span class="acard-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" /></svg></span><h3 class="h3">Ask it.</h3></div>
+      <p class="acard-prompt">&quot;What does Sunrise Traders owe us, with ageing?&quot;</p>
+      <p class="acard-body">Answers come straight from your books.</p>
+      <div class="acard-illo"><div class="msg msg-user sm" aria-hidden="true"><p>What does Sunrise Traders owe us, with ageing?</p></div>
+      <div class="ageing" role="img" aria-label="Illustrative ageing chart for Sunrise Traders: 0 to 30 days ₹1,42,000, 31 to 60 days ₹86,500, 61 to 90 days ₹38,200, 90+ days ₹12,000"><div class="ag" aria-hidden="true"><span class="ag-k">0 to 30</span><span class="ag-bar"><i style="--v:1.000"></i></span><span class="ag-v num">₹1,42,000</span></div><div class="ag" aria-hidden="true"><span class="ag-k">31 to 60</span><span class="ag-bar"><i style="--v:0.606"></i></span><span class="ag-v num">₹86,500</span></div><div class="ag" aria-hidden="true"><span class="ag-k">61 to 90</span><span class="ag-bar"><i style="--v:0.268"></i></span><span class="ag-v num">₹38,200</span></div><div class="ag" aria-hidden="true"><span class="ag-k">90+</span><span class="ag-bar"><i style="--v:0.085"></i></span><span class="ag-v num">₹12,000</span></div></div></div>
+    </article></div>
+  </div>
+</section>
+<section class="how chapter-dark" id="how-it-works">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">How it works</p>
+      <h2 class="h2 split"><span class="w"><span class="wi">Your</span></span> <span class="w"><span class="wi">words</span></span> <span class="w"><span class="wi">cross</span></span> <span class="w"><span class="wi">the</span></span> <span class="w"><span class="wi">bridge.</span></span> <span class="w"><span class="wi">Your</span></span> <span class="w"><span class="wi">books</span></span> <span class="w"><span class="wi">stay</span></span> <span class="w"><span class="wi">home.</span></span></h2>
+    </div>
+    <div class="flow-stage">
+      <div class="flow">
+        <div class="flow-track" aria-hidden="true">
+          <span class="flow-line"><i class="flow-fill"></i><i class="flow-back"></i></span>
+          <span class="packet"><span class="packet-dot"></span><span class="packet-label"><span class="pl-out">Request</span><span class="pl-back">Verified result</span></span></span>
+        </div>
+        <ol class="nodes"><li class="node" data-node="0">
+          <span class="node-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg></span>
+          <h3 class="node-title">Claude.</h3>
+          <p class="node-body">You type a request or attach a bill, a photo or an Excel sheet, in Claude on the web, desktop or phone.</p>
+        </li><li class="node" data-node="1">
+          <span class="node-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></svg></span>
+          <h3 class="node-title">PONT AI cloud.</h3>
+          <p class="node-body">Checks who you are, your role and your licence, then passes the request to your office. It stores no Tally data.</p>
+        </li><li class="node" data-node="2">
+          <span class="node-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg></span>
+          <h3 class="node-title">PONT AI agent.</h3>
+          <p class="node-body">A small Windows service on the computer or server where Tally runs. It does all the checking and posting, right there on your machine.</p>
+        </li><li class="node" data-node="3">
+          <span class="node-icon"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span class="ripple" aria-hidden="true"></span><span class="ripple r2" aria-hidden="true"></span></span>
+          <h3 class="node-title">TallyPrime.</h3>
+          <p class="node-body">The entry is posted, read back line by line, and the result goes back to Claude: voucher number, every line, tax, total and a reference.</p>
+        </li></ol>
+      </div>
+      <div class="flow-meta">
+        <span class="t-chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg><span>under 30 seconds</span><span class="t-prog" aria-hidden="true"><i></i></span></span>
+        <p class="timer-cap">All of it in under 30 seconds.</p>
+      </div>
+    </div>
+    <p class="flow-note r"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg><span>The agent connects outward over an encrypted connection. No port is opened on your network.</span></p>
+  </div>
+</section>
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2 split"><span class="w"><span class="wi">Everything</span></span> <span class="w"><span class="wi">you</span></span> <span class="w"><span class="wi">key</span></span> <span class="w"><span class="wi">in</span></span> <span class="w"><span class="wi">today.</span></span> <span class="w"><span class="wi">In</span></span> <span class="w"><span class="wi">one</span></span> <span class="w"><span class="wi">sentence.</span></span></h2></div>
+    <div class="tabs " data-tabs>
+  <div class="tablist" role="tablist" aria-label="Features"><button class="tab" role="tab" type="button" id="feat-tab-entries" aria-controls="feat-panel-entries" aria-selected="true" tabindex="0"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 17V7" /><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg><span>Entries</span></button><button class="tab" role="tab" type="button" id="feat-tab-inputs" aria-controls="feat-panel-inputs" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg><span>Inputs</span></button><button class="tab" role="tab" type="button" id="feat-tab-answers" aria-controls="feat-panel-answers" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg><span>Answers from your books</span></button></div>
+  <div class="tabpanel" role="tabpanel" id="feat-panel-entries" aria-labelledby="feat-tab-entries" tabindex="0">
+    <h3 class="panel-title">Entries</h3>
+    <ul class="feat-grid"><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Receipts, payments, contra and journal entries, against a bill, as a new reference, as an advance or on account</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Sales invoices with items, with GST worked out automatically</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Credit notes (sales returns) with items</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Sales orders and purchase orders</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Purchase invoices against a purchase order, with the supplier's invoice number and date</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Debit notes (purchase returns) against a purchase invoice</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>New customers and suppliers, with GSTIN, registration type and state</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Long vouchers: up to 1,000 item lines in one voucher</span></li></ul>
+      
+  </div><div class="tabpanel" role="tabpanel" id="feat-panel-inputs" aria-labelledby="feat-tab-inputs" tabindex="0" data-inactive>
+    <h3 class="panel-title">Inputs</h3>
+    <ul class="feat-grid"><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Typed requests in plain English, shorthand and Indian number formats welcome (&quot;5lac&quot;, &quot;2.5 cr&quot;)</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Photos of bills and invoices</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Excel and CSV sheets, in Claude or through the PONT AI desktop app's checked import</span></li></ul>
+      <div class="soon"><span class="soon-k">Coming soon:</span><span class="soon-chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></svg>Voice notes</span><span class="soon-chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>PDF bills</span><span class="soon-chip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg>Hindi and Gujarati</span></div>
+  </div><div class="tabpanel" role="tabpanel" id="feat-panel-answers" aria-labelledby="feat-tab-answers" tabindex="0" data-inactive>
+    <h3 class="panel-title">Answers from your books</h3>
+    <ul class="feat-grid"><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Ledger balances and full ledger statements for any period</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Outstanding receivables and payables with ageing (0 to 30 up to over 180 days)</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Sales and purchase registers, GST summary</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Pending purchase orders and pending quantities</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Find any ledger, item or voucher and open it in full</span></li><li class="feat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><span>Turn any of it into a PDF or Excel in Claude (example: &quot;5 parties' full-year ledgers in one PDF, every closing balance matching Tally to the paisa&quot;)</span></li></ul>
+      
+  </div>
+</div>
+  </div>
+</section>
+<section class="checks" id="checks">
+  <div class="wrap">
+    <div class="sec-head center"><h2 class="h2 split"><span class="w"><span class="wi">Built</span></span> <span class="w"><span class="wi">so</span></span> <span class="w"><span class="wi">AI</span></span> <span class="w"><span class="wi">can't</span></span> <span class="w"><span class="wi">mess</span></span> <span class="w"><span class="wi">up</span></span> <span class="w"><span class="wi">your</span></span> <span class="w"><span class="wi">books.</span></span></h2></div>
+    <div class="checks-stage">
+      <ol class="check-list cl-left"><li class="check" data-target="ledger" data-i="0"><svg class="tick" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle class="tick-ring" cx="16" cy="16" r="14.5" pathLength="1"/><path class="tick-mark" d="M10 16.5l4 4 8-9" pathLength="1"/></svg><div><h3 class="check-title">Exact names only.</h3><p>Every ledger, item, godown and voucher type must match Tally exactly. If not, nothing is posted, and you get the closest matches to choose from.</p></div></li><li class="check" data-target="gst" data-i="1"><svg class="tick" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle class="tick-ring" cx="16" cy="16" r="14.5" pathLength="1"/><path class="tick-mark" d="M10 16.5l4 4 8-9" pathLength="1"/></svg><div><h3 class="check-title">Numbers from Tally, not from the AI.</h3><p>Tax and totals are recalculated from your own masters. CGST and SGST or IGST is worked out from your state and the party's state.</p></div></li><li class="check" data-target="rate" data-i="2"><svg class="tick" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle class="tick-ring" cx="16" cy="16" r="14.5" pathLength="1"/><path class="tick-mark" d="M10 16.5l4 4 8-9" pathLength="1"/></svg><div><h3 class="check-title">Rate check.</h3><p>Rates are compared with the item's price in Tally, with a warning when they are far off.</p></div></li></ol>
+      <div class="checks-voucher"><div class="voucher voucher-big" aria-hidden="true">
+  <div class="v-head v-row"><div><span class="v-type">Purchase</span> <span class="v-no">No. 118</span></div><span class="v-date">12 Dec 2026</span></div>
+  <div class="v-row v-party" data-t="ledger"><span class="v-k">Party</span><span class="v-ledger">Krishna Distributors</span></div>
+  <div class="v-row v-sinv" data-t="ref"><span class="v-k">Ref</span><span class="v-refs"><span>Supplier inv. KD/26-27/1187</span><span>PA-7KX2M9QD</span></span></div>
+  <div class="v-row v-purch"><span class="v-k">Ledger</span><span class="v-ledger">Purchase 5% IGST</span></div>
+  <div class="v-items">
+    <div class="v-row v-ith"><span>Item</span><span>Qty</span><span>Rate</span><span>Amount</span></div>
+    <div class="v-row v-it"><span>Liquid Glucose</span><span class="num">13,500 kg</span><span class="num v-rate" data-t="rate">₹47</span><span class="num">6,34,500</span></div>
+    <div class="v-row v-it v-gst" data-t="gst"><span>IGST 5%</span><span></span><span></span><span class="num">31,725</span></div>
+  </div>
+  <div class="v-total v-row" data-t="total"><span>Total<small>Dr ₹6,66,225 = Cr ₹6,66,225</small></span><span class="num">₹6,66,225</span></div>
+  <div class="v-foot v-row" data-t="readback"><span class="v-rb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></svg>Read back from Tally: 4 of 4 lines match</span><span class="stamp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Verified</span></span></div>
+</div></div>
+      <ol class="check-list cl-right" start="4"><li class="check" data-target="total" data-i="3"><svg class="tick" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle class="tick-ring" cx="16" cy="16" r="14.5" pathLength="1"/><path class="tick-mark" d="M10 16.5l4 4 8-9" pathLength="1"/></svg><div><h3 class="check-title">Debits equal credits.</h3><p>Always, before anything is posted.</p></div></li><li class="check" data-target="readback" data-i="4"><svg class="tick" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle class="tick-ring" cx="16" cy="16" r="14.5" pathLength="1"/><path class="tick-mark" d="M10 16.5l4 4 8-9" pathLength="1"/></svg><div><h3 class="check-title">Read-back after saving.</h3><p>Every entry is read back from Tally and compared line by line. If anything differs, you are told plainly. It is never quietly &quot;fixed&quot;.</p></div></li><li class="check" data-target="ref" data-i="5"><svg class="tick" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle class="tick-ring" cx="16" cy="16" r="14.5" pathLength="1"/><path class="tick-mark" d="M10 16.5l4 4 8-9" pathLength="1"/></svg><div><h3 class="check-title">No duplicates.</h3><p>The same request is never posted twice, even if the connection drops. The same document or the same supplier invoice is never entered twice.</p></div></li></ol>
+      <svg class="check-lines" aria-hidden="true" focusable="false"></svg>
+    </div>
+    <div class="more-checks"><div class="more r"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /><path d="m16 9-5.5 5.5L8 12" /></svg><div><h3 class="check-title">Wrong-GSTIN guard.</h3><p>A bill made out to a GSTIN that isn't yours is refused.</p></div></div><div class="more r"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg><div><h3 class="check-title">Past entries are never touched.</h3><p>PONT AI never edits, cancels or deletes existing vouchers. Changes to old entries stay in your hands, in Tally.</p></div></div></div>
+    <p class="side-note r"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" /></svg><span>When something is unclear, like which of four HDFC ledgers you meant, PONT AI asks before it posts.</span></p>
+  </div>
+</section>
+<section class="who" id="who">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2 split"><span class="w"><span class="wi">One</span></span> <span class="w"><span class="wi">product.</span></span> <span class="w"><span class="wi">Every</span></span> <span class="w"><span class="wi">kind</span></span> <span class="w"><span class="wi">of</span></span> <span class="w"><span class="wi">Tally</span></span> <span class="w"><span class="wi">user.</span></span></h2></div>
+    <div class="tabs tabs-who" data-tabs>
+  <div class="tablist" role="tablist" aria-label="Who it's for"><button class="tab" role="tab" type="button" id="who-tab-owners" aria-controls="who-panel-owners" aria-selected="true" tabindex="0"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></svg><span>Business owners<small>one company</small></span></button><button class="tab" role="tab" type="button" id="who-tab-multi" aria-controls="who-panel-multi" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg><span>Multi-company owners and accountants</span></button><button class="tab" role="tab" type="button" id="who-tab-cas" aria-controls="who-panel-cas" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg><span>CAs with many clients</span></button><button class="tab" role="tab" type="button" id="who-tab-firms" aria-controls="who-panel-firms" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg><span>Accounting firms with teams</span></button><button class="tab" role="tab" type="button" id="who-tab-bookkeeping" aria-controls="who-panel-bookkeeping" aria-selected="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /><path d="m16 12 2 2 4-4" /><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" /></svg><span>Consultancy and bookkeeping firms</span></button></div>
+  <div class="tabpanel" role="tabpanel" id="who-panel-owners" aria-labelledby="who-tab-owners" tabindex="0">
+    <h3 class="panel-title">Business owners (one company)</h3>
+    <div class="who-panel">
+      <div class="who-copy">
+        <p class="pain">Every bill typed by hand. Every &quot;how much does he owe us?&quot; waits for the accountant.</p>
+        <p class="fit">One company, so you never have to name it. Say it or snap it, and it's in your books.</p>
+        <ul class="bullets"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Entries from a sentence or a photo</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Balances and statements on demand</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Every entry verified</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Ask from your phone through Claude's mobile app</span></li></ul>
+      </div>
+      <div class="who-illo"><div class="phone" aria-hidden="true"><div class="phone-notch"></div>
+    <div class="msg msg-user sm"><p>what does Sunrise Traders owe us?</p></div>
+    <div class="msg msg-ai sm"><span class="ai-badge"><svg viewBox="0 0 78 115" class="p-mini" aria-hidden="true" focusable="false"><rect x="4" y="4" width="60" height="10" rx="2.5"/><rect x="4" y="19" width="24" height="10" rx="2.5"/><rect x="51" y="19" width="23" height="10" rx="2.5"/><rect x="4" y="34" width="24" height="10" rx="2.5"/><rect x="51" y="34" width="23" height="10" rx="2.5"/><rect x="4" y="49" width="60" height="10" rx="2.5"/><rect x="4" y="64" width="24" height="10" rx="2.5"/><rect x="4" y="79" width="24" height="10" rx="2.5"/><rect x="4" y="94" width="24" height="10" rx="2.5"/><rect class="pm-cur" x="35" y="87" width="9" height="24"/></svg></span><p>Sunrise Traders owes ₹2,78,700. Oldest bill: 96 days.</p></div>
+    <div class="ageing ageing-sm"><div class="ag"><span class="ag-k">0 to 30</span><span class="ag-bar"><i style="--v:1.000"></i></span></div><div class="ag"><span class="ag-k">31 to 60</span><span class="ag-bar"><i style="--v:0.606"></i></span></div><div class="ag"><span class="ag-k">61 to 90</span><span class="ag-bar"><i style="--v:0.268"></i></span></div><div class="ag"><span class="ag-k">90+</span><span class="ag-bar"><i style="--v:0.085"></i></span></div></div></div></div>
+    </div>
+  </div><div class="tabpanel" role="tabpanel" id="who-panel-multi" aria-labelledby="who-tab-multi" tabindex="0" data-inactive>
+    <h3 class="panel-title">Multi-company owners and accountants</h3>
+    <div class="who-panel">
+      <div class="who-copy">
+        <p class="pain">Switching companies by hand, and the fear of posting into the wrong one.</p>
+        <p class="fit">Name the company once, like &quot;continue in Mehta Traders&quot;, and every command in that chat goes there until you name another. Every reply starts with the company name.</p>
+        <ul class="bullets"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>A request with no company is refused</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>A name that doesn't exactly match is refused</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>A company that isn't open in Tally is refused</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>The same party name in two companies is always kept apart</span></li></ul>
+      </div>
+      <div class="who-illo"><div class="switcher" aria-hidden="true" data-switcher='[{&quot;say&quot;:&quot;continue in ABC International Pvt Ltd&quot;,&quot;company&quot;:&quot;ABC International Pvt Ltd&quot;},{&quot;say&quot;:&quot;continue in Mehta Traders&quot;,&quot;company&quot;:&quot;Mehta Traders&quot;},{&quot;say&quot;:&quot;continue in Shah Consulting Services&quot;,&quot;company&quot;:&quot;Shah Consulting Services&quot;}]' data-reply="receipt of ₹25,000 from Sunrise Traders posted.">
+      <div class="sw-pill"><span class="sw-label">Company</span><span class="sw-name-wrap"><span class="sw-name">Mehta Traders</span></span></div>
+      <div class="msg msg-user sm"><p class="sw-say">continue in Mehta Traders</p></div>
+      <div class="msg msg-ai sm"><span class="ai-badge"><svg viewBox="0 0 78 115" class="p-mini" aria-hidden="true" focusable="false"><rect x="4" y="4" width="60" height="10" rx="2.5"/><rect x="4" y="19" width="24" height="10" rx="2.5"/><rect x="51" y="19" width="23" height="10" rx="2.5"/><rect x="4" y="34" width="24" height="10" rx="2.5"/><rect x="51" y="34" width="23" height="10" rx="2.5"/><rect x="4" y="49" width="60" height="10" rx="2.5"/><rect x="4" y="64" width="24" height="10" rx="2.5"/><rect x="4" y="79" width="24" height="10" rx="2.5"/><rect x="4" y="94" width="24" height="10" rx="2.5"/><rect class="pm-cur" x="35" y="87" width="9" height="24"/></svg></span><p><b class="sw-co">Mehta Traders:</b> receipt of ₹25,000 from Sunrise Traders posted.</p></div>
+      <ul class="sw-list"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg><span>ABC International Pvt Ltd</span></li><li class="on"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg><span>Mehta Traders</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg><span>Shah Consulting Services</span></li></ul>
+    </div></div>
+    </div>
+  </div><div class="tabpanel" role="tabpanel" id="who-panel-cas" aria-labelledby="who-tab-cas" tabindex="0" data-inactive>
+    <h3 class="panel-title">CAs with many clients</h3>
+    <div class="who-panel">
+      <div class="who-copy">
+        <p class="pain">Keying entries for dozens of clients in one Tally installation, one company switch at a time.</p>
+        <p class="fit">Work across every client from one chat. Each request is locked to the client you name, checked against that client's own books.</p>
+        <ul class="bullets"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Client separation on every single request</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Client-wise ledgers, outstanding and registers in seconds</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Excel import per client</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Full activity history of who entered what</span></li></ul>
+      </div>
+      <div class="who-illo"><div class="clients" aria-hidden="true"><div class="cl-row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg><span>ABC International Pvt Ltd</span></div><div class="cl-row on"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg><span>Mehta Traders</span><em>Locked to</em></div><div class="cl-row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg><span>Patel Pharma Distributors</span></div><div class="cl-row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg><span>Shah Consulting Services</span></div></div></div>
+    </div>
+  </div><div class="tabpanel" role="tabpanel" id="who-panel-firms" aria-labelledby="who-tab-firms" tabindex="0" data-inactive>
+    <h3 class="panel-title">Accounting firms with teams</h3>
+    <div class="who-panel">
+      <div class="who-copy">
+        <p class="pain">Many hands in the books, and no easy way to see who did what.</p>
+        <p class="fit">Give your team roles, and see every request and entry in one place.</p>
+        <ul class="bullets"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Roles: Super Admin, Admin, User and Viewer</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Viewers can look but never post</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Admins see everyone's activity, staff see their own</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Add, disable and reset staff in the desktop app</span></li></ul>
+      </div>
+      <div class="who-illo"><div class="roles" aria-hidden="true"><div class="role-row"><span class="role-badge">Super Admin</span><span>Sees everyone's activity</span></div><div class="role-row"><span class="role-badge">Admin</span><span>Sees everyone's activity</span></div><div class="role-row"><span class="role-badge">User</span><span>Sees their own activity</span></div><div class="role-row"><span class="role-badge">Viewer</span><span>Looks, never posts</span></div></div></div>
+    </div>
+  </div><div class="tabpanel" role="tabpanel" id="who-panel-bookkeeping" aria-labelledby="who-tab-bookkeeping" tabindex="0" data-inactive>
+    <h3 class="panel-title">Consultancy and bookkeeping firms</h3>
+    <div class="who-panel">
+      <div class="who-copy">
+        <p class="pain">Outsourced books mean volume, deadlines and zero room for mistakes.</p>
+        <p class="fit">Post faster for every client without giving up control: every entry checked before and verified after.</p>
+        <ul class="bullets"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Works for service businesses (professional fees with GST, no stock)</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Client-by-client separation</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Tamper-proof history of every entry</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Past vouchers never edited</span></li></ul>
+      </div>
+      <div class="who-illo"><div class="voucher voucher-mini svc" aria-hidden="true">
+    <div class="v-head v-row"><div><span class="v-type">Sales</span> <span class="v-no">Shah Consulting Services</span></div></div>
+    <div class="v-co v-row">To Mehta Traders</div>
+    <div class="v-line v-row"><span class="v-ledger">Professional fees</span><span></span><span class="v-amt num">₹40,000</span></div>
+    <div class="v-line v-row"><span class="v-ledger">CGST 9% + SGST 9%</span><span></span><span class="v-amt num">₹7,200</span></div>
+    <div class="v-total v-row"><span>Total</span><span class="num">₹47,200</span></div>
+    <div class="v-foot v-row"><span class="soon-chip">No stock items</span><span class="stamp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Verified</span></span></div>
+  </div></div>
+    </div>
+  </div>
+</div>
+    <p class="muted-line">Coming soon: limit each staff member to chosen clients.</p>
+  </div>
+</section>
+<section class="security chapter-dark" id="security">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Security</p>
+      <h2 class="h2 split"><span class="w"><span class="wi">Your</span></span> <span class="w"><span class="wi">books</span></span> <span class="w"><span class="wi">never</span></span> <span class="w"><span class="wi">leave</span></span> <span class="w"><span class="wi">your</span></span> <span class="w"><span class="wi">office.</span></span></h2>
+      <p class="sub r">PONT AI was designed around one rule: Tally's data stays on your own computer. Everything else is built to protect that.</p>
+    </div>
+    <ul class="tiles"><li class="tile">
+      <span class="tile-icon"><svg class="i draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16h.01" /><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /><path d="M21.946 12.013H2.054" /><path d="M6 16h.01" /></svg></span>
+      <h3 class="tile-title">Data stays on your machine.</h3>
+      <p>All checking and posting happen on your own computer or server. The PONT AI cloud only relays requests and stores no Tally data.</p>
+    </li><li class="tile">
+      <span class="tile-icon"><svg class="i draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19 5 3-3" /><path d="m2 22 3-3" /><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /><path d="M7.5 13.5 10 11" /><path d="M10.5 16.5 13 14" /><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z" /></svg></span>
+      <h3 class="tile-title">No open ports.</h3>
+      <p>The agent connects outward over an encrypted connection. Nothing on your network is opened to the internet, and Tally's own port stays local.</p>
+    </li><li class="tile">
+      <span class="tile-icon"><svg class="i draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg></span>
+      <h3 class="tile-title">Hosted on AWS in Mumbai.</h3>
+      <p>The PONT AI cloud runs on Amazon Web Services in India, protected by an AWS web application firewall.</p>
+    </li><li class="tile">
+      <span class="tile-icon"><svg class="i draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /><path d="m16 16-1.9-1.9" /></svg></span>
+      <h3 class="tile-title">Independently penetration tested.</h3>
+      <p>PONT AI has been penetration tested by an independent security tester.</p>
+    </li><li class="tile">
+      <span class="tile-icon"><svg class="i draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /><rect x="14" y="2" width="8" height="8" rx="1" /></svg></span>
+      <h3 class="tile-title">Every client walled off.</h3>
+      <p>Each company's records are kept apart at the database level, and tested for cross-company leaks on every release.</p>
+    </li><li class="tile">
+      <span class="tile-icon"><svg class="i draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
+      <h3 class="tile-title">Encrypted secrets.</h3>
+      <p>The agent's keys are sealed with AES-256 encryption, protected by Windows, and readable only by the service.</p>
+    </li><li class="tile">
+      <span class="tile-icon"><svg class="i draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /><path d="m9 15 6-6" /></svg></span>
+      <h3 class="tile-title">Tamper-proof history.</h3>
+      <p>Every request and entry is recorded on your machine in a hash-linked log: who asked, when, what was posted and the result.</p>
+    </li><li class="tile">
+      <span class="tile-icon"><svg class="i draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 17 5-5-5-5" /><path d="M15 12H3" /><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></svg></span>
+      <h3 class="tile-title">Secure sign-in.</h3>
+      <p>You connect Claude with your PONT AI account (OAuth). No tool ever asks for a password, and all traffic runs over HTTPS.</p>
+    </li></ul>
+    <p class="sec-note r"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg><span>What Claude sees: your request, the files you attach and the answers PONT AI sends back, under your own Claude account and Anthropic's terms.</span></p>
+  </div>
+</section>
+<section class="proof" id="proof">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2 class="h2 split"><span class="w"><span class="wi">Already</span></span> <span class="w"><span class="wi">live.</span></span> <span class="w"><span class="wi">Already</span></span> <span class="w"><span class="wi">posting.</span></span></h2>
+      <p class="sub r">PONT AI is live and running real entries in Tally every day.</p>
+    </div>
+    <div class="proof-grid"><article class="pcard tilt r3">
+      <div class="pc-ask"><span class="pc-k">You asked</span><p class="pc-prompt"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg><span>"cash deposit 5 lakh city bank"</span></p></div>
+      <div class="pc-voucher"><div class="voucher voucher-mini">
+  <div class="v-head v-row"><div><span class="v-type">Contra</span> <span class="v-no">No. 4</span></div><span class="v-date">14 Dec 2026</span></div>
+  <div class="v-co v-row">ABC International Pvt Ltd</div>
+  <div class="v-lines"><div class="v-line v-row"><span class="v-ledger">City Bank Ltd</span><span class="v-side v-dr">Dr</span><span class="v-amt num">5,00,000</span></div><div class="v-line v-row"><span class="v-ledger">Cash</span><span class="v-side v-cr">Cr</span><span class="v-amt num">5,00,000</span></div></div>
+  <div class="v-total v-row"><span>Total</span><span class="num">₹5,00,000</span></div>
+  <div class="v-foot v-row"><span class="v-ref">Ref PA-7KX2M9QD</span><span class="stamp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Verified</span></span></div>
+</div></div>
+      <div class="pc-did"><span class="pc-k">PONT AI did</span><p class="pc-result">Contra posted and verified.</p></div>
+      <div class="pc-foot"><span class="stamp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Verified</span></span></div>
+    </article><article class="pcard tilt r3">
+      <div class="pc-ask"><span class="pc-k">You asked</span><p class="pc-prompt"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span>Bill photo</span></p></div>
+      <div class="pc-photo"><div class="bill bill-xs" role="img" aria-label="An illustrated supplier bill from Krishna Distributors for 13,500 kg of Liquid Glucose at ₹47, IGST 5%, total ₹6,66,225">
+  <div class="bill-in" aria-hidden="true">
+    <div class="bill-top"><b>Krishna Distributors</b><span>Tax invoice KD/26-27/1187</span><span>12 Dec 2026 · Bill to ABC International Pvt Ltd</span></div>
+    <div class="bill-row bill-th"><span>Item</span><span>Qty</span><span>Rate</span><span>Amount</span></div>
+    <div class="bill-row"><span>Liquid Glucose<small>HSN 1702</small></span><span class="num">13,500 kg</span><span class="num">₹47</span><span class="num">₹6,34,500</span></div>
+    <div class="bill-row bill-tax"><span>IGST 5%</span><span></span><span></span><span class="num">₹31,725</span></div>
+    <div class="bill-row bill-total"><span>Total</span><span></span><span></span><span class="num">₹6,66,225</span></div>
+    <div class="bill-tear"></div>
+  </div>
+</div></div>
+      <div class="pc-did"><span class="pc-k">PONT AI did</span><p class="pc-result">Purchase order and purchase invoice, ₹6,66,225, IGST worked out.</p><p class="pc-detail">Also flagged: the bill's previous balance didn't match Tally.</p></div>
+      <div class="pc-foot"><span class="stamp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Verified</span></span></div>
+    </article><article class="pcard tilt r3">
+      <div class="pc-ask"><span class="pc-k">You asked</span><p class="pc-prompt"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg><span>"Give me ledger of these 5 parties in pdf"</span></p></div>
+      <div class="pdf-stack" aria-hidden="true"><span></span><span></span><span class="pdf-front"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><b>PDF</b><small>109 pages</small><small>3,298 entries</small></span></div>
+      <div class="pc-did"><span class="pc-k">PONT AI did</span><p class="pc-result">109-page PDF, 3,298 entries.</p><p class="pc-detail">Every closing balance matching Tally to the paisa.</p></div>
+      <div class="pc-foot"><span class="stamp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg><span>Verified</span></span></div>
+    </article></div>
+  </div>
+</section>
+<section class="setup" id="setup">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 split"><span class="w"><span class="wi">Up</span></span> <span class="w"><span class="wi">and</span></span> <span class="w"><span class="wi">running</span></span> <span class="w"><span class="wi">in</span></span> <span class="w"><span class="wi">one</span></span> <span class="w"><span class="wi">working</span></span> <span class="w"><span class="wi">day.</span></span></h2>
+      <p class="sub r">Our team sets everything up with you, in about 4 to 5 hours.</p>
+    </div>
+    <div class="timeline">
+      <span class="tl-line" aria-hidden="true"><i></i></span>
+      <ol class="tl-steps"><li class="tl-step" data-i="0"><span class="tl-dot"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" x2="19" y1="8" y2="14" /><line x1="22" x2="16" y1="11" y2="11" /></svg></span><span class="tl-n">Step 1</span><p>We create your PONT AI account.</p></li><li class="tl-step" data-i="1"><span class="tl-dot"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="15" cy="12" r="3" /><rect width="20" height="14" x="2" y="5" rx="7" /></svg></span><span class="tl-n">Step 2</span><p>Switch on Tally's local connection (one setting in TallyPrime).</p></li><li class="tl-step" data-i="2"><span class="tl-dot"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg></span><span class="tl-n">Step 3</span><p>Install the PONT AI agent on your Tally computer or server.</p></li><li class="tl-step" data-i="3"><span class="tl-dot"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" x2="16" y1="12" y2="12" /></svg></span><span class="tl-n">Step 4</span><p>Install the desktop app and pair it.</p></li><li class="tl-step" data-i="4"><span class="tl-dot"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg></span><span class="tl-n">Step 5</span><p>Add PONT AI to Claude and say &quot;check Tally status&quot;.</p></li></ol>
+    </div>
+    <div class="need r">
+      <h3 class="h3">What you need</h3>
+      <ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg><span>TallyPrime running on Windows</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h.01" /><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.859a10 10 0 0 1 14 0" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /></svg><span>An internet connection on the Tally computer</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg><span>A Claude account (custom connectors work on every Claude plan)</span></li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg><span>Tell us your Tally version and we'll confirm it before setup.</span></li></ul>
+    </div>
+  </div>
+</section>
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="sec-head"><h2 class="h2 split"><span class="w"><span class="wi">Questions,</span></span> <span class="w"><span class="wi">answered.</span></span></h2></div>
+    <div class="acc"><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-0" aria-expanded="false" aria-controls="faq-a-0"><span>Is my Tally data safe?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-0" role="region" aria-labelledby="faq-q-0"><div class="acc-in"><p>Your Tally data stays on your own computer or server. The PONT AI cloud only relays requests and doesn't store your books. The agent connects outward, so no port on your network is opened.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1"><span>Will AI mess up my books?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1"><div class="acc-in"><p>Every name must match Tally exactly, tax and totals are recalculated from your own masters, and every entry is read back and compared after posting. If anything is unclear, PONT AI asks first.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2"><span>Does it post straight away, or ask me to approve?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2"><div class="acc-in"><p>It posts a checked entry straight away and shows you exactly what was entered. It only stops to ask when something is unclear, like which bank ledger you meant.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3"><span>Can it edit or delete old entries?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3"><div class="acc-in"><p>No, by design. PONT AI never edits, cancels or deletes existing vouchers. Make those changes directly in Tally.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4"><span>What if the same bill gets sent twice?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4"><div class="acc-in"><p>Every entry carries a unique reference. The same request, document or supplier invoice is never posted twice.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5"><span>Does Tally need to be open?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5"><div class="acc-in"><p>Yes. TallyPrime must be running with your company open on the computer where the agent is installed.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6"><span>Does it work with Tally on a server and Remote Desktop?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6"><div class="acc-in"><p>Yes. Install the agent on the server, next to Tally. Staff should disconnect their Remote Desktop session rather than sign out, so Tally keeps running.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7"><span>I handle many companies. How do I stop entries landing in the wrong one?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-7" role="region" aria-labelledby="faq-q-7"><div class="acc-in"><p>Name the company and every request in that chat goes there. A request with no company, a wrong name or a company that isn't open is refused, and nothing is posted.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8"><span>Can my team use it?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8"><div class="acc-in"><p>Yes, with roles: Super Admin, Admin, User and Viewer. Viewers can look but can't post, and admins see everyone's activity.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9"><span>Which Claude plan do I need?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-9" role="region" aria-labelledby="faq-q-9"><div class="acc-in"><p>PONT AI connects to Claude as a custom connector, which works on every Claude plan. We'll help you pick the right one in the demo.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10"><span>Which Tally versions are supported?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-10" role="region" aria-labelledby="faq-q-10"><div class="acc-in"><p>PONT AI works with TallyPrime. Tell us your version and we'll confirm before setup.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-11" aria-expanded="false" aria-controls="faq-a-11"><span>How long does setup take?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-11" role="region" aria-labelledby="faq-q-11"><div class="acc-in"><p>About 4 to 5 hours, done with our team, in one working day.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-12" aria-expanded="false" aria-controls="faq-a-12"><span>Does Tally slow down while PONT AI works?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-12" role="region" aria-labelledby="faq-q-12"><div class="acc-in"><p>Tally pauses briefly while it answers a request, usually a second or two, and a few seconds for very long vouchers.</p></div></div>
+    </div><div class="acc-item">
+      <h3 class="acc-h"><button type="button" class="acc-btn" id="faq-q-13" aria-expanded="false" aria-controls="faq-a-13"><span>What can't it do yet?</span><span class="acc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></button></h3>
+      <div class="acc-a" id="faq-a-13" role="region" aria-labelledby="faq-q-13"><div class="acc-in"><p>Purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing. Voice notes and PDF bills are coming soon.</p></div></div>
+    </div></div>
+  </div>
+</section>
+<section class="cta" id="demo">
+  <div class="wrap">
+    <div class="cta-panel">
+      <div class="cta-copy">
+        <h2 class="h2 split"><span class="w"><span class="wi">See</span></span> <span class="w"><span class="wi">it</span></span> <span class="w"><span class="wi">post</span></span> <span class="w"><span class="wi">your</span></span> <span class="w"><span class="wi">first</span></span> <span class="w"><span class="wi">entry.</span></span></h2>
+        <p class="sub r">Book a 20-minute demo. We'll show PONT AI working on sample books, live.</p>
+        <div class="actions r"><a class="btn btn-primary magnetic btn-lg" href="mailto:it@gaa-tha.com?subject=PONT%20AI%20demo%20request"><span>Book a demo</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
+        <ul class="contact-big r">
+          <li><a href="mailto:it@gaa-tha.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg><span>it@gaa-tha.com</span></a></li>
+          <li><a href="tel:+917781818981"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><span>+91&nbsp;77818&nbsp;18981</span></a></li><li><a href="tel:+919737280309"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><span>+91&nbsp;97372&nbsp;80309</span></a></li>
+        </ul>
+        <form class="demo-form r" novalidate data-demo-form data-to="it@gaa-tha.com" data-subject="PONT AI demo request" data-intro="Hello, I would like a demo of PONT AI.">
+          <p class="form-title">Or tell us a little about you</p>
+          <div class="fgrid">
+            <div class="field"><label for="df-name">Your name</label><input id="df-name" name="name" type="text" autocomplete="name" required aria-describedby="df-name-err"><span class="ferr" id="df-name-err" data-msg="Please fill in this field."></span></div>
+            <div class="field"><label for="df-company">Company</label><input id="df-company" name="company" type="text" autocomplete="organization" required aria-describedby="df-company-err"><span class="ferr" id="df-company-err" data-msg="Please fill in this field."></span></div>
+            <div class="field"><label for="df-phone">Phone</label><input id="df-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="df-phone-hint df-phone-err"><span class="fhint" id="df-phone-hint">Indian mobile number, for example 98765 43210</span><span class="ferr" id="df-phone-err" data-msg="Please enter a valid Indian mobile or landline number." data-req="Please fill in this field."></span></div>
+            <div class="field"><label for="df-role">I am a</label><select id="df-role" name="role"><option>Business owner</option><option>Multi-company owner</option><option>CA</option><option>Accounting firm</option><option>Bookkeeping firm</option></select></div>
+          </div>
+          <button class="btn btn-ghost-dark" type="submit"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></svg><span>Email my demo request</span></button>
+          <p class="form-note">This opens your email app with the details filled in. Nothing is stored on this page.</p>
+        </form>
+      </div>
+      <div class="cta-visual" aria-hidden="true">
+        <div class="fold-stage">
+          <div class="answer-card"><div class="al" data-i="0"><span class="al-bar"></span><span class="al-text">Done. Sales invoice no. 212</span></div><div class="al" data-i="1"><span class="al-bar"></span><span class="al-text">posted in Mehta Traders.</span></div><div class="al" data-i="2"><span class="al-bar"></span><span class="al-text">Sunrise Traders Dr ₹1,18,000</span></div><div class="al" data-i="3"><span class="al-bar"></span><span class="al-text">Sales 18% Cr ₹1,00,000</span></div><div class="al" data-i="4"><span class="al-bar"></span><span class="al-text">CGST ₹9,000</span></div><div class="al" data-i="5"><span class="al-bar"></span><span class="al-text">SGST ₹9,000</span></div><div class="al" data-i="6"><span class="al-bar"></span><span class="al-text">Total ₹1,18,000</span></div><div class="al" data-i="7"><span class="al-bar"></span><span class="al-text">Read back from Tally</span></div><div class="al" data-i="8"><span class="al-bar"></span><span class="al-text">and verified.</span></div></div>
+          <div class="fold-p" aria-hidden="true"><span class="fb" data-i="0" style="left:5.128%;top:3.478%;width:76.923%;height:8.696%"></span><span class="fb" data-i="1" style="left:5.128%;top:16.522%;width:30.769%;height:8.696%"></span><span class="fb" data-i="2" style="left:65.385%;top:16.522%;width:29.487%;height:8.696%"></span><span class="fb" data-i="3" style="left:5.128%;top:29.565%;width:30.769%;height:8.696%"></span><span class="fb" data-i="4" style="left:65.385%;top:29.565%;width:29.487%;height:8.696%"></span><span class="fb" data-i="5" style="left:5.128%;top:42.609%;width:76.923%;height:8.696%"></span><span class="fb" data-i="6" style="left:5.128%;top:55.652%;width:30.769%;height:8.696%"></span><span class="fb" data-i="7" style="left:5.128%;top:68.696%;width:30.769%;height:8.696%"></span><span class="fb" data-i="8" style="left:5.128%;top:81.739%;width:30.769%;height:8.696%"></span><span class="fc" style="left:44.872%;top:75.652%;width:11.538%;height:20.870%"></span></div>
+        </div>
+        <p class="tagline-type"><span class="tt-text" data-text="Type it. Snap it. Tally's done.">Type it. Snap it. Tally's done.</span><span class="tt-cursor"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a href="#top" aria-label="PONT AI home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556.2 116" class="logo" aria-hidden="true" focusable="false"><path d="M 6.5,4 H 61.5 A 2.5,2.5 0 0 1 64,6.5 V 11.5 A 2.5,2.5 0 0 1 61.5,14 H 6.5 A 2.5,2.5 0 0 1 4,11.5 V 6.5 A 2.5,2.5 0 0 1 6.5,4 Z M 6.5,19 H 25.5 A 2.5,2.5 0 0 1 28,21.5 V 26.5 A 2.5,2.5 0 0 1 25.5,29 H 6.5 A 2.5,2.5 0 0 1 4,26.5 V 21.5 A 2.5,2.5 0 0 1 6.5,19 Z M 53.5,19 H 71.5 A 2.5,2.5 0 0 1 74,21.5 V 26.5 A 2.5,2.5 0 0 1 71.5,29 H 53.5 A 2.5,2.5 0 0 1 51,26.5 V 21.5 A 2.5,2.5 0 0 1 53.5,19 Z M 6.5,34 H 25.5 A 2.5,2.5 0 0 1 28,36.5 V 41.5 A 2.5,2.5 0 0 1 25.5,44 H 6.5 A 2.5,2.5 0 0 1 4,41.5 V 36.5 A 2.5,2.5 0 0 1 6.5,34 Z M 53.5,34 H 71.5 A 2.5,2.5 0 0 1 74,36.5 V 41.5 A 2.5,2.5 0 0 1 71.5,44 H 53.5 A 2.5,2.5 0 0 1 51,41.5 V 36.5 A 2.5,2.5 0 0 1 53.5,34 Z M 6.5,49 H 61.5 A 2.5,2.5 0 0 1 64,51.5 V 56.5 A 2.5,2.5 0 0 1 61.5,59 H 6.5 A 2.5,2.5 0 0 1 4,56.5 V 51.5 A 2.5,2.5 0 0 1 6.5,49 Z M 6.5,64 H 25.5 A 2.5,2.5 0 0 1 28,66.5 V 71.5 A 2.5,2.5 0 0 1 25.5,74 H 6.5 A 2.5,2.5 0 0 1 4,71.5 V 66.5 A 2.5,2.5 0 0 1 6.5,64 Z M 6.5,79 H 25.5 A 2.5,2.5 0 0 1 28,81.5 V 86.5 A 2.5,2.5 0 0 1 25.5,89 H 6.5 A 2.5,2.5 0 0 1 4,86.5 V 81.5 A 2.5,2.5 0 0 1 6.5,79 Z M 6.5,94 H 25.5 A 2.5,2.5 0 0 1 28,96.5 V 101.5 A 2.5,2.5 0 0 1 25.5,104 H 6.5 A 2.5,2.5 0 0 1 4,101.5 V 96.5 A 2.5,2.5 0 0 1 6.5,94 Z" fill="#EEF6F4"/><path d="M 35,87 L 44,87 L 44,111 L 35,111 Z" fill="#12B5A6"/><path d="M 86,54 A 51.6,51.6 0 1 0 189.2,54 A 51.6,51.6 0 1 0 86,54 Z M 107,54 A 30.6,32.7 0 1 0 168.2,54 A 30.6,32.7 0 1 0 107,54 Z" fill="#EEF6F4" fill-rule="evenodd"/><path d="M 199.2,4 L 220.2,4 L 220.2,104 L 199.2,104 Z M 199.2,4 L 224.24,4 L 289.2,104 L 264.16,104 Z M 268.2,4 L 289.2,4 L 289.2,104 L 268.2,104 Z" fill="#EEF6F4"/><path d="M 299.2,4 L 383.2,4 L 383.2,22.9 L 299.2,22.9 Z M 330.7,4 L 351.7,4 L 351.7,104 L 330.7,104 Z" fill="#EEF6F4"/><path d="M 417.2,104 L 459.75,4 L 478.65,4 L 521.2,104 L 498.38,104 L 491.1,86.9 L 447.3,86.9 L 440.02,104 Z M 469.2,35.43 L 483.06,68 L 455.34,68 Z" fill="#EEF6F4" fill-rule="evenodd"/><path d="M 531.2,4 L 552.2,4 L 552.2,104 L 531.2,104 Z" fill="#EEF6F4"/></svg></a>
+        <p class="ft-tag">Type it. Snap it. Tally's done.</p>
+        <p class="ft-about">PONT AI is a product of gaa-tha. Gaatha Global Marketing Private Limited, Gujarat, India.</p>
+      </div>
+      <ul class="ft-contact">
+        <li><a href="mailto:it@gaa-tha.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>it@gaa-tha.com</a></li>
+        <li><a href="tel:+917781818981"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>+91&nbsp;77818&nbsp;18981</a></li><li><a href="tel:+919737280309"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>+91&nbsp;97372&nbsp;80309</a></li>
+      </ul>
+    </div>
+    <!-- TODO(legal): uncomment once the lawyer's pages exist.
+    <ul class="ft-legal"><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms</a></li></ul>
+    -->
+    <p class="ft-small">TallyPrime is a trademark of Tally Solutions Pvt. Ltd. Claude is a trademark of Anthropic. PONT AI is an independent product and is not affiliated with or endorsed by either company.</p>
+    <p class="ft-copy">© 2026 gaa-tha</p>
+  </div>
+</footer>
+<div class="mcta" data-mcta><a class="btn btn-primary magnetic" href="mailto:it@gaa-tha.com?subject=PONT%20AI%20demo%20request"><span>Book a demo</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a><a class="mcta-call" href="tel:+917781818981" aria-label="Call us"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg></a></div>
+<dialog class="film-modal" aria-label="PONT AI film" data-film>
+  <button class="film-close" type="button" data-film-close><span class="sr-only">Close</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+  <div class="film-frame"><div class="film-soon"><svg viewBox="0 0 78 115" class="p-mini" aria-hidden="true" focusable="false"><rect x="4" y="4" width="60" height="10" rx="2.5"/><rect x="4" y="19" width="24" height="10" rx="2.5"/><rect x="51" y="19" width="23" height="10" rx="2.5"/><rect x="4" y="34" width="24" height="10" rx="2.5"/><rect x="51" y="34" width="23" height="10" rx="2.5"/><rect x="4" y="49" width="60" height="10" rx="2.5"/><rect x="4" y="64" width="24" height="10" rx="2.5"/><rect x="4" y="79" width="24" height="10" rx="2.5"/><rect x="4" y="94" width="24" height="10" rx="2.5"/><rect class="pm-cur" x="35" y="87" width="9" height="24"/></svg><p>The film is on its way. Book a demo and we'll show you PONT AI working live.</p><a class="btn btn-primary magnetic" href="mailto:it@gaa-tha.com?subject=PONT%20AI%20demo%20request"><span>Book a demo</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div></div>
+</dialog>
+<script defer src="/assets/vendor/gsap.min.js?v=ff86cb553c"></script>
+<script defer src="/assets/vendor/ScrollTrigger.min.js?v=2e3b8c3682"></script>
+<script defer src="/assets/vendor/lenis.min.js?v=3c768f84a0"></script>
+<script defer src="/assets/pontai.js?v=365c228a22"></script>
+</body>
+</html>

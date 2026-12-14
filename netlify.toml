@@ -9,6 +9,145 @@
   publish = "."
   command = ""
 
+# ---- PONT AI (pontai.gaa-tha.com) -------------------------------------------
+# The PONT AI landing page lives in /pontai and is served at the root of the
+# pontai.gaa-tha.com domain alias. These host rules come first so none of the
+# main site's path rules apply on that host. Source and build: pontai/README.md.
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/"
+  to = "/pontai/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/assets/*"
+  to = "/pontai/assets/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/brand/*"
+  to = "/pontai/brand/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/media/*"
+  to = "/pontai/media/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/favicon.ico"
+  to = "/pontai/favicon.ico"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/favicon.svg"
+  to = "/pontai/favicon.svg"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/apple-touch-icon.png"
+  to = "/pontai/apple-touch-icon.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/icon-192.png"
+  to = "/pontai/icon-192.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/icon-512.png"
+  to = "/pontai/icon-512.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/site.webmanifest"
+  to = "/pontai/site.webmanifest"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/og.png"
+  to = "/pontai/og.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/robots.txt"
+  to = "/pontai/robots.txt"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/sitemap.xml"
+  to = "/pontai/sitemap.xml"
+  status = 200
+  force = true
+
+# Anything else on the PONT AI host gets its own 404 page.
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/*"
+  to = "/pontai/404.html"
+  status = 404
+  force = true
+
+# On the main domain, /pontai sends people to the subdomain, and the page's
+# source files and internal notes are never served.
+[[redirects]]
+  from = "/pontai"
+  to = "https://pontai.gaa-tha.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pontai/"
+  to = "https://pontai.gaa-tha.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pontai/src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/pontai/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/pontai/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/pontai/CLAIMS.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/pontai/media/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/pontai/build.mjs"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # ---- Clean URLs -------------------------------------------------------------
 # Canonical URLs are extensionless. Netlify serves /foo from foo.html
 # natively; these rules 301 the old .html addresses and make sure /work,
@@ -250,6 +389,13 @@
   for = "/clients-admin.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# PONT AI: fonts and vendor scripts never change in place; page CSS/JS carry a
+# ?v= content hash, so they can be cached too.
+[[headers]]
+  for = "/pontai/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 # ---- Caching: long-lived for static media, revalidated for code ----
 # Images/video in /assets rarely change.

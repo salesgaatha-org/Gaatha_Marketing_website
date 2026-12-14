@@ -52,6 +52,9 @@ jobs:
       - name: Build pages (merge admin overrides from Firebase)
         run: node build/build.js
 
+      - name: Build the PONT AI page (pontai.gaa-tha.com)
+        run: node pontai/build.mjs
+
       - name: Commit generated pages back to main
         run: |
           git config user.name "gaa-tha publish bot"
