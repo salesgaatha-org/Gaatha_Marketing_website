@@ -1,4 +1,4 @@
-# PONT AI landing page: claims to recheck before launch
+# PONT AI site: claims to recheck before launch
 
 Each claim below appears on pontai.gaa-tha.com. In `src/site.mjs` each one is
 marked with a `CLAIM` or `CONFIRMED BY TEAM` comment next to the copy. Change
@@ -22,3 +22,20 @@ the copy there, then run `node pontai/build.mjs`.
 - **Roles illustration.** The brief does not say how Super Admin differs from
   Admin, so both read "Sees everyone's activity". Reword once confirmed.
 - **FAQ heading.** "Questions, answered." was not in the brief.
+
+## Blog posts and FAQs
+
+The 12 posts in `content/blogs/` and the questions in `src/faqs.mjs` repeat
+the claims above (including "under 30 seconds", AWS Mumbai and the one-day
+setup), so a change above means a search across those files too
+(`grep -rn "30 seconds" pontai/content pontai/src`). A few statements go
+slightly beyond the landing page and are worth a look:
+
+| Statement | Where | Why it needs a look |
+|---|---|---|
+| E-invoices and e-way bills "aren't on PONT AI's list of supported entries" | `how-to-automate-billing.md` (FAQ and limits list) | The landing page doesn't mention them either way. Confirm, or say what is supported |
+| Excel and CSV rows are checked against the client's masters, with duplicates blocked | `excel-to-tally.md`, `automate-tally-for-ca-firms.md`, FAQ `excel-import` | Inferred from "checked import" on the landing page |
+| Exact reply wording in the `:::chat` examples | every post | The behaviour matches the landing page; the wording of each reply is illustrative, not copied from the product |
+| "Works with every Claude plan" | FAQ `why-claude`, Claude posts | Same claim as the landing page; Anthropic can change its plans |
+| Each request stays in the company named in that chat | `how-to-optimize-tally.md`, `automate-tally-for-ca-firms.md` | Taken from the multi-company copy on the landing page |
+| "Keep item prices current in Tally" so the rate check works well | `how-to-optimize-tally.md`, `how-to-improve-billing-system.md` | Advice built on the rate warning on the landing page |

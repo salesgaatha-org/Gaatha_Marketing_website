@@ -91,6 +91,94 @@
   status = 200
   force = true
 
+# Blog, FAQs and machine-readable files (built by pontai/build.mjs).
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/blogs"
+  to = "/pontai/blogs/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/blogs/feed.xml"
+  to = "/pontai/blogs/feed.xml"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/blogs/:slug"
+  to = "/pontai/blogs/:slug/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/faqs"
+  to = "/pontai/faqs/index.html"
+  status = 200
+  force = true
+
+# Other spellings people type go to the canonical address.
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/blog"
+  to = "https://pontai.gaa-tha.com/blogs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/blog/:slug"
+  to = "https://pontai.gaa-tha.com/blogs/:slug/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/faq"
+  to = "https://pontai.gaa-tha.com/faqs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/FAQs"
+  to = "https://pontai.gaa-tha.com/faqs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/FAQ"
+  to = "https://pontai.gaa-tha.com/faqs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/Blogs"
+  to = "https://pontai.gaa-tha.com/blogs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/og/*"
+  to = "/pontai/og/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/llms.txt"
+  to = "/pontai/llms.txt"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/llms-full.txt"
+  to = "/pontai/llms-full.txt"
+  status = 200
+  force = true
+
+# IndexNow key (same key as gaa-tha.com), so build/indexnow.js can submit
+# PONT AI pages to Bing and the other IndexNow engines.
+[[redirects]]
+  from = "https://pontai.gaa-tha.com/c6e4bff1e33a55dde022f7b98bd08076.txt"
+  to = "/c6e4bff1e33a55dde022f7b98bd08076.txt"
+  status = 200
+  force = true
+
 # Anything else on the PONT AI host gets its own 404 page.
 [[redirects]]
   from = "https://pontai.gaa-tha.com/*"
@@ -138,6 +226,12 @@
 
 [[redirects]]
   from = "/pontai/media/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/pontai/content/*"
   to = "/404.html"
   status = 404
   force = true

@@ -87,6 +87,16 @@ export const nav = [
   { label: 'Who it\'s for', href: '#who' },
   { label: 'Security', href: '#security' },
   { label: 'FAQ', href: '#faq' },
+  { label: 'Blogs', href: '/blogs/' },
+];
+
+/* Header links on the blog and FAQ pages, which lead back to the landing page. */
+export const navContent = [
+  { label: 'How it works', href: '/#how-it-works' },
+  { label: 'Features', href: '/#features' },
+  { label: 'Security', href: '/#security' },
+  { label: 'Blogs', href: '/blogs/' },
+  { label: 'FAQs', href: '/faqs/' },
 ];
 
 /* ---------------------------------------------------------------- 5.1 Hero */
@@ -445,6 +455,8 @@ export const setup = {
 /* ------------------------------------------------------------------ 5.11 FAQ */
 export const faq = {
   h2: 'Questions, answered.', // TODO(content): the brief gives no FAQ heading; confirm.
+  more: 'See all FAQs',
+  moreHref: '/faqs/',
   items: [
     ['Is my Tally data safe?', 'Your Tally data stays on your own computer or server. The PONT AI cloud only relays requests and doesn\'t store your books. The agent connects outward, so no port on your network is opened.'],
     ['Will AI mess up my books?', 'Every name must match Tally exactly, tax and totals are recalculated from your own masters, and every entry is read back and compared after posting. If anything is unclear, PONT AI asks first.'],
@@ -505,6 +517,22 @@ export const footer = {
   about: 'PONT AI is a product of gaa-tha. Gaatha Global Marketing Private Limited, Gujarat, India.',
   smallPrint: 'TallyPrime is a trademark of Tally Solutions Pvt. Ltd. Claude is a trademark of Anthropic. PONT AI is an independent product and is not affiliated with or endorsed by either company.',
   copyright: 'gaa-tha',
+  navLabel: 'Footer',
+  productTitle: 'Product',
+  product: [
+    { label: 'How it works', href: '#how-it-works' },
+    { label: 'Features', href: '#features' },
+    { label: 'Who it\'s for', href: '#who' },
+    { label: 'Security', href: '#security' },
+    { label: 'Book a demo', href: '#demo' },
+  ],
+  learnTitle: 'Learn',
+  learn: [
+    { label: 'Blogs', href: '/blogs/' },
+    { label: 'FAQs', href: '/faqs/' },
+    { label: 'Blog feed (RSS)', href: '/blogs/feed.xml' },
+  ],
+  guidesTitle: 'Popular guides',
   // TODO(legal): add Privacy policy and Terms links once the lawyer's pages exist.
 };
 
