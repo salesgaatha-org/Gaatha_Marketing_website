@@ -197,6 +197,7 @@
 
 <div class="adm-toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/gaatha-upload-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
@@ -220,7 +221,7 @@
     appId: "1:661713784587:web:2b7bbcb40b18e53c361c0e"
   });
   var db = firebase.database();
-  var R2_ENDPOINT = 'https://r2-presign.moxshang.workers.dev';
+  var R2_ENDPOINT = 'https://upload.gaa-tha.com';
   // Cloudflare worker that triggers the GitHub rebuild (see workers/publish-hook.js). Leave empty to publish from GitHub Actions manually.
   var PUBLISH_HOOK = 'https://gaatha-publish.moxshang.workers.dev';
   var SIZES = [480, 768, 1200, 1920];

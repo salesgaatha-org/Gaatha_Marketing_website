@@ -221,6 +221,7 @@
 
 <div class="adm-toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/gaatha-upload-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
@@ -245,7 +246,7 @@
   });
   var db = firebase.database();
 
-  var R2_ENDPOINT = 'https://r2-presign.moxshang.workers.dev';
+  var R2_ENDPOINT = 'https://upload.gaa-tha.com';
 
   /* The set that ships in index.html, in its current running order. */
   var BUILT_IN = [

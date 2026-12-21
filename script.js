@@ -1592,7 +1592,7 @@ function getDatabase() {
 ;(function(){
     if (!window.__gaathaClientUpload__) {
         // R2 Configuration
-        const R2_PRESIGN_ENDPOINT = 'https://r2-presign.moxshang.workers.dev';
+        const R2_PRESIGN_ENDPOINT = 'https://upload.gaa-tha.com';
         const R2_CUSTOM_DOMAIN = 'https://media.gaa-tha.com';
         
         // Upload image to R2
