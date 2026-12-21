@@ -82,6 +82,13 @@
   "author": "gaa-tha",
   "readMinutes": 10,
   "cover": "cov-d",
+  "image": {
+    "src": "/assets/blog/white-label-ppc-meta-ads-guide.webp",
+    "width": 1600,
+    "height": 893,
+    "srcset": "/assets/blog/white-label-ppc-meta-ads-guide-800.webp 800w, /assets/blog/white-label-ppc-meta-ads-guide.webp 1600w"
+  },
+  "ogImage": "/assets/og/blog/white-label-ppc-meta-ads-guide.jpg",
   "mark": "PPC",
   "datePublished": "2026-11-03",
   "dateModified": "2026-11-03"
