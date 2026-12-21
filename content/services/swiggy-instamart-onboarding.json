@@ -1,8 +1,8 @@
 {
   "slug": "swiggy-instamart-onboarding",
-  "group": "quick-commerce",
+  "group": "marketplaces",
   "order": 6,
-  "published": true,
+  "published": false,
   "name": "Swiggy Instamart Onboarding",
   "shortName": "Instamart onboarding",
   "promise": "Listed on Swiggy Instamart with the right pack sizes for impulse baskets.",

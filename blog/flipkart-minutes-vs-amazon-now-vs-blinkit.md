@@ -30,11 +30,11 @@ The practical difference is effort. A standalone network means a separate relati
 
 If you already sell on Amazon with Brand Registry and good ratings, Amazon Now is the natural extension. If Flipkart is your stronger marketplace, Flipkart Minutes follows the same logic. If you have neither, Blinkit gives the clearest read on whether your product suits quick commerce at all.
 
-Whichever you choose, the same preparation applies: a short list of hero SKUs with clear margins after platform terms, spec-ready images, complete barcodes and licences, and a plan for who watches availability each week. Our [Flipkart Minutes and Amazon Now onboarding](https://gaa-tha.com/services/flipkart-minutes-amazon-now-onboarding) and [Blinkit onboarding](https://gaa-tha.com/services/blinkit-onboarding) pages cover the specifics.
+Whichever you choose, the same preparation applies: a short list of hero SKUs with clear margins after platform terms, spec-ready images, complete barcodes and licences, and a plan for who watches availability each week. Our [Flipkart Minutes and Amazon Now onboarding](https://gaa-tha.com/services/quick-commerce-agency) and [Blinkit onboarding](https://gaa-tha.com/services/quick-commerce-agency) pages cover the specifics.
 
 ## Can the same catalogue serve all three?
 
-Largely, yes. Pack shots, titles with pack sizes and attribute data carry over, with adjustments to each platform’s image dimensions and field structure. Marketplace-linked services may pull from your existing marketplace listings, so those listings need to be quick-commerce ready: legible thumbnails, accurate pack sizes and current pricing. [Listing optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation) on the marketplace side therefore helps the quick-delivery side too.
+Largely, yes. Pack shots, titles with pack sizes and attribute data carry over, with adjustments to each platform’s image dimensions and field structure. Marketplace-linked services may pull from your existing marketplace listings, so those listings need to be quick-commerce ready: legible thumbnails, accurate pack sizes and current pricing. [Listing optimisation](https://gaa-tha.com/services/marketplace-management) on the marketplace side therefore helps the quick-delivery side too.
 
 ## How does this fit a wider channel plan?
 
@@ -60,13 +60,11 @@ Yes. The operating rhythm of availability, purchase orders, content, promotions,
 
 ## Related gaa-tha services
 
-- [Flipkart Minutes & Amazon Now Onboarding](https://gaa-tha.com/services/flipkart-minutes-amazon-now-onboarding): Get your marketplace listings into the 10-minute basket on Flipkart and Amazon.
-- [Blinkit Seller Onboarding](https://gaa-tha.com/services/blinkit-onboarding): From documents to your first Blinkit purchase order, without the back-and-forth.
-- [Marketplace Listing & Catalogue Optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation): Marketplace SEO — titles, attributes, images and A+ content that rank and convert on each platform.
 - [Quick Commerce Management](https://gaa-tha.com/services/quick-commerce-agency): Blinkit, Zepto, Instamart, Flipkart Minutes, Amazon Now and BigBasket — run as one operation.
+- [Marketplace Management](https://gaa-tha.com/services/marketplace-management): Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart — onboarded and run by one team, with one monthly report.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

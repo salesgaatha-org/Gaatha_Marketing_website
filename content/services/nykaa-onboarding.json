@@ -2,7 +2,7 @@
   "slug": "nykaa-onboarding",
   "group": "marketplaces",
   "order": 5,
-  "published": true,
+  "published": false,
   "name": "Nykaa & Nykaa Fashion Onboarding",
   "shortName": "Nykaa",
   "promise": "Beauty on Nykaa, fashion on Nykaa Fashion — approvals, compliant catalogues and campaign calendars.",

@@ -27,7 +27,7 @@ Start where your category is strongest and where you can support the operation. 
 | AJIO | Reliance-backed fashion platform | Fashion brands broadening reach beyond Myntra | Similar approval process to other fashion platforms |
 | Meesho / JioMart | Value and reseller-led demand; grocery on JioMart | Low-price, high-volume products | Thin margins; positioning matters |
 
-For most non-fashion brands, Amazon first and Flipkart second is the common path. For fashion, Myntra approval is the prize, with Flipkart as volume support. Our [Amazon onboarding](https://gaa-tha.com/services/amazon-onboarding), [Flipkart](https://gaa-tha.com/services/flipkart-seller-management) and [Myntra onboarding](https://gaa-tha.com/services/myntra-onboarding) pages list the specific steps for each.
+For most non-fashion brands, Amazon first and Flipkart second is the common path. For fashion, Myntra approval is the prize, with Flipkart as volume support. Our [Amazon onboarding](https://gaa-tha.com/services/marketplace-management), [Flipkart](https://gaa-tha.com/services/marketplace-management) and [Myntra onboarding](https://gaa-tha.com/services/marketplace-management) pages list the specific steps for each.
 
 ## What does a brand need before it can be onboarded?
 
@@ -61,7 +61,7 @@ A marketplace listing ranks on two things at once: how relevant it looks to the 
 
 6. **Price and offers.** Consistent pricing across channels avoids losing the buy box or being flagged.
 
-This is the work we do under [listing and catalogue optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation), with images produced through [ecommerce product photography](https://gaa-tha.com/services/product-photography-ecommerce).
+This is the work we do under [listing and catalogue optimisation](https://gaa-tha.com/services/marketplace-management), with images produced through [ecommerce product photography](https://gaa-tha.com/services/product-photography-ecommerce).
 
 ## When do A+ content and a Brand Store pay for themselves?
 
@@ -73,7 +73,7 @@ Prioritise A+ for hero SKUs that already get traffic, and use the modules to ans
 
 Both platforms sell sponsored placements auctioned on cost per click. On Amazon the main formats are Sponsored Products (individual listings in search and on product pages), Sponsored Brands (a headline banner with several products or a store link) and Sponsored Display (retargeting and audience placements). Flipkart's Product Listing Ads and Product Contextual Ads follow the same idea.
 
-A sensible structure separates brand keywords, category keywords and competitor keywords into their own campaigns, with automatic campaigns used only to discover new search terms. Negative keywords are added weekly. Budgets move toward the SKUs with the best return and the best organic-rank lift, not simply the lowest cost per click. Sale events on Flipkart and festive windows on Amazon deserve their own plans and budgets. We run this under [marketplace ads management](https://gaa-tha.com/services/marketplace-ads-management).
+A sensible structure separates brand keywords, category keywords and competitor keywords into their own campaigns, with automatic campaigns used only to discover new search terms. Negative keywords are added weekly. Budgets move toward the SKUs with the best return and the best organic-rank lift, not simply the lowest cost per click. Sale events on Flipkart and festive windows on Amazon deserve their own plans and budgets. We run this under [marketplace ads management](https://gaa-tha.com/services/marketplace-management).
 
 ## How do you manage inventory, fulfilment and account health?
 
@@ -87,13 +87,13 @@ Operations decide whether a listing keeps its rank. Marketplaces reward sellers 
 
 - **Returns and claims.** File claims for damaged or lost inventory within the window; reconcile settlement reports monthly.
 
-Our [Amazon account management](https://gaa-tha.com/services/amazon-account-management) service covers this operational layer alongside listings and ads.
+Our [Amazon account management](https://gaa-tha.com/services/marketplace-management) service covers this operational layer alongside listings and ads.
 
 ## How do reviews and ratings shape marketplace sales?
 
 Reviews are both a ranking input and a conversion input. A new listing with no reviews converts poorly regardless of price; a listing with a steady flow of honest reviews earns rank and holds it. The only sustainable approach is policy-compliant: use the platform's own review request tools, include a well-designed package insert that invites feedback without offering incentives, and respond to every negative review with a fix rather than an argument.
 
-Ratings problems are usually product or packaging problems in disguise. Read the one- and two-star reviews monthly, group them by cause, and fix the cause. We manage this loop under [reviews and ratings management](https://gaa-tha.com/services/reviews-ratings-management).
+Ratings problems are usually product or packaging problems in disguise. Read the one- and two-star reviews monthly, group them by cause, and fix the cause. Feedback monitoring is part of our [marketplace management](https://gaa-tha.com/services/marketplace-management) retainer.
 
 ## How do you read the numbers: a monthly marketplace P&L?
 
@@ -114,7 +114,7 @@ Fee structures differ by category and change over time, so use the platform's cu
 
 Fashion and beauty brands should apply to specialist platforms once their catalogue, imagery and sizing data are ready, because those platforms judge brands on presentation before they judge on sales. Approval is selective, and a strong brand story, consistent model photography and complete attribute data improve the odds.
 
-Once live, the operating rhythm is similar to Amazon and Flipkart, with more emphasis on style-level catalogue accuracy, size charts, seasonal drops and event participation. Growth across several fashion platforms benefits from a shared plan that adapts assortment, pricing and content per platform, which is what our [fashion marketplace growth](https://gaa-tha.com/services/fashion-marketplace-growth) service does. A concern-led D2C brand such as [Kitcoz](https://gaa-tha.com/work/kitcoz) illustrates the wider point: the marketplace listing and the brand's own store should tell the same story, so that a shopper who researches on one and buys on the other feels no gap.
+Once live, the operating rhythm is similar to Amazon and Flipkart, with more emphasis on style-level catalogue accuracy, size charts, seasonal drops and event participation. Growth across several fashion platforms benefits from a shared plan that adapts assortment, pricing and content per platform, which is what our [fashion marketplace growth](https://gaa-tha.com/services/marketplace-management) service does. A concern-led D2C brand such as [Kitcoz](https://gaa-tha.com/work/kitcoz) illustrates the wider point: the marketplace listing and the brand's own store should tell the same story, so that a shopper who researches on one and buys on the other feels no gap.
 
 ## Frequently asked questions
 
@@ -144,15 +144,10 @@ Run a small brand-keyword and discovery campaign early to gather search-term dat
 
 ## Related gaa-tha services
 
-- [Amazon Seller Onboarding](https://gaa-tha.com/services/amazon-onboarding): From GST certificate to live listings, Brand Registry and A+ content — without the rejections.
-- [Amazon Account Management](https://gaa-tha.com/services/amazon-account-management): Listings, ads, deals, FBA and account health run every week — reported as a P&L, not a screenshot.
-- [Flipkart Onboarding & Account Management](https://gaa-tha.com/services/flipkart-seller-management): From Seller Hub registration to Big Billion Days — listings, PLA ads, sale events and claims handled.
-- [Myntra Onboarding & Management](https://gaa-tha.com/services/myntra-onboarding): Get approved, get styled and get seen — Myntra done the way Myntra wants it.
-- [Marketplace Listing & Catalogue Optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation): Marketplace SEO — titles, attributes, images and A+ content that rank and convert on each platform.
-- [Marketplace Ads Management](https://gaa-tha.com/services/marketplace-ads-management): Amazon, Flipkart, Myntra, Nykaa and AJIO ads run to ACoS and TACoS targets, not to spend.
+- [Marketplace Management](https://gaa-tha.com/services/marketplace-management): Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart — onboarded and run by one team, with one monthly report.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

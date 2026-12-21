@@ -1,9 +1,9 @@
 # Quick Commerce Management
 
-> gaa-tha is a quick commerce agency in India that gets brands listed and selling on Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now and BigBasket — platform and city prioritisation, margin and pack-size planning, onboarding, catalogue and thumbnails, dark-store availability, purchase-order coordination, quick-commerce ads and ratings, run as one monthly operation with one report.
+> gaa-tha is a quick commerce agency in India that gets brands listed and selling on Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now and BigBasket — platform and city prioritisation, margin and pack-size planning, onboarding, catalogue and thumbnails, dark-store availability, purchase-order coordination, and quick-commerce ads, run as one monthly operation with one report.
 
 - Page: https://gaa-tha.com/services/quick-commerce-agency
-- Practice: [Quick Commerce](https://gaa-tha.com/services/quick-commerce)
+- Practice: [Marketplaces & Quick Commerce](https://gaa-tha.com/services/marketplaces)
 - Provider: gaa-tha (https://gaa-tha.com)
 - Last updated: 2026-09-25
 
@@ -66,7 +66,7 @@ A one-time onboarding fee per platform plus a monthly management retainer scoped
 
 ### What does a quick commerce agency do?
 
-A quick commerce agency gets a brand listed on 10-minute delivery platforms and then runs the account: catalogue and images, city and dark-store availability, purchase orders and replenishment, promotions and ads, ratings and monthly reporting. gaa-tha does this for Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now and BigBasket from one team.
+A quick commerce agency gets a brand listed on 10-minute delivery platforms and then runs the account: catalogue and images, city and dark-store availability, purchase orders and replenishment, promotions and ads, and monthly reporting. gaa-tha does this for Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now and BigBasket from one team.
 
 ### What is quick commerce and which platforms matter in India?
 
@@ -98,13 +98,10 @@ A one-time onboarding fee per platform and a monthly management retainer that sc
 
 ## Related services
 
-- [Blinkit Seller Onboarding](https://gaa-tha.com/services/blinkit-onboarding): From documents to your first Blinkit purchase order, without the back-and-forth.
-- [Quick Commerce Ads](https://gaa-tha.com/services/quick-commerce-ads): Search, category and banner ads on Blinkit, Zepto and Instamart, run to a target ROAS.
-- [Quick Commerce Catalogue & Creative](https://gaa-tha.com/services/quick-commerce-content): Thumbnails that win in a two-second scroll and titles that say the pack size.
-- [Amazon Account Management](https://gaa-tha.com/services/amazon-account-management): Listings, ads, deals, FBA and account health run every week — reported as a P&L, not a screenshot.
+- [Marketplace Management](https://gaa-tha.com/services/marketplace-management): Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart — onboarded and run by one team, with one monthly report.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

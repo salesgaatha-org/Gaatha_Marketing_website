@@ -1,0 +1,145 @@
+{
+  "slug": "marketplace-management",
+  "group": "marketplaces",
+  "order": 1,
+  "published": true,
+  "name": "Marketplace Management",
+  "shortName": "Marketplaces",
+  "promise": "Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart — onboarded and run by one team, with one monthly report.",
+  "intro": "gaa-tha is a marketplace management agency in India that onboards brands and runs their seller accounts on Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart. One team handles seller registration and approvals, catalogue and listing optimisation, A+ content, marketplace ads, deals and sale events, inventory and account health, payment reconciliation and monthly reporting.",
+  "glance": {
+    "bestFor": "D2C, FMCG, fashion, beauty, home and electronics-accessory brands and manufacturers selling, or starting to sell, on Indian marketplaces",
+    "timeline": "Onboarding in 2–6 weeks per marketplace depending on category approvals, then monthly management",
+    "model": "One-time onboarding fee per marketplace plus a monthly management retainer; ad spend and marketplace fees paid directly to each platform",
+    "channels": "Amazon, Flipkart, Myntra, Nykaa and Nykaa Fashion, AJIO, Meesho and JioMart"
+  },
+  "whatIs": [
+    "Marketplace management is the ongoing operation of a brand's seller accounts on e-commerce marketplaces: getting registered and approved, building and optimising the catalogue, planning prices and promotions, running marketplace ads, keeping stock available in the right fulfilment model, protecting account health and reconciling what the marketplace pays against what was sold. It covers both the one-time work of onboarding and the monthly work of growing sales profitably.",
+    "At gaa-tha one team runs all seven marketplaces for a brand, so pricing, content and stock decisions are made together instead of account by account. We start by choosing which marketplaces suit your category and margins, complete onboarding and brand approvals, build listings from a shared content library, and then work to a weekly rhythm of listing fixes, ad optimisation, inventory planning and account-health checks, closed with one monthly review."
+  ],
+  "included": [
+    "Marketplace selection based on category fit, commission and fee structure, fulfilment options and your margins",
+    "Seller registration and documentation: GST, bank, trademark and brand approvals, category approvals and Amazon Brand Registry",
+    "Catalogue build and upload: category mapping, variations, attributes, size charts and bulk listing sheets for each marketplace",
+    "Listing optimisation: keyword research, titles, bullet points, descriptions, backend search terms and image sequence",
+    "A+ content and brand store design on Amazon, and enhanced content or brand pages on other marketplaces where available",
+    "Marketplace ads: Amazon Sponsored Products, Brands and Display, Flipkart Ads, Myntra and other platform ad formats, planned to a target ACoS or ROAS",
+    "Deals, coupons and sale-event planning for festive and platform sale days, with price and stock readiness",
+    "Inventory planning across FBA, Flipkart fulfilment and self-ship, with replenishment alerts and stranded or ageing stock clean-up",
+    "Account health monitoring: policy notices, listing suppressions, order defect and cancellation metrics, returns analysis and case follow-up with seller support",
+    "Payment and fee reconciliation, plus a monthly report on sales, ads, inventory and profitability by marketplace and SKU"
+  ],
+  "steps": [
+    {
+      "title": "Choose marketplaces and economics",
+      "text": "We compare each marketplace's fit for your category and model fees, shipping, returns and ad cost per SKU so the selling price works before listing."
+    },
+    {
+      "title": "Register and get approved",
+      "text": "Seller accounts, GST and bank verification, brand and category approvals and Brand Registry are completed marketplace by marketplace."
+    },
+    {
+      "title": "Build the catalogue",
+      "text": "Listings, images, A+ content and variations are created from one content library and adapted to each marketplace's template and rules."
+    },
+    {
+      "title": "Launch and manage",
+      "text": "Stock is placed, ads and deals go live, and listings, bids, inventory and account health are reviewed every week."
+    },
+    {
+      "title": "Reconcile and review",
+      "text": "Settlements are matched to orders and fees each month, and a single review decides the next SKUs, budgets, events and marketplaces."
+    }
+  ],
+  "deliverables": [
+    "Marketplace entry plan with per-SKU economics sheet",
+    "Approved, live seller accounts on each chosen marketplace",
+    "Optimised listings with keyword sheet and image guidelines",
+    "A+ content pages and brand store where eligible",
+    "Ad account structure with weekly performance tracker",
+    "Inventory and replenishment tracker by marketplace and fulfilment model",
+    "Monthly reconciliation statement and marketplace review report"
+  ],
+  "tools": [
+    "Amazon Seller Central",
+    "Amazon Ads",
+    "Flipkart Seller Hub",
+    "Flipkart Ads",
+    "Myntra Partner Portal",
+    "Nykaa Seller Panel",
+    "AJIO Seller Central",
+    "Meesho Supplier Panel",
+    "JioMart Seller Portal",
+    "Google Sheets"
+  ],
+  "pricing": "A one-time onboarding fee per marketplace plus a monthly management retainer scoped to marketplaces, SKU count and ad accounts; ad spend, commissions and fulfilment fees are paid by you directly to each platform.",
+  "faq": [
+    {
+      "q": "What does a marketplace management agency do?",
+      "a": "A marketplace management agency sets up and runs a brand's seller accounts on e-commerce marketplaces. That includes registration and approvals, catalogue and listing optimisation, A+ content, ads, deals and sale events, inventory planning, account health and payment reconciliation. gaa-tha does this across Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart from one team."
+    },
+    {
+      "q": "Which marketplace should my brand start selling on in India?",
+      "a": "Start where your category already has demand and your margins survive the fees. Amazon and Flipkart suit most categories, Myntra and AJIO are fashion-led, Nykaa is beauty and personal care, Meesho serves value-priced products and JioMart is strong in grocery and general merchandise. We model fees and logistics per SKU before recommending an order of entry."
+    },
+    {
+      "q": "What documents are needed to sell on Amazon, Flipkart and other marketplaces?",
+      "a": "You generally need a GST registration, PAN, a bank account in the business name, an address proof and product details with HSN codes. Brand-led marketplaces such as Myntra, Nykaa and AJIO also ask for a trademark certificate or application, and some categories need licences such as FSSAI for food or approvals for cosmetics. We prepare and submit the documentation and follow up until the account is approved."
+    },
+    {
+      "q": "How long does marketplace onboarding take?",
+      "a": "Amazon, Flipkart, Meesho and JioMart accounts can usually go live within two to three weeks once documents are in order. Myntra, Nykaa and AJIO review brands before accepting them, so onboarding there can take four to six weeks or longer. Category approvals and image readiness are the usual causes of delay."
+    },
+    {
+      "q": "What is listing optimisation and why does it matter?",
+      "a": "Listing optimisation is improving a product page's title, bullet points, description, search terms, images and attributes so it appears for the right searches and converts visitors into buyers. Marketplaces rank listings partly on relevance and conversion, so a weak listing wastes both organic visibility and ad spend. We optimise listings before scaling ads on them."
+    },
+    {
+      "q": "Do you manage marketplace ads as well as the account?",
+      "a": "Yes. Ads are run by the same team that manages listings and inventory, which matters because advertising an out-of-stock or poorly converting product wastes budget. We structure campaigns by product and keyword intent, work to a target ACoS or ROAS agreed with you, and report ad and organic sales together."
+    },
+    {
+      "q": "How do you handle inventory and account health?",
+      "a": "We track stock by marketplace and fulfilment model each week, raise replenishment alerts ahead of sale events and clear stranded or ageing inventory. For account health we monitor policy notices, suppressed listings, cancellation and late-dispatch metrics and return reasons, and raise cases with seller support when needed. Problems found in returns data are fed back to you as product, packaging or listing fixes."
+    },
+    {
+      "q": "How is marketplace management priced?",
+      "a": "There is a one-time onboarding fee per marketplace and a monthly management retainer that scales with the number of marketplaces, SKUs and ad accounts. Ad spend, commissions and fulfilment fees are paid by you directly to each platform, so there is no markup on media. The scope is fixed in writing before work begins."
+    }
+  ],
+  "related": [
+    "quick-commerce-agency",
+    "product-photography-ecommerce",
+    "d2c-performance-marketing",
+    "shopify-development"
+  ],
+  "reading": [
+    "selling-on-amazon-flipkart-myntra-brand-playbook",
+    "amazon-listing-optimisation-checklist",
+    "when-a-plus-content-pays"
+  ],
+  "images": {
+    "hero": {
+      "src": "/assets/services/marketplace-management-hero.webp",
+      "width": 1600,
+      "height": 893,
+      "srcset": "/assets/services/marketplace-management-hero-800.webp 800w, /assets/services/marketplace-management-hero.webp 1600w",
+      "alt": "Marketplace Management — illustration"
+    },
+    "card": {
+      "src": "/assets/services/marketplace-management-card.webp",
+      "width": 960,
+      "height": 717
+    },
+    "og": {
+      "src": "/assets/og/services/marketplace-management.jpg",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "meta": {
+    "title": "Marketplace Management Agency in India | gaa-tha",
+    "description": "Onboarding and account management on Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart: listings, A+ content, ads, inventory and reconciliation."
+  },
+  "updated": "2026-12-21"
+}

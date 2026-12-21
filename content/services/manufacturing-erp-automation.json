@@ -1,0 +1,150 @@
+{
+  "slug": "manufacturing-erp-automation",
+  "group": "ai-software-engineering",
+  "order": 6,
+  "published": true,
+  "name": "Manufacturing ERP & Production Automation",
+  "shortName": "Manufacturing ERP",
+  "promise": "Production, stores, purchase, sales and accounts on one platform — with shop-floor data captured as work happens, not at the end of the week.",
+  "intro": "gaa-tha builds and implements manufacturing ERP systems that connect production with sales, stock and accounts. We set up bills of materials, routing, production planning and MRP, job cards on tablets and barcodes, quality checks, downtime logs, purchase, costing and dispatch on Odoo, ERPNext or custom software, with AI for demand forecasting and exception alerts.",
+  "glance": {
+    "bestFor": "Small and mid-sized manufacturers — discrete, process, job-work and make-to-order units — running production on registers, Excel and Tally",
+    "timeline": "Core production and stores modules live in 8–14 weeks; further modules and plants added in phases",
+    "model": "Phased project fee per module, then a monthly or annual support plan",
+    "channels": "Odoo, ERPNext or custom builds; shop-floor tablets, barcode and QR scanners, weighing scales, Tally, WhatsApp and BI dashboards"
+  },
+  "whatIs": [
+    "A manufacturing ERP is a single system that plans and records how raw material becomes finished goods: bills of materials, routing, production plans, material requirements, job cards, quality checks, stock, purchase, costing and dispatch, linked to sales orders and accounts. Production automation is the layer that captures shop-floor data as it happens and triggers the next step — a material issue, a quality hold, a purchase requisition — without someone re-entering it.",
+    "At gaa-tha the work begins on the shop floor, not in the software. We follow an order from enquiry to dispatch, record how materials, job cards and approvals actually move, and design the system around that flow. Standard needs are configured in Odoo or ERPNext, unusual processes get custom modules, Tally can remain the book of accounts, and AI is used where it is useful: forecasting demand from order history and flagging exceptions such as delays, shortages and unusual scrap."
+  ],
+  "included": [
+    "Plant and process study across sales, planning, stores, production, quality, maintenance, dispatch and accounts",
+    "Item masters, multi-level bills of materials, routings, work centres and standard times, including alternates and by-products",
+    "Production planning and MRP — plans from sales orders and forecasts, material requirements, shortages and suggested purchase and work orders",
+    "Job cards and shop-floor data capture on tablets and mobile, with barcode or QR scans for material issue, output, rejection and operator time",
+    "Quality checks at inward, in-process and final stages, with batch traceability, plus machine downtime logging with reason codes and maintenance schedules",
+    "Purchase and vendor management: requisitions, quotation comparison, purchase orders, goods receipt, job-work challans and vendor ratings from your own data",
+    "Raw-material, work-in-progress and finished-goods stock across stores and locations, with batch, expiry and reorder levels",
+    "Costing — material, labour, overhead and job-work cost per order or batch, with standard-versus-actual variance reports",
+    "Dispatch planning, packing lists, GST invoices and e-way bill data, linked to accounts in the ERP or synced with Tally",
+    "AI demand forecasting, exception alerts on WhatsApp or email for late orders, shortages, quality failures and downtime, and role-based dashboards for owners, plant heads and supervisors"
+  ],
+  "steps": [
+    {
+      "title": "Walk the shop floor",
+      "text": "We trace real orders from enquiry to dispatch, note every register, sheet and approval, and record where data is delayed, duplicated or missing."
+    },
+    {
+      "title": "Design the flow and data",
+      "text": "We define item codes, BOMs, routings, stores, quality stages, roles and reports, choose Odoo, ERPNext or a custom build, and set a phased plan."
+    },
+    {
+      "title": "Configure, build and connect",
+      "text": "Modules are configured and custom screens built in sprints, with shop-floor apps, scanners, Tally and other tools connected and shown on your own data."
+    },
+    {
+      "title": "Pilot on one line",
+      "text": "One product line or section runs on the system alongside existing registers until stock, output and costing figures reconcile."
+    },
+    {
+      "title": "Roll out and support",
+      "text": "Remaining lines go live in sequence, supervisors and operators are trained in their own language, and a support plan covers changes and new modules."
+    }
+  ],
+  "deliverables": [
+    "Process maps and a solution design document for the plant",
+    "Configured or custom manufacturing ERP on your cloud account or servers",
+    "Cleaned item masters, BOMs, routings and opening stock",
+    "Shop-floor apps for job cards, scanning, quality and downtime",
+    "Print formats for job cards, labels, challans and invoices",
+    "Integrations with Tally, sales channels, WhatsApp and BI tools",
+    "Dashboards, forecasting reports and alert rules",
+    "Role-wise training, user manuals, admin documentation and credentials"
+  ],
+  "tools": [
+    "Odoo",
+    "ERPNext and Frappe",
+    "Python",
+    "PostgreSQL",
+    "TallyPrime",
+    "Flutter",
+    "Barcode and QR scanners",
+    "n8n",
+    "Claude",
+    "GPT",
+    "Gemini",
+    "WhatsApp Business API",
+    "Power BI",
+    "Metabase"
+  ],
+  "pricing": "Phased project fee per module based on the plant study; ERP licences where applicable, hosting, devices and scanners are paid by you directly, and support runs on a monthly or annual plan.",
+  "faq": [
+    {
+      "q": "How do I automate a manufacturing business?",
+      "a": "Start by putting one accurate record at the centre: item codes, bills of materials and stock. Then connect sales orders to production planning, capture output and consumption on the shop floor through job cards and scans, and let the system raise purchase requisitions, quality holds and alerts. gaa-tha does this in phases on Odoo, ERPNext or custom software, beginning with stores and production before adding costing, maintenance and forecasting."
+    },
+    {
+      "q": "How can production, stock and accounts be connected on one platform?",
+      "a": "They connect when every movement is one transaction with several effects. A goods receipt updates stock and creates the purchase liability, a job card consumes raw material and adds finished goods, and a dispatch reduces stock and raises the GST invoice. We build this either fully inside the ERP or with operations in the ERP and books in Tally, synced automatically."
+    },
+    {
+      "q": "Which ERP is best for a small manufacturing company in India?",
+      "a": "There is no single best option; it depends on your process, user count and budget. Odoo and ERPNext both have manufacturing modules with BOM, work orders, MRP and Indian GST support, and a custom build suits plants with unusual processes. We recommend one after the plant study and compare licence, hosting and customisation cost for each."
+    },
+    {
+      "q": "Do we have to stop using Tally to run a manufacturing ERP?",
+      "a": "No. Many manufacturers run production, stores, purchase and dispatch in the ERP and keep accounting in TallyPrime, with invoices, receipts and ledgers synced between them. Your accountant continues in the software they know, while planning and costing come from the ERP. Moving accounts into the ERP later is optional."
+    },
+    {
+      "q": "How is shop-floor data captured without slowing operators down?",
+      "a": "Through short, task-specific screens rather than full ERP forms. Operators or supervisors scan a job card QR code, enter quantity produced and rejected, and pick a reason from a list, on a tablet or phone in their preferred language. Where machines or weighing scales can share data it is read directly, and where they cannot, a simple manual entry at shift end is still better than a weekly register."
+    },
+    {
+      "q": "What does AI do in a manufacturing ERP?",
+      "a": "AI is used for forecasting, reading and flagging, not for running machines. It estimates demand from past orders and seasonality to support planning, reads purchase bills and customer purchase orders into the system, and summarises exceptions — late orders, shortages, repeated rejections, unusual downtime — into a daily message for the owner or plant head. Forecasts are an input for the planner, who makes the final decision."
+    },
+    {
+      "q": "How long does a manufacturing ERP implementation take?",
+      "a": "Core modules — masters, stores, purchase, production and dispatch — typically go live in eight to fourteen weeks for a single plant, depending on the number of items, BOM depth and data quality. Costing, quality, maintenance and forecasting are usually added in later phases. The main delays come from cleaning item masters and agreeing process changes, so we start those in the first week."
+    },
+    {
+      "q": "What does a manufacturing ERP cost?",
+      "a": "Cost depends on the modules, number of users and plants, the amount of custom development, integrations and data-migration effort, plus licences, hosting and devices. gaa-tha quotes module by module after the plant study, so you can start with the modules that solve the biggest problem and add the rest in phases."
+    }
+  ],
+  "related": [
+    "erp-development",
+    "inventory-management-system",
+    "accounting-automation",
+    "ai-erp-development"
+  ],
+  "reading": [
+    "manufacturing-automation-erp-guide",
+    "custom-erp-vs-odoo-vs-erpnext-vs-tally",
+    "ai-erp-explained"
+  ],
+  "images": {
+    "hero": {
+      "src": "/assets/services/manufacturing-erp-automation-hero.webp",
+      "width": 1600,
+      "height": 893,
+      "srcset": "/assets/services/manufacturing-erp-automation-hero-800.webp 800w, /assets/services/manufacturing-erp-automation-hero.webp 1600w",
+      "alt": "Manufacturing ERP & Production Automation — illustration"
+    },
+    "card": {
+      "src": "/assets/services/manufacturing-erp-automation-card.webp",
+      "width": 960,
+      "height": 717
+    },
+    "og": {
+      "src": "/assets/og/services/manufacturing-erp-automation.jpg",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "meta": {
+    "title": "Manufacturing ERP & Production Automation India | gaa-tha",
+    "description": "Manufacturing ERP on Odoo, ERPNext or custom — BOM, MRP, job cards, quality, stock, costing and dispatch linked with sales and accounts, plus AI forecasts."
+  },
+  "updated": "2026-12-21"
+}

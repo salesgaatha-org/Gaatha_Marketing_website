@@ -19,7 +19,7 @@
     },
     {
       "h2": "How do you choose trial, repeat and combo packs?",
-      "html": "<p>A trial pack is the smallest size that still delivers the product experience, priced to make the first purchase easy. A repeat pack is the size a satisfied customer buys next, priced so that the margin per order is healthy. A combo pairs two products or flavours to raise basket value and to move a slower SKU alongside a faster one.</p>\n<p>Start with one of each for a hero product, list them as separate SKUs with their own barcodes and imagery, and let the data show which earns its shelf space. <a href=\"/services/quick-commerce-content\">Q-commerce catalogue and creative</a> covers combo design and thumbnail treatment.</p>"
+      "html": "<p>A trial pack is the smallest size that still delivers the product experience, priced to make the first purchase easy. A repeat pack is the size a satisfied customer buys next, priced so that the margin per order is healthy. A combo pairs two products or flavours to raise basket value and to move a slower SKU alongside a faster one.</p>\n<p>Start with one of each for a hero product, list them as separate SKUs with their own barcodes and imagery, and let the data show which earns its shelf space. <a href=\"/services/quick-commerce-agency\">Q-commerce catalogue and creative</a> covers combo design and thumbnail treatment.</p>"
     },
     {
       "h2": "How should you price for 10-minute delivery?",
@@ -48,12 +48,7 @@
       "a": "Monthly, and whenever platform terms change. Velocity and contribution per SKU per city are the two numbers to review."
     }
   ],
-  "relatedServices": [
-    "quick-commerce-content",
-    "quick-commerce-agency",
-    "blinkit-account-management",
-    "zepto-account-management"
-  ],
+  "relatedServices": ["quick-commerce-agency"],
   "relatedCase": "charliee",
   "author": "gaa-tha",
   "readMinutes": 4,

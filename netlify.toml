@@ -349,6 +349,400 @@
   status = 301
   force = true
 
+# ---- Retired service pages ---------------------------------------------------
+# The detailed marketplace and quick-commerce pages were folded into two
+# pages. Old addresses (and their Markdown copies) go to the page that now
+# covers them.
+[[redirects]]
+  from = "/services/quick-commerce"
+  to = "/services/marketplaces"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/quick-commerce.md"
+  to = "/services/marketplaces.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/amazon-onboarding"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/amazon-onboarding.md"
+  to = "/services/marketplace-management.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/amazon-onboarding.html"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/amazon-account-management"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/amazon-account-management.md"
+  to = "/services/marketplace-management.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/amazon-account-management.html"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/flipkart-seller-management"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/flipkart-seller-management.md"
+  to = "/services/marketplace-management.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/flipkart-seller-management.html"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/myntra-onboarding"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/myntra-onboarding.md"
+  to = "/services/marketplace-management.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/myntra-onboarding.html"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/nykaa-onboarding"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/nykaa-onboarding.md"
+  to = "/services/marketplace-management.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/nykaa-onboarding.html"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/ajio-onboarding"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/ajio-onboarding.md"
+  to = "/services/marketplace-management.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/ajio-onboarding.html"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/meesho-jiomart-onboarding"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/meesho-jiomart-onboarding.md"
+  to = "/services/marketplace-management.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/meesho-jiomart-onboarding.html"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/fashion-marketplace-growth"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/fashion-marketplace-growth.md"
+  to = "/services/marketplace-management.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/fashion-marketplace-growth.html"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/marketplace-listing-optimisation"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/marketplace-listing-optimisation.md"
+  to = "/services/marketplace-management.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/marketplace-listing-optimisation.html"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/marketplace-ads-management"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/marketplace-ads-management.md"
+  to = "/services/marketplace-management.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/marketplace-ads-management.html"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/reviews-ratings-management"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/reviews-ratings-management.md"
+  to = "/services/marketplace-management.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/reviews-ratings-management.html"
+  to = "/services/marketplace-management"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/blinkit-onboarding"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/blinkit-onboarding.md"
+  to = "/services/quick-commerce-agency.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/blinkit-onboarding.html"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/blinkit-account-management"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/blinkit-account-management.md"
+  to = "/services/quick-commerce-agency.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/blinkit-account-management.html"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/zepto-onboarding"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/zepto-onboarding.md"
+  to = "/services/quick-commerce-agency.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/zepto-onboarding.html"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/zepto-account-management"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/zepto-account-management.md"
+  to = "/services/quick-commerce-agency.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/zepto-account-management.html"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/swiggy-instamart-onboarding"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/swiggy-instamart-onboarding.md"
+  to = "/services/quick-commerce-agency.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/swiggy-instamart-onboarding.html"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/instamart-account-management"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/instamart-account-management.md"
+  to = "/services/quick-commerce-agency.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/instamart-account-management.html"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/flipkart-minutes-amazon-now-onboarding"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/flipkart-minutes-amazon-now-onboarding.md"
+  to = "/services/quick-commerce-agency.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/flipkart-minutes-amazon-now-onboarding.html"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/bigbasket-onboarding"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/bigbasket-onboarding.md"
+  to = "/services/quick-commerce-agency.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/bigbasket-onboarding.html"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/quick-commerce-ads"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/quick-commerce-ads.md"
+  to = "/services/quick-commerce-agency.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/quick-commerce-ads.html"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/quick-commerce-content"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/quick-commerce-content.md"
+  to = "/services/quick-commerce-agency.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/quick-commerce-content.html"
+  to = "/services/quick-commerce-agency"
+  status = 301
+  force = true
+
 # Hub pages whose name is also a folder.
 [[redirects]]
   from = "/work"

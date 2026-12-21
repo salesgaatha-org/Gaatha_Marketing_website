@@ -27,7 +27,7 @@
     },
     {
       "h2": "How do you combine AI with a real shoot?",
-      "html": "<p>Plan one efficient packshot session for every SKU, then produce the secondary and seasonal images with AI from those references. Refresh the AI layer for festivals and launches without reshooting. For quick-commerce thumbnails and marketplace main images, the real packshot remains the asset; for everything that tells a story around it, AI keeps the catalogue current at a fraction of the cost. <a href=\"/services/product-photography-ecommerce\">Ecommerce product photography</a> plans the shoot and the AI layer together, and <a href=\"/services/marketplace-listing-optimisation\">listing optimisation</a> decides what each image in the stack needs to say.</p>"
+      "html": "<p>Plan one efficient packshot session for every SKU, then produce the secondary and seasonal images with AI from those references. Refresh the AI layer for festivals and launches without reshooting. For quick-commerce thumbnails and marketplace main images, the real packshot remains the asset; for everything that tells a story around it, AI keeps the catalogue current at a fraction of the cost. <a href=\"/services/product-photography-ecommerce\">Ecommerce product photography</a> plans the shoot and the AI layer together, and <a href=\"/services/marketplace-management\">listing optimisation</a> decides what each image in the stack needs to say.</p>"
     }
   ],
   "faq": [
@@ -48,12 +48,7 @@
       "a": "Yes, and it is one of the best uses: explanatory modules, comparison visuals and lifestyle banners built from real packshots, checked for accuracy before upload."
     }
   ],
-  "relatedServices": [
-    "product-photography-ecommerce",
-    "ai-ads-ai-ad-shoots",
-    "marketplace-listing-optimisation",
-    "quick-commerce-content"
-  ],
+  "relatedServices": ["product-photography-ecommerce", "ai-ads-ai-ad-shoots", "marketplace-management", "quick-commerce-agency"],
   "relatedCase": "charliee",
   "author": "gaa-tha",
   "readMinutes": 4,

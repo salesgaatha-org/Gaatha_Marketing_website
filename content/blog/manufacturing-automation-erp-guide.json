@@ -1,0 +1,104 @@
+{
+  "slug": "manufacturing-automation-erp-guide",
+  "published": true,
+  "type": "pillar",
+  "category": "AI & Software",
+  "title": "Manufacturing automation and ERP: how to connect production, stock and accounts",
+  "excerpt": "How Indian manufacturers can connect production, stock and accounts in one ERP: BOMs, MRP, shop-floor capture, costing, where AI helps and how to phase it.",
+  "intro": "A manufacturer connects production, stock and accounts by running them on one ERP in which every shop-floor event (material issued, quantity produced, rejection, dispatch) is recorded once and updates inventory, costing and the books automatically. The foundation is accurate bills of materials, routings and stock; on top of that come planning (MRP), data capture on tablets and barcode or QR scans, quality and downtime records, and finally AI for forecasting, exception alerts and document reading. Roll it out in phases, starting with stores and dispatch.",
+  "takeaways": [
+    "One entry on the shop floor should update stock, costing and accounts; re-typing between Excel, registers and Tally is the problem to remove.",
+    "BOMs, routings and stock accuracy come first, because planning and costing are calculated from them.",
+    "Capture data at the point of work on tablets and barcode or QR scans, not from paper slips the next morning.",
+    "AI helps with forecasting, exception alerts and reading documents, with a person approving anything that commits money.",
+    "Phase the rollout: stores and dispatch, then production recording, then quality and scanning, then planning, costing and AI."
+  ],
+  "sections": [
+    {
+      "h2": "What does it mean to connect production, stock and accounts?",
+      "html": "<p>Connecting production, stock and accounts means every material movement on the shop floor updates inventory and the books from a single entry, so nobody re-types production data into a stock sheet and then into Tally. In a connected plant, a sales order creates demand, demand creates a production plan, the plan reserves raw material and raises purchase requests, each completed operation consumes material and adds finished goods, and dispatch produces the GST invoice and the accounting entry.</p>\n<p>Most Indian SME manufacturers run the opposite: orders in WhatsApp and email, planning in the production manager’s head or an Excel sheet, stock in a register or a separate sheet, and accounts in Tally. Each works alone, but the gaps between them cause the familiar problems:</p>\n<ul>\n<li>Sales promises a delivery date without knowing material availability or machine load.</li>\n<li>Raw material runs out mid-batch because consumption was never deducted from stock.</li>\n<li>Product cost is an estimate, because actual consumption, scrap and labour are not recorded against the order.</li>\n<li>Month-end stock in the books does not match the physical count, and nobody can say why.</li>\n</ul>\n<p>A manufacturing ERP closes these gaps, and automation and AI remove the manual entry that makes people avoid using it. If the term is new, start with <a href=\"/blog/ai-erp-explained\">AI ERP explained</a>.</p>"
+    },
+    {
+      "h2": "What should a manufacturing ERP cover?",
+      "html": "<p>A manufacturing ERP should cover the full chain from enquiry to dispatch and payment, with each stage feeding the next. The modules and what each one connects to:</p>\n<div class=\"tbl-wrap\"><table>\n<thead><tr><th>Area</th><th>What it records</th><th>What it feeds</th></tr></thead>\n<tbody>\n<tr><td>Bill of materials (BOM) and routing</td><td>Materials, quantities, operations, machines and standard times for each product</td><td>Planning, costing, material issue</td></tr>\n<tr><td>Production planning and MRP</td><td>What to make, when, and what to buy to make it</td><td>Work orders, purchase requests</td></tr>\n<tr><td>Purchase</td><td>Requests, purchase orders, goods receipt, vendor bills</td><td>Stock, accounts payable</td></tr>\n<tr><td>Stores and inventory</td><td>Raw material, work in progress and finished goods by location, batch or lot</td><td>Planning, costing, valuation in the books</td></tr>\n<tr><td>Shop-floor execution</td><td>Work orders, job cards, quantities made, rejections, time and operator</td><td>Stock, costing, delivery dates</td></tr>\n<tr><td>Quality</td><td>Incoming, in-process and final inspection results, with hold and release</td><td>Stock status, vendor rating, customer complaints</td></tr>\n<tr><td>Maintenance and downtime</td><td>Stoppages with reason, duration and machine</td><td>Capacity planning, maintenance schedules</td></tr>\n<tr><td>Job work and subcontracting</td><td>Material sent out, received back and pending with each job worker</td><td>Stock, challans, vendor bills</td></tr>\n<tr><td>Costing</td><td>Material, labour, overhead and scrap per order or batch</td><td>Pricing, margin reports, accounts</td></tr>\n<tr><td>Dispatch and invoicing</td><td>Packing lists, e-way bills, GST invoices, transporter details</td><td>Accounts receivable, customer updates</td></tr>\n</tbody></table></div>\n<p>Few plants need every module on day one; the order in which you switch them on is covered in the rollout section below.</p>"
+    },
+    {
+      "h2": "What are BOMs and routings, and why do they come first?",
+      "html": "<p>A bill of materials lists what goes into a product and a routing lists the operations that turn those materials into it; together they are the master data that every plan, purchase and cost calculation depends on. If the BOM is wrong, the ERP will order the wrong quantities and report the wrong cost, however good the software is.</p>\n<p>A usable BOM and routing set includes:</p>\n<ul>\n<li><strong>Multi-level structure:</strong> finished goods made from sub-assemblies or semi-finished items, each with its own BOM.</li>\n<li><strong>Units and conversions:</strong> bought in kilograms, issued in metres, sold in pieces, with the conversion defined once.</li>\n<li><strong>Planned scrap and yield:</strong> the process loss you expect, so shortfalls beyond it are visible.</li>\n<li><strong>Alternates:</strong> approved substitute materials and the rule for using them.</li>\n<li><strong>Operations:</strong> the sequence of work centres or machines, with set-up and run times.</li>\n<li><strong>Versions:</strong> a dated revision each time the design or recipe changes, so old orders keep their original BOM.</li>\n</ul>\n<p>Process industries such as chemicals, food and plastics use formulas or recipes with batch sizes and by-products rather than discrete BOMs, and make-to-order engineering firms often create a BOM per order. Check how a system handles your type before choosing it.</p>"
+    },
+    {
+      "h2": "How do production planning and MRP work?",
+      "html": "<p>Material requirements planning (MRP) is a calculation that takes demand, subtracts what you already have and what is already on order, and tells you what to make and what to buy, and by when. It replaces the daily question of what can run today with a plan that looks a few weeks ahead.</p>\n<ol>\n<li><strong>Collect demand:</strong> confirmed sales orders, plus a forecast or minimum stock level for make-to-stock items.</li>\n<li><strong>Explode the BOM:</strong> convert finished-goods demand into requirements for every sub-assembly and raw material.</li>\n<li><strong>Net against stock:</strong> deduct free stock, work in progress and open purchase orders.</li>\n<li><strong>Apply lead times and lot sizes:</strong> supplier lead time, minimum order quantity, batch size and safety stock.</li>\n<li><strong>Raise proposals:</strong> draft work orders and purchase requests for a planner to review and release.</li>\n<li><strong>Schedule:</strong> load work orders on to machines and shifts, and show where capacity is short.</li>\n</ol>\n<p>MRP is only as good as its inputs. It needs accurate stock, realistic lead times and BOMs that match what the floor does. Switched on before stock is accurate, it produces wrong suggestions, which is why planning is rarely phase one.</p>"
+    },
+    {
+      "h2": "How do you capture shop-floor data without slowing production?",
+      "html": "<p>Capture shop-floor data at the point of work, with the fewest taps possible, on a device suited to the area: a tablet at the work centre, a phone or handheld scanner in stores, and a direct machine signal where one is available. An ERP fed from yesterday’s paper slips is always a day behind.</p>\n<ul>\n<li><strong>Job cards on tablets:</strong> the operator or supervisor selects the work order, starts and stops the operation, and enters good quantity and rejections with a reason code.</li>\n<li><strong>Barcode or QR labels:</strong> on raw material lots, bins, work-in-progress trolleys and finished cartons, scanned at receipt, issue, transfer and dispatch, so stock moves without typing item codes.</li>\n<li><strong>Quality checks:</strong> inspection templates with measured values and pass or fail, at goods receipt, in process and before packing; failed lots go on hold and cannot be issued or dispatched.</li>\n<li><strong>Downtime logging:</strong> every stoppage recorded with machine, reason (breakdown, changeover, no material, no operator, power) and duration, which is the raw data for any honest capacity discussion.</li>\n<li><strong>Machine data:</strong> counters or PLC signals read automatically where machines support it. Start with manual entry and add sensors once the manual numbers are being used.</li>\n</ul>\n<p>Screens must suit the people using them: large buttons, the local language, few fields, and tolerance for patchy Wi-Fi. Many plants need a small custom shop-floor app on top of a standard ERP for this reason.</p>"
+    },
+    {
+      "h2": "How does production connect to sales, stock, costing and accounts?",
+      "html": "<p>Production connects to the rest of the business through stock transactions: every issue, receipt, rejection and dispatch changes both the quantity in stores and the value in the books. When those transactions are captured once, the other departments get their numbers without asking.</p>\n<ul>\n<li><strong>Sales:</strong> the sales team sees free stock, work in progress and the planned completion date before quoting a delivery, and customers can receive order status updates on WhatsApp or email.</li>\n<li><strong>Stock:</strong> raw material is reserved for released work orders and consumed against them, so the store shows what is truly available, by batch and location. Our <a href=\"/blog/inventory-management-system-guide\">inventory management system guide</a> covers this layer in detail.</li>\n<li><strong>Costing:</strong> actual material, labour hours, machine hours, job-work charges and scrap are collected per work order and compared with the standard cost from the BOM. Variances point to where margin is leaking.</li>\n<li><strong>Dispatch:</strong> the packing list, e-way bill and GST invoice are generated from the delivery, with e-invoicing where the turnover threshold applies.</li>\n<li><strong>Accounts:</strong> purchase bills are matched to purchase orders and goods receipts, sales invoices post to receivables, and stock valuation in the books follows the stock ledger.</li>\n</ul>\n<p>Many manufacturers keep Tally for the books in the first year and sync invoices and vouchers to it daily, so the chartered accountant continues to file from a familiar system. That pattern, and the choice of platform, is covered in <a href=\"/blog/custom-erp-vs-odoo-vs-erpnext-vs-tally\">Custom ERP vs Odoo vs ERPNext vs Tally</a>; automating the finance side is covered in our <a href=\"/blog/accounting-automation-guide\">accounting automation guide</a>.</p>"
+    },
+    {
+      "h2": "Where does AI help in manufacturing operations?",
+      "html": "<p>AI helps in three places in a manufacturing business: forecasting demand and material needs, flagging exceptions before they become delays, and reading documents that people currently key in by hand. It works on top of clean ERP data; it does not replace it.</p>\n<ul>\n<li><strong>Forecasting:</strong> models use order history, seasonality and open enquiries to suggest make-to-stock quantities and raw material purchases. A planner approves the suggestion. Forecasts are estimates and are weakest for new products and irregular, project-based demand.</li>\n<li><strong>Exception alerts:</strong> a daily check that reports work orders running late, material that will run short within the supplier’s lead time, rejection rates above the usual range, or a machine with rising downtime, sent to the responsible person with the numbers attached.</li>\n<li><strong>Document reading:</strong> extracting line items from customer purchase orders, supplier invoices, test certificates and delivery challans, validating them against masters, and creating draft entries for a person to confirm.</li>\n</ul>\n<p>Keep a person in the loop wherever a wrong answer costs money: purchase commitments, dispatch and anything posted to accounts.</p>"
+    },
+    {
+      "h2": "How should a manufacturer phase the rollout?",
+      "html": "<p>Phase the rollout so that stock accuracy comes first, production recording second, and planning, costing and AI last, because each layer depends on the data from the one before. A typical sequence for a single plant:</p>\n<ol>\n<li><strong>Map and clean (before any software):</strong> walk each process, fix item codes and units, write and verify BOMs for the top-selling products, and do a full physical stock count.</li>\n<li><strong>Phase 1, materials and money:</strong> purchase, goods receipt, stores, dispatch and invoicing, with the accounts sync. The goal is that system stock matches physical stock.</li>\n<li><strong>Phase 2, production recording:</strong> work orders, material issue against BOM, job cards, production entry and job work.</li>\n<li><strong>Phase 3, control:</strong> quality checks, downtime logging, barcode or QR scanning across stores and dispatch.</li>\n<li><strong>Phase 4, planning and costing:</strong> MRP, capacity scheduling and actual-versus-standard cost reports.</li>\n<li><strong>Phase 5, AI and automation:</strong> forecasting, exception alerts, document reading and management dashboards.</li>\n</ol>\n<p>On a standard platform such as ERPNext or Odoo, an SME implementation typically takes two to six months for a single company with a clear scope; a custom ERP typically takes four to twelve months for the first phases. Multiple plants and heavy customisation take longer. Go live at a clean cut-off, such as the start of a month, keep the parallel run short, and plan close support for the first four to six weeks.</p>"
+    },
+    {
+      "h2": "Why do manufacturing ERP projects fail?",
+      "html": "<p>Manufacturing ERP projects fail mostly because of process, data and ownership, not because of the software chosen. The common causes and their fixes:</p>\n<div class=\"tbl-wrap\"><table>\n<thead><tr><th>Cause</th><th>How to avoid it</th></tr></thead>\n<tbody>\n<tr><td>BOMs and stock are inaccurate at go-live</td><td>Verify BOMs on the floor and do a physical count before opening balances are loaded</td></tr>\n<tr><td>Production data is entered a day late by a clerk</td><td>Capture at the work centre on tablets or by scanning</td></tr>\n<tr><td>Everything is switched on at once</td><td>Phase by module, starting with stores and dispatch</td></tr>\n<tr><td>The owner or plant head is not involved</td><td>Name one decision-maker with time set aside each week</td></tr>\n<tr><td>The software is bent to match every old habit</td><td>Change the process first; customise only where it protects margin or compliance</td></tr>\n<tr><td>Supervisors and operators were not consulted</td><td>Design screens with them, in their language, and train by role</td></tr>\n<tr><td>Old registers and Excel sheets continue in parallel</td><td>Set a fixed date after which only system entries count</td></tr>\n<tr><td>No one owns the system after go-live</td><td>Assign an internal administrator and a support contract with response times</td></tr>\n</tbody></table></div>"
+    },
+    {
+      "h2": "Standard ERP, custom ERP or both: what suits a manufacturer?",
+      "html": "<p>Most manufacturers are best served by a standard ERP for accounts, purchase and stock, with custom screens or apps only for the processes that make the plant different. A fully custom system makes sense when the core process, such as a long job-work chain or engineer-to-order production, cannot be modelled in standard software without heavy workarounds.</p>\n<p>Whichever route you take, insist on owning your data, documentation and hosting accounts, and on separate pricing for licences, implementation, customisation, integrations, training and annual support, so proposals can be compared. The method for judging whether the investment pays back is set out in <a href=\"/blog/business-process-automation-cost-and-roi\">business process automation: cost, timeline and return</a>.</p>\n<p>gaa-tha builds manufacturing ERPs, shop-floor apps and the automations around them under <a href=\"/services/manufacturing-erp-automation\">manufacturing ERP and automation</a> and <a href=\"/services/ai-erp-development\">AI ERP development</a>, with stock control delivered through <a href=\"/services/inventory-management-system\">inventory management systems</a>. A project starts with process mapping and a fit-gap on your own data before any platform is recommended.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the difference between MRP and ERP?",
+      "a": "MRP (material requirements planning) is one calculation inside an ERP: it works out what to make and buy from demand, BOMs, stock and lead times. An ERP is the wider system that also covers sales, purchase, inventory, quality, costing, dispatch and accounts on one database."
+    },
+    {
+      "q": "Can a small manufacturer use an ERP, or is it only for large factories?",
+      "a": "A small manufacturer can use an ERP, and open-source options such as ERPNext and Odoo Community have no per-user licence fee. The real requirement is not size but discipline: accurate item codes, BOMs and stock, and one person who owns the system."
+    },
+    {
+      "q": "How long does it take to implement an ERP in a factory?",
+      "a": "A single-plant implementation on a standard platform typically takes two to six months with a clear scope, and a custom ERP typically takes four to twelve months for the first phases. Cleaning master data and training shop-floor users usually take longer than configuring the software."
+    },
+    {
+      "q": "Do we have to stop using Tally when we implement a manufacturing ERP?",
+      "a": "No. Many Indian manufacturers run purchase, stock and production in the ERP and sync invoices and vouchers to Tally, so the accountant keeps filing GST from Tally. Accounting can move into the ERP later, once its GST output has been checked over a few return cycles."
+    },
+    {
+      "q": "How can AI be used in a manufacturing company?",
+      "a": "AI is most useful for forecasting demand and material needs, sending alerts about late orders, shortages and unusual rejection or downtime, and reading purchase orders, invoices and certificates into the ERP. It depends on clean ERP data, and a person should approve decisions that commit money or stock."
+    },
+    {
+      "q": "Do we need barcode scanners and tablets on the shop floor?",
+      "a": "Not on day one, but they make the data timely and trustworthy. Many plants start with tablets at a few work centres and phone-based QR scanning in stores, then add handheld scanners and machine signals once the basic entries are being used."
+    }
+  ],
+  "relatedServices": [
+    "manufacturing-erp-automation",
+    "ai-erp-development",
+    "inventory-management-system",
+    "erp-development"
+  ],
+  "relatedCase": "new-rave",
+  "author": "gaa-tha",
+  "readMinutes": 11,
+  "cover": "cov-a",
+  "image": {
+    "src": "/assets/blog/manufacturing-automation-erp-guide.webp",
+    "width": 1600,
+    "height": 893,
+    "srcset": "/assets/blog/manufacturing-automation-erp-guide-800.webp 800w, /assets/blog/manufacturing-automation-erp-guide.webp 1600w"
+  },
+  "ogImage": "/assets/og/blog/manufacturing-automation-erp-guide.jpg",
+  "mark": "Mfg",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21"
+}

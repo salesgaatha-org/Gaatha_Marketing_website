@@ -2,7 +2,7 @@
   "slug": "myntra-onboarding",
   "group": "marketplaces",
   "order": 4,
-  "published": true,
+  "published": false,
   "name": "Myntra Onboarding & Management",
   "shortName": "Myntra",
   "promise": "Get approved, get styled and get seen — Myntra done the way Myntra wants it.",

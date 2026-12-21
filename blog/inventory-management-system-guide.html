@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory management systems: when to move beyond Excel and Tally | gaa-tha</title>
+<meta name="description" content="Signs an Indian SME has outgrown Excel and Tally for stock, what an inventory system should track, barcode and QR, AI forecasting, integrations and rollout.">
+<meta name="author" content="gaa-tha">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://gaa-tha.com/blog/inventory-management-system-guide">
+<link rel="alternate" type="text/markdown" href="https://gaa-tha.com/blog/inventory-management-system-guide.md" title="Markdown version for AI assistants">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gaa-tha">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Inventory management systems: when to move beyond Excel and Tally | gaa-tha">
+<meta property="og:description" content="Signs an Indian SME has outgrown Excel and Tally for stock, what an inventory system should track, barcode and QR, AI forecasting, integrations and rollout.">
+<meta property="og:url" content="https://gaa-tha.com/blog/inventory-management-system-guide">
+<meta property="og:image" content="https://gaa-tha.com/assets/og/blog/inventory-management-system-guide.jpg">
+<meta property="og:image:secure_url" content="https://gaa-tha.com/assets/og/blog/inventory-management-system-guide.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inventory management systems: when to move beyond Excel and Tally | gaa-tha">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:publisher" content="https://www.facebook.com/people/Gaa-tha/61562303836796/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inventory management systems: when to move beyond Excel and Tally | gaa-tha">
+<meta name="twitter:description" content="Signs an Indian SME has outgrown Excel and Tally for stock, what an inventory system should track, barcode and QR, AI forecasting, integrations and rollout.">
+<meta name="twitter:image" content="https://gaa-tha.com/assets/og/blog/inventory-management-system-guide.jpg">
+<meta name="twitter:image:alt" content="Inventory management systems: when to move beyond Excel and Tally | gaa-tha">
+
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/poppins-800-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/gaatha.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://gaa-tha.com/#organization",
+      "name": "gaa-tha",
+      "alternateName": [
+        "gaatha",
+        "Gaatha",
+        "Gaa-tha",
+        "Team Gaatha"
+      ],
+      "url": "https://gaa-tha.com/",
+      "logo": "https://gaa-tha.com/assets/logo.png",
+      "image": "https://gaa-tha.com/assets/logo.png",
+      "description": "gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.",
+      "slogan": "Crafting Tales — your brand, but unskippable.",
+      "foundingDate": "2024",
+      "email": "digimarketing@gaa-tha.com",
+      "telephone": "+919737280309",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Gujarat",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Canada"
+        },
+        {
+          "@type": "Country",
+          "name": "Australia"
+        },
+        "Worldwide"
+      ],
+      "knowsAbout": [
+        "Digital Marketing",
+        "Marketing Strategy",
+        "Branding",
+        "Graphic Design",
+        "Social Media Marketing",
+        "Performance Marketing",
+        "Meta Ads",
+        "Google Ads",
+        "SEO",
+        "Answer Engine Optimization",
+        "Generative Engine Optimization",
+        "Influencer Marketing",
+        "AI-Based Ads",
+        "Cinema Advertising",
+        "B2B Lead Generation",
+        "Ecommerce",
+        "Shopify Development",
+        "Shopify Plus",
+        "Headless Commerce",
+        "Shopify Migration",
+        "Conversion Rate Optimization",
+        "Marketplace Account Management",
+        "Quick Commerce",
+        "Quick Commerce Management",
+        "Web Development",
+        "Website Design",
+        "Portfolio Websites",
+        "UI/UX Design",
+        "Mobile App Development",
+        "Flutter",
+        "React Native",
+        "Ecommerce App Development",
+        "SaaS Product Development",
+        "Business Process Automation",
+        "AI Automation",
+        "AI-Powered ERP",
+        "Manufacturing ERP",
+        "Production Planning",
+        "Accounting Automation",
+        "Inventory Management Systems",
+        "Internal Business Tools",
+        "Tally Integration",
+        "AI Agent Development",
+        "AI Workflow Automation",
+        "AI Chatbots",
+        "WhatsApp Business API",
+        "ERP Development",
+        "Odoo Implementation",
+        "ERPNext Implementation",
+        "Custom Software Development",
+        "System Integration",
+        "White-Label Marketing Services",
+        "White-Label Shopify Development",
+        "White-Label PPC",
+        "Outsourced Web Development",
+        "Offshore App Development",
+        "Odoo Development",
+        "Video Editing",
+        "Short-Form Video Editing",
+        "Fractional CMO",
+        "Marketing Consulting"
+      ],
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Abhishek Khuthiya",
+          "jobTitle": "Co-Founder"
+        },
+        {
+          "@type": "Person",
+          "name": "Getansh Savla",
+          "jobTitle": "Co-Founder"
+        }
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+919737280309",
+        "email": "digimarketing@gaa-tha.com",
+        "contactType": "sales",
+        "areaServed": [
+          "IN",
+          "US",
+          "GB",
+          "CA",
+          "AU"
+        ],
+        "availableLanguage": [
+          "English",
+          "Hindi",
+          "Gujarati"
+        ]
+      },
+      "sameAs": [
+        "https://instagram.com/__gaa.tha__/",
+        "https://www.linkedin.com/company/teamgaatha/",
+        "https://www.facebook.com/people/Gaa-tha/61562303836796/"
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "AI Automation, ERP & Business Systems",
+            "url": "https://gaa-tha.com/services/ai-software-engineering"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Brand & Creative",
+            "url": "https://gaa-tha.com/services/brand-and-creative"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Growth Marketing",
+            "url": "https://gaa-tha.com/services/growth-marketing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "D2C Ecommerce",
+            "url": "https://gaa-tha.com/services/ecommerce"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Marketplaces & Quick Commerce",
+            "url": "https://gaa-tha.com/services/marketplaces"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Websites & Apps",
+            "url": "https://gaa-tha.com/services/technology"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Outsourcing & White-Label",
+            "url": "https://gaa-tha.com/services/outsourcing"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gaa-tha.com/#website",
+      "url": "https://gaa-tha.com/",
+      "name": "gaa-tha",
+      "publisher": {
+        "@id": "https://gaa-tha.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://gaa-tha.com/blog/inventory-management-system-guide",
+      "headline": "Inventory management systems: when to move beyond Excel and Tally",
+      "description": "Signs an Indian SME has outgrown Excel and Tally for stock, what an inventory system should track, barcode and QR, AI forecasting, integrations and rollout.",
+      "url": "https://gaa-tha.com/blog/inventory-management-system-guide",
+      "mainEntityOfPage": "https://gaa-tha.com/blog/inventory-management-system-guide",
+      "image": "https://gaa-tha.com/assets/blog/inventory-management-system-guide.webp",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "inLanguage": "en",
+      "articleSection": "AI & Software",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://gaa-tha.com/#organization",
+        "name": "gaa-tha"
+      },
+      "publisher": {
+        "@id": "https://gaa-tha.com/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://gaa-tha.com/blog#blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://gaa-tha.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://gaa-tha.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Inventory management systems: when to move beyond Excel and Tally",
+          "item": "https://gaa-tha.com/blog/inventory-management-system-guide"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When should a business stop using Excel for inventory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stop when the sheet no longer matches the shelves without a manual count, when more than one person or location updates it, or when you oversell online because stock was updated late. Those are signs that stock needs to be recorded as transactions in a system, not as cells in a file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Tally be used for inventory management?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for simpler operations. TallyPrime supports stock items, godowns, batches and expiry dates, and it suits businesses whose stock entries follow their invoices. It becomes limiting when you need real-time updates from the warehouse floor, barcode scanning, bin locations or live sync with online channels, which usually need add-ons or a separate system."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best inventory management software for a small business in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single best product; the right choice depends on what you sell and where. Traders and D2C brands with standard flows often suit off-the-shelf inventory or order management software, while manufacturers and distributors often suit the inventory module of an ERP such as ERPNext or Odoo. List your must-have features, such as batch, expiry, serials and integrations, and test each option on your own data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does AI help in inventory management?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI forecasts demand per item from sales history, seasonality and planned promotions, and turns that into suggested reorder quantities. It can also flag unusual movements, slow-moving stock and near-expiry batches. It needs clean sales and stock data, and a person should approve purchase decisions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need barcode scanners to use an inventory management system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, but scanning makes the data far more reliable. Low-volume businesses can start with phone-based scanning, and add handheld scanners and label printers as order volume grows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I sync inventory between Shopify, Amazon and my warehouse?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use one system of record for stock, either an inventory system, an order management tool or an ERP, and connect each channel to it so that orders flow in and available stock flows back automatically. Test returns, cancellations and partial shipments, and keep a small buffer on channels where updates are not instant."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="post">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- chrome:nav -->
+<nav class="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="nav-logo" href="/" aria-label="gaa-tha — home">
+      <img src="/assets/logo.png" alt="gaa-tha" width="114" height="40">
+    </a>
+    <div class="nav-links">
+      <div class="has-mega"><a href="/services">Services</a><div class="mega" aria-label="Services menu">
+        <div class="mega-inner">
+          <div class="mega-col"><h3><a href="/services/ai-software-engineering">AI, Automation &amp; ERP</a></h3><ul><li><a href="/services/business-process-automation">Process automation</a></li><li><a href="/services/ai-agent-development">AI agents</a></li><li><a href="/services/ai-workflow-automation">AI automation</a></li><li><a href="/services/ai-erp-development">AI ERP</a></li><li><a href="/services/erp-development">ERP</a></li><li><a href="/services/manufacturing-erp-automation">Manufacturing ERP</a></li><li><a href="/services/accounting-automation">Accounting automation</a></li><li><a href="/services/inventory-management-system">Inventory systems</a></li><li><a href="/services/ai-chatbot-development">AI chatbots</a></li><li><a href="/services/custom-software-development">Custom software</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/brand-and-creative">Brand &amp; Creative</a></h3><ul><li><a href="/services/branding-agency">Branding</a></li><li><a href="/services/graphic-design">Graphic design</a></li><li><a href="/services/reels-short-form-video">Reels</a></li><li><a href="/services/ai-ads-ai-ad-shoots">AI ads</a></li><li><a href="/services/cinema-ads-film-production">Cinema ads</a></li><li><a href="/services/ai-cloning-spokesperson">AI cloning</a></li><li><a href="/services/product-photography-ecommerce">Product photography</a></li><li><a href="/services/content-writing-copywriting">Copywriting</a></li><li><a href="/services/catalogues-presentations">Catalogues &amp; decks</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/growth-marketing">Growth Marketing</a></h3><ul><li><a href="/services/marketing-strategy">Marketing strategy</a></li><li><a href="/services/social-media-marketing">Social media</a></li><li><a href="/services/meta-ads-agency">Meta ads</a></li><li><a href="/services/google-ads-agency">Google ads</a></li><li><a href="/services/seo-aeo-geo">SEO, AEO &amp; GEO</a></li><li><a href="/services/local-seo-google-business-profile">Local SEO &amp; GBP</a></li><li><a href="/services/influencer-ugc-marketing">Influencer &amp; UGC</a></li><li><a href="/services/b2b-lead-generation">B2B &amp; export leads</a></li><li><a href="/services/campaign-planning">Campaign planning</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/ecommerce">D2C Ecommerce</a></h3><ul><li><a href="/services/shopify-development">Shopify stores</a></li><li><a href="/services/shopify-migration">Shopify migration</a></li><li><a href="/services/shopify-plus-headless-development">Shopify Plus &amp; headless</a></li><li><a href="/services/multi-location-shopify-local-delivery">Multi-location Shopify</a></li><li><a href="/services/ecommerce-website-development">Ecommerce websites</a></li><li><a href="/services/shopify-store-management">Store management</a></li><li><a href="/services/conversion-rate-optimisation">CRO</a></li><li><a href="/services/d2c-performance-marketing">D2C performance</a></li><li><a href="/services/ecommerce-seo">Ecommerce SEO</a></li><li><a href="/services/d2c-brand-launch">D2C brand launch</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/marketplaces">Marketplaces &amp; Quick Commerce</a></h3><ul><li><a href="/services/marketplace-management">Marketplaces</a></li><li><a href="/services/quick-commerce-agency">Quick commerce</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/technology">Websites &amp; Apps</a></h3><ul><li><a href="/services/website-development">Websites</a></li><li><a href="/services/portfolio-brand-website-design">Portfolio sites</a></li><li><a href="/services/app-design-development">App design</a></li><li><a href="/services/mobile-app-development">Mobile apps</a></li><li><a href="/services/ecommerce-app-development">Ecommerce &amp; sales apps</a></li><li><a href="/services/saas-product-development">SaaS products</a></li></ul></div>
+          <div class="mega-foot"><span>Agency or brand in the US or UK? <a class="mega-out" href="/services/outsourcing">White-label &amp; outsourcing <span class="arr">&rarr;</span></a></span><a class="link-arrow" href="/services">View all services <span class="arr">&rarr;</span></a></div>
+        </div>
+      </div></div>
+      <a href="/services/outsourcing">Outsourcing</a>
+      <a href="/work">Work</a>
+      <a href="/blog" class="active" aria-current="page">Blog</a>
+      <a href="/about">About</a>
+      <a href="/faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <a class="btn btn-primary nav-cta" href="/#contact">Start a project <span class="arr" aria-hidden="true">&rarr;</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span class="mt-line"></span><span class="mt-line"></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mm-links" aria-label="Mobile">
+    <details style="--i:0"><summary><span class="num">01</span><span class="mm-t">Services</span><span class="mm-ic" aria-hidden="true"></span></summary><div class="mm-sub"><div><h4><a href="/services/ai-software-engineering">AI, Automation &amp; ERP</a></h4><ul><li><a href="/services/business-process-automation">Process automation</a></li><li><a href="/services/ai-agent-development">AI agents</a></li><li><a href="/services/ai-workflow-automation">AI automation</a></li><li><a href="/services/ai-erp-development">AI ERP</a></li><li><a href="/services/erp-development">ERP</a></li><li><a href="/services/manufacturing-erp-automation">Manufacturing ERP</a></li><li><a href="/services/accounting-automation">Accounting automation</a></li><li><a href="/services/inventory-management-system">Inventory systems</a></li><li><a href="/services/ai-chatbot-development">AI chatbots</a></li><li><a href="/services/custom-software-development">Custom software</a></li><li><a href="/services/business-tools-automation">Tools &amp; automations</a></li><li><a href="/services/ai-automation-consulting">AI automation audit</a></li></ul></div><div><h4><a href="/services/brand-and-creative">Brand &amp; Creative</a></h4><ul><li><a href="/services/branding-agency">Branding</a></li><li><a href="/services/graphic-design">Graphic design</a></li><li><a href="/services/reels-short-form-video">Reels</a></li><li><a href="/services/ai-ads-ai-ad-shoots">AI ads</a></li><li><a href="/services/cinema-ads-film-production">Cinema ads</a></li><li><a href="/services/ai-cloning-spokesperson">AI cloning</a></li><li><a href="/services/product-photography-ecommerce">Product photography</a></li><li><a href="/services/content-writing-copywriting">Copywriting</a></li><li><a href="/services/catalogues-presentations">Catalogues &amp; decks</a></li></ul></div><div><h4><a href="/services/growth-marketing">Growth Marketing</a></h4><ul><li><a href="/services/marketing-strategy">Marketing strategy</a></li><li><a href="/services/social-media-marketing">Social media</a></li><li><a href="/services/meta-ads-agency">Meta ads</a></li><li><a href="/services/google-ads-agency">Google ads</a></li><li><a href="/services/seo-aeo-geo">SEO, AEO &amp; GEO</a></li><li><a href="/services/local-seo-google-business-profile">Local SEO &amp; GBP</a></li><li><a href="/services/influencer-ugc-marketing">Influencer &amp; UGC</a></li><li><a href="/services/b2b-lead-generation">B2B &amp; export leads</a></li><li><a href="/services/campaign-planning">Campaign planning</a></li></ul></div><div><h4><a href="/services/ecommerce">D2C Ecommerce</a></h4><ul><li><a href="/services/shopify-development">Shopify stores</a></li><li><a href="/services/shopify-migration">Shopify migration</a></li><li><a href="/services/shopify-plus-headless-development">Shopify Plus &amp; headless</a></li><li><a href="/services/multi-location-shopify-local-delivery">Multi-location Shopify</a></li><li><a href="/services/ecommerce-website-development">Ecommerce websites</a></li><li><a href="/services/shopify-store-management">Store management</a></li><li><a href="/services/conversion-rate-optimisation">CRO</a></li><li><a href="/services/d2c-performance-marketing">D2C performance</a></li><li><a href="/services/ecommerce-seo">Ecommerce SEO</a></li><li><a href="/services/d2c-brand-launch">D2C brand launch</a></li></ul></div><div><h4><a href="/services/marketplaces">Marketplaces &amp; Quick Commerce</a></h4><ul><li><a href="/services/marketplace-management">Marketplaces</a></li><li><a href="/services/quick-commerce-agency">Quick commerce</a></li></ul></div><div><h4><a href="/services/technology">Websites &amp; Apps</a></h4><ul><li><a href="/services/website-development">Websites</a></li><li><a href="/services/portfolio-brand-website-design">Portfolio sites</a></li><li><a href="/services/app-design-development">App design</a></li><li><a href="/services/mobile-app-development">Mobile apps</a></li><li><a href="/services/ecommerce-app-development">Ecommerce &amp; sales apps</a></li><li><a href="/services/saas-product-development">SaaS products</a></li></ul></div><a class="link-arrow" href="/services">All services <span class="arr">&rarr;</span></a></div></details>
+    <a href="/services/outsourcing" style="--i:1"><span class="num">02</span><span class="mm-t">Outsourcing</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+    <a href="/work" style="--i:2"><span class="num">03</span><span class="mm-t">Work</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+    <a href="/blog" style="--i:3" aria-current="page"><span class="num">04</span><span class="mm-t">Blog</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+    <a href="/about" style="--i:4"><span class="num">05</span><span class="mm-t">About</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+    <a href="/faq" style="--i:5"><span class="num">06</span><span class="mm-t">FAQ</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+    <a href="/#contact" style="--i:6"><span class="num">07</span><span class="mm-t">Contact</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+  </nav>
+  <div class="mm-foot" style="--i:7">
+    <a class="btn btn-primary btn-lg" href="/#contact">Start a project <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <div class="mm-contact">
+      <a href="mailto:digimarketing@gaa-tha.com">digimarketing@gaa-tha.com</a>
+      <a href="tel:+919737280309">+91 97372 80309</a>
+    </div>
+    <div class="mm-social"><a href="https://instagram.com/__gaa.tha__/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/teamgaatha/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/people/Gaa-tha/61562303836796/" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+</div>
+<!-- /chrome:nav -->
+
+<div class="site">
+
+<header class="article-hero">
+  <div class="wrap">
+    <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/blog">Blog</a><span class="sep">/</span><span>AI &amp; Software</span></nav>
+    <h1 class="reveal h1-long">Inventory management systems: when to move beyond Excel and Tally</h1>
+    <div class="article-meta reveal">
+      <span>By gaa-tha</span><span class="dot">&middot;</span>
+      <time datetime="2026-12-21">21 December 2026</time><span class="dot">&middot;</span>
+      
+      <span>11 min read</span><span class="dot">&middot;</span>
+      <span>AI &amp; Software</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="ph r-16x9 has-img" data-slot="Blog cover" data-ref="blog/inventory-management-system-guide" data-key="cover"><img src="/assets/blog/inventory-management-system-guide.webp" alt="Inventory management systems: when to move beyond Excel and Tally" width="1600" height="893" srcset="/assets/blog/inventory-management-system-guide-800.webp 800w, /assets/blog/inventory-management-system-guide.webp 1600w" sizes="(max-width: 960px) 100vw, 50vw" decoding="async"><span class="ph-label">Blog cover · 16:9</span></div>
+    <article class="prose" style="margin-top:36px">
+<p class="lead">Move beyond Excel and Tally for inventory when stock figures can no longer be trusted without a physical count: typically once you have more than one stock location, several sales channels, batch or expiry-dated goods, or more than one person editing the same sheet. A proper inventory management system records every movement as a transaction, tracks batches, expiry dates, serial numbers and bin locations, sets reorder points, and syncs stock with Shopify, marketplaces, POS, Tally or an ERP. Tally can stay as the accounting system.</p>
+<div class="takeaways"><h2>Key takeaways</h2><ul><li>The trigger to move is trust: if stock needs a physical check before every decision, the spreadsheet has been outgrown.</li><li>A proper system records each movement as a transaction, by item, batch, location and status, with an audit trail.</li><li>Barcode or QR scanning removes typing errors, but only if no stock moves without a scan.</li><li>Reorder point = average daily sales × lead time + safety stock; AI forecasting refines it for seasonal and promoted items.</li><li>Keep one system of record for stock, sync every channel to it, and go live only after cleaning item codes and counting stock.</li></ul></div>
+<h2>What is an inventory management system?</h2>
+<p>An inventory management system is software that records every stock movement (receipt, transfer, issue, sale, return and adjustment) as it happens, so the quantity, location and value of each item are known at any moment. It differs from a spreadsheet in three ways: entries are transactions with a user and a time stamp, not cells anyone can overwrite; stock is updated by the event itself, such as a scan or a confirmed order, not by someone typing afterwards; and other systems, including the online store, the billing counter and accounts, read from the same figures.</p>
+<p>Excel and Tally are reasonable places to start. Excel is flexible and familiar, and TallyPrime handles stock items, godowns, batches and expiry dates alongside the books. The question is not whether they can hold stock data but whether they still match how your business moves goods.</p>
+<h2>What are the signs you have outgrown Excel and Tally for inventory?</h2>
+<p>You have outgrown spreadsheets and accounting software for inventory when stock records can no longer be trusted without a physical check, or when keeping them current takes a person most of the day. The usual signs:</p>
+<ul>
+<li>Physical counts regularly differ from the sheet, and nobody can trace why.</li>
+<li>You oversell online or on marketplaces because stock was updated hours after the sale.</li>
+<li>Several people edit the same file, and there are multiple versions of the truth.</li>
+<li>Stock sits in more than one godown, shop or third-party warehouse, and transfers are tracked on WhatsApp.</li>
+<li>Expired or near-expiry stock is found during counts, not before.</li>
+<li>Purchase decisions are made by walking the shelves or by gut feel.</li>
+<li>A customer complaint or recall cannot be traced to a batch or supplier lot.</li>
+<li>Stock entries in Tally are made at day end or month end, so the books are right but the floor is blind during the day.</li>
+<li>Warehouse staff need a billing clerk or accountant to tell them what to pick.</li>
+<li>The one person who understands the sheet is a risk every time they take leave.</li>
+</ul>
+<p>Two or three of these are a nuisance; five or more usually mean stock errors are already costing you sales, working capital or write-offs.</p>
+<h2>What should a proper inventory system track?</h2>
+<p>A proper inventory system tracks quantity by item, location and lot, plus the status and value of that stock, with a full history of who moved what and when. The core capabilities:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Capability</th><th>What it means</th><th>Who needs it most</th></tr></thead>
+<tbody>
+<tr><td>Item master with variants and units</td><td>One code per item, with size or colour variants and unit conversions such as box to piece</td><td>Everyone</td></tr>
+<tr><td>Batch or lot tracking</td><td>Each receipt or production lot has its own number, traceable to supplier and customer</td><td>Food, pharma, chemicals, cosmetics, manufacturing</td></tr>
+<tr><td>Expiry and FEFO</td><td>Expiry dates per batch, with picking by first expiry, first out and near-expiry alerts</td><td>FMCG, food, pharma, cosmetics</td></tr>
+<tr><td>Serial numbers</td><td>Each unit tracked individually for warranty and service</td><td>Electronics, machinery, appliances</td></tr>
+<tr><td>Multi-warehouse and bin locations</td><td>Stock by warehouse, rack and bin, with transfers and stock in transit</td><td>Distributors, retail chains, multi-plant manufacturers</td></tr>
+<tr><td>Stock status</td><td>Available, reserved for orders, on quality hold, damaged, returned</td><td>Ecommerce, manufacturing</td></tr>
+<tr><td>Reorder points and safety stock</td><td>A level per item and location that triggers a purchase or transfer suggestion</td><td>Everyone</td></tr>
+<tr><td>Cycle counting</td><td>Counting a few bins each day, with variances approved and logged</td><td>Any warehouse with many SKUs</td></tr>
+<tr><td>Valuation</td><td>FIFO or weighted average cost, feeding stock value to the accounts</td><td>Everyone</td></tr>
+<tr><td>Audit trail</td><td>Every movement and adjustment recorded with user, time and reason</td><td>Everyone</td></tr>
+</tbody></table></div>
+<p>You do not need all of these. A trader with a few hundred fast-moving items needs clean items, locations and reorder points; a food brand cannot work without batch and expiry; a machinery dealer needs serials. List your must-haves before looking at software.</p>
+<h2>How do barcodes and QR codes improve stock accuracy?</h2>
+<p>Barcodes and QR codes improve stock accuracy by replacing typed item codes and quantities with a scan at each movement, which removes the most common source of error and records the transaction at the moment it happens. A basic scanning set-up covers:</p>
+<ol>
+<li><strong>Labelling:</strong> a label on every item, carton or lot, either the manufacturer’s barcode or one you print at goods receipt, and a label on every rack and bin.</li>
+<li><strong>Receiving:</strong> scan against the purchase order, so short or wrong deliveries are caught at the gate.</li>
+<li><strong>Put-away and transfers:</strong> scan the item and the bin, so the system knows where stock is.</li>
+<li><strong>Picking and packing:</strong> scan each pick against the order, so the wrong item or batch cannot be dispatched.</li>
+<li><strong>Counting:</strong> scan bins during cycle counts and compare with system stock.</li>
+</ol>
+<p>A one-dimensional barcode holds an item code, while a QR or other two-dimensional code can also carry batch number, expiry date and serial number in a single scan. Hardware can start small: Android phones with a scanning app for low volumes, and handheld scanners and label printers as volume grows. Scanning only works if the process allows no movement without a scan, and that is a discipline question more than a technology one.</p>
+<h2>How do reorder points and AI demand forecasting work?</h2>
+<p>A reorder point is the stock level at which you must order so that new stock arrives before you run out, and AI demand forecasting improves it by predicting demand per item from sales history, seasonality and planned events rather than a fixed average. The standard formula is:</p>
+<ul>
+<li><strong>Reorder point</strong> = average daily sales × supplier lead time in days + safety stock.</li>
+<li><strong>Safety stock</strong> is a buffer for variation in demand and in supplier delivery; items with erratic sales or unreliable suppliers need more.</li>
+</ul>
+<p>As an illustrative calculation, an item that sells 20 units a day with a 7-day lead time and 60 units of safety stock has a reorder point of 200 units. A fixed formula works for steady items. Forecasting models add value where demand moves: festive peaks, monsoon and wedding seasons, promotions, new channel launches and price changes. In practice the system produces a suggested order quantity per item and location, and a purchase manager approves or edits it.</p>
+<p>Limits to keep in mind:</p>
+<ul>
+<li>A forecast is an estimate. It needs clean sales history, and stock-out days must be marked, or the model learns that demand was zero.</li>
+<li>New products and slow, irregular sellers forecast poorly; use rules and judgement for those.</li>
+<li>Review forecast against actual sales each month, and keep a person approving purchase commitments.</li>
+</ul>
+<p>Alerts for low stock, near-expiry batches and slow-moving items can go to the responsible person on WhatsApp or email through a simple <a href="/services/ai-workflow-automation">workflow automation</a>.</p>
+<h2>How should inventory sync with Shopify, marketplaces, POS, Tally and an ERP?</h2>
+<p>Inventory should have one system of record, with every sales channel sending orders into it and receiving updated stock levels back automatically. Which system holds that record depends on the business: the inventory system or ERP for most, never a spreadsheet in between.</p>
+<ul>
+<li><strong>Shopify:</strong> orders, cancellations and returns flow in; available stock per location flows back. Test partial fulfilment, exchanges and returns before trusting any connector.</li>
+<li><strong>Marketplaces:</strong> Amazon, Flipkart and others connect through their seller APIs or through an order management tool between the channels and your stock. Keep a small buffer per channel where updates are not instant, and handle marketplace-fulfilled stock as a separate location.</li>
+<li><strong>POS:</strong> each bill at the counter reduces store stock at once, and store-to-store transfers are recorded as transactions.</li>
+<li><strong>Tally:</strong> stock movements and invoices post to Tally as vouchers, typically by a daily sync through its XML interface or a connector, so the accountant’s stock value matches the warehouse.</li>
+<li><strong>ERP:</strong> where an ERP runs purchase, sales and production, inventory is a module inside it, and the same stock ledger drives planning and costing. Manufacturers should read our <a href="/blog/manufacturing-automation-erp-guide">manufacturing automation and ERP guide</a>.</li>
+</ul>
+<p>Decide early which system owns item codes, prices and stock, and make every other system a reader. Two systems that both allow stock edits will drift apart. <a href="/blog/ai-erp-explained">AI ERP explained</a> covers how these pieces fit in one platform.</p>
+<h2>Should you buy off-the-shelf inventory software or build a custom system?</h2>
+<p>Buy off-the-shelf software when your stock process is standard, and build custom, or customise an open-source ERP, when your process, integrations or reports are specific enough that a standard product would force workarounds. A comparison:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Aspect</th><th>Off-the-shelf inventory or order management software</th><th>Open-source ERP module (Odoo, ERPNext)</th><th>Custom system</th></tr></thead>
+<tbody>
+<tr><td>Time to start</td><td>Shortest; configure and import</td><td>Typically two to six months as part of an ERP implementation</td><td>Longest; typically four to twelve months for the first phases of a custom ERP</td></tr>
+<tr><td>Fit to your process</td><td>You adapt to the product</td><td>Configurable, with customisation where needed</td><td>Built to your process</td></tr>
+<tr><td>Cost pattern</td><td>Subscription, often by users, orders or locations</td><td>No per-user licence on open-source editions; you pay for implementation, hosting and support</td><td>Higher build cost, then hosting and maintenance</td></tr>
+<tr><td>Integrations</td><td>Good for popular channels; limited for unusual ones</td><td>Connectors exist; quality varies, so test them</td><td>Whatever you specify</td></tr>
+<tr><td>Ownership</td><td>Vendor holds the platform; check data export</td><td>You hold the data and can change partners</td><td>You own the code if the contract says so</td></tr>
+<tr><td>Suits</td><td>Traders, D2C brands and retailers with standard flows</td><td>Manufacturers and distributors needing stock tied to purchase, production and accounts</td><td>Unusual flows such as consignment, rental, job-work chains or custom portals</td></tr>
+</tbody></table></div>
+<p>A detailed platform comparison is in <a href="/blog/custom-erp-vs-odoo-vs-erpnext-vs-tally">Custom ERP vs Odoo vs ERPNext vs Tally</a>, and the way to weigh cost against benefit is in <a href="/blog/business-process-automation-cost-and-roi">business process automation: cost, timeline and return</a>.</p>
+<h2>How do you roll out an inventory management system?</h2>
+<p>Roll out an inventory system in a fixed order: clean the masters, label the warehouse, count the stock, then go live one location at a time. The steps:</p>
+<ol>
+<li><strong>Clean the item master:</strong> one code per item, consistent names, units, HSN codes and variants; remove duplicates and dead items.</li>
+<li><strong>Define locations:</strong> warehouses, racks and bins, with a naming scheme that staff can read on a label.</li>
+<li><strong>Decide tracking rules:</strong> which items need batches, expiry dates or serial numbers, and which do not.</li>
+<li><strong>Label</strong> bins and existing stock.</li>
+<li><strong>Do a full physical count</strong> and load it as opening stock by item, batch and location.</li>
+<li><strong>Connect</strong> sales channels, POS and accounts, and test with real orders, returns and transfers.</li>
+<li><strong>Train by role:</strong> receiving, picking, counting, purchase and management reports, in the language each team works in.</li>
+<li><strong>Go live at a clean cut-off,</strong> one warehouse or store first, and stop updating the old sheet on a fixed date.</li>
+<li><strong>Start cycle counts</strong> from week one, and investigate every variance.</li>
+<li><strong>Add reorder suggestions and forecasting</strong> once a few months of clean data exist.</li>
+</ol>
+<p>The most common failure is skipping steps one and five: a new system loaded with wrong item codes and uncounted stock is a more expensive version of the old spreadsheet.</p>
+<h2>What should you measure after go-live, and where does gaa-tha fit?</h2>
+<p>After go-live, measure whether the system’s stock matches reality and whether it is improving buying decisions. Useful measures, each compared with its own level before the change:</p>
+<ul>
+<li><strong>Stock accuracy:</strong> the share of counted bins where system and physical quantity agree.</li>
+<li><strong>Stock-outs:</strong> the number of items and days out of stock on fast-moving lines.</li>
+<li><strong>Days of inventory:</strong> how long current stock would last at recent sales, by category.</li>
+<li><strong>Expiry and damage write-offs</strong> by value.</li>
+<li><strong>Order errors:</strong> wrong item, quantity or batch dispatched.</li>
+<li><strong>Time to close a stock count</strong> and reconcile it with the books.</li>
+</ul>
+<p>gaa-tha builds <a href="/services/inventory-management-system">inventory management systems</a>, including barcode and QR workflows, channel and Tally integrations, and reorder and forecasting features, either as stand-alone systems or as part of an ERP under <a href="/services/erp-development">ERP development</a>. Work begins with a review of your current stock process and data, so the recommendation may be an off-the-shelf product, an ERP module or a custom build.</p>
+<hr><h2>Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><button class="faq-q" aria-expanded="false">When should a business stop using Excel for inventory?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>Stop when the sheet no longer matches the shelves without a manual count, when more than one person or location updates it, or when you oversell online because stock was updated late. Those are signs that stock needs to be recorded as transactions in a system, not as cells in a file.</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Can Tally be used for inventory management?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>Yes, for simpler operations. TallyPrime supports stock items, godowns, batches and expiry dates, and it suits businesses whose stock entries follow their invoices. It becomes limiting when you need real-time updates from the warehouse floor, barcode scanning, bin locations or live sync with online channels, which usually need add-ons or a separate system.</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">What is the best inventory management software for a small business in India?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>There is no single best product; the right choice depends on what you sell and where. Traders and D2C brands with standard flows often suit off-the-shelf inventory or order management software, while manufacturers and distributors often suit the inventory module of an ERP such as ERPNext or Odoo. List your must-have features, such as batch, expiry, serials and integrations, and test each option on your own data.</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">How does AI help in inventory management?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>AI forecasts demand per item from sales history, seasonality and planned promotions, and turns that into suggested reorder quantities. It can also flag unusual movements, slow-moving stock and near-expiry batches. It needs clean sales and stock data, and a person should approve purchase decisions.</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Do I need barcode scanners to use an inventory management system?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>No, but scanning makes the data far more reliable. Low-volume businesses can start with phone-based scanning, and add handheld scanners and label printers as order volume grows.</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">How do I sync inventory between Shopify, Amazon and my warehouse?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>Use one system of record for stock, either an inventory system, an order management tool or an ERP, and connect each channel to it so that orders flow in and available stock flows back automatically. Test returns, cancellations and partial shipments, and keep a small buffer on channels where updates are not instant.</p></div></div></div></div>
+      <div class="author-box"><span class="ab-mark">g</span><div><b>Written by the gaa-tha team</b><p>Founded in 2024 by Abhishek Khuthiya and Getansh Savla. <a href="/about">About the studio</a> · <a href="https://www.linkedin.com/company/teamgaatha/" rel="noopener" target="_blank">LinkedIn</a></p></div></div>
+      <div class="article-cta">
+        <h2>Want this done for you?</h2>
+        <p>gaa-tha builds the strategy, the creative and the commerce operations — for brands across India and beyond.</p>
+        <a class="btn btn-primary btn-lg" href="/#contact">Start a project <span class="arr">&rarr;</span></a>
+      </div>
+    </article>
+  </div>
+
+  <section class="section surface bordered" aria-label="Related">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Go deeper</p><h2 class="section-title display">Related services and work</h2></div>
+      <div class="grid grid-4" data-stagger="0.06"><a class="card reveal" href="/services/inventory-management-system"><span class="card-idx">AI, Automation &amp; ERP</span><h3>Inventory &amp; Stock Management Systems</h3><p>One live stock figure across warehouses, stores and sales channels — with scans, reorder alerts and forecasts instead of month-end counting surprises.</p><span class="link-arrow">Explore <span class="arr">&rarr;</span></span></a><a class="card reveal" href="/services/erp-development"><span class="card-idx">AI, Automation &amp; ERP</span><h3>ERP Development &amp; Implementation</h3><p>Custom ERP or Odoo and ERPNext, mapped to how your business really runs — from purchase order to dispatch to GST invoice.</p><span class="link-arrow">Explore <span class="arr">&rarr;</span></span></a><a class="card reveal" href="/services/ai-erp-development"><span class="card-idx">AI, Automation &amp; ERP</span><h3>AI-Powered ERP Systems</h3><p>An ERP your team can ask questions of — with forecasts, exception alerts, document reading and reports that write themselves.</p><span class="link-arrow">Explore <span class="arr">&rarr;</span></span></a><a class="ccard reveal" href="/work/new-rave" data-f="social-reels performance-ads websites-shopify ecommerce-marketplaces">
+  <div class="ph r-4x3 sm" data-slot="Case card" data-ref="caseStudies/new-rave" data-key="card"><span class="ph-label">Case card · 4:3</span></div>
+  <div class="ccard-body">
+    <div class="ccard-logo"><img src="/assets/clients/newrave.webp" alt="New Rave" loading="lazy" decoding="async"></div>
+    <h3>New Rave: campaigns across Canada, a managed website and product data for a <span class="nb">trading-card</span> retailer.</h3>
+    <div class="ccard-tags"><span class="tag">Retail (physical + online) / TCG &amp; hobbies</span><span class="tag">Marketing strategy</span><span class="tag">Meta ads</span></div>
+    
+    <span class="bp-more">Read the case study &rarr;</span>
+  </div>
+</a></div>
+    </div>
+  </section>
+</main>
+
+<!-- chrome:footer -->
+<section class="footer-cta">
+  <div class="wrap footer-cta-row">
+    <h2 class="display">Got a story to tell? Let&#39;s make it legendary.</h2>
+    <a class="btn btn-primary btn-lg" href="/#contact">Start a project <span class="arr">&rarr;</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="gaa-tha — home">
+          <img src="/assets/logo.png" alt="gaa-tha — Crafting Tales" width="842" height="296" loading="lazy">
+        </a>
+        <p>Crafting tales that turn brands into movements — strategy, storytelling and AI-driven results. India-rooted, globally minded.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/__gaa.tha__/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/company/teamgaatha/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.facebook.com/people/Gaa-tha/61562303836796/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Services">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/services">All services</a></li>
+          <li><a href="/services/ai-software-engineering">AI, Automation &amp; ERP</a></li>
+          <li><a href="/services/brand-and-creative">Brand &amp; Creative</a></li>
+          <li><a href="/services/growth-marketing">Growth Marketing</a></li>
+          <li><a href="/services/ecommerce">D2C Ecommerce</a></li>
+          <li><a href="/services/marketplaces">Marketplaces &amp; Quick Commerce</a></li>
+          <li><a href="/services/technology">Websites &amp; Apps</a></li>
+          <li><a href="/services/outsourcing">Outsourcing &amp; White-Label</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/work">Work &amp; case studies</a></li>
+          <li><a href="/reels">Reels</a></li>
+          <li><a href="/websites">Websites</a></li>
+          <li><a href="/branding">Branding</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/tallybridge">TallyBridge</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col footer-say">
+        <h3>Say hello</h3>
+        <a class="fsay-line" href="mailto:digimarketing@gaa-tha.com">digimarketing@gaa-tha.com</a>
+        <a class="fsay-line" href="tel:+919737280309">+91 97372 80309</a>
+        <a class="fsay-line" href="tel:+917781818981">+91 77818 18981</a>
+        <a class="btn btn-primary" href="/#contact">Start a project <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="footer-bottom">
+    <div class="wrap footer-bottom-inner">
+      <span class="fmeta">
+        <span>&copy; <span data-year>2026</span> gaa-tha. All rights reserved.</span>
+        <span class="fdot">&#9670;</span>
+        <span>Crafting tales since 2024</span>
+      </span>
+      <a href="#" class="to-top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+</div>
+
+<script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script defer src="/gaatha.js"></script>
+<script defer src="/gaatha-cms.js"></script>
+
+</body>
+</html>

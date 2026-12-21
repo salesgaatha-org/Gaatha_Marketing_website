@@ -19,11 +19,11 @@
     },
     {
       "h2": "Which should a brand launch on first?",
-      "html": "<p>If you already sell on Amazon with Brand Registry and good ratings, Amazon Now is the natural extension. If Flipkart is your stronger marketplace, Flipkart Minutes follows the same logic. If you have neither, Blinkit gives the clearest read on whether your product suits quick commerce at all.</p>\n<p>Whichever you choose, the same preparation applies: a short list of hero SKUs with clear margins after platform terms, spec-ready images, complete barcodes and licences, and a plan for who watches availability each week. Our <a href=\"/services/flipkart-minutes-amazon-now-onboarding\">Flipkart Minutes and Amazon Now onboarding</a> and <a href=\"/services/blinkit-onboarding\">Blinkit onboarding</a> pages cover the specifics.</p>"
+      "html": "<p>If you already sell on Amazon with Brand Registry and good ratings, Amazon Now is the natural extension. If Flipkart is your stronger marketplace, Flipkart Minutes follows the same logic. If you have neither, Blinkit gives the clearest read on whether your product suits quick commerce at all.</p>\n<p>Whichever you choose, the same preparation applies: a short list of hero SKUs with clear margins after platform terms, spec-ready images, complete barcodes and licences, and a plan for who watches availability each week. Our <a href=\"/services/quick-commerce-agency\">Flipkart Minutes and Amazon Now onboarding</a> and <a href=\"/services/quick-commerce-agency\">Blinkit onboarding</a> pages cover the specifics.</p>"
     },
     {
       "h2": "Can the same catalogue serve all three?",
-      "html": "<p>Largely, yes. Pack shots, titles with pack sizes and attribute data carry over, with adjustments to each platform’s image dimensions and field structure. Marketplace-linked services may pull from your existing marketplace listings, so those listings need to be quick-commerce ready: legible thumbnails, accurate pack sizes and current pricing. <a href=\"/services/marketplace-listing-optimisation\">Listing optimisation</a> on the marketplace side therefore helps the quick-delivery side too.</p>"
+      "html": "<p>Largely, yes. Pack shots, titles with pack sizes and attribute data carry over, with adjustments to each platform’s image dimensions and field structure. Marketplace-linked services may pull from your existing marketplace listings, so those listings need to be quick-commerce ready: legible thumbnails, accurate pack sizes and current pricing. <a href=\"/services/marketplace-management\">Listing optimisation</a> on the marketplace side therefore helps the quick-delivery side too.</p>"
     },
     {
       "h2": "How does this fit a wider channel plan?",
@@ -48,12 +48,7 @@
       "a": "Yes. The operating rhythm of availability, purchase orders, content, promotions, ads and reconciliation is similar across platforms, which is why we run them as one operation."
     }
   ],
-  "relatedServices": [
-    "flipkart-minutes-amazon-now-onboarding",
-    "blinkit-onboarding",
-    "marketplace-listing-optimisation",
-    "quick-commerce-agency"
-  ],
+  "relatedServices": ["quick-commerce-agency", "marketplace-management"],
   "relatedCase": "charliee",
   "author": "gaa-tha",
   "readMinutes": 4,

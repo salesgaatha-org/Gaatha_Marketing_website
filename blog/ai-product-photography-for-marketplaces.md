@@ -38,7 +38,7 @@ Our [AI ads and AI ad shoots](https://gaa-tha.com/services/ai-ads-ai-ad-shoots) 
 
 ## How do you combine AI with a real shoot?
 
-Plan one efficient packshot session for every SKU, then produce the secondary and seasonal images with AI from those references. Refresh the AI layer for festivals and launches without reshooting. For quick-commerce thumbnails and marketplace main images, the real packshot remains the asset; for everything that tells a story around it, AI keeps the catalogue current at a fraction of the cost. [Ecommerce product photography](https://gaa-tha.com/services/product-photography-ecommerce) plans the shoot and the AI layer together, and [listing optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation) decides what each image in the stack needs to say.
+Plan one efficient packshot session for every SKU, then produce the secondary and seasonal images with AI from those references. Refresh the AI layer for festivals and launches without reshooting. For quick-commerce thumbnails and marketplace main images, the real packshot remains the asset; for everything that tells a story around it, AI keeps the catalogue current at a fraction of the cost. [Ecommerce product photography](https://gaa-tha.com/services/product-photography-ecommerce) plans the shoot and the AI layer together, and [listing optimisation](https://gaa-tha.com/services/marketplace-management) decides what each image in the stack needs to say.
 
 ## Frequently asked questions
 
@@ -62,11 +62,11 @@ Yes, and it is one of the best uses: explanatory modules, comparison visuals and
 
 - [Ecommerce Product Photography](https://gaa-tha.com/services/product-photography-ecommerce): Product images made to each platform's specs — packshots, lifestyle, infographics and A+ modules.
 - [AI Ads & AI Ad Shoots](https://gaa-tha.com/services/ai-ads-ai-ad-shoots): Shoot-quality product and model creatives made with generative AI and human art direction, in days.
-- [Marketplace Listing & Catalogue Optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation): Marketplace SEO — titles, attributes, images and A+ content that rank and convert on each platform.
-- [Quick Commerce Catalogue & Creative](https://gaa-tha.com/services/quick-commerce-content): Thumbnails that win in a two-second scroll and titles that say the pack size.
+- [Marketplace Management](https://gaa-tha.com/services/marketplace-management): Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart — onboarded and run by one team, with one monthly report.
+- [Quick Commerce Management](https://gaa-tha.com/services/quick-commerce-agency): Blinkit, Zepto, Instamart, Flipkart Minutes, Amazon Now and BigBasket — run as one operation.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

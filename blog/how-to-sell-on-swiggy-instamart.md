@@ -22,19 +22,19 @@ That audience also shapes timing. Orders cluster around meal times, evenings and
 
 ## What does Instamart onboarding involve?
 
-Application and category review, followed by business and brand documents (GST, PAN, bank details, trademark or authorisation, FSSAI for food), commercial terms, catalogue submission, city selection and a first purchase order. Timelines run to several weeks and vary by category. Our [Swiggy Instamart onboarding](https://gaa-tha.com/services/swiggy-instamart-onboarding) page lists the current checklist.
+Application and category review, followed by business and brand documents (GST, PAN, bank details, trademark or authorisation, FSSAI for food), commercial terms, catalogue submission, city selection and a first purchase order. Timelines run to several weeks and vary by category. Our [Swiggy Instamart onboarding](https://gaa-tha.com/services/quick-commerce-agency) page lists the current checklist.
 
 Commercial terms, including margins, promotional contributions and any onboarding charges, vary by category and change over time. Ask for the current structure in writing and check the per-SKU contribution before agreeing.
 
 ## How should a brand prepare its catalogue for Instamart?
 
-Thumbnails must be clean and legible at small size; titles carry brand, product and pack size; nutrition, ingredient and allergen information must match the label. Occasion-led combos, such as a snack and drink pairing or a party pack, are worth listing as their own SKUs. [Q-commerce creative](https://gaa-tha.com/services/quick-commerce-content) covers thumbnails, titles and pack strategy.
+Thumbnails must be clean and legible at small size; titles carry brand, product and pack size; nutrition, ingredient and allergen information must match the label. Occasion-led combos, such as a snack and drink pairing or a party pack, are worth listing as their own SKUs. [Q-commerce creative](https://gaa-tha.com/services/quick-commerce-agency) covers thumbnails, titles and pack strategy.
 
 Launch with a short list of hero SKUs rather than the full range. It keeps availability manageable, gives cleaner velocity data per store, and makes the case for expansion easier to argue with the category team.
 
 ## How do you manage availability and growth after launch?
 
-Track fill rate by store weekly, coordinate replenishment purchase orders, monitor ratings, and start search ads on brand terms once availability is stable. Evening and weekend demand spikes are pronounced on a food-led platform, so stock planning should follow the order curve. A snack manufacturer such as [Ghanshyam Snacks](https://gaa-tha.com/work/ghanshyam-snacks) would plan pack sizes and stock around those peaks. [Instamart account management](https://gaa-tha.com/services/instamart-account-management) handles the ongoing operation.
+Track fill rate by store weekly, coordinate replenishment purchase orders, monitor ratings, and start search ads on brand terms once availability is stable. Evening and weekend demand spikes are pronounced on a food-led platform, so stock planning should follow the order curve. A snack manufacturer such as [Ghanshyam Snacks](https://gaa-tha.com/work/ghanshyam-snacks) would plan pack sizes and stock around those peaks. [Instamart account management](https://gaa-tha.com/services/quick-commerce-agency) handles the ongoing operation.
 
 ## Frequently asked questions
 
@@ -56,13 +56,10 @@ Yes. Most brands eventually list on all three, but it is easier to launch on one
 
 ## Related gaa-tha services
 
-- [Swiggy Instamart Onboarding](https://gaa-tha.com/services/swiggy-instamart-onboarding): Listed on Swiggy Instamart with the right pack sizes for impulse baskets.
-- [Instamart Account Management](https://gaa-tha.com/services/instamart-account-management): In stock for the impulse basket on Swiggy Instamart, week after week.
-- [Quick Commerce Catalogue & Creative](https://gaa-tha.com/services/quick-commerce-content): Thumbnails that win in a two-second scroll and titles that say the pack size.
 - [Quick Commerce Management](https://gaa-tha.com/services/quick-commerce-agency): Blinkit, Zepto, Instamart, Flipkart Minutes, Amazon Now and BigBasket — run as one operation.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

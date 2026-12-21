@@ -2,6 +2,10 @@
   "generated": "2026-12-21",
   "groups": [
     {
+      "slug": "ai-software-engineering",
+      "name": "AI Automation, ERP & Business Systems"
+    },
+    {
       "slug": "brand-and-creative",
       "name": "Brand & Creative"
     },
@@ -15,19 +19,11 @@
     },
     {
       "slug": "marketplaces",
-      "name": "Marketplaces"
-    },
-    {
-      "slug": "quick-commerce",
-      "name": "Quick Commerce"
+      "name": "Marketplaces & Quick Commerce"
     },
     {
       "slug": "technology",
       "name": "Websites & Apps"
-    },
-    {
-      "slug": "ai-software-engineering",
-      "name": "AI & Software Engineering"
     },
     {
       "slug": "outsourcing",
@@ -35,6 +31,13 @@
     }
   ],
   "services": [
+    {
+      "slug": "business-process-automation",
+      "name": "Business Process Automation",
+      "group": "ai-software-engineering",
+      "published": true,
+      "url": "/services/business-process-automation"
+    },
     {
       "slug": "ai-agent-development",
       "name": "AI Agent Development",
@@ -50,11 +53,11 @@
       "url": "/services/ai-workflow-automation"
     },
     {
-      "slug": "ai-chatbot-development",
-      "name": "AI Chatbot Development",
+      "slug": "ai-erp-development",
+      "name": "AI-Powered ERP Systems",
       "group": "ai-software-engineering",
       "published": true,
-      "url": "/services/ai-chatbot-development"
+      "url": "/services/ai-erp-development"
     },
     {
       "slug": "erp-development",
@@ -62,6 +65,34 @@
       "group": "ai-software-engineering",
       "published": true,
       "url": "/services/erp-development"
+    },
+    {
+      "slug": "manufacturing-erp-automation",
+      "name": "Manufacturing ERP & Production Automation",
+      "group": "ai-software-engineering",
+      "published": true,
+      "url": "/services/manufacturing-erp-automation"
+    },
+    {
+      "slug": "accounting-automation",
+      "name": "Accounting & Finance Automation",
+      "group": "ai-software-engineering",
+      "published": true,
+      "url": "/services/accounting-automation"
+    },
+    {
+      "slug": "inventory-management-system",
+      "name": "Inventory & Stock Management Systems",
+      "group": "ai-software-engineering",
+      "published": true,
+      "url": "/services/inventory-management-system"
+    },
+    {
+      "slug": "ai-chatbot-development",
+      "name": "AI Chatbot Development",
+      "group": "ai-software-engineering",
+      "published": true,
+      "url": "/services/ai-chatbot-development"
     },
     {
       "slug": "custom-software-development",
@@ -76,6 +107,13 @@
       "group": "ai-software-engineering",
       "published": true,
       "url": "/services/business-tools-automation"
+    },
+    {
+      "slug": "ai-automation-consulting",
+      "name": "AI Automation Consulting & Process Audit",
+      "group": "ai-software-engineering",
+      "published": true,
+      "url": "/services/ai-automation-consulting"
     },
     {
       "slug": "branding-agency",
@@ -277,155 +315,162 @@
       "slug": "amazon-onboarding",
       "name": "Amazon Seller Onboarding",
       "group": "marketplaces",
-      "published": true,
+      "published": false,
       "url": "/services/amazon-onboarding"
+    },
+    {
+      "slug": "marketplace-management",
+      "name": "Marketplace Management",
+      "group": "marketplaces",
+      "published": true,
+      "url": "/services/marketplace-management"
     },
     {
       "slug": "amazon-account-management",
       "name": "Amazon Account Management",
       "group": "marketplaces",
-      "published": true,
+      "published": false,
       "url": "/services/amazon-account-management"
+    },
+    {
+      "slug": "blinkit-onboarding",
+      "name": "Blinkit Seller Onboarding",
+      "group": "marketplaces",
+      "published": false,
+      "url": "/services/blinkit-onboarding"
+    },
+    {
+      "slug": "quick-commerce-agency",
+      "name": "Quick Commerce Management",
+      "group": "marketplaces",
+      "published": true,
+      "url": "/services/quick-commerce-agency"
+    },
+    {
+      "slug": "blinkit-account-management",
+      "name": "Blinkit Account Management",
+      "group": "marketplaces",
+      "published": false,
+      "url": "/services/blinkit-account-management"
     },
     {
       "slug": "flipkart-seller-management",
       "name": "Flipkart Onboarding & Account Management",
       "group": "marketplaces",
-      "published": true,
+      "published": false,
       "url": "/services/flipkart-seller-management"
     },
     {
       "slug": "myntra-onboarding",
       "name": "Myntra Onboarding & Management",
       "group": "marketplaces",
-      "published": true,
+      "published": false,
       "url": "/services/myntra-onboarding"
+    },
+    {
+      "slug": "zepto-onboarding",
+      "name": "Zepto Onboarding",
+      "group": "marketplaces",
+      "published": false,
+      "url": "/services/zepto-onboarding"
     },
     {
       "slug": "nykaa-onboarding",
       "name": "Nykaa & Nykaa Fashion Onboarding",
       "group": "marketplaces",
-      "published": true,
+      "published": false,
       "url": "/services/nykaa-onboarding"
+    },
+    {
+      "slug": "zepto-account-management",
+      "name": "Zepto Account Management",
+      "group": "marketplaces",
+      "published": false,
+      "url": "/services/zepto-account-management"
     },
     {
       "slug": "ajio-onboarding",
       "name": "AJIO Onboarding",
       "group": "marketplaces",
-      "published": true,
+      "published": false,
       "url": "/services/ajio-onboarding"
+    },
+    {
+      "slug": "swiggy-instamart-onboarding",
+      "name": "Swiggy Instamart Onboarding",
+      "group": "marketplaces",
+      "published": false,
+      "url": "/services/swiggy-instamart-onboarding"
+    },
+    {
+      "slug": "instamart-account-management",
+      "name": "Instamart Account Management",
+      "group": "marketplaces",
+      "published": false,
+      "url": "/services/instamart-account-management"
     },
     {
       "slug": "meesho-jiomart-onboarding",
       "name": "Meesho, JioMart & Other Marketplaces",
       "group": "marketplaces",
-      "published": true,
+      "published": false,
       "url": "/services/meesho-jiomart-onboarding"
     },
     {
       "slug": "fashion-marketplace-growth",
       "name": "Fashion & Licensed-Merch Marketplace Growth",
       "group": "marketplaces",
-      "published": true,
+      "published": false,
       "url": "/services/fashion-marketplace-growth"
+    },
+    {
+      "slug": "flipkart-minutes-amazon-now-onboarding",
+      "name": "Flipkart Minutes & Amazon Now Onboarding",
+      "group": "marketplaces",
+      "published": false,
+      "url": "/services/flipkart-minutes-amazon-now-onboarding"
+    },
+    {
+      "slug": "bigbasket-onboarding",
+      "name": "BigBasket & BB Now Onboarding",
+      "group": "marketplaces",
+      "published": false,
+      "url": "/services/bigbasket-onboarding"
     },
     {
       "slug": "marketplace-listing-optimisation",
       "name": "Marketplace Listing & Catalogue Optimisation",
       "group": "marketplaces",
-      "published": true,
+      "published": false,
       "url": "/services/marketplace-listing-optimisation"
     },
     {
       "slug": "marketplace-ads-management",
       "name": "Marketplace Ads Management",
       "group": "marketplaces",
-      "published": true,
+      "published": false,
       "url": "/services/marketplace-ads-management"
-    },
-    {
-      "slug": "reviews-ratings-management",
-      "name": "Reviews & Ratings Management",
-      "group": "marketplaces",
-      "published": true,
-      "url": "/services/reviews-ratings-management"
-    },
-    {
-      "slug": "quick-commerce-agency",
-      "name": "Quick Commerce Management",
-      "group": "quick-commerce",
-      "published": true,
-      "url": "/services/quick-commerce-agency"
-    },
-    {
-      "slug": "blinkit-onboarding",
-      "name": "Blinkit Seller Onboarding",
-      "group": "quick-commerce",
-      "published": true,
-      "url": "/services/blinkit-onboarding"
-    },
-    {
-      "slug": "blinkit-account-management",
-      "name": "Blinkit Account Management",
-      "group": "quick-commerce",
-      "published": true,
-      "url": "/services/blinkit-account-management"
-    },
-    {
-      "slug": "zepto-onboarding",
-      "name": "Zepto Onboarding",
-      "group": "quick-commerce",
-      "published": true,
-      "url": "/services/zepto-onboarding"
-    },
-    {
-      "slug": "zepto-account-management",
-      "name": "Zepto Account Management",
-      "group": "quick-commerce",
-      "published": true,
-      "url": "/services/zepto-account-management"
-    },
-    {
-      "slug": "swiggy-instamart-onboarding",
-      "name": "Swiggy Instamart Onboarding",
-      "group": "quick-commerce",
-      "published": true,
-      "url": "/services/swiggy-instamart-onboarding"
-    },
-    {
-      "slug": "instamart-account-management",
-      "name": "Instamart Account Management",
-      "group": "quick-commerce",
-      "published": true,
-      "url": "/services/instamart-account-management"
-    },
-    {
-      "slug": "flipkart-minutes-amazon-now-onboarding",
-      "name": "Flipkart Minutes & Amazon Now Onboarding",
-      "group": "quick-commerce",
-      "published": true,
-      "url": "/services/flipkart-minutes-amazon-now-onboarding"
-    },
-    {
-      "slug": "bigbasket-onboarding",
-      "name": "BigBasket & BB Now Onboarding",
-      "group": "quick-commerce",
-      "published": true,
-      "url": "/services/bigbasket-onboarding"
     },
     {
       "slug": "quick-commerce-ads",
       "name": "Quick Commerce Ads",
-      "group": "quick-commerce",
-      "published": true,
+      "group": "marketplaces",
+      "published": false,
       "url": "/services/quick-commerce-ads"
     },
     {
       "slug": "quick-commerce-content",
       "name": "Quick Commerce Catalogue & Creative",
-      "group": "quick-commerce",
-      "published": true,
+      "group": "marketplaces",
+      "published": false,
       "url": "/services/quick-commerce-content"
+    },
+    {
+      "slug": "reviews-ratings-management",
+      "name": "Reviews & Ratings Management",
+      "group": "marketplaces",
+      "published": false,
+      "url": "/services/reviews-ratings-management"
     },
     {
       "slug": "website-development",
@@ -1364,6 +1409,13 @@
   ],
   "blog": [
     {
+      "slug": "accounting-automation-guide",
+      "title": "Accounting automation in India: what to automate with Tally, GST and AI",
+      "category": "AI & Software",
+      "published": true,
+      "url": "/blog/accounting-automation-guide"
+    },
+    {
       "slug": "ai-agents-for-business-guide",
       "title": "AI agents for business: use cases and how to build one",
       "category": "AI & Software",
@@ -1376,6 +1428,13 @@
       "category": "AI & Software",
       "published": true,
       "url": "/blog/ai-chatbot-for-website-and-whatsapp"
+    },
+    {
+      "slug": "ai-erp-explained",
+      "title": "AI-powered ERP explained: what it is, what it does and when you need one",
+      "category": "AI & Software",
+      "published": true,
+      "url": "/blog/ai-erp-explained"
     },
     {
       "slug": "ai-product-photography-for-marketplaces",
@@ -1411,6 +1470,13 @@
       "category": "Shopify",
       "published": true,
       "url": "/blog/best-shopify-features-for-ecommerce"
+    },
+    {
+      "slug": "business-process-automation-cost-and-roi",
+      "title": "Business process automation: cost, timeline and return for Indian SMEs",
+      "category": "AI & Software",
+      "published": true,
+      "url": "/blog/business-process-automation-cost-and-roi"
     },
     {
       "slug": "cinema-ads-for-local-brands-do-they-work",
@@ -1504,6 +1570,13 @@
       "url": "/blog/hidden-shopify-features"
     },
     {
+      "slug": "how-to-automate-your-business-with-ai",
+      "title": "How to automate your business with AI: a step-by-step guide for Indian companies",
+      "category": "AI & Software",
+      "published": true,
+      "url": "/blog/how-to-automate-your-business-with-ai"
+    },
+    {
       "slug": "how-to-choose-a-shopify-agency-in-india",
       "title": "How to choose a Shopify agency in India: what top agencies do",
       "category": "Shopify",
@@ -1553,11 +1626,25 @@
       "url": "/blog/how-to-sell-on-zepto"
     },
     {
+      "slug": "inventory-management-system-guide",
+      "title": "Inventory management systems: when to move beyond Excel and Tally",
+      "category": "AI & Software",
+      "published": true,
+      "url": "/blog/inventory-management-system-guide"
+    },
+    {
       "slug": "linkedin-outreach-for-exporters",
       "title": "LinkedIn outreach for exporters: a practical playbook",
       "category": "B2B & Manufacturing",
       "published": true,
       "url": "/blog/linkedin-outreach-for-exporters"
+    },
+    {
+      "slug": "manufacturing-automation-erp-guide",
+      "title": "Manufacturing automation and ERP: how to connect production, stock and accounts",
+      "category": "AI & Software",
+      "published": true,
+      "url": "/blog/manufacturing-automation-erp-guide"
     },
     {
       "slug": "marketplace-vs-d2c-for-fmcg",

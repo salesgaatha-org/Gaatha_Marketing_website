@@ -17,23 +17,7 @@
     "branding",
     "b2b-export"
   ],
-  "services": [
-    "shopify-development",
-    "shopify-store-management",
-    "amazon-account-management",
-    "flipkart-seller-management",
-    "quick-commerce-agency",
-    "blinkit-account-management",
-    "zepto-account-management",
-    "instamart-account-management",
-    "quick-commerce-ads",
-    "meta-ads-agency",
-    "google-ads-agency",
-    "product-photography-ecommerce",
-    "ai-ads-ai-ad-shoots",
-    "catalogues-presentations",
-    "business-tools-automation"
-  ],
+  "services": ["shopify-development", "shopify-store-management", "marketplace-management", "quick-commerce-agency", "meta-ads-agency", "google-ads-agency", "product-photography-ecommerce", "ai-ads-ai-ad-shoots", "catalogues-presentations", "business-tools-automation"],
   "metrics": [
     {
       "label": "Quick-commerce sales growth",

@@ -33,7 +33,7 @@ Six platforms matter for most Indian brands in 2026. They overlap in categories 
 | Amazon Now | Amazon's quick delivery service in select cities | Brands already on Amazon with a Brand Registry and strong reviews |
 | BigBasket / BB Now | Tata-owned grocery platform with scheduled and quick delivery | Staples, packaged food, larger household packs |
 
-City coverage and category priorities change frequently, so treat this as orientation rather than a rulebook. We cover the onboarding differences in dedicated guides for [Blinkit](https://gaa-tha.com/services/blinkit-onboarding), [Zepto](https://gaa-tha.com/services/zepto-onboarding), [Swiggy Instamart](https://gaa-tha.com/services/swiggy-instamart-onboarding), [Flipkart Minutes and Amazon Now](https://gaa-tha.com/services/flipkart-minutes-amazon-now-onboarding) and [BigBasket](https://gaa-tha.com/services/bigbasket-onboarding).
+City coverage and category priorities change frequently, so treat this as orientation rather than a rulebook. We cover the onboarding differences in dedicated guides for [Blinkit](https://gaa-tha.com/services/quick-commerce-agency), [Zepto](https://gaa-tha.com/services/quick-commerce-agency), [Swiggy Instamart](https://gaa-tha.com/services/quick-commerce-agency), [Flipkart Minutes and Amazon Now](https://gaa-tha.com/services/quick-commerce-agency) and [BigBasket](https://gaa-tha.com/services/quick-commerce-agency).
 
 ## Is my product right for the ten-minute basket?
 
@@ -84,7 +84,7 @@ Quick commerce is a margin business before it is a marketing business. Work out 
 | Returns, damages and expiry | Small per unit, but real across thousands of orders |
 | Contribution margin | What is left after all of the above; this is the number that decides whether the SKU stays |
 
-Pack size is the biggest lever you control. Many brands find that a smaller trial pack at an accessible price point drives first purchase, while a larger pack protects margin on repeat orders. Test both, and read the data per city rather than as one national average. Our note on [catalogue and pack strategy](https://gaa-tha.com/services/quick-commerce-content) goes deeper.
+Pack size is the biggest lever you control. Many brands find that a smaller trial pack at an accessible price point drives first purchase, while a larger pack protects margin on repeat orders. Test both, and read the data per city rather than as one national average. Our note on [catalogue and pack strategy](https://gaa-tha.com/services/quick-commerce-agency) goes deeper.
 
 ## How do you stay in stock across hundreds of dark stores?
 
@@ -100,13 +100,13 @@ Availability is the first growth lever on quick commerce, ahead of content and a
 
 - **Reconcile monthly.** Match POs, invoices, deductions and payouts so that leakage is caught early.
 
-This is the core of [Blinkit](https://gaa-tha.com/services/blinkit-account-management), [Zepto](https://gaa-tha.com/services/zepto-account-management) and [Instamart account management](https://gaa-tha.com/services/instamart-account-management): less glamorous than ads, and more valuable.
+This is the core of [Blinkit](https://gaa-tha.com/services/quick-commerce-agency), [Zepto](https://gaa-tha.com/services/quick-commerce-agency) and [Instamart account management](https://gaa-tha.com/services/quick-commerce-agency): less glamorous than ads, and more valuable.
 
 ## How do quick commerce ads work and when should you start them?
 
 Each platform sells sponsored placements inside its app: search ads that appear when a customer types a keyword, category or listing ads that appear while browsing, and banner placements for larger campaigns. They are bought on cost-per-click or cost-per-impression models and reported against sales attributed to the ad.
 
-Start ads only once availability and content are solid. Otherwise you pay for clicks that land on an out-of-stock listing or a poor thumbnail. A sensible sequence is search ads on your own brand terms and close category terms first, then generic category keywords, then banners for launches or festivals. Judge results on return on ad spend at the SKU level and on whether organic rank improves after a period of paid velocity. We explain the formats and how we run them in [quick commerce ads](https://gaa-tha.com/services/quick-commerce-ads).
+Start ads only once availability and content are solid. Otherwise you pay for clicks that land on an out-of-stock listing or a poor thumbnail. A sensible sequence is search ads on your own brand terms and close category terms first, then generic category keywords, then banners for launches or festivals. Judge results on return on ad spend at the SKU level and on whether organic rank improves after a period of paid velocity. We explain the formats and how we run them in [quick commerce ads](https://gaa-tha.com/services/quick-commerce-agency).
 
 ## What does a quick commerce agency do, and when do you need one?
 
@@ -156,14 +156,9 @@ Track availability or fill rate per dark store, units and revenue per SKU per ci
 ## Related gaa-tha services
 
 - [Quick Commerce Management](https://gaa-tha.com/services/quick-commerce-agency): Blinkit, Zepto, Instamart, Flipkart Minutes, Amazon Now and BigBasket — run as one operation.
-- [Blinkit Seller Onboarding](https://gaa-tha.com/services/blinkit-onboarding): From documents to your first Blinkit purchase order, without the back-and-forth.
-- [Zepto Onboarding](https://gaa-tha.com/services/zepto-onboarding): Approved, listed and stocked on Zepto, with the margin worked out before you sign.
-- [Swiggy Instamart Onboarding](https://gaa-tha.com/services/swiggy-instamart-onboarding): Listed on Swiggy Instamart with the right pack sizes for impulse baskets.
-- [Quick Commerce Ads](https://gaa-tha.com/services/quick-commerce-ads): Search, category and banner ads on Blinkit, Zepto and Instamart, run to a target ROAS.
-- [Quick Commerce Catalogue & Creative](https://gaa-tha.com/services/quick-commerce-content): Thumbnails that win in a two-second scroll and titles that say the pack size.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

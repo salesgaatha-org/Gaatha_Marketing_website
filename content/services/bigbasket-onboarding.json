@@ -1,8 +1,8 @@
 {
   "slug": "bigbasket-onboarding",
-  "group": "quick-commerce",
+  "group": "marketplaces",
   "order": 9,
-  "published": true,
+  "published": false,
   "name": "BigBasket & BB Now Onboarding",
   "shortName": "BigBasket onboarding",
   "promise": "Vendor-registered, listed and stocked on BigBasket and BB Now, with the first PO received.",

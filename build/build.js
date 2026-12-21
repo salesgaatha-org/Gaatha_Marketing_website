@@ -756,7 +756,7 @@ function renderHub() {
   const url = '/services';
   const all = groups.flatMap(byGroup);
   const title = 'Services — Marketing, Ecommerce, Apps & AI | gaa-tha';
-  const desc = 'Every gaa-tha service on one page: branding, growth marketing, Shopify and D2C ecommerce, marketplaces, quick commerce, websites, apps, SaaS, AI agents and ERP.';
+  const desc = 'Every gaa-tha service on one page: AI agents, business automation and ERP, branding, growth marketing, Shopify and D2C ecommerce, marketplaces, quick commerce, websites and apps.';
   const schema = [
     { '@type': 'CollectionPage', '@id': abs(url), url: abs(url), name: title, description: desc, isPartOf: { '@id': `${SITE_URL}/#website` } },
     crumbSchema([['Home', '/'], ['Services', url]]),
@@ -1311,9 +1311,9 @@ function llms() {
   const postLines = cats.map((c) => `### ${c}\n\n${allPosts.filter((p) => p.category === c).map((p) => `- [${p.title}](${abs(p.url)})${p.excerpt ? `: ${p.excerpt}` : ''}`).join('\n')}`).join('\n\n');
   const txt = `# gaa-tha
 
-> gaa-tha (गाथा, "story") is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024 by Abhishek Khuthiya and Getansh Savla. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, AI automations and ERPs; runs Meta and Google ads, social media, SEO/AEO/GEO and influencer campaigns; and onboards and manages brands on Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho, JioMart, Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now and BigBasket.
+> gaa-tha (गाथा, "story") is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024 by Abhishek Khuthiya and Getansh Savla. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, business process automations, AI-powered ERPs and internal business systems; runs Meta and Google ads, social media, SEO/AEO/GEO and influencer campaigns; and onboards and manages brands on Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho, JioMart, Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now and BigBasket.
 
-gaa-tha works as one in-house team across seven practices — Brand & Creative, Growth Marketing, D2C Ecommerce, Marketplaces, Quick Commerce, Websites & Apps, and AI & Software Engineering — plus an Outsourcing & White-Label practice for US and UK agencies and brands — so a client can go from brand identity and a Shopify store or app to ads, marketplaces, quick commerce, automation and an ERP without switching agencies.
+gaa-tha works as one in-house team across six practices — AI Automation, ERP & Business Systems; Brand & Creative; Growth Marketing; D2C Ecommerce; Marketplaces & Quick Commerce; and Websites & Apps — plus an Outsourcing & White-Label practice for US and UK agencies and brands. Its AI and automation practice maps a company's processes and builds AI agents, workflow automations, AI-powered ERPs, manufacturing, accounting and inventory systems that connect sales, production, stock and accounts on one platform.
 
 Every service, practice and guide page below also has a clean Markdown copy at the same URL plus \`.md\` (for example ${SITE_URL}/services/shopify-development.md). The complete text of all services, case studies, guides and FAQs is at ${SITE_URL}/llms-full.txt.
 

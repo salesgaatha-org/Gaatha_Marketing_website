@@ -2,7 +2,7 @@
   "slug": "marketplace-ads-management",
   "group": "marketplaces",
   "order": 10,
-  "published": true,
+  "published": false,
   "name": "Marketplace Ads Management",
   "shortName": "Marketplace ads",
   "promise": "Amazon, Flipkart, Myntra, Nykaa and AJIO ads run to ACoS and TACoS targets, not to spend.",

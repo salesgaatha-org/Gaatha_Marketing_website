@@ -3,7 +3,7 @@
 > gaa-tha builds AI workflow automations that connect your apps and add AI where a person used to read, sort or type: lead routing and enrichment, invoice and document extraction, email triage, report generation, content pipelines, CRM clean-up and WhatsApp follow-ups. We build on n8n, Make, Zapier or custom code, across Google Workspace, Zoho, HubSpot, Tally and Shopify.
 
 - Page: https://gaa-tha.com/services/ai-workflow-automation
-- Practice: [AI & Software Engineering](https://gaa-tha.com/services/ai-software-engineering)
+- Practice: [AI Automation, ERP & Business Systems](https://gaa-tha.com/services/ai-software-engineering)
 - Provider: gaa-tha (https://gaa-tha.com)
 - Last updated: 2026-10-22
 
@@ -101,6 +101,6 @@ Apps update their APIs and fields, so workflows need occasional fixes, and failu
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

@@ -1,8 +1,8 @@
 # gaa-tha
 
-> gaa-tha (गाथा, "story") is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024 by Abhishek Khuthiya and Getansh Savla. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, AI automations and ERPs; runs Meta and Google ads, social media, SEO/AEO/GEO and influencer campaigns; and onboards and manages brands on Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho, JioMart, Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now and BigBasket.
+> gaa-tha (गाथा, "story") is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024 by Abhishek Khuthiya and Getansh Savla. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, business process automations, AI-powered ERPs and internal business systems; runs Meta and Google ads, social media, SEO/AEO/GEO and influencer campaigns; and onboards and manages brands on Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho, JioMart, Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now and BigBasket.
 
-gaa-tha works as one in-house team across seven practices — Brand & Creative, Growth Marketing, D2C Ecommerce, Marketplaces, Quick Commerce, Websites & Apps, and AI & Software Engineering — plus an Outsourcing & White-Label practice for US and UK agencies and brands — so a client can go from brand identity and a Shopify store or app to ads, marketplaces, quick commerce, automation and an ERP without switching agencies.
+gaa-tha works as one in-house team across six practices — AI Automation, ERP & Business Systems; Brand & Creative; Growth Marketing; D2C Ecommerce; Marketplaces & Quick Commerce; and Websites & Apps — plus an Outsourcing & White-Label practice for US and UK agencies and brands. Its AI and automation practice maps a company's processes and builds AI agents, workflow automations, AI-powered ERPs, manufacturing, accounting and inventory systems that connect sales, production, stock and accounts on one platform.
 
 Every service, practice and guide page below also has a clean Markdown copy at the same URL plus `.md` (for example https://gaa-tha.com/services/shopify-development.md). The complete text of all services, case studies, guides and FAQs is at https://gaa-tha.com/llms-full.txt.
 
@@ -22,6 +22,22 @@ Every service, practice and guide page below also has a clean Markdown copy at t
 ## Services
 
 All services: https://gaa-tha.com/services
+
+### AI Automation, ERP & Business Systems — https://gaa-tha.com/services/ai-software-engineering
+AI agents, automations and ERPs that run the business on one platform.
+
+- [Business Process Automation](https://gaa-tha.com/services/business-process-automation): Sales, stock, production and accounts connected on one platform, with routine work automated and people approving what matters.
+- [AI Agent Development](https://gaa-tha.com/services/ai-agent-development): Custom AI agents that take a goal, use your tools and finish the task — inside guardrails, approvals and logs.
+- [AI Workflow Automation](https://gaa-tha.com/services/ai-workflow-automation): Automations across your apps, with AI steps that read, sort and write — so data moves without copy-paste.
+- [AI-Powered ERP Systems](https://gaa-tha.com/services/ai-erp-development): An ERP your team can ask questions of — with forecasts, exception alerts, document reading and reports that write themselves.
+- [ERP Development & Implementation](https://gaa-tha.com/services/erp-development): Custom ERP or Odoo and ERPNext, mapped to how your business really runs — from purchase order to dispatch to GST invoice.
+- [Manufacturing ERP & Production Automation](https://gaa-tha.com/services/manufacturing-erp-automation): Production, stores, purchase, sales and accounts on one platform — with shop-floor data captured as work happens, not at the end of the week.
+- [Accounting & Finance Automation](https://gaa-tha.com/services/accounting-automation): Bills, bank entries, GST data and payment follow-ups handled by workflows and AI — with your accountant reviewing exceptions instead of typing.
+- [Inventory & Stock Management Systems](https://gaa-tha.com/services/inventory-management-system): One live stock figure across warehouses, stores and sales channels — with scans, reorder alerts and forecasts instead of month-end counting surprises.
+- [AI Chatbot Development](https://gaa-tha.com/services/ai-chatbot-development): Website and WhatsApp chatbots that know your catalogue and policies, capture leads and hand over to a person when it matters.
+- [Custom Software Development & System Integration](https://gaa-tha.com/services/custom-software-development): Bespoke software, portals and integrations engineered so your systems talk to each other — and keep running.
+- [Custom Tools & Automations](https://gaa-tha.com/services/business-tools-automation): Small, purpose-built software that removes manual work — lead trackers, lookups, dashboards and document automation.
+- [AI Automation Consulting & Process Audit](https://gaa-tha.com/services/ai-automation-consulting): A short paid audit that shows what to automate first, what it will take and what to leave alone.
 
 ### Brand & Creative — https://gaa-tha.com/services/brand-and-creative
 Brands people remember and content people stop for.
@@ -63,35 +79,11 @@ Your own store, built to sell — not just to look good.
 - [Ecommerce SEO](https://gaa-tha.com/services/ecommerce-seo): Collections and product pages that rank on Google and get cited by AI assistants — without paying for every click.
 - [D2C Brand Launch](https://gaa-tha.com/services/d2c-brand-launch): Brand, store and launch campaign as one package — from name to first order.
 
-### Marketplaces — https://gaa-tha.com/services/marketplaces
-Live, visible and profitable on India's biggest marketplaces.
+### Marketplaces & Quick Commerce — https://gaa-tha.com/services/marketplaces
+Listed, in stock and selling on marketplaces and 10-minute delivery apps.
 
-- [Amazon Seller Onboarding](https://gaa-tha.com/services/amazon-onboarding): From GST certificate to live listings, Brand Registry and A+ content — without the rejections.
-- [Amazon Account Management](https://gaa-tha.com/services/amazon-account-management): Listings, ads, deals, FBA and account health run every week — reported as a P&L, not a screenshot.
-- [Flipkart Onboarding & Account Management](https://gaa-tha.com/services/flipkart-seller-management): From Seller Hub registration to Big Billion Days — listings, PLA ads, sale events and claims handled.
-- [Myntra Onboarding & Management](https://gaa-tha.com/services/myntra-onboarding): Get approved, get styled and get seen — Myntra done the way Myntra wants it.
-- [Nykaa & Nykaa Fashion Onboarding](https://gaa-tha.com/services/nykaa-onboarding): Beauty on Nykaa, fashion on Nykaa Fashion — approvals, compliant catalogues and campaign calendars.
-- [AJIO Onboarding](https://gaa-tha.com/services/ajio-onboarding): Reliance's fashion marketplace — brand approval, catalogue and AJIO's sale calendar handled for you.
-- [Meesho, JioMart & Other Marketplaces](https://gaa-tha.com/services/meesho-jiomart-onboarding): Price-led mass reach — Meesho, JioMart, Shopsy, Snapdeal and Tata CLiQ set up without the mess.
-- [Fashion & Licensed-Merch Marketplace Growth](https://gaa-tha.com/services/fashion-marketplace-growth): Assortment, content, pricing and ads per platform — for fashion labels and licensed-IP merchandise.
-- [Marketplace Listing & Catalogue Optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation): Marketplace SEO — titles, attributes, images and A+ content that rank and convert on each platform.
-- [Marketplace Ads Management](https://gaa-tha.com/services/marketplace-ads-management): Amazon, Flipkart, Myntra, Nykaa and AJIO ads run to ACoS and TACoS targets, not to spend.
-- [Reviews & Ratings Management](https://gaa-tha.com/services/reviews-ratings-management): More genuine reviews, faster responses and rating recovery — inside every platform's rules.
-
-### Quick Commerce — https://gaa-tha.com/services/quick-commerce
-Get into the 10-minute basket — and stay in stock there.
-
+- [Marketplace Management](https://gaa-tha.com/services/marketplace-management): Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart — onboarded and run by one team, with one monthly report.
 - [Quick Commerce Management](https://gaa-tha.com/services/quick-commerce-agency): Blinkit, Zepto, Instamart, Flipkart Minutes, Amazon Now and BigBasket — run as one operation.
-- [Blinkit Seller Onboarding](https://gaa-tha.com/services/blinkit-onboarding): From documents to your first Blinkit purchase order, without the back-and-forth.
-- [Blinkit Account Management](https://gaa-tha.com/services/blinkit-account-management): In stock, visible and profitable on Blinkit, reviewed every month.
-- [Zepto Onboarding](https://gaa-tha.com/services/zepto-onboarding): Approved, listed and stocked on Zepto, with the margin worked out before you sign.
-- [Zepto Account Management](https://gaa-tha.com/services/zepto-account-management): Availability, purchase orders, ads and reconciliation on Zepto, handled every week.
-- [Swiggy Instamart Onboarding](https://gaa-tha.com/services/swiggy-instamart-onboarding): Listed on Swiggy Instamart with the right pack sizes for impulse baskets.
-- [Instamart Account Management](https://gaa-tha.com/services/instamart-account-management): In stock for the impulse basket on Swiggy Instamart, week after week.
-- [Flipkart Minutes & Amazon Now Onboarding](https://gaa-tha.com/services/flipkart-minutes-amazon-now-onboarding): Get your marketplace listings into the 10-minute basket on Flipkart and Amazon.
-- [BigBasket & BB Now Onboarding](https://gaa-tha.com/services/bigbasket-onboarding): Vendor-registered, listed and stocked on BigBasket and BB Now, with the first PO received.
-- [Quick Commerce Ads](https://gaa-tha.com/services/quick-commerce-ads): Search, category and banner ads on Blinkit, Zepto and Instamart, run to a target ROAS.
-- [Quick Commerce Catalogue & Creative](https://gaa-tha.com/services/quick-commerce-content): Thumbnails that win in a two-second scroll and titles that say the pack size.
 
 ### Websites & Apps — https://gaa-tha.com/services/technology
 Websites, apps and SaaS products built to convert and to be found.
@@ -102,16 +94,6 @@ Websites, apps and SaaS products built to convert and to be found.
 - [Mobile App Development](https://gaa-tha.com/services/mobile-app-development): iOS and Android apps designed, built, published and maintained by one team — from the first screen to the store listing.
 - [Ecommerce & Sales App Development](https://gaa-tha.com/services/ecommerce-app-development): Shopping apps for D2C brands, ordering apps for distributors and retailers, and field-sales apps for the people who book the orders.
 - [SaaS Product Development](https://gaa-tha.com/services/saas-product-development): From a validated idea to a SaaS product that signs up, bills, scales and passes a customer's security review.
-
-### AI & Software Engineering — https://gaa-tha.com/services/ai-software-engineering
-AI agents, automations, ERPs and systems that run the business.
-
-- [AI Agent Development](https://gaa-tha.com/services/ai-agent-development): Custom AI agents that take a goal, use your tools and finish the task — inside guardrails, approvals and logs.
-- [AI Workflow Automation](https://gaa-tha.com/services/ai-workflow-automation): Automations across your apps, with AI steps that read, sort and write — so data moves without copy-paste.
-- [AI Chatbot Development](https://gaa-tha.com/services/ai-chatbot-development): Website and WhatsApp chatbots that know your catalogue and policies, capture leads and hand over to a person when it matters.
-- [ERP Development & Implementation](https://gaa-tha.com/services/erp-development): Custom ERP or Odoo and ERPNext, mapped to how your business really runs — from purchase order to dispatch to GST invoice.
-- [Custom Software Development & System Integration](https://gaa-tha.com/services/custom-software-development): Bespoke software, portals and integrations engineered so your systems talk to each other — and keep running.
-- [Custom Tools & Automations](https://gaa-tha.com/services/business-tools-automation): Small, purpose-built software that removes manual work — lead trackers, lookups, dashboards and document automation.
 
 ### Outsourcing & White-Label — https://gaa-tha.com/services/outsourcing
 An India-based team that works your hours — for US and UK agencies and brands.
@@ -178,10 +160,16 @@ Hub: https://gaa-tha.com/work
 
 ### AI & Software
 
+- [Accounting automation in India: what to automate with Tally, GST and AI](https://gaa-tha.com/blog/accounting-automation-guide): What Indian businesses can automate in accounting, from invoice capture and GST data flows to bank reconciliation, reminders and MIS, and what stays with the CA.
 - [AI agents for business: use cases and how to build one](https://gaa-tha.com/blog/ai-agents-for-business-guide): What an AI agent is, how it differs from a chatbot or automation, where it pays off for Indian businesses, and how to build one safely.
 - [AI chatbots for websites and WhatsApp: a guide for brands](https://gaa-tha.com/blog/ai-chatbot-for-website-and-whatsapp): What a modern AI chatbot does, how the WhatsApp Business API works, Hindi and Hinglish, Shopify order tracking, handoff, metrics and mistakes to avoid.
+- [AI-powered ERP explained: what it is, what it does and when you need one](https://gaa-tha.com/blog/ai-erp-explained): What an AI layer adds to an ERP, how AI ERP differs from traditional ERP, the Odoo, ERPNext and custom options, data readiness and the pitfalls to avoid.
 - [AI workflow automation: n8n vs Make vs Zapier vs custom code](https://gaa-tha.com/blog/ai-workflow-automation-n8n-make-zapier): n8n, Make, Zapier and custom code compared for AI workflow automation, with 12 workflows Indian businesses can run and how to keep them reliable.
+- [Business process automation: cost, timeline and return for Indian SMEs](https://gaa-tha.com/blog/business-process-automation-cost-and-roi): What drives the cost of business process automation for Indian SMEs, how long projects take, hidden costs, and a formula to estimate return and payback.
 - [Custom ERP vs Odoo vs ERPNext vs Tally: which for Indian SMEs?](https://gaa-tha.com/blog/custom-erp-vs-odoo-vs-erpnext-vs-tally): How Indian SMEs should choose between Tally, Odoo, ERPNext and custom ERP by business type, with timelines, cost drivers and why ERP projects fail.
+- [How to automate your business with AI: a step-by-step guide for Indian companies](https://gaa-tha.com/blog/how-to-automate-your-business-with-ai): A step-by-step guide to automating an Indian business with AI: what to automate, automation vs AI agents vs ERP, department-wise ideas, stack, phases, risks and return.
+- [Inventory management systems: when to move beyond Excel and Tally](https://gaa-tha.com/blog/inventory-management-system-guide): Signs an Indian SME has outgrown Excel and Tally for stock, what an inventory system should track, barcode and QR, AI forecasting, integrations and rollout.
+- [Manufacturing automation and ERP: how to connect production, stock and accounts](https://gaa-tha.com/blog/manufacturing-automation-erp-guide): How Indian manufacturers can connect production, stock and accounts in one ERP: BOMs, MRP, shop-floor capture, costing, where AI helps and how to phase it.
 
 ### Commerce
 

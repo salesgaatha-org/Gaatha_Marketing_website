@@ -1,0 +1,150 @@
+{
+  "slug": "inventory-management-system",
+  "group": "ai-software-engineering",
+  "order": 8,
+  "published": true,
+  "name": "Inventory & Stock Management Systems",
+  "shortName": "Inventory systems",
+  "promise": "One live stock figure across warehouses, stores and sales channels — with scans, reorder alerts and forecasts instead of month-end counting surprises.",
+  "intro": "gaa-tha builds inventory and stock management systems that show real-time stock across warehouses, stores and sales channels. We set up barcode and QR scanning, batch, expiry and serial tracking, reorder points, AI demand forecasting, purchase orders and ageing reports, and sync stock with Shopify, marketplaces, POS, Tally and your ERP, with dashboards and alerts.",
+  "glance": {
+    "bestFor": "Distributors, wholesalers, D2C and FMCG brands, multi-store retailers and manufacturers whose stock lives in Excel, Tally and separate channel panels",
+    "timeline": "A single-warehouse system live in 4–8 weeks; multi-location and multi-channel set-ups in phases over 8–14 weeks",
+    "model": "Fixed project fee by scope, then a monthly or annual support plan",
+    "channels": "Odoo, ERPNext or custom builds; Shopify, marketplaces, POS, TallyPrime, barcode and QR scanners, mobile apps and WhatsApp alerts"
+  },
+  "whatIs": [
+    "An inventory management system is software that records every stock movement — receipt, transfer, sale, return, adjustment — and shows how much of each item is available, where it is and what it is worth at any moment. A good one also tracks batches, expiry dates and serial numbers, tells you when and how much to reorder, and keeps stock figures the same across warehouses, stores, online channels and the accounts.",
+    "At gaa-tha we first map how goods physically move: inward, put-away, picking, packing, dispatch, returns and counting. We then choose between the inventory module of Odoo or ERPNext and a custom system, define item codes, locations and rules, and connect the sales channels and accounting software that must share the same stock. AI is used for demand forecasting and for alerts on exceptions such as fast depletion, near-expiry batches and stock that is not moving."
+  ],
+  "included": [
+    "Stock process study covering inward, storage, picking, dispatch, returns, transfers and physical counts",
+    "Item master clean-up: SKU codes, units of measure, variants, HSN codes, pack sizes and barcode mapping",
+    "Real-time stock across warehouses, stores, bins and in-transit locations, with reserved, available and damaged quantities",
+    "Barcode and QR labelling and scanning for goods receipt, put-away, picking, packing, transfers and cycle counts on handheld scanners or phones",
+    "Batch, lot, expiry and serial-number tracking with first-expiry-first-out picking and traceability from supplier to customer",
+    "Reorder points, safety stock and minimum–maximum levels per item and location, with AI demand forecasting from sales history and seasonality",
+    "Purchase requisitions and purchase orders raised from reorder suggestions, with approvals, goods receipt and supplier lead-time tracking",
+    "Stock ageing, slow-moving and dead-stock analysis, valuation reports and shrinkage tracking",
+    "Stock sync with Shopify, marketplace seller panels, POS, TallyPrime and ERP so one sale updates every channel",
+    "Dashboards and alerts on WhatsApp or email for low stock, near-expiry batches, negative stock and count variances"
+  ],
+  "steps": [
+    {
+      "title": "Map how stock moves",
+      "text": "We walk through the warehouse and stores, follow goods from receipt to dispatch and return, and list where counts go wrong or data is entered late."
+    },
+    {
+      "title": "Design codes, locations and rules",
+      "text": "We define SKU codes, locations and bins, tracking by batch or serial, reorder logic, roles and integrations, and pick the platform to build on."
+    },
+    {
+      "title": "Build, label and connect",
+      "text": "The system is configured or developed, labels and scanning flows are set up, and Shopify, marketplaces, POS and Tally are connected and tested."
+    },
+    {
+      "title": "Count and go live",
+      "text": "A full physical count sets the opening stock, the team is trained on scanning, and the system runs with daily checks until records and physical stock agree."
+    },
+    {
+      "title": "Forecast and refine",
+      "text": "Once clean data builds up, forecasts, reorder levels and ageing reports are tuned, and a support plan covers changes, new channels and new locations."
+    }
+  ],
+  "deliverables": [
+    "Stock process map and system design document",
+    "Inventory system on your cloud account or servers, with a mobile scanning app",
+    "Cleaned item master, location structure and verified opening stock",
+    "Barcode or QR label formats and scanning workflows",
+    "Integrations with Shopify, marketplaces, POS, Tally or ERP",
+    "Reorder, forecasting, ageing and valuation reports",
+    "Dashboards, alert rules, training, documentation and credentials"
+  ],
+  "tools": [
+    "Odoo",
+    "ERPNext and Frappe",
+    "Python",
+    "PostgreSQL",
+    "Flutter",
+    "Barcode and QR scanners",
+    "Shopify",
+    "TallyPrime",
+    "n8n",
+    "Claude",
+    "GPT",
+    "Gemini",
+    "WhatsApp Business API",
+    "Power BI",
+    "Metabase"
+  ],
+  "pricing": "Fixed project fee based on locations, channels and tracking needs; ERP licences where applicable, hosting, scanners and label printers are paid by you directly, and support runs on a monthly or annual plan.",
+  "faq": [
+    {
+      "q": "What is an inventory management system and why do I need one?",
+      "a": "An inventory management system records every stock movement and shows what is available, where and at what value, in real time. You need one when Excel or Tally stock no longer matches the shelf, when you sell on more than one channel, or when stock-outs and expired or dead stock are costing you. gaa-tha builds these systems on Odoo, ERPNext or custom software, depending on your process."
+    },
+    {
+      "q": "How do I track stock in real time across warehouses, shops and online channels?",
+      "a": "Every movement has to be recorded at the moment it happens, in one system that all locations and channels read from. In practice that means scanning at receipt, transfer and dispatch, and integrating Shopify, marketplace panels and POS so a sale anywhere reduces the same stock figure. We set up that central stock record and the sync rules, including buffers for channels that update with a delay."
+    },
+    {
+      "q": "Can an inventory system work with Tally?",
+      "a": "Yes. A common arrangement keeps accounting in TallyPrime and runs detailed stock — locations, batches, scans and reorders — in the inventory system, with purchase and sales vouchers and stock values synced between them. Your accountant keeps working in Tally, and the warehouse works on scanners and mobile screens designed for the job."
+    },
+    {
+      "q": "How does barcode or QR code inventory tracking work?",
+      "a": "Each item, batch or carton carries a printed barcode or QR label, and each movement is confirmed by scanning it with a handheld scanner or phone. The scan identifies the item and batch, the user confirms the quantity and location, and stock updates immediately. We design the labels, the scanning steps and the checks that stop the wrong item or an expired batch from being picked."
+    },
+    {
+      "q": "How does AI demand forecasting set reorder levels?",
+      "a": "The system looks at past sales by item, location and season, along with supplier lead time, and estimates how much is likely to sell before the next delivery can arrive. From that it suggests a reorder point and quantity, which a buyer can accept or change. Forecasts improve as clean data builds up and are less reliable for new items or irregular demand, so they are suggestions for a person, not automatic orders, unless you choose otherwise."
+    },
+    {
+      "q": "How do I manage batch and expiry for food, pharma or cosmetics stock?",
+      "a": "Record the batch number and expiry date at goods receipt and keep them attached to every later movement. The system then picks by earliest expiry, blocks expired batches from sale, alerts you to stock nearing expiry and lets you trace which customers received a batch. This is a standard part of the systems we set up for FMCG, food and personal-care businesses."
+    },
+    {
+      "q": "How do I identify slow-moving and dead stock?",
+      "a": "Use a stock ageing report, which shows how long each item or batch has been held and when it last sold. Items with no movement beyond a period you define are flagged as slow-moving or dead, with their value, so you can discount, bundle, return or write them off. We include ageing and dead-stock reports in the dashboard and can send a monthly summary to the owner."
+    },
+    {
+      "q": "How long does it take to implement an inventory system, and what does it cost?",
+      "a": "A single warehouse with standard tracking is usually live in four to eight weeks, and multi-location, multi-channel set-ups take longer and go in phases. Cost depends on the number of locations and users, tracking by batch or serial, integrations and whether the system is configured or custom built. gaa-tha gives a fixed quote after the stock process study."
+    }
+  ],
+  "related": [
+    "erp-development",
+    "manufacturing-erp-automation",
+    "accounting-automation",
+    "custom-software-development"
+  ],
+  "reading": [
+    "inventory-management-system-guide",
+    "custom-erp-vs-odoo-vs-erpnext-vs-tally",
+    "ai-erp-explained"
+  ],
+  "images": {
+    "hero": {
+      "src": "/assets/services/inventory-management-system-hero.webp",
+      "width": 1600,
+      "height": 893,
+      "srcset": "/assets/services/inventory-management-system-hero-800.webp 800w, /assets/services/inventory-management-system-hero.webp 1600w",
+      "alt": "Inventory & Stock Management Systems — illustration"
+    },
+    "card": {
+      "src": "/assets/services/inventory-management-system-card.webp",
+      "width": 960,
+      "height": 717
+    },
+    "og": {
+      "src": "/assets/og/services/inventory-management-system.jpg",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "meta": {
+    "title": "Inventory & Stock Management Systems in India | gaa-tha",
+    "description": "Real-time stock across warehouses and channels: barcodes, batch and expiry, reorder points, AI forecasting, synced with Shopify, POS, Tally and ERP."
+  },
+  "updated": "2026-12-21"
+}

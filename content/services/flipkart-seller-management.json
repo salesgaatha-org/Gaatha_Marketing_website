@@ -2,7 +2,7 @@
   "slug": "flipkart-seller-management",
   "group": "marketplaces",
   "order": 3,
-  "published": true,
+  "published": false,
   "name": "Flipkart Onboarding & Account Management",
   "shortName": "Flipkart",
   "promise": "From Seller Hub registration to Big Billion Days — listings, PLA ads, sale events and claims handled.",

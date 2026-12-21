@@ -28,7 +28,7 @@ Formats and buying models change periodically; the principles below hold.
 
 Separate campaigns for brand keywords, category keywords and competitor terms, so bids and budgets can differ. Group SKUs by margin so that ad spend is capped where margins are thin. Use automatic targeting only to discover new search terms, then move the winners into manual campaigns and add negatives weekly.
 
-Listing quality comes first: Flipkart’s catalogue QC is strict, and a listing with weak images or incomplete attributes will convert poorly whatever the bid. [Listing optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation) precedes ads in our process.
+Listing quality comes first: Flipkart’s catalogue QC is strict, and a listing with weak images or incomplete attributes will convert poorly whatever the bid. [Listing optimisation](https://gaa-tha.com/services/marketplace-management) precedes ads in our process.
 
 ## How do you plan for Flipkart sale events?
 
@@ -36,7 +36,7 @@ Flipkart’s sale events concentrate demand into a few days. Prepare weeks ahead
 
 ## How do you measure Flipkart ads properly?
 
-Track return on ad spend per SKU, cost per click trend, and the share of sales from ads versus organic. Watch organic rank and sales for the two weeks after a paid push; the aim is for paid velocity to lift organic placement. Fold ad spend into a monthly marketplace P&L alongside fees and returns, so decisions reflect profit rather than platform metrics. [Marketplace ads management](https://gaa-tha.com/services/marketplace-ads-management) and [Flipkart seller management](https://gaa-tha.com/services/flipkart-seller-management) cover this end to end. A value-led fashion or home brand growing on Flipkart, or a D2C brand like [Kitcoz](https://gaa-tha.com/work/kitcoz) adding marketplaces to its store, would apply the same rules.
+Track return on ad spend per SKU, cost per click trend, and the share of sales from ads versus organic. Watch organic rank and sales for the two weeks after a paid push; the aim is for paid velocity to lift organic placement. Fold ad spend into a monthly marketplace P&L alongside fees and returns, so decisions reflect profit rather than platform metrics. [Marketplace ads management](https://gaa-tha.com/services/marketplace-management) and [Flipkart seller management](https://gaa-tha.com/services/marketplace-management) cover this end to end. A value-led fashion or home brand growing on Flipkart, or a D2C brand like [Kitcoz](https://gaa-tha.com/work/kitcoz) adding marketplaces to its store, would apply the same rules.
 
 ## Frequently asked questions
 
@@ -58,13 +58,10 @@ No. Participate where the event fits your category and the required pricing stil
 
 ## Related gaa-tha services
 
-- [Marketplace Ads Management](https://gaa-tha.com/services/marketplace-ads-management): Amazon, Flipkart, Myntra, Nykaa and AJIO ads run to ACoS and TACoS targets, not to spend.
-- [Flipkart Onboarding & Account Management](https://gaa-tha.com/services/flipkart-seller-management): From Seller Hub registration to Big Billion Days — listings, PLA ads, sale events and claims handled.
-- [Marketplace Listing & Catalogue Optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation): Marketplace SEO — titles, attributes, images and A+ content that rank and convert on each platform.
-- [Reviews & Ratings Management](https://gaa-tha.com/services/reviews-ratings-management): More genuine reviews, faster responses and rating recovery — inside every platform's rules.
+- [Marketplace Management](https://gaa-tha.com/services/marketplace-management): Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart — onboarded and run by one team, with one monthly report.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

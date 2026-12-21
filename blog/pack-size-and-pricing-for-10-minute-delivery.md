@@ -24,7 +24,7 @@ The general-trade pack that works at a kirana counter is often the wrong shape o
 
 A trial pack is the smallest size that still delivers the product experience, priced to make the first purchase easy. A repeat pack is the size a satisfied customer buys next, priced so that the margin per order is healthy. A combo pairs two products or flavours to raise basket value and to move a slower SKU alongside a faster one.
 
-Start with one of each for a hero product, list them as separate SKUs with their own barcodes and imagery, and let the data show which earns its shelf space. [Q-commerce catalogue and creative](https://gaa-tha.com/services/quick-commerce-content) covers combo design and thumbnail treatment.
+Start with one of each for a hero product, list them as separate SKUs with their own barcodes and imagery, and let the data show which earns its shelf space. [Q-commerce catalogue and creative](https://gaa-tha.com/services/quick-commerce-agency) covers combo design and thumbnail treatment.
 
 ## How should you price for 10-minute delivery?
 
@@ -58,13 +58,10 @@ Monthly, and whenever platform terms change. Velocity and contribution per SKU p
 
 ## Related gaa-tha services
 
-- [Quick Commerce Catalogue & Creative](https://gaa-tha.com/services/quick-commerce-content): Thumbnails that win in a two-second scroll and titles that say the pack size.
 - [Quick Commerce Management](https://gaa-tha.com/services/quick-commerce-agency): Blinkit, Zepto, Instamart, Flipkart Minutes, Amazon Now and BigBasket — run as one operation.
-- [Blinkit Account Management](https://gaa-tha.com/services/blinkit-account-management): In stock, visible and profitable on Blinkit, reviewed every month.
-- [Zepto Account Management](https://gaa-tha.com/services/zepto-account-management): Availability, purchase orders, ads and reconciliation on Zepto, handled every week.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

@@ -28,13 +28,13 @@ Search ads are the workhorse because intent is highest: a customer typing a prod
 
 ## When should a brand start running ads?
 
-After fill rate is consistent on the SKUs you intend to promote and the thumbnails and titles are strong. A click that lands on an unavailable or unconvincing listing costs money twice: once for the click and again in the platform’s view of your conversion rate. Our sequence is availability, then [content](https://gaa-tha.com/services/quick-commerce-content), then ads.
+After fill rate is consistent on the SKUs you intend to promote and the thumbnails and titles are strong. A click that lands on an unavailable or unconvincing listing costs money twice: once for the click and again in the platform’s view of your conversion rate. Our sequence is availability, then [content](https://gaa-tha.com/services/quick-commerce-agency), then ads.
 
 A useful readiness test: would you be happy for a stranger to see the listing exactly as it is today, in every city you plan to advertise in? If the answer is no, fix that first.
 
 ## How should campaigns be structured?
 
-Separate brand keywords from category keywords so budgets and bids can differ. Begin with a small daily budget on brand terms, add close category terms, then generic terms as the data shows which convert. Keep a list of terms that spend without selling and exclude them where the platform allows. Rotate creative for banners with each festival or launch. The full approach is described under [quick commerce ads](https://gaa-tha.com/services/quick-commerce-ads).
+Separate brand keywords from category keywords so budgets and bids can differ. Begin with a small daily budget on brand terms, add close category terms, then generic terms as the data shows which convert. Keep a list of terms that spend without selling and exclude them where the platform allows. Rotate creative for banners with each festival or launch. The full approach is described under [quick commerce ads](https://gaa-tha.com/services/quick-commerce-agency).
 
 ## How do you measure quick-commerce ads honestly?
 
@@ -60,13 +60,10 @@ It depends on the SKU’s margin after platform terms. Work out the return each 
 
 ## Related gaa-tha services
 
-- [Quick Commerce Ads](https://gaa-tha.com/services/quick-commerce-ads): Search, category and banner ads on Blinkit, Zepto and Instamart, run to a target ROAS.
-- [Quick Commerce Catalogue & Creative](https://gaa-tha.com/services/quick-commerce-content): Thumbnails that win in a two-second scroll and titles that say the pack size.
 - [Quick Commerce Management](https://gaa-tha.com/services/quick-commerce-agency): Blinkit, Zepto, Instamart, Flipkart Minutes, Amazon Now and BigBasket — run as one operation.
-- [Blinkit Account Management](https://gaa-tha.com/services/blinkit-account-management): In stock, visible and profitable on Blinkit, reviewed every month.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

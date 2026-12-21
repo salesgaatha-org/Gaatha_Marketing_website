@@ -50,7 +50,7 @@ After the listing has traffic and reviews. A+ modules help products that need ex
 
 A listing that is priced above comparable products in the search results will lose the click regardless of copy. Keep pricing consistent with your own store and with other marketplaces. For reviews, use Amazon’s own request tools and a compliant package insert, respond to negative reviews with a fix, and read one- and two-star reviews monthly for product and packaging issues.
 
-Run through this checklist for every hero SKU before spending on ads. The full service is described under [listing and catalogue optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation) and [Amazon account management](https://gaa-tha.com/services/amazon-account-management). A D2C brand that migrated its Amazon catalogue to Shopify, such as [Kitcoz](https://gaa-tha.com/work/kitcoz), would keep both listings telling the same story.
+Run through this checklist for every hero SKU before spending on ads. The full service is described under [listing and catalogue optimisation](https://gaa-tha.com/services/marketplace-management) and [Amazon account management](https://gaa-tha.com/services/marketplace-management). A D2C brand that migrated its Amazon catalogue to Shopify, such as [Kitcoz](https://gaa-tha.com/work/kitcoz), would keep both listings telling the same story.
 
 ## Frequently asked questions
 
@@ -76,13 +76,12 @@ Yes. Ads amplify conversion; a listing that does not convert wastes the clicks a
 
 ## Related gaa-tha services
 
-- [Marketplace Listing & Catalogue Optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation): Marketplace SEO — titles, attributes, images and A+ content that rank and convert on each platform.
-- [Amazon Account Management](https://gaa-tha.com/services/amazon-account-management): Listings, ads, deals, FBA and account health run every week — reported as a P&L, not a screenshot.
+- [Marketplace Management](https://gaa-tha.com/services/marketplace-management): Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart — onboarded and run by one team, with one monthly report.
 - [Ecommerce Product Photography](https://gaa-tha.com/services/product-photography-ecommerce): Product images made to each platform's specs — packshots, lifestyle, infographics and A+ modules.
 - [Copywriting & Content Writing](https://gaa-tha.com/services/content-writing-copywriting): Words that sell and rank — website copy, listings, ad copy, scripts and articles.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

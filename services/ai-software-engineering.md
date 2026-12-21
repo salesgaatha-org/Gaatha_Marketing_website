@@ -1,20 +1,26 @@
-# AI & Software Engineering
+# AI Automation, ERP & Business Systems
 
-> AI & Software Engineering is the gaa-tha practice that builds the systems behind a business: AI agents that research, qualify, reply and act; AI workflow automations across your apps; AI chatbots for websites and WhatsApp; custom ERPs and Odoo or ERPNext implementations; and custom software, APIs and integrations that connect sales, inventory, accounts and operations.
+> AI Automation, ERP & Business Systems is the gaa-tha practice that automates how a business runs. We map your processes, then build AI agents, workflow automations, AI-powered ERPs and internal systems that connect sales, production, stock and accounts on one platform — for manufacturers, distributors, D2C brands and service companies that have outgrown spreadsheets, WhatsApp groups and disconnected software.
 
 - Page: https://gaa-tha.com/services/ai-software-engineering
 - Provider: gaa-tha (https://gaa-tha.com)
 
-AI agent development, AI workflow automation, AI chatbots for websites and WhatsApp, custom ERP and Odoo/ERPNext implementation, custom software, system integration and business tools.
+Business process automation, AI agents, AI workflow automation, AI-powered ERP systems, manufacturing ERP, accounting and finance automation, inventory systems, AI chatbots, custom software and an automation audit to plan it all.
 
 ## Services
 
+- [Business Process Automation](https://gaa-tha.com/services/business-process-automation) ([markdown](https://gaa-tha.com/services/business-process-automation.md)): Sales, stock, production and accounts connected on one platform, with routine work automated and people approving what matters.
 - [AI Agent Development](https://gaa-tha.com/services/ai-agent-development) ([markdown](https://gaa-tha.com/services/ai-agent-development.md)): Custom AI agents that take a goal, use your tools and finish the task — inside guardrails, approvals and logs.
 - [AI Workflow Automation](https://gaa-tha.com/services/ai-workflow-automation) ([markdown](https://gaa-tha.com/services/ai-workflow-automation.md)): Automations across your apps, with AI steps that read, sort and write — so data moves without copy-paste.
-- [AI Chatbot Development](https://gaa-tha.com/services/ai-chatbot-development) ([markdown](https://gaa-tha.com/services/ai-chatbot-development.md)): Website and WhatsApp chatbots that know your catalogue and policies, capture leads and hand over to a person when it matters.
+- [AI-Powered ERP Systems](https://gaa-tha.com/services/ai-erp-development) ([markdown](https://gaa-tha.com/services/ai-erp-development.md)): An ERP your team can ask questions of — with forecasts, exception alerts, document reading and reports that write themselves.
 - [ERP Development & Implementation](https://gaa-tha.com/services/erp-development) ([markdown](https://gaa-tha.com/services/erp-development.md)): Custom ERP or Odoo and ERPNext, mapped to how your business really runs — from purchase order to dispatch to GST invoice.
+- [Manufacturing ERP & Production Automation](https://gaa-tha.com/services/manufacturing-erp-automation) ([markdown](https://gaa-tha.com/services/manufacturing-erp-automation.md)): Production, stores, purchase, sales and accounts on one platform — with shop-floor data captured as work happens, not at the end of the week.
+- [Accounting & Finance Automation](https://gaa-tha.com/services/accounting-automation) ([markdown](https://gaa-tha.com/services/accounting-automation.md)): Bills, bank entries, GST data and payment follow-ups handled by workflows and AI — with your accountant reviewing exceptions instead of typing.
+- [Inventory & Stock Management Systems](https://gaa-tha.com/services/inventory-management-system) ([markdown](https://gaa-tha.com/services/inventory-management-system.md)): One live stock figure across warehouses, stores and sales channels — with scans, reorder alerts and forecasts instead of month-end counting surprises.
+- [AI Chatbot Development](https://gaa-tha.com/services/ai-chatbot-development) ([markdown](https://gaa-tha.com/services/ai-chatbot-development.md)): Website and WhatsApp chatbots that know your catalogue and policies, capture leads and hand over to a person when it matters.
 - [Custom Software Development & System Integration](https://gaa-tha.com/services/custom-software-development) ([markdown](https://gaa-tha.com/services/custom-software-development.md)): Bespoke software, portals and integrations engineered so your systems talk to each other — and keep running.
 - [Custom Tools & Automations](https://gaa-tha.com/services/business-tools-automation) ([markdown](https://gaa-tha.com/services/business-tools-automation.md)): Small, purpose-built software that removes manual work — lead trackers, lookups, dashboards and document automation.
+- [AI Automation Consulting & Process Audit](https://gaa-tha.com/services/ai-automation-consulting) ([markdown](https://gaa-tha.com/services/ai-automation-consulting.md)): A short paid audit that shows what to automate first, what it will take and what to leave alone.
 
 ## Frequently asked questions
 
@@ -44,6 +50,6 @@ A focused AI agent or automation is usually live in two to six weeks. An Odoo or
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

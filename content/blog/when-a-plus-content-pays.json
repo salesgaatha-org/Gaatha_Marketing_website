@@ -27,7 +27,7 @@
     },
     {
       "h2": "How do you know whether it worked?",
-      "html": "<p>Record the listing’s sessions, conversion rate and return rate for a few weeks before publishing A+, then compare the same period after. Traffic should be roughly stable; conversion should rise and returns should fall on listings where the modules addressed real doubts. If nothing moves, the modules answered the wrong questions.</p>\n<p>A concern-led skincare brand such as <a href=\"/work/kitcoz\">Kitcoz</a> is the type of product where explanation earns its space. Prioritisation and measurement sit within <a href=\"/services/amazon-account-management\">Amazon account management</a> and <a href=\"/services/marketplace-listing-optimisation\">listing optimisation</a>.</p>"
+      "html": "<p>Record the listing’s sessions, conversion rate and return rate for a few weeks before publishing A+, then compare the same period after. Traffic should be roughly stable; conversion should rise and returns should fall on listings where the modules addressed real doubts. If nothing moves, the modules answered the wrong questions.</p>\n<p>A concern-led skincare brand such as <a href=\"/work/kitcoz\">Kitcoz</a> is the type of product where explanation earns its space. Prioritisation and measurement sit within <a href=\"/services/marketplace-management\">Amazon account management</a> and <a href=\"/services/marketplace-management\">listing optimisation</a>.</p>"
     }
   ],
   "faq": [
@@ -48,12 +48,7 @@
       "a": "Premium modules offer richer formats such as video and interactive comparison. They make sense for high-value ranges with proven traffic; standard A+ is enough for most listings."
     }
   ],
-  "relatedServices": [
-    "marketplace-listing-optimisation",
-    "amazon-account-management",
-    "product-photography-ecommerce",
-    "graphic-design"
-  ],
+  "relatedServices": ["marketplace-management", "product-photography-ecommerce", "graphic-design"],
   "relatedCase": "kitcoz",
   "author": "gaa-tha",
   "readMinutes": 4,
