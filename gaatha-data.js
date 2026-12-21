@@ -255,7 +255,7 @@
 
         var mediaHTML = '';
         if (media && isVideo(media)) {
-            mediaHTML = '<video src="' + esc(media) + '" autoplay muted loop playsinline preload="metadata"></video>';
+            mediaHTML = '<video src="' + esc(media) + '" muted loop playsinline preload="metadata"></video>';
         } else if (media) {
             mediaHTML = '<img src="' + esc(media) + '" alt="' + title + '" loading="lazy">';
         }
@@ -276,18 +276,58 @@
             : '<div ' + attrs + '>' + mediaHTML + inner + '</div>';
     }
 
+    var REEL_SEGMENTS = [
+        ['ai-ads', 'AI ads', 'Generated product films and ad spots.'],
+        ['ai-clone', 'AI clones', 'Consent-first digital presenters.'],
+        ['reels', 'Reels', 'Brand reels made for the re-watch.'],
+        ['ugc-reels', 'UGC', 'Creator-style content that feels native.'],
+        ['shorts-ads', 'Short ads', 'Fast cuts built to sell in seconds.'],
+        ['influencer-ads', 'Influencer reels', 'Creator collaborations and drops.']
+    ];
+
     function initReels() {
         if (!db) return;
         var grid = document.getElementById('reelGrid');
         if (!grid) return;
         once('reels').then(function (v) {
-            var reels = toArray(v);
+            /* Only entries with a real hosted file are shown. */
+            var reels = toArray(v).filter(function (r) {
+                return /^https?:\/\//i.test(String(r.video || r.videoUrl || r.image || r.imageUrl || ''));
+            });
             if (!reels.length) return; // keep designed fallback
-            grid.innerHTML = reels.map(reelCardHTML).join('');
-            refreshReveals(grid);
-            if (typeof window.gaathaApplyReelFilter === 'function') {
-                window.gaathaApplyReelFilter();
+            var known = REEL_SEGMENTS.map(function (s) { return s[0]; });
+            var html = REEL_SEGMENTS.map(function (seg) {
+                var list = reels.filter(function (r) {
+                    var c = String(r.category || 'reels').toLowerCase();
+                    return c === seg[0] || (seg[0] === 'reels' && known.indexOf(c) < 0);
+                });
+                if (!list.length) return '';
+                return '<section class="reel-seg" id="seg-' + seg[0] + '">' +
+                    '<div class="reel-seg-head reveal"><span class="reel-seg-n">' + (list.length < 10 ? '0' : '') + list.length + '</span>' +
+                    '<h2 class="display">' + esc(seg[1]) + '</h2><p>' + esc(seg[2]) + '</p></div>' +
+                    '<div class="reel-grid" data-stagger="0.05">' + list.map(reelCardHTML).join('') + '</div></section>';
+            }).join('');
+            grid.removeAttribute('data-stagger');
+            grid.classList.add('reel-sections');
+            grid.innerHTML = html;
+            grid.querySelectorAll('[data-stagger]').forEach(function (g) {
+                Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--d', ((i % 5) * 0.05).toFixed(2) + 's'); });
+            });
+            /* Hide jump links for empty categories. */
+            document.querySelectorAll('.reel-nav a').forEach(function (a) {
+                if (!document.querySelector(a.getAttribute('href'))) a.hidden = true;
+            });
+            /* Play only what is on screen. */
+            if ('IntersectionObserver' in window) {
+                var vio = new IntersectionObserver(function (es) {
+                    es.forEach(function (e) {
+                        if (e.isIntersecting) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); }
+                        else e.target.pause();
+                    });
+                }, { rootMargin: '120px 0px', threshold: 0.15 });
+                grid.querySelectorAll('video').forEach(function (vd) { vio.observe(vd); });
             }
+            refreshReveals(grid);
         });
     }
 

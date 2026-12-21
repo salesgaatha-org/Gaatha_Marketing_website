@@ -2218,22 +2218,6 @@ body.menu-open .nav.nav-away { transform: none; }
 .ticker-set i { flex: none; width: 10px; height: 10px; background: var(--accent); transform: rotate(45deg); }
 @keyframes tick { to { transform: translateX(-50%); } }
 
-/* Pointer companion — a ring that trails the cursor and names what it is over. */
-.cursor {
-    position: fixed; left: 0; top: 0; z-index: 9995; pointer-events: none;
-    width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
-    border: 1px solid rgba(138, 90, 15, 0.55);
-    display: grid; place-items: center;
-    font: 700 0.625rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
-    opacity: 0; transform: translate3d(var(--x, -100px), var(--y, -100px), 0) scale(var(--s, 1));
-    transition: opacity 0.3s linear, background 0.35s var(--ease), border-color 0.35s var(--ease), width 0.45s var(--ease), height 0.45s var(--ease), margin 0.45s var(--ease);
-}
-.cursor.on { opacity: 1; }
-.cursor span { opacity: 0; transition: opacity 0.25s linear; }
-.cursor.is-link { width: 52px; height: 52px; margin: -26px 0 0 -26px; background: rgba(217, 151, 30, 0.14); border-color: transparent; }
-.cursor.is-view { width: 78px; height: 78px; margin: -39px 0 0 -39px; background: var(--accent); border-color: transparent; }
-.cursor.is-view span { opacity: 1; }
-
 /* Articles — a drop cap. */
 .prose > p:first-of-type::first-letter {
     font-family: var(--display); font-weight: 760; font-stretch: 112%; float: left;
@@ -2254,10 +2238,102 @@ body.menu-open .nav.nav-away { transform: none; }
     .ticker-track { animation: none; }
     .hero::before, .page-hero::before { animation: none; }
     .nav.nav-away { transform: none; }
-    .cursor { display: none; }
     ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
 @media (hover: none) {
     .card:hover, .ccard:hover, .bpost:hover { transform: none; }
-    .cursor { display: none; }
+}
+
+/* ---------- 29 · Home: practice index, automation flow, scroll-linked scenes ---------- */
+/* Practice index — seven rows; the open one shows its services, and a framed
+   picture on the right changes with it. */
+.pidx { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(24px, 4vw, 64px); align-items: start; margin-top: clamp(28px, 4vw, 52px); }
+.pidx-list { border-top: 1px solid var(--line-2); }
+.prow { border-bottom: 1px solid var(--line-2); }
+.prow summary {
+    list-style: none; cursor: pointer;
+    display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 2.4rem; align-items: center; gap: 0 18px;
+    padding: clamp(16px, 2vw, 24px) 0;
+    transition: padding-left 0.5s var(--ease);
+}
+.prow summary::-webkit-details-marker { display: none; }
+.prow-n { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; color: var(--muted-2); font-variant-numeric: tabular-nums; }
+.prow-t {
+    font-family: var(--display); font-weight: 720; font-stretch: 112%;
+    font-size: clamp(1.375rem, 2.6vw, 2.25rem); letter-spacing: -0.035em; line-height: 1.08; color: var(--ink);
+    transition: color 0.3s var(--ease);
+}
+.prow-tag { grid-column: 2; grid-row: 2; display: none; margin-top: 8px; font-size: 0.9375rem; color: var(--muted); line-height: 1.5; max-width: 46ch; }
+.prow[open] .prow-tag { display: block; }
+.prow-ic { grid-column: 3; grid-row: 1; }
+.prow-ic { justify-self: end; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); position: relative; transition: background 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.5s var(--ease); }
+.prow-ic::before, .prow-ic::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); transition: transform 0.45s var(--ease), background 0.3s var(--ease); }
+.prow-ic::after { transform: translate(-50%, -50%) rotate(90deg); }
+.prow summary:hover { padding-left: 10px; }
+.prow summary:hover .prow-t, .prow[open] .prow-t { color: var(--accent-ink); }
+.prow[open] .prow-ic { background: var(--ink); border-color: var(--ink); transform: rotate(180deg); }
+.prow[open] .prow-ic::before, .prow[open] .prow-ic::after { background: var(--white); }
+.prow[open] .prow-ic::after { transform: translate(-50%, -50%) rotate(0deg); }
+.prow-body { padding: 0 0 clamp(18px, 2.4vw, 28px) calc(3.2rem + 18px); }
+.prow::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.55s var(--ease), opacity 0.4s linear, content-visibility 0.55s allow-discrete; }
+.prow[open]::details-content { block-size: auto; opacity: 1; }
+@supports (interpolate-size: allow-keywords) { .prow { interpolate-size: allow-keywords; } }
+.prow-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.prow-links a {
+    display: inline-flex; padding: 8px 15px; border-radius: 100px;
+    border: 1px solid var(--line-2); background: var(--white);
+    font-size: 0.8438rem; font-weight: 500; color: var(--ink-2);
+    transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.4s var(--ease);
+}
+.prow-links a:hover { background: var(--ink); border-color: var(--ink); color: var(--white); transform: translateY(-2px); }
+.pidx-stage { position: sticky; top: calc(var(--nav-h) + 28px); }
+.pidx-frame { position: relative; aspect-ratio: 4 / 4.6; border-radius: 28px; overflow: hidden; background: var(--surface-2); box-shadow: 0 40px 70px -44px rgba(60, 40, 10, 0.5); }
+.pidx-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); clip-path: inset(0 0 100% 0); transition: opacity 0.6s linear, transform 1.2s var(--ease), clip-path 0.9s var(--ease); }
+.pidx-frame img.on { opacity: 1; transform: none; clip-path: inset(0); z-index: 1; }
+.pidx-num { position: absolute; left: 20px; bottom: 14px; z-index: 2; font-family: var(--display); font-weight: 760; font-stretch: 122%; font-size: clamp(3rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.05em; color: var(--white); mix-blend-mode: difference; }
+@media (max-width: 960px) {
+    .pidx { grid-template-columns: 1fr; }
+    .pidx-stage { display: none; }
+    .prow summary { grid-template-columns: 2.4rem minmax(0, 1fr) 2.4rem; gap: 0 10px; }
+    .prow-body { padding-left: 0; }
+}
+
+/* Automation flow — the departments on one line, with a pulse running through. */
+.flow { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 0 clamp(28px, 4vw, 52px); padding-top: 6px; --p: 0; }
+.flow-line { position: absolute; left: 10%; right: 10%; top: 17px; height: 2px; background: var(--line-2); border-radius: 2px; overflow: hidden; }
+.flow-line i { position: absolute; inset: 0; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p)); }
+.flow-line::after { content: ''; position: absolute; top: -3px; left: 0; width: 70px; height: 8px; border-radius: 8px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: flowPulse 3.2s linear infinite; }
+@keyframes flowPulse { from { left: -70px; } to { left: 100%; } }
+.flow-node { position: relative; display: grid; justify-items: center; gap: 12px; }
+.flow-node b { width: 24px; height: 24px; border-radius: 50%; background: var(--paper); border: 2px solid var(--line-2); transition: border-color 0.4s var(--ease), background 0.4s var(--ease), transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.flow-node.lit b { border-color: var(--accent); background: var(--accent); transform: scale(1.15); box-shadow: 0 0 0 7px rgba(217, 151, 30, 0.16); }
+.flow-node span { font-family: var(--display); font-weight: 680; font-stretch: 108%; font-size: clamp(0.8125rem, 1.5vw, 1.0625rem); letter-spacing: -0.02em; color: var(--muted-2); transition: color 0.4s var(--ease); }
+.flow-node.lit span { color: var(--ink); }
+.acard .ph { aspect-ratio: 960 / 717; position: relative; overflow: hidden; }
+.acard .card-body { gap: 0; }
+.acard h3 { font-size: 1.1875rem; margin-bottom: 0; }
+.acard .link-arrow { margin-top: 18px; }
+
+/* Scroll-linked scenes: --p runs 0 → 1 as the block crosses the viewport. */
+.statement[data-progress] { --p: 1; transform: scale(calc(0.9 + 0.1 * var(--p))); border-radius: calc(clamp(20px, 3vw, 40px) + (1 - var(--p)) * 40px); transform-origin: 50% 0; will-change: transform; }
+.footer-cta { --p: 1; }
+.footer-cta .footer-cta-row { transform: translateY(calc((1 - var(--p)) * 60px)); opacity: calc(0.25 + 0.75 * var(--p)); }
+
+/* Reels, in chapters. */
+#reelGrid.reel-sections { display: block; }
+.reel-nav { position: sticky; top: calc(var(--nav-h) + 8px); z-index: 20; padding: 8px; margin-inline: -8px; width: fit-content; max-width: calc(100% + 16px); border-radius: 100px; background: rgba(252, 250, 246, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px var(--line), 0 18px 30px -24px rgba(60, 40, 10, 0.5); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; transition: top 0.6s var(--ease); }
+.reel-nav::-webkit-scrollbar { display: none; }
+.reel-nav .chip { white-space: nowrap; flex: none; }
+.reel-nav .chip.active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.reel-seg { padding-top: clamp(36px, 5vw, 72px); scroll-margin-top: calc(var(--nav-h) + 70px); }
+.reel-seg-head { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 4px 20px; margin-bottom: clamp(18px, 2.4vw, 30px); padding-bottom: 18px; border-bottom: 1px solid var(--line-2); }
+.reel-seg-n { grid-row: 1 / 3; font-family: var(--display); font-weight: 760; font-stretch: 122%; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 0.9; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.2px var(--accent-ink); }
+.reel-seg-head h2 { font-size: clamp(1.625rem, 3.4vw, 2.75rem); }
+.reel-seg-head p { color: var(--muted); font-size: 0.9375rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .statement[data-progress] { transform: none; }
+    .footer-cta .footer-cta-row { transform: none; opacity: 1; }
+    .flow-line::after { animation: none; }
+    .flow-line i { transform: none; }
 }
