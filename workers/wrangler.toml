@@ -1,12 +1,22 @@
+# Media upload Worker for the gaa-tha.com admin panels.
+# Deploy from this folder with:  npx wrangler deploy
+# Full setup and recovery steps: workers/DEPLOY.md
 name = "r2-presign"
 main = "r2-presign.js"
 compatibility_date = "2024-01-01"
 
-# R2 bucket binding (for direct uploads)
+# The Worker's permanent address. It lives on our own domain, so it does not
+# change if the Worker is ever recreated or moved to another Cloudflare account.
+routes = [
+  { pattern = "upload.gaa-tha.com", custom_domain = true }
+]
+
+# Where uploaded files are stored.
 [[r2_buckets]]
 binding = "BUCKET"
 bucket_name = "gaatha-media"
 
-# Environment variables (secrets are set via: wrangler secret put)
-# These will be available in env.R2_ACCOUNT_ID, env.R2_ACCESS_KEY_ID, etc.
+[vars]
+R2_CUSTOM_DOMAIN = "https://media.gaa-tha.com"
 
+# Secret (not kept in this file):  npx wrangler secret put UPLOAD_KEY

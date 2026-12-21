@@ -263,6 +263,7 @@
     </footer>
 
     <!-- Firebase SDK -->
+    <script src="/gaatha-upload-auth.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
@@ -708,7 +709,7 @@
             // R2 Configuration
             const R2_BUCKET_NAME = 'gaatha-media';
             const R2_CUSTOM_DOMAIN = 'https://media.gaa-tha.com';
-            const R2_PRESIGN_ENDPOINT = 'https://r2-presign.moxshang.workers.dev';
+            const R2_PRESIGN_ENDPOINT = 'https://upload.gaa-tha.com';
 
             // Upload video to Cloudflare R2 via worker (avoids CORS issues)
             async function uploadVideoToR2(file, folder = 'services') {
