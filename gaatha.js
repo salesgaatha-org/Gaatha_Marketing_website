@@ -39,6 +39,75 @@
     /* Public hook used by the Firebase data layer for injected cards. */
     window.gaathaObserveReveals = observe;
 
+    /* --------------------------- Headline word rise --------------------------- */
+    /* Wraps each word of a headline so it can rise from its own baseline. Runs
+       only with motion allowed; nested markup (accents, line spans) is kept. */
+    function splitWords(el) {
+        var i = 0;
+        (function walk(node) {
+            Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+                if (n.nodeType === 3) {
+                    var parts = n.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+                    parts.forEach(function (p) {
+                        if (!p) return;
+                        if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+                        var w = document.createElement('span'); w.className = 'w';
+                        var inner = document.createElement('i'); inner.textContent = p;
+                        inner.style.setProperty('--i', i++);
+                        w.appendChild(inner); frag.appendChild(w);
+                    });
+                    node.replaceChild(frag, n);
+                } else if (n.nodeType === 1 && n.tagName !== 'BR' && n.tagName !== 'SVG') { walk(n); }
+            });
+        })(el);
+        el.classList.add('split');
+    }
+    if (io) {
+        document.querySelectorAll('h1, .section-title, .footer-cta h2').forEach(function (el) {
+            if (el.closest('.prose') || el.closest('.stmt-art') || el.querySelector('img, svg, picture')) return;
+            splitWords(el);
+            if (!el.classList.contains('in')) io.observe(el);
+        });
+    }
+
+    /* ------------------------- Pointer light on cards ------------------------ */
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (fine && !reduce) {
+        document.addEventListener('pointermove', function (e) {
+            var c = e.target.closest && e.target.closest('.card, .ccard, .bpost');
+            if (!c) return;
+            var r = c.getBoundingClientRect();
+            c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }, { passive: true });
+
+        /* The hero reel tilts a few degrees toward the pointer. */
+        var frame = document.querySelector('.hero-frame');
+        if (frame) {
+            var host = frame.closest('.hero') || frame;
+            host.addEventListener('pointermove', function (e) {
+                var r = frame.getBoundingClientRect();
+                var x = (e.clientX - r.left - r.width / 2) / r.width;
+                var y = (e.clientY - r.top - r.height / 2) / r.height;
+                frame.style.setProperty('--ry', (Math.max(-1, Math.min(1, x)) * 5).toFixed(2) + 'deg');
+                frame.style.setProperty('--rx', (Math.max(-1, Math.min(1, y)) * -4).toFixed(2) + 'deg');
+            }, { passive: true });
+            host.addEventListener('pointerleave', function () {
+                frame.style.setProperty('--ry', '0deg'); frame.style.setProperty('--rx', '0deg');
+            });
+        }
+
+        /* Large buttons lean toward the pointer. */
+        document.querySelectorAll('.btn-lg, .nav-cta, .hero-actions .btn').forEach(function (b) {
+            b.addEventListener('pointermove', function (e) {
+                var r = b.getBoundingClientRect();
+                b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.16).toFixed(1) + 'px,' +
+                    ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + 'px)';
+            });
+            b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+        });
+    }
+
     /* ------------------------------ Count-up -------------------------------- */
     function countUp(el) {
         var raw = el.dataset.count;
@@ -81,13 +150,21 @@
     bar.className = 'scroll-progress';
     document.body.appendChild(bar);
 
-    var ticking = false, shrunk = null;
+    var ticking = false, shrunk = null, lastY = window.scrollY;
+    var ghost = document.querySelector('.stmt-ghost');
+    var ghostTop = ghost ? ghost.getBoundingClientRect().top + window.scrollY : 0;
     function onScroll() {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(function () {
             var y = window.scrollY;
             var shrink = y > 24;
+            if (nav) {
+                if (y > lastY + 6 && y > 320) nav.classList.add('nav-away');
+                else if (y < lastY - 6 || y <= 320) nav.classList.remove('nav-away');
+            }
+            if (ghost && !reduce) ghost.style.transform = 'translate3d(' + (-(y - ghostTop) * 0.06).toFixed(1) + 'px,0,0)';
+            lastY = y;
             if (nav && shrink !== shrunk) { shrunk = shrink; nav.classList.toggle('shrink', shrink); }
             var max = document.documentElement.scrollHeight - window.innerHeight;
             bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
