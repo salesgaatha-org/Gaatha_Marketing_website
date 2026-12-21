@@ -36,7 +36,7 @@ If the brand already sells in retail and people search for it, Amazon first capt
 
 ## How do you run all three without them fighting?
 
-Keep pricing consistent, so no channel undercuts another. Give the store exclusives: bundles, larger packs, gifting, launches. Reuse keyword research and imagery across channels so the brand looks the same everywhere. Report on one blended view of revenue, marketing cost and contribution. [D2C brand launch](https://gaa-tha.com/services/d2c-brand-launch), [Amazon onboarding](https://gaa-tha.com/services/amazon-onboarding) and [quick commerce management](https://gaa-tha.com/services/quick-commerce-agency) are designed to run as one plan.
+Keep pricing consistent, so no channel undercuts another. Give the store exclusives: bundles, larger packs, gifting, launches. Reuse keyword research and imagery across channels so the brand looks the same everywhere. Report on one blended view of revenue, marketing cost and contribution. [D2C brand launch](https://gaa-tha.com/services/d2c-brand-launch), [Amazon onboarding](https://gaa-tha.com/services/marketplace-management) and [quick commerce management](https://gaa-tha.com/services/quick-commerce-agency) are designed to run as one plan.
 
 ## Frequently asked questions
 
@@ -59,12 +59,12 @@ Set one MRP and one everyday selling price policy, plan promotions per channel f
 ## Related gaa-tha services
 
 - [D2C Brand Launch](https://gaa-tha.com/services/d2c-brand-launch): Brand, store and launch campaign as one package — from name to first order.
-- [Amazon Seller Onboarding](https://gaa-tha.com/services/amazon-onboarding): From GST certificate to live listings, Brand Registry and A+ content — without the rejections.
+- [Marketplace Management](https://gaa-tha.com/services/marketplace-management): Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart — onboarded and run by one team, with one monthly report.
 - [Quick Commerce Management](https://gaa-tha.com/services/quick-commerce-agency): Blinkit, Zepto, Instamart, Flipkart Minutes, Amazon Now and BigBasket — run as one operation.
 - [Shopify Store Design & Development](https://gaa-tha.com/services/shopify-development): Shopify stores designed for conversion and built for speed — custom themes, custom sections and the checkout integrations Indian D2C brands need.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

@@ -1,8 +1,8 @@
 {
   "slug": "zepto-onboarding",
-  "group": "quick-commerce",
+  "group": "marketplaces",
   "order": 4,
-  "published": true,
+  "published": false,
   "name": "Zepto Onboarding",
   "shortName": "Zepto onboarding",
   "promise": "Approved, listed and stocked on Zepto, with the margin worked out before you sign.",

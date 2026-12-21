@@ -1,8 +1,8 @@
 {
   "slug": "instamart-account-management",
-  "group": "quick-commerce",
+  "group": "marketplaces",
   "order": 7,
-  "published": true,
+  "published": false,
   "name": "Instamart Account Management",
   "shortName": "Instamart management",
   "promise": "In stock for the impulse basket on Swiggy Instamart, week after week.",

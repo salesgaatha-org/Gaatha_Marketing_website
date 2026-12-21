@@ -19,7 +19,7 @@
     },
     {
       "h2": "How do you measure availability properly?",
-      "html": "<p>Platform dashboards show stock and availability per dark store. Pull that view weekly for each hero SKU and record fill rate per store, not per city. A city at 85 percent availability may contain ten stores at zero, and those are usually the stores with the most demand.</p>\n<p>Set a simple threshold for action, and assign one person to look at the report every week. This is the core routine in our <a href=\"/services/blinkit-account-management\">Blinkit</a> and <a href=\"/services/instamart-account-management\">Instamart account management</a> work.</p>"
+      "html": "<p>Platform dashboards show stock and availability per dark store. Pull that view weekly for each hero SKU and record fill rate per store, not per city. A city at 85 percent availability may contain ten stores at zero, and those are usually the stores with the most demand.</p>\n<p>Set a simple threshold for action, and assign one person to look at the report every week. This is the core routine in our <a href=\"/services/quick-commerce-agency\">Blinkit</a> and <a href=\"/services/quick-commerce-agency\">Instamart account management</a> work.</p>"
     },
     {
       "h2": "What causes out-of-stocks and how do you fix each cause?",
@@ -48,12 +48,7 @@
       "a": "Yes. Availability tracking, PO coordination and monthly reconciliation are core parts of quick-commerce account management, alongside content, promotions and ads."
     }
   ],
-  "relatedServices": [
-    "quick-commerce-agency",
-    "blinkit-account-management",
-    "instamart-account-management",
-    "zepto-account-management"
-  ],
+  "relatedServices": ["quick-commerce-agency"],
   "relatedCase": "ghanshyam-snacks",
   "author": "gaa-tha",
   "readMinutes": 4,

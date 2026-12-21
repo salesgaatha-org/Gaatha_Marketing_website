@@ -2,7 +2,7 @@
   "slug": "amazon-onboarding",
   "group": "marketplaces",
   "order": 1,
-  "published": true,
+  "published": false,
   "name": "Amazon Seller Onboarding",
   "shortName": "Amazon onboarding",
   "promise": "From GST certificate to live listings, Brand Registry and A+ content — without the rejections.",

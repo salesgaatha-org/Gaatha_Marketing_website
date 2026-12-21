@@ -1,0 +1,100 @@
+{
+  "slug": "inventory-management-system-guide",
+  "published": true,
+  "type": "pillar",
+  "category": "AI & Software",
+  "title": "Inventory management systems: when to move beyond Excel and Tally",
+  "excerpt": "Signs an Indian SME has outgrown Excel and Tally for stock, what an inventory system should track, barcode and QR, AI forecasting, integrations and rollout.",
+  "intro": "Move beyond Excel and Tally for inventory when stock figures can no longer be trusted without a physical count: typically once you have more than one stock location, several sales channels, batch or expiry-dated goods, or more than one person editing the same sheet. A proper inventory management system records every movement as a transaction, tracks batches, expiry dates, serial numbers and bin locations, sets reorder points, and syncs stock with Shopify, marketplaces, POS, Tally or an ERP. Tally can stay as the accounting system.",
+  "takeaways": [
+    "The trigger to move is trust: if stock needs a physical check before every decision, the spreadsheet has been outgrown.",
+    "A proper system records each movement as a transaction, by item, batch, location and status, with an audit trail.",
+    "Barcode or QR scanning removes typing errors, but only if no stock moves without a scan.",
+    "Reorder point = average daily sales × lead time + safety stock; AI forecasting refines it for seasonal and promoted items.",
+    "Keep one system of record for stock, sync every channel to it, and go live only after cleaning item codes and counting stock."
+  ],
+  "sections": [
+    {
+      "h2": "What is an inventory management system?",
+      "html": "<p>An inventory management system is software that records every stock movement (receipt, transfer, issue, sale, return and adjustment) as it happens, so the quantity, location and value of each item are known at any moment. It differs from a spreadsheet in three ways: entries are transactions with a user and a time stamp, not cells anyone can overwrite; stock is updated by the event itself, such as a scan or a confirmed order, not by someone typing afterwards; and other systems, including the online store, the billing counter and accounts, read from the same figures.</p>\n<p>Excel and Tally are reasonable places to start. Excel is flexible and familiar, and TallyPrime handles stock items, godowns, batches and expiry dates alongside the books. The question is not whether they can hold stock data but whether they still match how your business moves goods.</p>"
+    },
+    {
+      "h2": "What are the signs you have outgrown Excel and Tally for inventory?",
+      "html": "<p>You have outgrown spreadsheets and accounting software for inventory when stock records can no longer be trusted without a physical check, or when keeping them current takes a person most of the day. The usual signs:</p>\n<ul>\n<li>Physical counts regularly differ from the sheet, and nobody can trace why.</li>\n<li>You oversell online or on marketplaces because stock was updated hours after the sale.</li>\n<li>Several people edit the same file, and there are multiple versions of the truth.</li>\n<li>Stock sits in more than one godown, shop or third-party warehouse, and transfers are tracked on WhatsApp.</li>\n<li>Expired or near-expiry stock is found during counts, not before.</li>\n<li>Purchase decisions are made by walking the shelves or by gut feel.</li>\n<li>A customer complaint or recall cannot be traced to a batch or supplier lot.</li>\n<li>Stock entries in Tally are made at day end or month end, so the books are right but the floor is blind during the day.</li>\n<li>Warehouse staff need a billing clerk or accountant to tell them what to pick.</li>\n<li>The one person who understands the sheet is a risk every time they take leave.</li>\n</ul>\n<p>Two or three of these are a nuisance; five or more usually mean stock errors are already costing you sales, working capital or write-offs.</p>"
+    },
+    {
+      "h2": "What should a proper inventory system track?",
+      "html": "<p>A proper inventory system tracks quantity by item, location and lot, plus the status and value of that stock, with a full history of who moved what and when. The core capabilities:</p>\n<div class=\"tbl-wrap\"><table>\n<thead><tr><th>Capability</th><th>What it means</th><th>Who needs it most</th></tr></thead>\n<tbody>\n<tr><td>Item master with variants and units</td><td>One code per item, with size or colour variants and unit conversions such as box to piece</td><td>Everyone</td></tr>\n<tr><td>Batch or lot tracking</td><td>Each receipt or production lot has its own number, traceable to supplier and customer</td><td>Food, pharma, chemicals, cosmetics, manufacturing</td></tr>\n<tr><td>Expiry and FEFO</td><td>Expiry dates per batch, with picking by first expiry, first out and near-expiry alerts</td><td>FMCG, food, pharma, cosmetics</td></tr>\n<tr><td>Serial numbers</td><td>Each unit tracked individually for warranty and service</td><td>Electronics, machinery, appliances</td></tr>\n<tr><td>Multi-warehouse and bin locations</td><td>Stock by warehouse, rack and bin, with transfers and stock in transit</td><td>Distributors, retail chains, multi-plant manufacturers</td></tr>\n<tr><td>Stock status</td><td>Available, reserved for orders, on quality hold, damaged, returned</td><td>Ecommerce, manufacturing</td></tr>\n<tr><td>Reorder points and safety stock</td><td>A level per item and location that triggers a purchase or transfer suggestion</td><td>Everyone</td></tr>\n<tr><td>Cycle counting</td><td>Counting a few bins each day, with variances approved and logged</td><td>Any warehouse with many SKUs</td></tr>\n<tr><td>Valuation</td><td>FIFO or weighted average cost, feeding stock value to the accounts</td><td>Everyone</td></tr>\n<tr><td>Audit trail</td><td>Every movement and adjustment recorded with user, time and reason</td><td>Everyone</td></tr>\n</tbody></table></div>\n<p>You do not need all of these. A trader with a few hundred fast-moving items needs clean items, locations and reorder points; a food brand cannot work without batch and expiry; a machinery dealer needs serials. List your must-haves before looking at software.</p>"
+    },
+    {
+      "h2": "How do barcodes and QR codes improve stock accuracy?",
+      "html": "<p>Barcodes and QR codes improve stock accuracy by replacing typed item codes and quantities with a scan at each movement, which removes the most common source of error and records the transaction at the moment it happens. A basic scanning set-up covers:</p>\n<ol>\n<li><strong>Labelling:</strong> a label on every item, carton or lot, either the manufacturer’s barcode or one you print at goods receipt, and a label on every rack and bin.</li>\n<li><strong>Receiving:</strong> scan against the purchase order, so short or wrong deliveries are caught at the gate.</li>\n<li><strong>Put-away and transfers:</strong> scan the item and the bin, so the system knows where stock is.</li>\n<li><strong>Picking and packing:</strong> scan each pick against the order, so the wrong item or batch cannot be dispatched.</li>\n<li><strong>Counting:</strong> scan bins during cycle counts and compare with system stock.</li>\n</ol>\n<p>A one-dimensional barcode holds an item code, while a QR or other two-dimensional code can also carry batch number, expiry date and serial number in a single scan. Hardware can start small: Android phones with a scanning app for low volumes, and handheld scanners and label printers as volume grows. Scanning only works if the process allows no movement without a scan, and that is a discipline question more than a technology one.</p>"
+    },
+    {
+      "h2": "How do reorder points and AI demand forecasting work?",
+      "html": "<p>A reorder point is the stock level at which you must order so that new stock arrives before you run out, and AI demand forecasting improves it by predicting demand per item from sales history, seasonality and planned events rather than a fixed average. The standard formula is:</p>\n<ul>\n<li><strong>Reorder point</strong> = average daily sales × supplier lead time in days + safety stock.</li>\n<li><strong>Safety stock</strong> is a buffer for variation in demand and in supplier delivery; items with erratic sales or unreliable suppliers need more.</li>\n</ul>\n<p>As an illustrative calculation, an item that sells 20 units a day with a 7-day lead time and 60 units of safety stock has a reorder point of 200 units. A fixed formula works for steady items. Forecasting models add value where demand moves: festive peaks, monsoon and wedding seasons, promotions, new channel launches and price changes. In practice the system produces a suggested order quantity per item and location, and a purchase manager approves or edits it.</p>\n<p>Limits to keep in mind:</p>\n<ul>\n<li>A forecast is an estimate. It needs clean sales history, and stock-out days must be marked, or the model learns that demand was zero.</li>\n<li>New products and slow, irregular sellers forecast poorly; use rules and judgement for those.</li>\n<li>Review forecast against actual sales each month, and keep a person approving purchase commitments.</li>\n</ul>\n<p>Alerts for low stock, near-expiry batches and slow-moving items can go to the responsible person on WhatsApp or email through a simple <a href=\"/services/ai-workflow-automation\">workflow automation</a>.</p>"
+    },
+    {
+      "h2": "How should inventory sync with Shopify, marketplaces, POS, Tally and an ERP?",
+      "html": "<p>Inventory should have one system of record, with every sales channel sending orders into it and receiving updated stock levels back automatically. Which system holds that record depends on the business: the inventory system or ERP for most, never a spreadsheet in between.</p>\n<ul>\n<li><strong>Shopify:</strong> orders, cancellations and returns flow in; available stock per location flows back. Test partial fulfilment, exchanges and returns before trusting any connector.</li>\n<li><strong>Marketplaces:</strong> Amazon, Flipkart and others connect through their seller APIs or through an order management tool between the channels and your stock. Keep a small buffer per channel where updates are not instant, and handle marketplace-fulfilled stock as a separate location.</li>\n<li><strong>POS:</strong> each bill at the counter reduces store stock at once, and store-to-store transfers are recorded as transactions.</li>\n<li><strong>Tally:</strong> stock movements and invoices post to Tally as vouchers, typically by a daily sync through its XML interface or a connector, so the accountant’s stock value matches the warehouse.</li>\n<li><strong>ERP:</strong> where an ERP runs purchase, sales and production, inventory is a module inside it, and the same stock ledger drives planning and costing. Manufacturers should read our <a href=\"/blog/manufacturing-automation-erp-guide\">manufacturing automation and ERP guide</a>.</li>\n</ul>\n<p>Decide early which system owns item codes, prices and stock, and make every other system a reader. Two systems that both allow stock edits will drift apart. <a href=\"/blog/ai-erp-explained\">AI ERP explained</a> covers how these pieces fit in one platform.</p>"
+    },
+    {
+      "h2": "Should you buy off-the-shelf inventory software or build a custom system?",
+      "html": "<p>Buy off-the-shelf software when your stock process is standard, and build custom, or customise an open-source ERP, when your process, integrations or reports are specific enough that a standard product would force workarounds. A comparison:</p>\n<div class=\"tbl-wrap\"><table>\n<thead><tr><th>Aspect</th><th>Off-the-shelf inventory or order management software</th><th>Open-source ERP module (Odoo, ERPNext)</th><th>Custom system</th></tr></thead>\n<tbody>\n<tr><td>Time to start</td><td>Shortest; configure and import</td><td>Typically two to six months as part of an ERP implementation</td><td>Longest; typically four to twelve months for the first phases of a custom ERP</td></tr>\n<tr><td>Fit to your process</td><td>You adapt to the product</td><td>Configurable, with customisation where needed</td><td>Built to your process</td></tr>\n<tr><td>Cost pattern</td><td>Subscription, often by users, orders or locations</td><td>No per-user licence on open-source editions; you pay for implementation, hosting and support</td><td>Higher build cost, then hosting and maintenance</td></tr>\n<tr><td>Integrations</td><td>Good for popular channels; limited for unusual ones</td><td>Connectors exist; quality varies, so test them</td><td>Whatever you specify</td></tr>\n<tr><td>Ownership</td><td>Vendor holds the platform; check data export</td><td>You hold the data and can change partners</td><td>You own the code if the contract says so</td></tr>\n<tr><td>Suits</td><td>Traders, D2C brands and retailers with standard flows</td><td>Manufacturers and distributors needing stock tied to purchase, production and accounts</td><td>Unusual flows such as consignment, rental, job-work chains or custom portals</td></tr>\n</tbody></table></div>\n<p>A detailed platform comparison is in <a href=\"/blog/custom-erp-vs-odoo-vs-erpnext-vs-tally\">Custom ERP vs Odoo vs ERPNext vs Tally</a>, and the way to weigh cost against benefit is in <a href=\"/blog/business-process-automation-cost-and-roi\">business process automation: cost, timeline and return</a>.</p>"
+    },
+    {
+      "h2": "How do you roll out an inventory management system?",
+      "html": "<p>Roll out an inventory system in a fixed order: clean the masters, label the warehouse, count the stock, then go live one location at a time. The steps:</p>\n<ol>\n<li><strong>Clean the item master:</strong> one code per item, consistent names, units, HSN codes and variants; remove duplicates and dead items.</li>\n<li><strong>Define locations:</strong> warehouses, racks and bins, with a naming scheme that staff can read on a label.</li>\n<li><strong>Decide tracking rules:</strong> which items need batches, expiry dates or serial numbers, and which do not.</li>\n<li><strong>Label</strong> bins and existing stock.</li>\n<li><strong>Do a full physical count</strong> and load it as opening stock by item, batch and location.</li>\n<li><strong>Connect</strong> sales channels, POS and accounts, and test with real orders, returns and transfers.</li>\n<li><strong>Train by role:</strong> receiving, picking, counting, purchase and management reports, in the language each team works in.</li>\n<li><strong>Go live at a clean cut-off,</strong> one warehouse or store first, and stop updating the old sheet on a fixed date.</li>\n<li><strong>Start cycle counts</strong> from week one, and investigate every variance.</li>\n<li><strong>Add reorder suggestions and forecasting</strong> once a few months of clean data exist.</li>\n</ol>\n<p>The most common failure is skipping steps one and five: a new system loaded with wrong item codes and uncounted stock is a more expensive version of the old spreadsheet.</p>"
+    },
+    {
+      "h2": "What should you measure after go-live, and where does gaa-tha fit?",
+      "html": "<p>After go-live, measure whether the system’s stock matches reality and whether it is improving buying decisions. Useful measures, each compared with its own level before the change:</p>\n<ul>\n<li><strong>Stock accuracy:</strong> the share of counted bins where system and physical quantity agree.</li>\n<li><strong>Stock-outs:</strong> the number of items and days out of stock on fast-moving lines.</li>\n<li><strong>Days of inventory:</strong> how long current stock would last at recent sales, by category.</li>\n<li><strong>Expiry and damage write-offs</strong> by value.</li>\n<li><strong>Order errors:</strong> wrong item, quantity or batch dispatched.</li>\n<li><strong>Time to close a stock count</strong> and reconcile it with the books.</li>\n</ul>\n<p>gaa-tha builds <a href=\"/services/inventory-management-system\">inventory management systems</a>, including barcode and QR workflows, channel and Tally integrations, and reorder and forecasting features, either as stand-alone systems or as part of an ERP under <a href=\"/services/erp-development\">ERP development</a>. Work begins with a review of your current stock process and data, so the recommendation may be an off-the-shelf product, an ERP module or a custom build.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "When should a business stop using Excel for inventory?",
+      "a": "Stop when the sheet no longer matches the shelves without a manual count, when more than one person or location updates it, or when you oversell online because stock was updated late. Those are signs that stock needs to be recorded as transactions in a system, not as cells in a file."
+    },
+    {
+      "q": "Can Tally be used for inventory management?",
+      "a": "Yes, for simpler operations. TallyPrime supports stock items, godowns, batches and expiry dates, and it suits businesses whose stock entries follow their invoices. It becomes limiting when you need real-time updates from the warehouse floor, barcode scanning, bin locations or live sync with online channels, which usually need add-ons or a separate system."
+    },
+    {
+      "q": "What is the best inventory management software for a small business in India?",
+      "a": "There is no single best product; the right choice depends on what you sell and where. Traders and D2C brands with standard flows often suit off-the-shelf inventory or order management software, while manufacturers and distributors often suit the inventory module of an ERP such as ERPNext or Odoo. List your must-have features, such as batch, expiry, serials and integrations, and test each option on your own data."
+    },
+    {
+      "q": "How does AI help in inventory management?",
+      "a": "AI forecasts demand per item from sales history, seasonality and planned promotions, and turns that into suggested reorder quantities. It can also flag unusual movements, slow-moving stock and near-expiry batches. It needs clean sales and stock data, and a person should approve purchase decisions."
+    },
+    {
+      "q": "Do I need barcode scanners to use an inventory management system?",
+      "a": "No, but scanning makes the data far more reliable. Low-volume businesses can start with phone-based scanning, and add handheld scanners and label printers as order volume grows."
+    },
+    {
+      "q": "How do I sync inventory between Shopify, Amazon and my warehouse?",
+      "a": "Use one system of record for stock, either an inventory system, an order management tool or an ERP, and connect each channel to it so that orders flow in and available stock flows back automatically. Test returns, cancellations and partial shipments, and keep a small buffer on channels where updates are not instant."
+    }
+  ],
+  "relatedServices": [
+    "inventory-management-system",
+    "erp-development",
+    "ai-erp-development",
+    "business-process-automation"
+  ],
+  "relatedCase": "new-rave",
+  "author": "gaa-tha",
+  "readMinutes": 11,
+  "cover": "cov-b",
+  "image": {
+    "src": "/assets/blog/inventory-management-system-guide.webp",
+    "width": 1600,
+    "height": 893,
+    "srcset": "/assets/blog/inventory-management-system-guide-800.webp 800w, /assets/blog/inventory-management-system-guide.webp 1600w"
+  },
+  "ogImage": "/assets/og/blog/inventory-management-system-guide.jpg",
+  "mark": "Inv",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21"
+}

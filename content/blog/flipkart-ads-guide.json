@@ -19,7 +19,7 @@
     },
     {
       "h2": "How should Flipkart campaigns be structured?",
-      "html": "<p>Separate campaigns for brand keywords, category keywords and competitor terms, so bids and budgets can differ. Group SKUs by margin so that ad spend is capped where margins are thin. Use automatic targeting only to discover new search terms, then move the winners into manual campaigns and add negatives weekly.</p>\n<p>Listing quality comes first: Flipkart’s catalogue QC is strict, and a listing with weak images or incomplete attributes will convert poorly whatever the bid. <a href=\"/services/marketplace-listing-optimisation\">Listing optimisation</a> precedes ads in our process.</p>"
+      "html": "<p>Separate campaigns for brand keywords, category keywords and competitor terms, so bids and budgets can differ. Group SKUs by margin so that ad spend is capped where margins are thin. Use automatic targeting only to discover new search terms, then move the winners into manual campaigns and add negatives weekly.</p>\n<p>Listing quality comes first: Flipkart’s catalogue QC is strict, and a listing with weak images or incomplete attributes will convert poorly whatever the bid. <a href=\"/services/marketplace-management\">Listing optimisation</a> precedes ads in our process.</p>"
     },
     {
       "h2": "How do you plan for Flipkart sale events?",
@@ -27,7 +27,7 @@
     },
     {
       "h2": "How do you measure Flipkart ads properly?",
-      "html": "<p>Track return on ad spend per SKU, cost per click trend, and the share of sales from ads versus organic. Watch organic rank and sales for the two weeks after a paid push; the aim is for paid velocity to lift organic placement. Fold ad spend into a monthly marketplace P&L alongside fees and returns, so decisions reflect profit rather than platform metrics. <a href=\"/services/marketplace-ads-management\">Marketplace ads management</a> and <a href=\"/services/flipkart-seller-management\">Flipkart seller management</a> cover this end to end. A value-led fashion or home brand growing on Flipkart, or a D2C brand like <a href=\"/work/kitcoz\">Kitcoz</a> adding marketplaces to its store, would apply the same rules.</p>"
+      "html": "<p>Track return on ad spend per SKU, cost per click trend, and the share of sales from ads versus organic. Watch organic rank and sales for the two weeks after a paid push; the aim is for paid velocity to lift organic placement. Fold ad spend into a monthly marketplace P&L alongside fees and returns, so decisions reflect profit rather than platform metrics. <a href=\"/services/marketplace-management\">Marketplace ads management</a> and <a href=\"/services/marketplace-management\">Flipkart seller management</a> cover this end to end. A value-led fashion or home brand growing on Flipkart, or a D2C brand like <a href=\"/work/kitcoz\">Kitcoz</a> adding marketplaces to its store, would apply the same rules.</p>"
     }
   ],
   "faq": [
@@ -48,12 +48,7 @@
       "a": "No. Participate where the event fits your category and the required pricing still leaves a positive contribution. Plan stock and creative in advance for the events you choose."
     }
   ],
-  "relatedServices": [
-    "marketplace-ads-management",
-    "flipkart-seller-management",
-    "marketplace-listing-optimisation",
-    "reviews-ratings-management"
-  ],
+  "relatedServices": ["marketplace-management"],
   "relatedCase": "kitcoz",
   "author": "gaa-tha",
   "readMinutes": 4,

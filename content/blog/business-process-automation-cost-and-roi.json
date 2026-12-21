@@ -1,0 +1,100 @@
+{
+  "slug": "business-process-automation-cost-and-roi",
+  "published": true,
+  "type": "pillar",
+  "category": "AI & Software",
+  "title": "Business process automation: cost, timeline and return for Indian SMEs",
+  "excerpt": "What drives the cost of business process automation for Indian SMEs, how long projects take, hidden costs, and a formula to estimate return and payback.",
+  "intro": "The cost of business process automation depends on five drivers (process complexity, the number of integrations, data clean-up, AI usage and ongoing maintenance), so it has to be scoped per process and cannot be read off a price list. Timelines run from a few days for a simple workflow to two to six months for a standard ERP. Estimate return by valuing hours saved, errors avoided and faster cash collection each month, subtracting running costs, and dividing the build cost by that net monthly benefit to get a payback period.",
+  "takeaways": [
+    "Automation cost is a one-off build cost plus running costs for platforms, hosting, AI usage and maintenance.",
+    "Complexity, integrations and data quality drive cost more than the choice of tool.",
+    "Return = hours saved + errors avoided + faster cash collection − running cost; payback = build cost ÷ net monthly benefit.",
+    "A simple workflow takes days, an ERP-connected one takes weeks, and a standard ERP takes two to six months.",
+    "Measure the current process before you start, automate one process first, and ask for itemised quotes."
+  ],
+  "sections": [
+    {
+      "h2": "What is business process automation, and what does it cost?",
+      "html": "<p>Business process automation (BPA) is the use of software to run a repeatable business process, such as order entry, invoice processing, payment follow-up or stock reordering, with people handling only approvals and exceptions. Its cost has two parts: a one-off cost to design, build and test the automation, and a running cost for platforms, hosting, AI model usage and maintenance.</p>\n<p>There is no single price, because a WhatsApp alert for new leads and an ERP that connects production, stock and accounts are both called automation. What an SME can do is understand the cost drivers, ask for them to be priced line by line, and compare the total against a return estimated from its own numbers. This article gives a method for both. For a broader introduction to where automation fits, see <a href=\"/blog/how-to-automate-your-business-with-ai\">how to automate your business with AI</a>.</p>"
+    },
+    {
+      "h2": "What drives the cost of an automation project?",
+      "html": "<p>Five things drive the cost of an automation project: how complex the process is, how many systems must be integrated, how clean the data is, how much AI is used, and how much maintenance the result needs. In detail:</p>\n<div class=\"tbl-wrap\"><table>\n<thead><tr><th>Cost driver</th><th>Why it adds cost</th><th>How to keep it down</th></tr></thead>\n<tbody>\n<tr><td>Process complexity</td><td>Every branch, exception and approval level must be designed, built and tested</td><td>Simplify the process on paper first; automate the common path and route rare cases to a person</td></tr>\n<tr><td>Integrations</td><td>Each system needs a connection, error handling and testing; Tally and older on-premise software take longer than modern SaaS</td><td>Use existing APIs and connectors where they are reliable; limit phase one to the systems that matter</td></tr>\n<tr><td>Data clean-up</td><td>Duplicate customers, inconsistent item codes and wrong units make automations fail</td><td>Clean masters before the build, with one named owner per master</td></tr>\n<tr><td>AI usage</td><td>Model providers charge by the amount of text or documents processed, and AI output needs validation logic and a review queue</td><td>Use AI only where rules cannot decide; use smaller models for simple steps</td></tr>\n<tr><td>Users and roles</td><td>More roles mean more screens, permissions and training</td><td>Start with the team that feels the problem most</td></tr>\n<tr><td>Reliability and security</td><td>Logging, alerts, retries, backups and access control take real build time</td><td>Do not cut these; a silent failure costs more than the saving</td></tr>\n<tr><td>Maintenance</td><td>APIs change, tokens expire, the business changes its rules</td><td>Agree a support contract and keep documentation for every workflow</td></tr>\n</tbody></table></div>\n<p>Ask every vendor to quote these lines separately. A proposal that shows one lump sum cannot be compared with another, and it hides where the scope will grow.</p>"
+    },
+    {
+      "h2": "Should you build custom automation or buy software?",
+      "html": "<p>Buy when a standard product already fits the process, and build when the process is specific to your business or spans systems that no single product connects. Most SMEs end up with a mix. The options:</p>\n<ul>\n<li><strong>Off-the-shelf software</strong> (accounting, CRM, inventory or HR products): quickest to start and priced by subscription, but you adapt your process to the software, and costs rise with users and add-ons.</li>\n<li><strong>Workflow tools</strong> such as n8n, Make or Zapier connecting the software you already use: a good fit for moving data between apps and adding AI steps, compared in our post on <a href=\"/blog/ai-workflow-automation-n8n-make-zapier\">n8n vs Make vs Zapier vs custom code</a>.</li>\n<li><strong>A standard ERP</strong> such as Odoo or ERPNext, configured for your business: suits companies that need sales, purchase, stock, production and accounts on one database.</li>\n<li><strong>Custom software or a custom ERP:</strong> the highest build cost and the closest fit, justified when workarounds in standard software would cost more over a few years than building.</li>\n</ul>\n<p>Three questions settle most cases. Is the process a source of margin or just administration? Will a subscription for every user cost more over three years than a build? And who will own and change the system when the business changes? If the answers are administration, no and nobody, buy.</p>"
+    },
+    {
+      "h2": "How do you estimate the return from automation?",
+      "html": "<p>Estimate the return by adding three monthly benefits (hours saved, errors avoided and cash collected sooner), subtracting the monthly running cost, and dividing the one-off build cost by the result to get a payback period. The formula:</p>\n<ul>\n<li><strong>Value of hours saved</strong> = hours saved per month × loaded cost per hour (salary plus employer costs, divided by working hours).</li>\n<li><strong>Value of errors avoided</strong> = errors per month now × share the automation prevents × average cost of one error (rework, credit notes, penalties, lost stock).</li>\n<li><strong>Value of faster collection</strong> = average receivables × (days of collection saved ÷ 365) × your annual cost of funds, expressed per month.</li>\n<li><strong>Net monthly benefit</strong> = the three values added together − monthly running cost.</li>\n<li><strong>Payback period in months</strong> = one-off build cost ÷ net monthly benefit.</li>\n</ul>\n<p>To fill it in honestly:</p>\n<ol>\n<li>Measure the current process for two weeks: volume, minutes per item, error count, days to collect. Do not rely on estimates from memory.</li>\n<li>Assume the automation handles the common cases only; the people involved will still review exceptions.</li>\n<li>Count hours as money only if the time will be put to other work or will let you grow without hiring.</li>\n<li>Leave out benefits you cannot measure, and list them separately as non-financial gains.</li>\n</ol>"
+    },
+    {
+      "h2": "What does a worked example look like?",
+      "html": "<p>The example below is illustrative only: the figures are invented to show the arithmetic and are not taken from a client, a survey or a price list. Replace every number with your own measurements.</p>\n<p>Assume a distributor automates purchase-invoice entry and payment reminders.</p>\n<div class=\"tbl-wrap\"><table>\n<thead><tr><th>Line (illustrative)</th><th>Assumption</th><th>Monthly value</th></tr></thead>\n<tbody>\n<tr><td>Hours saved</td><td>120 hours a month of data entry and follow-up × ₹250 loaded cost per hour</td><td>₹30,000</td></tr>\n<tr><td>Errors avoided</td><td>10 entry errors a month, 8 prevented, ₹1,500 average cost each</td><td>₹12,000</td></tr>\n<tr><td>Faster collection</td><td>₹60 lakh average receivables × (10 days ÷ 365) × 12% annual cost of funds ≈ ₹19,700 a year</td><td>about ₹1,600</td></tr>\n<tr><td>Total monthly benefit</td><td></td><td>about ₹43,600</td></tr>\n<tr><td>Running cost</td><td>Platform, hosting, AI usage and support, assumed at ₹8,000</td><td>− ₹8,000</td></tr>\n<tr><td>Net monthly benefit</td><td></td><td>about ₹35,600</td></tr>\n</tbody></table></div>\n<p>Payback is the build cost in your quote divided by the net monthly benefit. If a quote were ten times the net monthly benefit, payback would be ten months; if it were thirty times, two and a half years, and you should narrow the scope or question the assumptions. Two points follow from this example. The interest saving from faster collection looks small, but the larger gain is usually having cash available when it is needed, which the formula does not capture. And the result is sensitive to hours saved, so measure that figure most carefully.</p>"
+    },
+    {
+      "h2": "How long do automation projects take?",
+      "html": "<p>Automation timelines range from a few days for a simple workflow to several months for an ERP, and the main variables are the number of systems involved and the state of the data. Typical ranges by project type:</p>\n<div class=\"tbl-wrap\"><table>\n<thead><tr><th>Project type</th><th>Typical timeline</th><th>What usually sets the pace</th></tr></thead>\n<tbody>\n<tr><td>Simple workflow between two SaaS apps</td><td>A few days</td><td>Access to accounts and agreeing the rules</td></tr>\n<tr><td>Workflow involving Tally, an ERP, document extraction or approvals</td><td>A few weeks, including testing on real data</td><td>Integration access, validation rules, exception handling</td></tr>\n<tr><td>Narrow, single-job AI agent or chatbot pilot</td><td>A few weeks to a pilot</td><td>Quality of source content and test cases</td></tr>\n<tr><td>AI agent that spans several systems</td><td>A few months</td><td>Permissions, guardrails and evaluation</td></tr>\n<tr><td>Standard ERP (Odoo, ERPNext) for a single company</td><td>Two to six months</td><td>Master data, user training, decisions from the owner</td></tr>\n<tr><td>Custom ERP or internal system</td><td>Four to twelve months for the first phases</td><td>Scope discipline and phased delivery</td></tr>\n</tbody></table></div>\n<p>These assume a clear scope and one internal decision-maker with time set aside. Projects run late for predictable reasons: master data that was not cleaned, approvals that wait on a busy owner, and scope added mid-build. Sector-specific projects have their own sequence; a plant, for example, should follow the phases in our <a href=\"/blog/manufacturing-automation-erp-guide\">manufacturing automation and ERP guide</a>.</p>"
+    },
+    {
+      "h2": "What hidden costs should you plan for?",
+      "html": "<p>The hidden costs of automation are mostly your own team’s time and the ongoing costs after go-live, neither of which appears in a vendor’s build quote. Plan for:</p>\n<ul>\n<li><strong>Internal time:</strong> process owners in workshops, testing with real cases and answering questions. This is the most underestimated cost.</li>\n<li><strong>Data clean-up:</strong> correcting item codes, GSTINs, units and duplicates, often done by your staff.</li>\n<li><strong>Training and adoption:</strong> a dip in speed for the first weeks while people learn the new way.</li>\n<li><strong>Running costs that scale:</strong> per-user licences, per-task or per-execution platform fees, AI usage by volume, and WhatsApp Business API message charges.</li>\n<li><strong>Change requests:</strong> rules change after people see the system working; budget for a second round.</li>\n<li><strong>Upgrades:</strong> custom code on a standard ERP must be updated when the platform version changes.</li>\n<li><strong>Exception handling:</strong> someone still reviews what the automation flags; that time does not fall to zero.</li>\n<li><strong>Exit cost:</strong> if you do not own the code, data and accounts, moving away later is expensive. Write ownership into the contract.</li>\n</ul>"
+    },
+    {
+      "h2": "Which processes usually pay back first?",
+      "html": "<p>Processes pay back fastest when they run daily, follow clear rules, touch money, and currently depend on someone copying data between screens. Common first candidates in Indian SMEs:</p>\n<ul>\n<li>Purchase-invoice entry and matching to purchase orders, covered in our <a href=\"/blog/accounting-automation-guide\">accounting automation guide</a>.</li>\n<li>Payment reminders and bank or payment-gateway reconciliation.</li>\n<li>Order entry from email, WhatsApp or marketplaces into the ERP or Tally.</li>\n<li>Lead capture, assignment and first response.</li>\n<li>Stock alerts and draft purchase orders, covered in our <a href=\"/blog/inventory-management-system-guide\">inventory management system guide</a>.</li>\n<li>Daily sales, stock and collection reports sent to the owner.</li>\n</ul>\n<p>Poor candidates are processes that are rare, that change every month, or that nobody can describe the same way twice. Standardise those before spending money on software.</p>"
+    },
+    {
+      "h2": "How do you keep cost under control and get comparable quotes?",
+      "html": "<p>Keep cost under control by fixing the scope in writing, delivering in phases and measuring each phase against the baseline before funding the next. A practical sequence:</p>\n<ol>\n<li><strong>Write a one-page brief per process:</strong> trigger, steps, systems, volumes, exceptions and the measured baseline.</li>\n<li><strong>Ask for itemised quotes:</strong> discovery, build, integrations, data migration, training, hosting, AI usage and annual support as separate lines.</li>\n<li><strong>Start with one process</strong> that has a clear payback, and run it for a month.</li>\n<li><strong>Measure the same numbers</strong> you used for the estimate: hours, errors and days to collect.</li>\n<li><strong>Expand</strong> only when the first automation runs without daily attention.</li>\n</ol>\n<p>gaa-tha builds workflow automations, AI agents, ERPs and internal business systems. An <a href=\"/services/ai-automation-consulting\">AI automation consulting</a> engagement maps the processes and produces this estimate before any build; delivery then sits under <a href=\"/services/business-process-automation\">business process automation</a> or <a href=\"/services/ai-erp-development\">AI ERP development</a>, depending on scope. Quotes are prepared per project after discovery, because the drivers above differ for every business.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does business process automation cost in India?",
+      "a": "It depends on the process: cost is driven by complexity, the number of systems to integrate, data clean-up, AI usage and maintenance. A single workflow between two apps is a small project, while an ERP is a multi-month one. Ask for an itemised quote after a short discovery, and compare it with a payback estimate based on your own numbers."
+    },
+    {
+      "q": "How do I calculate the ROI of automation?",
+      "a": "Add the monthly value of hours saved, errors avoided and faster cash collection, subtract the monthly running cost, and divide the one-off build cost by that net monthly benefit to get payback in months. Use measured figures from the current process, not guesses."
+    },
+    {
+      "q": "How long does it take to automate a business process?",
+      "a": "A simple workflow between two SaaS apps can be live in a few days. Workflows involving Tally, an ERP, document extraction or approvals typically take a few weeks including testing, a standard ERP two to six months, and a custom ERP four to twelve months for the first phases."
+    },
+    {
+      "q": "Is it cheaper to buy software or build custom automation?",
+      "a": "Buying is cheaper to start and suits standard processes such as accounting or CRM. Building costs more upfront but can cost less over several years when subscriptions scale with users, or when the process is specific to your business and standard software would need constant workarounds."
+    },
+    {
+      "q": "What are the ongoing costs after an automation goes live?",
+      "a": "Ongoing costs include platform or licence subscriptions, hosting, AI model usage, message charges for channels such as WhatsApp, and support or maintenance. Budget for change requests too, because rules are usually refined once people see the system working."
+    },
+    {
+      "q": "Which business process should a small company automate first?",
+      "a": "Start with a process that runs every day, follows clear rules and touches money, such as invoice entry, payment reminders, order entry or lead response. Measure it for two weeks first, so you can prove the saving afterwards."
+    }
+  ],
+  "relatedServices": [
+    "business-process-automation",
+    "ai-automation-consulting",
+    "accounting-automation",
+    "ai-erp-development"
+  ],
+  "relatedCase": "new-rave",
+  "author": "gaa-tha",
+  "readMinutes": 10,
+  "cover": "cov-c",
+  "image": {
+    "src": "/assets/blog/business-process-automation-cost-and-roi.webp",
+    "width": 1600,
+    "height": 893,
+    "srcset": "/assets/blog/business-process-automation-cost-and-roi-800.webp 800w, /assets/blog/business-process-automation-cost-and-roi.webp 1600w"
+  },
+  "ogImage": "/assets/og/blog/business-process-automation-cost-and-roi.jpg",
+  "mark": "ROI",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21"
+}

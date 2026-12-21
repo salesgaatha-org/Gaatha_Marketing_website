@@ -1,8 +1,8 @@
 {
   "slug": "quick-commerce-content",
-  "group": "quick-commerce",
+  "group": "marketplaces",
   "order": 11,
-  "published": true,
+  "published": false,
   "name": "Quick Commerce Catalogue & Creative",
   "shortName": "Q-commerce content",
   "promise": "Thumbnails that win in a two-second scroll and titles that say the pack size.",

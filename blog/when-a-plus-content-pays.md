@@ -42,7 +42,7 @@ Keep the imagery consistent with your store and social content. [Product photogr
 
 Record the listing’s sessions, conversion rate and return rate for a few weeks before publishing A+, then compare the same period after. Traffic should be roughly stable; conversion should rise and returns should fall on listings where the modules addressed real doubts. If nothing moves, the modules answered the wrong questions.
 
-A concern-led skincare brand such as [Kitcoz](https://gaa-tha.com/work/kitcoz) is the type of product where explanation earns its space. Prioritisation and measurement sit within [Amazon account management](https://gaa-tha.com/services/amazon-account-management) and [listing optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation).
+A concern-led skincare brand such as [Kitcoz](https://gaa-tha.com/work/kitcoz) is the type of product where explanation earns its space. Prioritisation and measurement sit within [Amazon account management](https://gaa-tha.com/services/marketplace-management) and [listing optimisation](https://gaa-tha.com/services/marketplace-management).
 
 ## Frequently asked questions
 
@@ -64,13 +64,12 @@ Premium modules offer richer formats such as video and interactive comparison. T
 
 ## Related gaa-tha services
 
-- [Marketplace Listing & Catalogue Optimisation](https://gaa-tha.com/services/marketplace-listing-optimisation): Marketplace SEO — titles, attributes, images and A+ content that rank and convert on each platform.
-- [Amazon Account Management](https://gaa-tha.com/services/amazon-account-management): Listings, ads, deals, FBA and account health run every week — reported as a P&L, not a screenshot.
+- [Marketplace Management](https://gaa-tha.com/services/marketplace-management): Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart — onboarded and run by one team, with one monthly report.
 - [Ecommerce Product Photography](https://gaa-tha.com/services/product-photography-ecommerce): Product images made to each platform's specs — packshots, lifestyle, infographics and A+ modules.
 - [Graphic Design](https://gaa-tha.com/services/graphic-design): Campaign, social, print and packaging design that makes a message clearer, faster and more trustworthy.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

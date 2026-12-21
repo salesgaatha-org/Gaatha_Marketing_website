@@ -23,7 +23,7 @@
     },
     {
       "h2": "How should the catalogue and images be prepared?",
-      "html": "<p>Blinkit listings are seen as small thumbnails in a fast scroll, so the pack shot must be clean, front-facing and legible at a small size. Titles should carry the brand, product and pack size; descriptions cover ingredients, usage and claims that the label supports. Our <a href=\"/services/quick-commerce-content\">q-commerce catalogue and creative</a> service produces these to spec, and <a href=\"/services/product-photography-ecommerce\">product photography</a> handles the shoot.</p>"
+      "html": "<p>Blinkit listings are seen as small thumbnails in a fast scroll, so the pack shot must be clean, front-facing and legible at a small size. Titles should carry the brand, product and pack size; descriptions cover ingredients, usage and claims that the label supports. Our <a href=\"/services/quick-commerce-agency\">q-commerce catalogue and creative</a> service produces these to spec, and <a href=\"/services/product-photography-ecommerce\">product photography</a> handles the shoot.</p>"
     },
     {
       "h2": "How do city and dark-store mapping and the first purchase order work?",
@@ -31,7 +31,7 @@
     },
     {
       "h2": "What should a brand do in the first month after go-live?",
-      "html": "<p>Watch availability per store weekly, respond to replenishment POs fast, collect early ratings, and run a small search campaign on your own brand terms. Review per-SKU velocity at the end of the month and prune or add packs accordingly. A regional snack brand with a large range, such as <a href=\"/work/charliee\">Charliee</a>, would typically launch a short list of hero packs rather than the full catalogue.</p>\n<p>Ongoing work such as PO coordination, promotions, ads and reconciliation is what <a href=\"/services/blinkit-account-management\">Blinkit account management</a> covers; onboarding itself is described on our <a href=\"/services/blinkit-onboarding\">Blinkit seller onboarding</a> page.</p>"
+      "html": "<p>Watch availability per store weekly, respond to replenishment POs fast, collect early ratings, and run a small search campaign on your own brand terms. Review per-SKU velocity at the end of the month and prune or add packs accordingly. A regional snack brand with a large range, such as <a href=\"/work/charliee\">Charliee</a>, would typically launch a short list of hero packs rather than the full catalogue.</p>\n<p>Ongoing work such as PO coordination, promotions, ads and reconciliation is what <a href=\"/services/quick-commerce-agency\">Blinkit account management</a> covers; onboarding itself is described on our <a href=\"/services/quick-commerce-agency\">Blinkit seller onboarding</a> page.</p>"
     }
   ],
   "faq": [
@@ -56,12 +56,7 @@
       "a": "Yes. Food and beverage products require a valid FSSAI licence and compliant labelling, and the platform will ask for the licence number during onboarding."
     }
   ],
-  "relatedServices": [
-    "blinkit-onboarding",
-    "blinkit-account-management",
-    "quick-commerce-content",
-    "quick-commerce-agency"
-  ],
+  "relatedServices": ["quick-commerce-agency"],
   "relatedCase": "charliee",
   "author": "gaa-tha",
   "readMinutes": 5,

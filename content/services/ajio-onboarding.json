@@ -2,7 +2,7 @@
   "slug": "ajio-onboarding",
   "group": "marketplaces",
   "order": 6,
-  "published": true,
+  "published": false,
   "name": "AJIO Onboarding",
   "shortName": "AJIO",
   "promise": "Reliance's fashion marketplace — brand approval, catalogue and AJIO's sale calendar handled for you.",

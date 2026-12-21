@@ -19,7 +19,7 @@
     },
     {
       "h2": "What documents and data are required?",
-      "html": "<p>Typically GST, PAN, bank details, a registered trademark or a pending application with authorisation, and for beauty products the applicable manufacturing or import licences and ingredient declarations. Product data includes style codes, colours, sizes with a size chart, fabric or ingredient details, care instructions and MRP. Requirements differ by platform and change over time; verify the current list before applying. Our <a href=\"/services/myntra-onboarding\">Myntra</a>, <a href=\"/services/nykaa-onboarding\">Nykaa</a> and <a href=\"/services/ajio-onboarding\">AJIO onboarding</a> pages keep the checklists current.</p>"
+      "html": "<p>Typically GST, PAN, bank details, a registered trademark or a pending application with authorisation, and for beauty products the applicable manufacturing or import licences and ingredient declarations. Product data includes style codes, colours, sizes with a size chart, fabric or ingredient details, care instructions and MRP. Requirements differ by platform and change over time; verify the current list before applying. Our <a href=\"/services/marketplace-management\">Myntra</a>, <a href=\"/services/marketplace-management\">Nykaa</a> and <a href=\"/services/marketplace-management\">AJIO onboarding</a> pages keep the checklists current.</p>"
     },
     {
       "h2": "How should the catalogue and imagery be prepared?",
@@ -27,7 +27,7 @@
     },
     {
       "h2": "What happens after approval?",
-      "html": "<p>Listings go live style by style after catalogue QC. From then on the work is keeping style data accurate, managing sizes and returns, planning seasonal drops, participating in the platform’s events and running ads where they pay. Pricing and assortment often need to differ slightly per platform. <a href=\"/services/fashion-marketplace-growth\">Fashion marketplace growth</a> is the plan that ties these together across Myntra, Nykaa Fashion, AJIO and Flipkart.</p>"
+      "html": "<p>Listings go live style by style after catalogue QC. From then on the work is keeping style data accurate, managing sizes and returns, planning seasonal drops, participating in the platform’s events and running ads where they pay. Pricing and assortment often need to differ slightly per platform. <a href=\"/services/marketplace-management\">Fashion marketplace growth</a> is the plan that ties these together across Myntra, Nykaa Fashion, AJIO and Flipkart.</p>"
     }
   ],
   "faq": [
@@ -48,13 +48,7 @@
       "a": "You can, but it is often better to secure one approval, learn the catalogue and operating requirements, and then apply to the next with a stronger, proven submission."
     }
   ],
-  "relatedServices": [
-    "myntra-onboarding",
-    "nykaa-onboarding",
-    "ajio-onboarding",
-    "fashion-marketplace-growth",
-    "product-photography-ecommerce"
-  ],
+  "relatedServices": ["marketplace-management", "product-photography-ecommerce"],
   "relatedCase": "kitcoz",
   "author": "gaa-tha",
   "readMinutes": 4,

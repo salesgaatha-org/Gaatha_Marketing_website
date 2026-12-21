@@ -2,7 +2,7 @@
   "slug": "reviews-ratings-management",
   "group": "marketplaces",
   "order": 11,
-  "published": true,
+  "published": false,
   "name": "Reviews & Ratings Management",
   "shortName": "Reviews & ratings",
   "promise": "More genuine reviews, faster responses and rating recovery — inside every platform's rules.",

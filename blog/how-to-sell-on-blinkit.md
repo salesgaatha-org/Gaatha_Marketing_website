@@ -28,7 +28,7 @@ Mismatched barcodes and missing licence numbers are the most common reasons an a
 
 ## How should the catalogue and images be prepared?
 
-Blinkit listings are seen as small thumbnails in a fast scroll, so the pack shot must be clean, front-facing and legible at a small size. Titles should carry the brand, product and pack size; descriptions cover ingredients, usage and claims that the label supports. Our [q-commerce catalogue and creative](https://gaa-tha.com/services/quick-commerce-content) service produces these to spec, and [product photography](https://gaa-tha.com/services/product-photography-ecommerce) handles the shoot.
+Blinkit listings are seen as small thumbnails in a fast scroll, so the pack shot must be clean, front-facing and legible at a small size. Titles should carry the brand, product and pack size; descriptions cover ingredients, usage and claims that the label supports. Our [q-commerce catalogue and creative](https://gaa-tha.com/services/quick-commerce-agency) service produces these to spec, and [product photography](https://gaa-tha.com/services/product-photography-ecommerce) handles the shoot.
 
 ## How do city and dark-store mapping and the first purchase order work?
 
@@ -38,7 +38,7 @@ After commercial terms are agreed, the brand and the platform decide which citie
 
 Watch availability per store weekly, respond to replenishment POs fast, collect early ratings, and run a small search campaign on your own brand terms. Review per-SKU velocity at the end of the month and prune or add packs accordingly. A regional snack brand with a large range, such as [Charliee](https://gaa-tha.com/work/charliee), would typically launch a short list of hero packs rather than the full catalogue.
 
-Ongoing work such as PO coordination, promotions, ads and reconciliation is what [Blinkit account management](https://gaa-tha.com/services/blinkit-account-management) covers; onboarding itself is described on our [Blinkit seller onboarding](https://gaa-tha.com/services/blinkit-onboarding) page.
+Ongoing work such as PO coordination, promotions, ads and reconciliation is what [Blinkit account management](https://gaa-tha.com/services/quick-commerce-agency) covers; onboarding itself is described on our [Blinkit seller onboarding](https://gaa-tha.com/services/quick-commerce-agency) page.
 
 ## Frequently asked questions
 
@@ -64,13 +64,10 @@ Yes. Food and beverage products require a valid FSSAI licence and compliant labe
 
 ## Related gaa-tha services
 
-- [Blinkit Seller Onboarding](https://gaa-tha.com/services/blinkit-onboarding): From documents to your first Blinkit purchase order, without the back-and-forth.
-- [Blinkit Account Management](https://gaa-tha.com/services/blinkit-account-management): In stock, visible and profitable on Blinkit, reviewed every month.
-- [Quick Commerce Catalogue & Creative](https://gaa-tha.com/services/quick-commerce-content): Thumbnails that win in a two-second scroll and titles that say the pack size.
 - [Quick Commerce Management](https://gaa-tha.com/services/quick-commerce-agency): Blinkit, Zepto, Instamart, Flipkart Minutes, Amazon Now and BigBasket — run as one operation.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

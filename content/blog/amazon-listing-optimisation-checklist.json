@@ -31,7 +31,7 @@
     },
     {
       "h2": "How do price and reviews complete the listing?",
-      "html": "<p>A listing that is priced above comparable products in the search results will lose the click regardless of copy. Keep pricing consistent with your own store and with other marketplaces. For reviews, use Amazon’s own request tools and a compliant package insert, respond to negative reviews with a fix, and read one- and two-star reviews monthly for product and packaging issues.</p>\n<p>Run through this checklist for every hero SKU before spending on ads. The full service is described under <a href=\"/services/marketplace-listing-optimisation\">listing and catalogue optimisation</a> and <a href=\"/services/amazon-account-management\">Amazon account management</a>. A D2C brand that migrated its Amazon catalogue to Shopify, such as <a href=\"/work/kitcoz\">Kitcoz</a>, would keep both listings telling the same story.</p>"
+      "html": "<p>A listing that is priced above comparable products in the search results will lose the click regardless of copy. Keep pricing consistent with your own store and with other marketplaces. For reviews, use Amazon’s own request tools and a compliant package insert, respond to negative reviews with a fix, and read one- and two-star reviews monthly for product and packaging issues.</p>\n<p>Run through this checklist for every hero SKU before spending on ads. The full service is described under <a href=\"/services/marketplace-management\">listing and catalogue optimisation</a> and <a href=\"/services/marketplace-management\">Amazon account management</a>. A D2C brand that migrated its Amazon catalogue to Shopify, such as <a href=\"/work/kitcoz\">Kitcoz</a>, would keep both listings telling the same story.</p>"
     }
   ],
   "faq": [
@@ -56,12 +56,7 @@
       "a": "Yes. Ads amplify conversion; a listing that does not convert wastes the clicks and lowers the account’s efficiency. Complete the checklist first, then advertise."
     }
   ],
-  "relatedServices": [
-    "marketplace-listing-optimisation",
-    "amazon-account-management",
-    "product-photography-ecommerce",
-    "content-writing-copywriting"
-  ],
+  "relatedServices": ["marketplace-management", "product-photography-ecommerce", "content-writing-copywriting"],
   "relatedCase": "kitcoz",
   "author": "gaa-tha",
   "readMinutes": 5,

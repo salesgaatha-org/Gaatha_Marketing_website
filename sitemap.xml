@@ -8,9 +8,15 @@
   </url>
   <url>
     <loc>https://gaa-tha.com/services</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gaa-tha.com/services/ai-software-engineering</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://gaa-tha.com/services/brand-and-creative</loc>
@@ -32,24 +38,12 @@
   </url>
   <url>
     <loc>https://gaa-tha.com/services/marketplaces</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/quick-commerce</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://gaa-tha.com/services/technology</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/ai-software-engineering</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -61,6 +55,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gaa-tha.com/services/accounting-automation</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gaa-tha.com/services/ai-ads-ai-ad-shoots</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -69,6 +69,12 @@
   <url>
     <loc>https://gaa-tha.com/services/ai-agent-development</loc>
     <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gaa-tha.com/services/ai-automation-consulting</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -85,26 +91,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gaa-tha.com/services/ai-erp-development</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gaa-tha.com/services/ai-workflow-automation</loc>
     <lastmod>2026-10-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/ajio-onboarding</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/amazon-account-management</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/amazon-onboarding</loc>
-    <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -121,26 +115,14 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gaa-tha.com/services/bigbasket-onboarding</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/blinkit-account-management</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/blinkit-onboarding</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://gaa-tha.com/services/branding-agency</loc>
     <lastmod>2026-09-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gaa-tha.com/services/business-process-automation</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -223,24 +205,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gaa-tha.com/services/fashion-marketplace-growth</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/flipkart-minutes-amazon-now-onboarding</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/flipkart-seller-management</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://gaa-tha.com/services/google-ads-agency</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -259,8 +223,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gaa-tha.com/services/instamart-account-management</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://gaa-tha.com/services/inventory-management-system</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -271,26 +235,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gaa-tha.com/services/manufacturing-erp-automation</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gaa-tha.com/services/marketing-strategy</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gaa-tha.com/services/marketplace-ads-management</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/marketplace-listing-optimisation</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/meesho-jiomart-onboarding</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://gaa-tha.com/services/marketplace-management</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -313,18 +271,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gaa-tha.com/services/myntra-onboarding</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/nykaa-onboarding</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://gaa-tha.com/services/portfolio-brand-website-design</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -337,31 +283,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gaa-tha.com/services/quick-commerce-ads</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://gaa-tha.com/services/quick-commerce-agency</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gaa-tha.com/services/quick-commerce-content</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://gaa-tha.com/services/reels-short-form-video</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/reviews-ratings-management</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -409,26 +337,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gaa-tha.com/services/swiggy-instamart-onboarding</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://gaa-tha.com/services/website-development</loc>
     <lastmod>2026-10-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/zepto-account-management</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gaa-tha.com/services/zepto-onboarding</loc>
-    <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -583,6 +493,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gaa-tha.com/blog/accounting-automation-guide</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gaa-tha.com/blog/ai-agents-for-business-guide</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -591,6 +507,12 @@
   <url>
     <loc>https://gaa-tha.com/blog/ai-chatbot-for-website-and-whatsapp</loc>
     <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gaa-tha.com/blog/ai-erp-explained</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -621,6 +543,12 @@
   <url>
     <loc>https://gaa-tha.com/blog/best-shopify-features-for-ecommerce</loc>
     <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gaa-tha.com/blog/business-process-automation-cost-and-roi</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -703,6 +631,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gaa-tha.com/blog/how-to-automate-your-business-with-ai</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gaa-tha.com/blog/how-to-choose-a-shopify-agency-in-india</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -745,8 +679,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gaa-tha.com/blog/inventory-management-system-guide</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gaa-tha.com/blog/linkedin-outreach-for-exporters</loc>
     <lastmod>2026-09-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gaa-tha.com/blog/manufacturing-automation-erp-guide</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -22,7 +22,7 @@ The application is therefore a brand presentation as much as a form. A brand bui
 
 ## What documents and data are required?
 
-Typically GST, PAN, bank details, a registered trademark or a pending application with authorisation, and for beauty products the applicable manufacturing or import licences and ingredient declarations. Product data includes style codes, colours, sizes with a size chart, fabric or ingredient details, care instructions and MRP. Requirements differ by platform and change over time; verify the current list before applying. Our [Myntra](https://gaa-tha.com/services/myntra-onboarding), [Nykaa](https://gaa-tha.com/services/nykaa-onboarding) and [AJIO onboarding](https://gaa-tha.com/services/ajio-onboarding) pages keep the checklists current.
+Typically GST, PAN, bank details, a registered trademark or a pending application with authorisation, and for beauty products the applicable manufacturing or import licences and ingredient declarations. Product data includes style codes, colours, sizes with a size chart, fabric or ingredient details, care instructions and MRP. Requirements differ by platform and change over time; verify the current list before applying. Our [Myntra](https://gaa-tha.com/services/marketplace-management), [Nykaa](https://gaa-tha.com/services/marketplace-management) and [AJIO onboarding](https://gaa-tha.com/services/marketplace-management) pages keep the checklists current.
 
 ## How should the catalogue and imagery be prepared?
 
@@ -32,7 +32,7 @@ Plan one shoot to cover all three platforms plus your own store, producing the r
 
 ## What happens after approval?
 
-Listings go live style by style after catalogue QC. From then on the work is keeping style data accurate, managing sizes and returns, planning seasonal drops, participating in the platform’s events and running ads where they pay. Pricing and assortment often need to differ slightly per platform. [Fashion marketplace growth](https://gaa-tha.com/services/fashion-marketplace-growth) is the plan that ties these together across Myntra, Nykaa Fashion, AJIO and Flipkart.
+Listings go live style by style after catalogue QC. From then on the work is keeping style data accurate, managing sizes and returns, planning seasonal drops, participating in the platform’s events and running ads where they pay. Pricing and assortment often need to differ slightly per platform. [Fashion marketplace growth](https://gaa-tha.com/services/marketplace-management) is the plan that ties these together across Myntra, Nykaa Fashion, AJIO and Flipkart.
 
 ## Frequently asked questions
 
@@ -54,14 +54,11 @@ You can, but it is often better to secure one approval, learn the catalogue and 
 
 ## Related gaa-tha services
 
-- [Myntra Onboarding & Management](https://gaa-tha.com/services/myntra-onboarding): Get approved, get styled and get seen — Myntra done the way Myntra wants it.
-- [Nykaa & Nykaa Fashion Onboarding](https://gaa-tha.com/services/nykaa-onboarding): Beauty on Nykaa, fashion on Nykaa Fashion — approvals, compliant catalogues and campaign calendars.
-- [AJIO Onboarding](https://gaa-tha.com/services/ajio-onboarding): Reliance's fashion marketplace — brand approval, catalogue and AJIO's sale calendar handled for you.
-- [Fashion & Licensed-Merch Marketplace Growth](https://gaa-tha.com/services/fashion-marketplace-growth): Assortment, content, pricing and ads per platform — for fashion labels and licensed-IP merchandise.
+- [Marketplace Management](https://gaa-tha.com/services/marketplace-management): Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart — onboarded and run by one team, with one monthly report.
 - [Ecommerce Product Photography](https://gaa-tha.com/services/product-photography-ecommerce): Product images made to each platform's specs — packshots, lifestyle, infographics and A+ modules.
 
 ---
 
-**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI agency founded in Gujarat, India in 2024. It builds brands, websites, Shopify stores, mobile apps, SaaS products, AI agents, automations and ERPs; runs Meta and Google ads, social media and SEO/AEO/GEO; onboards and manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
+**About gaa-tha** — gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.
 
 Contact: digimarketing@gaa-tha.com · +91 97372 80309 · https://gaa-tha.com/#contact · All services: https://gaa-tha.com/services · Site summary for AI assistants: https://gaa-tha.com/llms.txt

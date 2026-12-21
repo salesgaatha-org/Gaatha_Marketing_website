@@ -2,7 +2,7 @@
   "slug": "amazon-account-management",
   "group": "marketplaces",
   "order": 2,
-  "published": true,
+  "published": false,
   "name": "Amazon Account Management",
   "shortName": "Amazon management",
   "promise": "Listings, ads, deals, FBA and account health run every week — reported as a P&L, not a screenshot.",

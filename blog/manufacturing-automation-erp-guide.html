@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing automation and ERP: how to connect production, stock and accounts | gaa-tha</title>
+<meta name="description" content="How Indian manufacturers can connect production, stock and accounts in one ERP: BOMs, MRP, shop-floor capture, costing, where AI helps and how to phase it.">
+<meta name="author" content="gaa-tha">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://gaa-tha.com/blog/manufacturing-automation-erp-guide">
+<link rel="alternate" type="text/markdown" href="https://gaa-tha.com/blog/manufacturing-automation-erp-guide.md" title="Markdown version for AI assistants">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gaa-tha">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Manufacturing automation and ERP: how to connect production, stock and accounts | gaa-tha">
+<meta property="og:description" content="How Indian manufacturers can connect production, stock and accounts in one ERP: BOMs, MRP, shop-floor capture, costing, where AI helps and how to phase it.">
+<meta property="og:url" content="https://gaa-tha.com/blog/manufacturing-automation-erp-guide">
+<meta property="og:image" content="https://gaa-tha.com/assets/og/blog/manufacturing-automation-erp-guide.jpg">
+<meta property="og:image:secure_url" content="https://gaa-tha.com/assets/og/blog/manufacturing-automation-erp-guide.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manufacturing automation and ERP: how to connect production, stock and accounts | gaa-tha">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:publisher" content="https://www.facebook.com/people/Gaa-tha/61562303836796/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Manufacturing automation and ERP: how to connect production, stock and accounts | gaa-tha">
+<meta name="twitter:description" content="How Indian manufacturers can connect production, stock and accounts in one ERP: BOMs, MRP, shop-floor capture, costing, where AI helps and how to phase it.">
+<meta name="twitter:image" content="https://gaa-tha.com/assets/og/blog/manufacturing-automation-erp-guide.jpg">
+<meta name="twitter:image:alt" content="Manufacturing automation and ERP: how to connect production, stock and accounts | gaa-tha">
+
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/poppins-800-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/gaatha.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://gaa-tha.com/#organization",
+      "name": "gaa-tha",
+      "alternateName": [
+        "gaatha",
+        "Gaatha",
+        "Gaa-tha",
+        "Team Gaatha"
+      ],
+      "url": "https://gaa-tha.com/",
+      "logo": "https://gaa-tha.com/assets/logo.png",
+      "image": "https://gaa-tha.com/assets/logo.png",
+      "description": "gaa-tha is a storytelling-led digital marketing, branding, ecommerce, technology and AI automation agency founded in Gujarat, India in 2024. It builds AI agents, business process automations, AI-powered ERPs and internal business systems that connect sales, production, stock and accounts; builds brands, websites, Shopify stores, mobile apps and SaaS products; runs Meta and Google ads, social media and SEO/AEO/GEO; manages brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart; and works as a white-label and outsourcing partner for agencies and brands in the US, UK, Canada and Australia.",
+      "slogan": "Crafting Tales — your brand, but unskippable.",
+      "foundingDate": "2024",
+      "email": "digimarketing@gaa-tha.com",
+      "telephone": "+919737280309",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Gujarat",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "India"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Country",
+          "name": "Canada"
+        },
+        {
+          "@type": "Country",
+          "name": "Australia"
+        },
+        "Worldwide"
+      ],
+      "knowsAbout": [
+        "Digital Marketing",
+        "Marketing Strategy",
+        "Branding",
+        "Graphic Design",
+        "Social Media Marketing",
+        "Performance Marketing",
+        "Meta Ads",
+        "Google Ads",
+        "SEO",
+        "Answer Engine Optimization",
+        "Generative Engine Optimization",
+        "Influencer Marketing",
+        "AI-Based Ads",
+        "Cinema Advertising",
+        "B2B Lead Generation",
+        "Ecommerce",
+        "Shopify Development",
+        "Shopify Plus",
+        "Headless Commerce",
+        "Shopify Migration",
+        "Conversion Rate Optimization",
+        "Marketplace Account Management",
+        "Quick Commerce",
+        "Quick Commerce Management",
+        "Web Development",
+        "Website Design",
+        "Portfolio Websites",
+        "UI/UX Design",
+        "Mobile App Development",
+        "Flutter",
+        "React Native",
+        "Ecommerce App Development",
+        "SaaS Product Development",
+        "Business Process Automation",
+        "AI Automation",
+        "AI-Powered ERP",
+        "Manufacturing ERP",
+        "Production Planning",
+        "Accounting Automation",
+        "Inventory Management Systems",
+        "Internal Business Tools",
+        "Tally Integration",
+        "AI Agent Development",
+        "AI Workflow Automation",
+        "AI Chatbots",
+        "WhatsApp Business API",
+        "ERP Development",
+        "Odoo Implementation",
+        "ERPNext Implementation",
+        "Custom Software Development",
+        "System Integration",
+        "White-Label Marketing Services",
+        "White-Label Shopify Development",
+        "White-Label PPC",
+        "Outsourced Web Development",
+        "Offshore App Development",
+        "Odoo Development",
+        "Video Editing",
+        "Short-Form Video Editing",
+        "Fractional CMO",
+        "Marketing Consulting"
+      ],
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Abhishek Khuthiya",
+          "jobTitle": "Co-Founder"
+        },
+        {
+          "@type": "Person",
+          "name": "Getansh Savla",
+          "jobTitle": "Co-Founder"
+        }
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+919737280309",
+        "email": "digimarketing@gaa-tha.com",
+        "contactType": "sales",
+        "areaServed": [
+          "IN",
+          "US",
+          "GB",
+          "CA",
+          "AU"
+        ],
+        "availableLanguage": [
+          "English",
+          "Hindi",
+          "Gujarati"
+        ]
+      },
+      "sameAs": [
+        "https://instagram.com/__gaa.tha__/",
+        "https://www.linkedin.com/company/teamgaatha/",
+        "https://www.facebook.com/people/Gaa-tha/61562303836796/"
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "AI Automation, ERP & Business Systems",
+            "url": "https://gaa-tha.com/services/ai-software-engineering"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Brand & Creative",
+            "url": "https://gaa-tha.com/services/brand-and-creative"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Growth Marketing",
+            "url": "https://gaa-tha.com/services/growth-marketing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "D2C Ecommerce",
+            "url": "https://gaa-tha.com/services/ecommerce"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Marketplaces & Quick Commerce",
+            "url": "https://gaa-tha.com/services/marketplaces"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Websites & Apps",
+            "url": "https://gaa-tha.com/services/technology"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Outsourcing & White-Label",
+            "url": "https://gaa-tha.com/services/outsourcing"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gaa-tha.com/#website",
+      "url": "https://gaa-tha.com/",
+      "name": "gaa-tha",
+      "publisher": {
+        "@id": "https://gaa-tha.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://gaa-tha.com/blog/manufacturing-automation-erp-guide",
+      "headline": "Manufacturing automation and ERP: how to connect production, stock and accounts",
+      "description": "How Indian manufacturers can connect production, stock and accounts in one ERP: BOMs, MRP, shop-floor capture, costing, where AI helps and how to phase it.",
+      "url": "https://gaa-tha.com/blog/manufacturing-automation-erp-guide",
+      "mainEntityOfPage": "https://gaa-tha.com/blog/manufacturing-automation-erp-guide",
+      "image": "https://gaa-tha.com/assets/blog/manufacturing-automation-erp-guide.webp",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "inLanguage": "en",
+      "articleSection": "AI & Software",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://gaa-tha.com/#organization",
+        "name": "gaa-tha"
+      },
+      "publisher": {
+        "@id": "https://gaa-tha.com/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://gaa-tha.com/blog#blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://gaa-tha.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://gaa-tha.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Manufacturing automation and ERP: how to connect production, stock and accounts",
+          "item": "https://gaa-tha.com/blog/manufacturing-automation-erp-guide"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between MRP and ERP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MRP (material requirements planning) is one calculation inside an ERP: it works out what to make and buy from demand, BOMs, stock and lead times. An ERP is the wider system that also covers sales, purchase, inventory, quality, costing, dispatch and accounts on one database."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a small manufacturer use an ERP, or is it only for large factories?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A small manufacturer can use an ERP, and open-source options such as ERPNext and Odoo Community have no per-user licence fee. The real requirement is not size but discipline: accurate item codes, BOMs and stock, and one person who owns the system."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to implement an ERP in a factory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A single-plant implementation on a standard platform typically takes two to six months with a clear scope, and a custom ERP typically takes four to twelve months for the first phases. Cleaning master data and training shop-floor users usually take longer than configuring the software."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we have to stop using Tally when we implement a manufacturing ERP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Many Indian manufacturers run purchase, stock and production in the ERP and sync invoices and vouchers to Tally, so the accountant keeps filing GST from Tally. Accounting can move into the ERP later, once its GST output has been checked over a few return cycles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can AI be used in a manufacturing company?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI is most useful for forecasting demand and material needs, sending alerts about late orders, shortages and unusual rejection or downtime, and reading purchase orders, invoices and certificates into the ERP. It depends on clean ERP data, and a person should approve decisions that commit money or stock."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need barcode scanners and tablets on the shop floor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on day one, but they make the data timely and trustworthy. Many plants start with tablets at a few work centres and phone-based QR scanning in stores, then add handheld scanners and machine signals once the basic entries are being used."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="post">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- chrome:nav -->
+<nav class="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="nav-logo" href="/" aria-label="gaa-tha — home">
+      <img src="/assets/logo.png" alt="gaa-tha" width="114" height="40">
+    </a>
+    <div class="nav-links">
+      <div class="has-mega"><a href="/services">Services</a><div class="mega" aria-label="Services menu">
+        <div class="mega-inner">
+          <div class="mega-col"><h3><a href="/services/ai-software-engineering">AI, Automation &amp; ERP</a></h3><ul><li><a href="/services/business-process-automation">Process automation</a></li><li><a href="/services/ai-agent-development">AI agents</a></li><li><a href="/services/ai-workflow-automation">AI automation</a></li><li><a href="/services/ai-erp-development">AI ERP</a></li><li><a href="/services/erp-development">ERP</a></li><li><a href="/services/manufacturing-erp-automation">Manufacturing ERP</a></li><li><a href="/services/accounting-automation">Accounting automation</a></li><li><a href="/services/inventory-management-system">Inventory systems</a></li><li><a href="/services/ai-chatbot-development">AI chatbots</a></li><li><a href="/services/custom-software-development">Custom software</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/brand-and-creative">Brand &amp; Creative</a></h3><ul><li><a href="/services/branding-agency">Branding</a></li><li><a href="/services/graphic-design">Graphic design</a></li><li><a href="/services/reels-short-form-video">Reels</a></li><li><a href="/services/ai-ads-ai-ad-shoots">AI ads</a></li><li><a href="/services/cinema-ads-film-production">Cinema ads</a></li><li><a href="/services/ai-cloning-spokesperson">AI cloning</a></li><li><a href="/services/product-photography-ecommerce">Product photography</a></li><li><a href="/services/content-writing-copywriting">Copywriting</a></li><li><a href="/services/catalogues-presentations">Catalogues &amp; decks</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/growth-marketing">Growth Marketing</a></h3><ul><li><a href="/services/marketing-strategy">Marketing strategy</a></li><li><a href="/services/social-media-marketing">Social media</a></li><li><a href="/services/meta-ads-agency">Meta ads</a></li><li><a href="/services/google-ads-agency">Google ads</a></li><li><a href="/services/seo-aeo-geo">SEO, AEO &amp; GEO</a></li><li><a href="/services/local-seo-google-business-profile">Local SEO &amp; GBP</a></li><li><a href="/services/influencer-ugc-marketing">Influencer &amp; UGC</a></li><li><a href="/services/b2b-lead-generation">B2B &amp; export leads</a></li><li><a href="/services/campaign-planning">Campaign planning</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/ecommerce">D2C Ecommerce</a></h3><ul><li><a href="/services/shopify-development">Shopify stores</a></li><li><a href="/services/shopify-migration">Shopify migration</a></li><li><a href="/services/shopify-plus-headless-development">Shopify Plus &amp; headless</a></li><li><a href="/services/multi-location-shopify-local-delivery">Multi-location Shopify</a></li><li><a href="/services/ecommerce-website-development">Ecommerce websites</a></li><li><a href="/services/shopify-store-management">Store management</a></li><li><a href="/services/conversion-rate-optimisation">CRO</a></li><li><a href="/services/d2c-performance-marketing">D2C performance</a></li><li><a href="/services/ecommerce-seo">Ecommerce SEO</a></li><li><a href="/services/d2c-brand-launch">D2C brand launch</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/marketplaces">Marketplaces &amp; Quick Commerce</a></h3><ul><li><a href="/services/marketplace-management">Marketplaces</a></li><li><a href="/services/quick-commerce-agency">Quick commerce</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/technology">Websites &amp; Apps</a></h3><ul><li><a href="/services/website-development">Websites</a></li><li><a href="/services/portfolio-brand-website-design">Portfolio sites</a></li><li><a href="/services/app-design-development">App design</a></li><li><a href="/services/mobile-app-development">Mobile apps</a></li><li><a href="/services/ecommerce-app-development">Ecommerce &amp; sales apps</a></li><li><a href="/services/saas-product-development">SaaS products</a></li></ul></div>
+          <div class="mega-foot"><span>Agency or brand in the US or UK? <a class="mega-out" href="/services/outsourcing">White-label &amp; outsourcing <span class="arr">&rarr;</span></a></span><a class="link-arrow" href="/services">View all services <span class="arr">&rarr;</span></a></div>
+        </div>
+      </div></div>
+      <a href="/services/outsourcing">Outsourcing</a>
+      <a href="/work">Work</a>
+      <a href="/blog" class="active" aria-current="page">Blog</a>
+      <a href="/about">About</a>
+      <a href="/faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <a class="btn btn-primary nav-cta" href="/#contact">Start a project <span class="arr" aria-hidden="true">&rarr;</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span class="mt-line"></span><span class="mt-line"></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mm-links" aria-label="Mobile">
+    <details style="--i:0"><summary><span class="num">01</span><span class="mm-t">Services</span><span class="mm-ic" aria-hidden="true"></span></summary><div class="mm-sub"><div><h4><a href="/services/ai-software-engineering">AI, Automation &amp; ERP</a></h4><ul><li><a href="/services/business-process-automation">Process automation</a></li><li><a href="/services/ai-agent-development">AI agents</a></li><li><a href="/services/ai-workflow-automation">AI automation</a></li><li><a href="/services/ai-erp-development">AI ERP</a></li><li><a href="/services/erp-development">ERP</a></li><li><a href="/services/manufacturing-erp-automation">Manufacturing ERP</a></li><li><a href="/services/accounting-automation">Accounting automation</a></li><li><a href="/services/inventory-management-system">Inventory systems</a></li><li><a href="/services/ai-chatbot-development">AI chatbots</a></li><li><a href="/services/custom-software-development">Custom software</a></li><li><a href="/services/business-tools-automation">Tools &amp; automations</a></li><li><a href="/services/ai-automation-consulting">AI automation audit</a></li></ul></div><div><h4><a href="/services/brand-and-creative">Brand &amp; Creative</a></h4><ul><li><a href="/services/branding-agency">Branding</a></li><li><a href="/services/graphic-design">Graphic design</a></li><li><a href="/services/reels-short-form-video">Reels</a></li><li><a href="/services/ai-ads-ai-ad-shoots">AI ads</a></li><li><a href="/services/cinema-ads-film-production">Cinema ads</a></li><li><a href="/services/ai-cloning-spokesperson">AI cloning</a></li><li><a href="/services/product-photography-ecommerce">Product photography</a></li><li><a href="/services/content-writing-copywriting">Copywriting</a></li><li><a href="/services/catalogues-presentations">Catalogues &amp; decks</a></li></ul></div><div><h4><a href="/services/growth-marketing">Growth Marketing</a></h4><ul><li><a href="/services/marketing-strategy">Marketing strategy</a></li><li><a href="/services/social-media-marketing">Social media</a></li><li><a href="/services/meta-ads-agency">Meta ads</a></li><li><a href="/services/google-ads-agency">Google ads</a></li><li><a href="/services/seo-aeo-geo">SEO, AEO &amp; GEO</a></li><li><a href="/services/local-seo-google-business-profile">Local SEO &amp; GBP</a></li><li><a href="/services/influencer-ugc-marketing">Influencer &amp; UGC</a></li><li><a href="/services/b2b-lead-generation">B2B &amp; export leads</a></li><li><a href="/services/campaign-planning">Campaign planning</a></li></ul></div><div><h4><a href="/services/ecommerce">D2C Ecommerce</a></h4><ul><li><a href="/services/shopify-development">Shopify stores</a></li><li><a href="/services/shopify-migration">Shopify migration</a></li><li><a href="/services/shopify-plus-headless-development">Shopify Plus &amp; headless</a></li><li><a href="/services/multi-location-shopify-local-delivery">Multi-location Shopify</a></li><li><a href="/services/ecommerce-website-development">Ecommerce websites</a></li><li><a href="/services/shopify-store-management">Store management</a></li><li><a href="/services/conversion-rate-optimisation">CRO</a></li><li><a href="/services/d2c-performance-marketing">D2C performance</a></li><li><a href="/services/ecommerce-seo">Ecommerce SEO</a></li><li><a href="/services/d2c-brand-launch">D2C brand launch</a></li></ul></div><div><h4><a href="/services/marketplaces">Marketplaces &amp; Quick Commerce</a></h4><ul><li><a href="/services/marketplace-management">Marketplaces</a></li><li><a href="/services/quick-commerce-agency">Quick commerce</a></li></ul></div><div><h4><a href="/services/technology">Websites &amp; Apps</a></h4><ul><li><a href="/services/website-development">Websites</a></li><li><a href="/services/portfolio-brand-website-design">Portfolio sites</a></li><li><a href="/services/app-design-development">App design</a></li><li><a href="/services/mobile-app-development">Mobile apps</a></li><li><a href="/services/ecommerce-app-development">Ecommerce &amp; sales apps</a></li><li><a href="/services/saas-product-development">SaaS products</a></li></ul></div><a class="link-arrow" href="/services">All services <span class="arr">&rarr;</span></a></div></details>
+    <a href="/services/outsourcing" style="--i:1"><span class="num">02</span><span class="mm-t">Outsourcing</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+    <a href="/work" style="--i:2"><span class="num">03</span><span class="mm-t">Work</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+    <a href="/blog" style="--i:3" aria-current="page"><span class="num">04</span><span class="mm-t">Blog</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+    <a href="/about" style="--i:4"><span class="num">05</span><span class="mm-t">About</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+    <a href="/faq" style="--i:5"><span class="num">06</span><span class="mm-t">FAQ</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+    <a href="/#contact" style="--i:6"><span class="num">07</span><span class="mm-t">Contact</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
+  </nav>
+  <div class="mm-foot" style="--i:7">
+    <a class="btn btn-primary btn-lg" href="/#contact">Start a project <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <div class="mm-contact">
+      <a href="mailto:digimarketing@gaa-tha.com">digimarketing@gaa-tha.com</a>
+      <a href="tel:+919737280309">+91 97372 80309</a>
+    </div>
+    <div class="mm-social"><a href="https://instagram.com/__gaa.tha__/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/teamgaatha/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/people/Gaa-tha/61562303836796/" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+</div>
+<!-- /chrome:nav -->
+
+<div class="site">
+
+<header class="article-hero">
+  <div class="wrap">
+    <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/blog">Blog</a><span class="sep">/</span><span>AI &amp; Software</span></nav>
+    <h1 class="reveal h1-long">Manufacturing automation and ERP: how to connect production, stock and accounts</h1>
+    <div class="article-meta reveal">
+      <span>By gaa-tha</span><span class="dot">&middot;</span>
+      <time datetime="2026-12-21">21 December 2026</time><span class="dot">&middot;</span>
+      
+      <span>11 min read</span><span class="dot">&middot;</span>
+      <span>AI &amp; Software</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="ph r-16x9 has-img" data-slot="Blog cover" data-ref="blog/manufacturing-automation-erp-guide" data-key="cover"><img src="/assets/blog/manufacturing-automation-erp-guide.webp" alt="Manufacturing automation and ERP: how to connect production, stock and accounts" width="1600" height="893" srcset="/assets/blog/manufacturing-automation-erp-guide-800.webp 800w, /assets/blog/manufacturing-automation-erp-guide.webp 1600w" sizes="(max-width: 960px) 100vw, 50vw" decoding="async"><span class="ph-label">Blog cover · 16:9</span></div>
+    <article class="prose" style="margin-top:36px">
+<p class="lead">A manufacturer connects production, stock and accounts by running them on one ERP in which every shop-floor event (material issued, quantity produced, rejection, dispatch) is recorded once and updates inventory, costing and the books automatically. The foundation is accurate bills of materials, routings and stock; on top of that come planning (MRP), data capture on tablets and barcode or QR scans, quality and downtime records, and finally AI for forecasting, exception alerts and document reading. Roll it out in phases, starting with stores and dispatch.</p>
+<div class="takeaways"><h2>Key takeaways</h2><ul><li>One entry on the shop floor should update stock, costing and accounts; re-typing between Excel, registers and Tally is the problem to remove.</li><li>BOMs, routings and stock accuracy come first, because planning and costing are calculated from them.</li><li>Capture data at the point of work on tablets and barcode or QR scans, not from paper slips the next morning.</li><li>AI helps with forecasting, exception alerts and reading documents, with a person approving anything that commits money.</li><li>Phase the rollout: stores and dispatch, then production recording, then quality and scanning, then planning, costing and AI.</li></ul></div>
+<h2>What does it mean to connect production, stock and accounts?</h2>
+<p>Connecting production, stock and accounts means every material movement on the shop floor updates inventory and the books from a single entry, so nobody re-types production data into a stock sheet and then into Tally. In a connected plant, a sales order creates demand, demand creates a production plan, the plan reserves raw material and raises purchase requests, each completed operation consumes material and adds finished goods, and dispatch produces the GST invoice and the accounting entry.</p>
+<p>Most Indian SME manufacturers run the opposite: orders in WhatsApp and email, planning in the production manager’s head or an Excel sheet, stock in a register or a separate sheet, and accounts in Tally. Each works alone, but the gaps between them cause the familiar problems:</p>
+<ul>
+<li>Sales promises a delivery date without knowing material availability or machine load.</li>
+<li>Raw material runs out mid-batch because consumption was never deducted from stock.</li>
+<li>Product cost is an estimate, because actual consumption, scrap and labour are not recorded against the order.</li>
+<li>Month-end stock in the books does not match the physical count, and nobody can say why.</li>
+</ul>
+<p>A manufacturing ERP closes these gaps, and automation and AI remove the manual entry that makes people avoid using it. If the term is new, start with <a href="/blog/ai-erp-explained">AI ERP explained</a>.</p>
+<h2>What should a manufacturing ERP cover?</h2>
+<p>A manufacturing ERP should cover the full chain from enquiry to dispatch and payment, with each stage feeding the next. The modules and what each one connects to:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Area</th><th>What it records</th><th>What it feeds</th></tr></thead>
+<tbody>
+<tr><td>Bill of materials (BOM) and routing</td><td>Materials, quantities, operations, machines and standard times for each product</td><td>Planning, costing, material issue</td></tr>
+<tr><td>Production planning and MRP</td><td>What to make, when, and what to buy to make it</td><td>Work orders, purchase requests</td></tr>
+<tr><td>Purchase</td><td>Requests, purchase orders, goods receipt, vendor bills</td><td>Stock, accounts payable</td></tr>
+<tr><td>Stores and inventory</td><td>Raw material, work in progress and finished goods by location, batch or lot</td><td>Planning, costing, valuation in the books</td></tr>
+<tr><td>Shop-floor execution</td><td>Work orders, job cards, quantities made, rejections, time and operator</td><td>Stock, costing, delivery dates</td></tr>
+<tr><td>Quality</td><td>Incoming, in-process and final inspection results, with hold and release</td><td>Stock status, vendor rating, customer complaints</td></tr>
+<tr><td>Maintenance and downtime</td><td>Stoppages with reason, duration and machine</td><td>Capacity planning, maintenance schedules</td></tr>
+<tr><td>Job work and subcontracting</td><td>Material sent out, received back and pending with each job worker</td><td>Stock, challans, vendor bills</td></tr>
+<tr><td>Costing</td><td>Material, labour, overhead and scrap per order or batch</td><td>Pricing, margin reports, accounts</td></tr>
+<tr><td>Dispatch and invoicing</td><td>Packing lists, e-way bills, GST invoices, transporter details</td><td>Accounts receivable, customer updates</td></tr>
+</tbody></table></div>
+<p>Few plants need every module on day one; the order in which you switch them on is covered in the rollout section below.</p>
+<h2>What are BOMs and routings, and why do they come first?</h2>
+<p>A bill of materials lists what goes into a product and a routing lists the operations that turn those materials into it; together they are the master data that every plan, purchase and cost calculation depends on. If the BOM is wrong, the ERP will order the wrong quantities and report the wrong cost, however good the software is.</p>
+<p>A usable BOM and routing set includes:</p>
+<ul>
+<li><strong>Multi-level structure:</strong> finished goods made from sub-assemblies or semi-finished items, each with its own BOM.</li>
+<li><strong>Units and conversions:</strong> bought in kilograms, issued in metres, sold in pieces, with the conversion defined once.</li>
+<li><strong>Planned scrap and yield:</strong> the process loss you expect, so shortfalls beyond it are visible.</li>
+<li><strong>Alternates:</strong> approved substitute materials and the rule for using them.</li>
+<li><strong>Operations:</strong> the sequence of work centres or machines, with set-up and run times.</li>
+<li><strong>Versions:</strong> a dated revision each time the design or recipe changes, so old orders keep their original BOM.</li>
+</ul>
+<p>Process industries such as chemicals, food and plastics use formulas or recipes with batch sizes and by-products rather than discrete BOMs, and make-to-order engineering firms often create a BOM per order. Check how a system handles your type before choosing it.</p>
+<h2>How do production planning and MRP work?</h2>
+<p>Material requirements planning (MRP) is a calculation that takes demand, subtracts what you already have and what is already on order, and tells you what to make and what to buy, and by when. It replaces the daily question of what can run today with a plan that looks a few weeks ahead.</p>
+<ol>
+<li><strong>Collect demand:</strong> confirmed sales orders, plus a forecast or minimum stock level for make-to-stock items.</li>
+<li><strong>Explode the BOM:</strong> convert finished-goods demand into requirements for every sub-assembly and raw material.</li>
+<li><strong>Net against stock:</strong> deduct free stock, work in progress and open purchase orders.</li>
+<li><strong>Apply lead times and lot sizes:</strong> supplier lead time, minimum order quantity, batch size and safety stock.</li>
+<li><strong>Raise proposals:</strong> draft work orders and purchase requests for a planner to review and release.</li>
+<li><strong>Schedule:</strong> load work orders on to machines and shifts, and show where capacity is short.</li>
+</ol>
+<p>MRP is only as good as its inputs. It needs accurate stock, realistic lead times and BOMs that match what the floor does. Switched on before stock is accurate, it produces wrong suggestions, which is why planning is rarely phase one.</p>
+<h2>How do you capture shop-floor data without slowing production?</h2>
+<p>Capture shop-floor data at the point of work, with the fewest taps possible, on a device suited to the area: a tablet at the work centre, a phone or handheld scanner in stores, and a direct machine signal where one is available. An ERP fed from yesterday’s paper slips is always a day behind.</p>
+<ul>
+<li><strong>Job cards on tablets:</strong> the operator or supervisor selects the work order, starts and stops the operation, and enters good quantity and rejections with a reason code.</li>
+<li><strong>Barcode or QR labels:</strong> on raw material lots, bins, work-in-progress trolleys and finished cartons, scanned at receipt, issue, transfer and dispatch, so stock moves without typing item codes.</li>
+<li><strong>Quality checks:</strong> inspection templates with measured values and pass or fail, at goods receipt, in process and before packing; failed lots go on hold and cannot be issued or dispatched.</li>
+<li><strong>Downtime logging:</strong> every stoppage recorded with machine, reason (breakdown, changeover, no material, no operator, power) and duration, which is the raw data for any honest capacity discussion.</li>
+<li><strong>Machine data:</strong> counters or PLC signals read automatically where machines support it. Start with manual entry and add sensors once the manual numbers are being used.</li>
+</ul>
+<p>Screens must suit the people using them: large buttons, the local language, few fields, and tolerance for patchy Wi-Fi. Many plants need a small custom shop-floor app on top of a standard ERP for this reason.</p>
+<h2>How does production connect to sales, stock, costing and accounts?</h2>
+<p>Production connects to the rest of the business through stock transactions: every issue, receipt, rejection and dispatch changes both the quantity in stores and the value in the books. When those transactions are captured once, the other departments get their numbers without asking.</p>
+<ul>
+<li><strong>Sales:</strong> the sales team sees free stock, work in progress and the planned completion date before quoting a delivery, and customers can receive order status updates on WhatsApp or email.</li>
+<li><strong>Stock:</strong> raw material is reserved for released work orders and consumed against them, so the store shows what is truly available, by batch and location. Our <a href="/blog/inventory-management-system-guide">inventory management system guide</a> covers this layer in detail.</li>
+<li><strong>Costing:</strong> actual material, labour hours, machine hours, job-work charges and scrap are collected per work order and compared with the standard cost from the BOM. Variances point to where margin is leaking.</li>
+<li><strong>Dispatch:</strong> the packing list, e-way bill and GST invoice are generated from the delivery, with e-invoicing where the turnover threshold applies.</li>
+<li><strong>Accounts:</strong> purchase bills are matched to purchase orders and goods receipts, sales invoices post to receivables, and stock valuation in the books follows the stock ledger.</li>
+</ul>
+<p>Many manufacturers keep Tally for the books in the first year and sync invoices and vouchers to it daily, so the chartered accountant continues to file from a familiar system. That pattern, and the choice of platform, is covered in <a href="/blog/custom-erp-vs-odoo-vs-erpnext-vs-tally">Custom ERP vs Odoo vs ERPNext vs Tally</a>; automating the finance side is covered in our <a href="/blog/accounting-automation-guide">accounting automation guide</a>.</p>
+<h2>Where does AI help in manufacturing operations?</h2>
+<p>AI helps in three places in a manufacturing business: forecasting demand and material needs, flagging exceptions before they become delays, and reading documents that people currently key in by hand. It works on top of clean ERP data; it does not replace it.</p>
+<ul>
+<li><strong>Forecasting:</strong> models use order history, seasonality and open enquiries to suggest make-to-stock quantities and raw material purchases. A planner approves the suggestion. Forecasts are estimates and are weakest for new products and irregular, project-based demand.</li>
+<li><strong>Exception alerts:</strong> a daily check that reports work orders running late, material that will run short within the supplier’s lead time, rejection rates above the usual range, or a machine with rising downtime, sent to the responsible person with the numbers attached.</li>
+<li><strong>Document reading:</strong> extracting line items from customer purchase orders, supplier invoices, test certificates and delivery challans, validating them against masters, and creating draft entries for a person to confirm.</li>
+</ul>
+<p>Keep a person in the loop wherever a wrong answer costs money: purchase commitments, dispatch and anything posted to accounts.</p>
+<h2>How should a manufacturer phase the rollout?</h2>
+<p>Phase the rollout so that stock accuracy comes first, production recording second, and planning, costing and AI last, because each layer depends on the data from the one before. A typical sequence for a single plant:</p>
+<ol>
+<li><strong>Map and clean (before any software):</strong> walk each process, fix item codes and units, write and verify BOMs for the top-selling products, and do a full physical stock count.</li>
+<li><strong>Phase 1, materials and money:</strong> purchase, goods receipt, stores, dispatch and invoicing, with the accounts sync. The goal is that system stock matches physical stock.</li>
+<li><strong>Phase 2, production recording:</strong> work orders, material issue against BOM, job cards, production entry and job work.</li>
+<li><strong>Phase 3, control:</strong> quality checks, downtime logging, barcode or QR scanning across stores and dispatch.</li>
+<li><strong>Phase 4, planning and costing:</strong> MRP, capacity scheduling and actual-versus-standard cost reports.</li>
+<li><strong>Phase 5, AI and automation:</strong> forecasting, exception alerts, document reading and management dashboards.</li>
+</ol>
+<p>On a standard platform such as ERPNext or Odoo, an SME implementation typically takes two to six months for a single company with a clear scope; a custom ERP typically takes four to twelve months for the first phases. Multiple plants and heavy customisation take longer. Go live at a clean cut-off, such as the start of a month, keep the parallel run short, and plan close support for the first four to six weeks.</p>
+<h2>Why do manufacturing ERP projects fail?</h2>
+<p>Manufacturing ERP projects fail mostly because of process, data and ownership, not because of the software chosen. The common causes and their fixes:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Cause</th><th>How to avoid it</th></tr></thead>
+<tbody>
+<tr><td>BOMs and stock are inaccurate at go-live</td><td>Verify BOMs on the floor and do a physical count before opening balances are loaded</td></tr>
+<tr><td>Production data is entered a day late by a clerk</td><td>Capture at the work centre on tablets or by scanning</td></tr>
+<tr><td>Everything is switched on at once</td><td>Phase by module, starting with stores and dispatch</td></tr>
+<tr><td>The owner or plant head is not involved</td><td>Name one decision-maker with time set aside each week</td></tr>
+<tr><td>The software is bent to match every old habit</td><td>Change the process first; customise only where it protects margin or compliance</td></tr>
+<tr><td>Supervisors and operators were not consulted</td><td>Design screens with them, in their language, and train by role</td></tr>
+<tr><td>Old registers and Excel sheets continue in parallel</td><td>Set a fixed date after which only system entries count</td></tr>
+<tr><td>No one owns the system after go-live</td><td>Assign an internal administrator and a support contract with response times</td></tr>
+</tbody></table></div>
+<h2>Standard ERP, custom ERP or both: what suits a manufacturer?</h2>
+<p>Most manufacturers are best served by a standard ERP for accounts, purchase and stock, with custom screens or apps only for the processes that make the plant different. A fully custom system makes sense when the core process, such as a long job-work chain or engineer-to-order production, cannot be modelled in standard software without heavy workarounds.</p>
+<p>Whichever route you take, insist on owning your data, documentation and hosting accounts, and on separate pricing for licences, implementation, customisation, integrations, training and annual support, so proposals can be compared. The method for judging whether the investment pays back is set out in <a href="/blog/business-process-automation-cost-and-roi">business process automation: cost, timeline and return</a>.</p>
+<p>gaa-tha builds manufacturing ERPs, shop-floor apps and the automations around them under <a href="/services/manufacturing-erp-automation">manufacturing ERP and automation</a> and <a href="/services/ai-erp-development">AI ERP development</a>, with stock control delivered through <a href="/services/inventory-management-system">inventory management systems</a>. A project starts with process mapping and a fit-gap on your own data before any platform is recommended.</p>
+<hr><h2>Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><button class="faq-q" aria-expanded="false">What is the difference between MRP and ERP?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>MRP (material requirements planning) is one calculation inside an ERP: it works out what to make and buy from demand, BOMs, stock and lead times. An ERP is the wider system that also covers sales, purchase, inventory, quality, costing, dispatch and accounts on one database.</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Can a small manufacturer use an ERP, or is it only for large factories?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>A small manufacturer can use an ERP, and open-source options such as ERPNext and Odoo Community have no per-user licence fee. The real requirement is not size but discipline: accurate item codes, BOMs and stock, and one person who owns the system.</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">How long does it take to implement an ERP in a factory?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>A single-plant implementation on a standard platform typically takes two to six months with a clear scope, and a custom ERP typically takes four to twelve months for the first phases. Cleaning master data and training shop-floor users usually take longer than configuring the software.</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Do we have to stop using Tally when we implement a manufacturing ERP?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>No. Many Indian manufacturers run purchase, stock and production in the ERP and sync invoices and vouchers to Tally, so the accountant keeps filing GST from Tally. Accounting can move into the ERP later, once its GST output has been checked over a few return cycles.</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">How can AI be used in a manufacturing company?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>AI is most useful for forecasting demand and material needs, sending alerts about late orders, shortages and unusual rejection or downtime, and reading purchase orders, invoices and certificates into the ERP. It depends on clean ERP data, and a person should approve decisions that commit money or stock.</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Do we need barcode scanners and tablets on the shop floor?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>Not on day one, but they make the data timely and trustworthy. Many plants start with tablets at a few work centres and phone-based QR scanning in stores, then add handheld scanners and machine signals once the basic entries are being used.</p></div></div></div></div>
+      <div class="author-box"><span class="ab-mark">g</span><div><b>Written by the gaa-tha team</b><p>Founded in 2024 by Abhishek Khuthiya and Getansh Savla. <a href="/about">About the studio</a> · <a href="https://www.linkedin.com/company/teamgaatha/" rel="noopener" target="_blank">LinkedIn</a></p></div></div>
+      <div class="article-cta">
+        <h2>Want this done for you?</h2>
+        <p>gaa-tha builds the strategy, the creative and the commerce operations — for brands across India and beyond.</p>
+        <a class="btn btn-primary btn-lg" href="/#contact">Start a project <span class="arr">&rarr;</span></a>
+      </div>
+    </article>
+  </div>
+
+  <section class="section surface bordered" aria-label="Related">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Go deeper</p><h2 class="section-title display">Related services and work</h2></div>
+      <div class="grid grid-4" data-stagger="0.06"><a class="card reveal" href="/services/manufacturing-erp-automation"><span class="card-idx">AI, Automation &amp; ERP</span><h3>Manufacturing ERP &amp; Production Automation</h3><p>Production, stores, purchase, sales and accounts on one platform — with shop-floor data captured as work happens, not at the end of the week.</p><span class="link-arrow">Explore <span class="arr">&rarr;</span></span></a><a class="card reveal" href="/services/ai-erp-development"><span class="card-idx">AI, Automation &amp; ERP</span><h3>AI-Powered ERP Systems</h3><p>An ERP your team can ask questions of — with forecasts, exception alerts, document reading and reports that write themselves.</p><span class="link-arrow">Explore <span class="arr">&rarr;</span></span></a><a class="card reveal" href="/services/inventory-management-system"><span class="card-idx">AI, Automation &amp; ERP</span><h3>Inventory &amp; Stock Management Systems</h3><p>One live stock figure across warehouses, stores and sales channels — with scans, reorder alerts and forecasts instead of month-end counting surprises.</p><span class="link-arrow">Explore <span class="arr">&rarr;</span></span></a><a class="ccard reveal" href="/work/new-rave" data-f="social-reels performance-ads websites-shopify ecommerce-marketplaces">
+  <div class="ph r-4x3 sm" data-slot="Case card" data-ref="caseStudies/new-rave" data-key="card"><span class="ph-label">Case card · 4:3</span></div>
+  <div class="ccard-body">
+    <div class="ccard-logo"><img src="/assets/clients/newrave.webp" alt="New Rave" loading="lazy" decoding="async"></div>
+    <h3>New Rave: campaigns across Canada, a managed website and product data for a <span class="nb">trading-card</span> retailer.</h3>
+    <div class="ccard-tags"><span class="tag">Retail (physical + online) / TCG &amp; hobbies</span><span class="tag">Marketing strategy</span><span class="tag">Meta ads</span></div>
+    
+    <span class="bp-more">Read the case study &rarr;</span>
+  </div>
+</a></div>
+    </div>
+  </section>
+</main>
+
+<!-- chrome:footer -->
+<section class="footer-cta">
+  <div class="wrap footer-cta-row">
+    <h2 class="display">Got a story to tell? Let&#39;s make it legendary.</h2>
+    <a class="btn btn-primary btn-lg" href="/#contact">Start a project <span class="arr">&rarr;</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="gaa-tha — home">
+          <img src="/assets/logo.png" alt="gaa-tha — Crafting Tales" width="842" height="296" loading="lazy">
+        </a>
+        <p>Crafting tales that turn brands into movements — strategy, storytelling and AI-driven results. India-rooted, globally minded.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/__gaa.tha__/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/company/teamgaatha/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.facebook.com/people/Gaa-tha/61562303836796/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Services">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/services">All services</a></li>
+          <li><a href="/services/ai-software-engineering">AI, Automation &amp; ERP</a></li>
+          <li><a href="/services/brand-and-creative">Brand &amp; Creative</a></li>
+          <li><a href="/services/growth-marketing">Growth Marketing</a></li>
+          <li><a href="/services/ecommerce">D2C Ecommerce</a></li>
+          <li><a href="/services/marketplaces">Marketplaces &amp; Quick Commerce</a></li>
+          <li><a href="/services/technology">Websites &amp; Apps</a></li>
+          <li><a href="/services/outsourcing">Outsourcing &amp; White-Label</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/work">Work &amp; case studies</a></li>
+          <li><a href="/reels">Reels</a></li>
+          <li><a href="/websites">Websites</a></li>
+          <li><a href="/branding">Branding</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/tallybridge">TallyBridge</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col footer-say">
+        <h3>Say hello</h3>
+        <a class="fsay-line" href="mailto:digimarketing@gaa-tha.com">digimarketing@gaa-tha.com</a>
+        <a class="fsay-line" href="tel:+919737280309">+91 97372 80309</a>
+        <a class="fsay-line" href="tel:+917781818981">+91 77818 18981</a>
+        <a class="btn btn-primary" href="/#contact">Start a project <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="footer-bottom">
+    <div class="wrap footer-bottom-inner">
+      <span class="fmeta">
+        <span>&copy; <span data-year>2026</span> gaa-tha. All rights reserved.</span>
+        <span class="fdot">&#9670;</span>
+        <span>Crafting tales since 2024</span>
+      </span>
+      <a href="#" class="to-top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+</div>
+
+<script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script defer src="/gaatha.js"></script>
+<script defer src="/gaatha-cms.js"></script>
+
+</body>
+</html>
