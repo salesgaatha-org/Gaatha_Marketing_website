@@ -437,7 +437,7 @@ ${ICON_LINKS}
 ${socialMeta({ type: o.ogType, title: o.title, description: o.description, url, image: og, alt: o.ogAlt, published: o.published, modified: o.modified })}
 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-400-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-var-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-var-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/gaatha.css">
 ${jsonld(graph)}
 </head>

@@ -15,6 +15,8 @@
                 if (!e.isIntersecting) return;
                 e.target.classList.add('in');
                 io.unobserve(e.target);
+                /* Drop the stagger delay once landed so hover states respond at once. */
+                (function (el) { setTimeout(function () { if (!el.classList.contains('split')) el.style.removeProperty('--d'); }, 2000); })(e.target);
             });
         }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     }
@@ -79,6 +81,8 @@
             var r = c.getBoundingClientRect();
             c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
             c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            c.style.setProperty('--ty', (((e.clientX - r.left) / r.width - 0.5) * 5).toFixed(2) + 'deg');
+            c.style.setProperty('--tx', (((e.clientY - r.top) / r.height - 0.5) * -4).toFixed(2) + 'deg');
         }, { passive: true });
 
         /* The hero reel tilts a few degrees toward the pointer. */
@@ -233,7 +237,8 @@
     if (toTop) {
         toTop.addEventListener('click', function (e) {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+            if (window.gaathaLenis) window.gaathaLenis.scrollTo(0);
+            else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
         });
     }
 
@@ -241,4 +246,120 @@
     document.querySelectorAll('[data-year]').forEach(function (el) {
         el.textContent = new Date().getFullYear();
     });
+})();
+
+/* ==========================================================================
+   Motion layer — smooth scroll, scroll-linked type, ticker, pointer ring.
+   Every effect is skipped under prefers-reduced-motion.
+   ========================================================================== */
+(function () {
+    'use strict';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (/admin|manage/.test(location.pathname)) return;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    /* Rows of cards arrive one after another, left to right. */
+    var seen = [];
+    document.querySelectorAll('.reveal').forEach(function (el) {
+        var p = el.parentNode;
+        if (!p || p.hasAttribute('data-stagger') || el.style.getPropertyValue('--d')) return;
+        var k = seen.indexOf(p); if (k < 0) { seen.push(p); p._n = 0; }
+        var cols = Math.max(1, Math.round(p.clientWidth / Math.max(1, el.offsetWidth)));
+        if (cols > 1) el.style.setProperty('--d', ((p._n % cols) * 0.09).toFixed(2) + 's');
+        p._n++;
+    });
+
+    /* Paragraphs marked data-scrub light up word by word with the scroll. */
+    var scrubs = [];
+    document.querySelectorAll('[data-scrub]').forEach(function (el) {
+        var words = el.textContent.trim().split(/\s+/);
+        el.setAttribute('aria-label', el.textContent.trim());
+        el.innerHTML = words.map(function (w) { return '<span class="sc" aria-hidden="true">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>'; }).join(' ');
+        scrubs.push({ el: el, w: el.querySelectorAll('.sc'), n: -1 });
+    });
+
+    var frame = document.querySelector('.hero .hero-frame');
+    var copy = document.querySelector('.hero .hero-copy');
+    var ticker = document.querySelector('.ticker'), track = ticker && ticker.querySelector('.ticker-track');
+    var tx = 0, dir = -1, lastY = window.scrollY, vel = 0, lastT = 0;
+    if (ticker) ticker.classList.add('js-run');
+
+    function frameTick(now) {
+        var y = window.scrollY, vh = window.innerHeight;
+        var dt = Math.min(48, now - (lastT || now)); lastT = now;
+        var dy = y - lastY; lastY = y;
+        vel += (dy - vel) * 0.18;
+        if (Math.abs(dy) > 0.5) dir = dy > 0 ? -1 : 1;
+
+        if (frame && y < vh * 1.2) {
+            var t = Math.min(1, y / vh);
+            frame.style.setProperty('--sy', (y * 0.1).toFixed(1) + 'px');
+            frame.style.setProperty('--ss', (1 - t * 0.07).toFixed(4));
+            if (copy && window.innerWidth > 960) {
+                copy.style.setProperty('--cy', (y * -0.06).toFixed(1) + 'px');
+                copy.style.setProperty('--co', (1 - t * 0.9).toFixed(3));
+            }
+        }
+        if (track) {
+            var half = track.scrollWidth / 2;
+            tx += dir * (0.05 * dt + Math.abs(vel) * 0.55);
+            if (tx <= -half) tx += half; if (tx > 0) tx -= half;
+            track.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,0,0) skewX(' + Math.max(-8, Math.min(8, vel * -0.25)).toFixed(2) + 'deg)';
+        }
+        for (var i = 0; i < scrubs.length; i++) {
+            var s = scrubs[i], r = s.el.getBoundingClientRect();
+            if (r.bottom < -200 || r.top > vh + 200) continue;
+            var prog = (vh * 0.88 - r.top) / (vh * 0.5 + r.height);
+            var n = Math.round(Math.max(0, Math.min(1, prog)) * s.w.length);
+            if (n === s.n) continue; s.n = n;
+            for (var j = 0; j < s.w.length; j++) s.w[j].classList.toggle('on', j < n);
+        }
+        if (window.gaathaLenis) window.gaathaLenis.raf(now);
+        requestAnimationFrame(frameTick);
+    }
+    requestAnimationFrame(frameTick);
+
+    if (!fine) return;
+
+    /* Inertial scrolling on desktop; anchors and the back-to-top link use it. */
+    var cur = document.currentScript;
+    var base = (document.querySelector('script[src*="gaatha.js"]') || {}).src || '';
+    var s = document.createElement('script');
+    s.src = base.replace(/gaatha\.js.*$/, 'assets/vendor/lenis.min.js');
+    s.async = true;
+    s.onload = function () {
+        if (!window.Lenis) return;
+        var lenis = new window.Lenis({ lerp: 0.105, wheelMultiplier: 1, anchors: { offset: -90 }, autoRaf: false });
+        window.gaathaLenis = lenis;
+        var menu = document.querySelector('.mobile-menu');
+        if (menu && 'MutationObserver' in window) {
+            new MutationObserver(function () { if (menu.classList.contains('open')) lenis.stop(); else lenis.start(); })
+                .observe(menu, { attributes: true, attributeFilter: ['class'] });
+        }
+    };
+    if (base) document.head.appendChild(s);
+
+    /* Pointer ring. */
+    var ring = document.createElement('div');
+    ring.className = 'cursor'; ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<span>View</span>';
+    document.body.appendChild(ring);
+    var px = -100, py = -100, rx = -100, ry = -100;
+    document.addEventListener('pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        px = e.clientX; py = e.clientY; ring.classList.add('on');
+        var el = e.target.closest ? e.target : null;
+        var view = el && el.closest('a.card, a.ccard, a.bpost, .ccard a, .bpost a, .card-media a, .proj a, .reel-card');
+        var link = !view && el && el.closest('a, button, summary, [role="button"], input, textarea, select, label');
+        ring.classList.toggle('is-view', !!view);
+        ring.classList.toggle('is-link', !!link);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { ring.classList.remove('on'); });
+    document.documentElement.addEventListener('mouseleave', function () { ring.classList.remove('on'); });
+    (function follow() {
+        rx += (px - rx) * 0.2; ry += (py - ry) * 0.2;
+        ring.style.setProperty('--x', rx.toFixed(1) + 'px');
+        ring.style.setProperty('--y', ry.toFixed(1) + 'px');
+        requestAnimationFrame(follow);
+    })();
 })();
