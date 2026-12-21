@@ -2247,55 +2247,103 @@ body.menu-open .nav.nav-away { transform: none; }
 /* ---------- 29 · Home: practice index, automation flow, scroll-linked scenes ---------- */
 /* Practice index — seven rows; the open one shows its services, and a framed
    picture on the right changes with it. */
-.pidx { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(24px, 4vw, 64px); align-items: start; margin-top: clamp(28px, 4vw, 52px); }
+.pidx { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(28px, 4.4vw, 72px); align-items: start; margin-top: clamp(28px, 4vw, 52px); }
 .pidx-list { border-top: 1px solid var(--line-2); }
 .prow { border-bottom: 1px solid var(--line-2); }
-.prow summary {
-    list-style: none; cursor: pointer;
+.prow-media { display: none; }
+.prow-head {
+    width: 100%; text-align: left;
     display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 2.4rem; align-items: center; gap: 0 18px;
     padding: clamp(16px, 2vw, 24px) 0;
     transition: padding-left 0.5s var(--ease);
 }
-.prow summary::-webkit-details-marker { display: none; }
 .prow-n { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; color: var(--muted-2); font-variant-numeric: tabular-nums; }
 .prow-t {
     font-family: var(--display); font-weight: 720; font-stretch: 112%;
     font-size: clamp(1.375rem, 2.6vw, 2.25rem); letter-spacing: -0.035em; line-height: 1.08; color: var(--ink);
     transition: color 0.3s var(--ease);
 }
-.prow-tag { grid-column: 2; grid-row: 2; display: none; margin-top: 8px; font-size: 0.9375rem; color: var(--muted); line-height: 1.5; max-width: 46ch; }
-.prow[open] .prow-tag { display: block; }
-.prow-ic { grid-column: 3; grid-row: 1; }
 .prow-ic { justify-self: end; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); position: relative; transition: background 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.5s var(--ease); }
 .prow-ic::before, .prow-ic::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); transition: transform 0.45s var(--ease), background 0.3s var(--ease); }
 .prow-ic::after { transform: translate(-50%, -50%) rotate(90deg); }
-.prow summary:hover { padding-left: 10px; }
-.prow summary:hover .prow-t, .prow[open] .prow-t { color: var(--accent-ink); }
-.prow[open] .prow-ic { background: var(--ink); border-color: var(--ink); transform: rotate(180deg); }
-.prow[open] .prow-ic::before, .prow[open] .prow-ic::after { background: var(--white); }
-.prow[open] .prow-ic::after { transform: translate(-50%, -50%) rotate(0deg); }
-.prow-body { padding: 0 0 clamp(18px, 2.4vw, 28px) calc(3.2rem + 18px); }
-.prow::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.55s var(--ease), opacity 0.4s linear, content-visibility 0.55s allow-discrete; }
-.prow[open]::details-content { block-size: auto; opacity: 1; }
-@supports (interpolate-size: allow-keywords) { .prow { interpolate-size: allow-keywords; } }
-.prow-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.prow-head:hover { padding-left: 10px; }
+.prow-head:hover .prow-t, .prow.open .prow-t { color: var(--accent-ink); }
+.prow.open .prow-ic { background: var(--ink); border-color: var(--ink); transform: rotate(180deg); }
+.prow.open .prow-ic::before, .prow.open .prow-ic::after { background: var(--white); }
+.prow.open .prow-ic::after { transform: translate(-50%, -50%) rotate(0deg); }
+/* The panel opens by growing its single grid row — smooth in every browser. */
+.prow-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease); }
+.prow.open .prow-panel { grid-template-rows: 1fr; }
+.prow-body { overflow: hidden; min-height: 0; padding-left: calc(3.2rem + 18px); opacity: 0; transition: opacity 0.4s linear; }
+.prow.open .prow-body { opacity: 1; }
+.prow-tag { font-size: 0.9375rem; color: var(--muted); line-height: 1.5; max-width: 46ch; margin-bottom: 16px; }
+/* Services as a tidy two-column ledger, not a cloud of pills. */
+.prow-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-bottom: 20px; }
 .prow-links a {
-    display: inline-flex; padding: 8px 15px; border-radius: 100px;
-    border: 1px solid var(--line-2); background: var(--white);
-    font-size: 0.8438rem; font-weight: 500; color: var(--ink-2);
-    transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.4s var(--ease);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 11px 0; border-bottom: 1px solid var(--line);
+    font-size: 0.9063rem; font-weight: 500; color: var(--ink-2);
+    transition: color 0.3s var(--ease), padding-left 0.4s var(--ease), border-color 0.3s var(--ease);
 }
-.prow-links a:hover { background: var(--ink); border-color: var(--ink); color: var(--white); transform: translateY(-2px); }
+.prow-links a::after { content: '\2192'; color: var(--muted-2); transform: translateX(-6px); opacity: 0; transition: transform 0.4s var(--ease), opacity 0.3s linear, color 0.3s var(--ease); }
+.prow-links a:hover { color: var(--accent-ink); padding-left: 6px; border-color: var(--accent); }
+.prow-links a:hover::after { opacity: 1; transform: none; color: var(--accent-ink); }
+.prow-body > .link-arrow { margin-bottom: clamp(20px, 2.4vw, 30px); }
 .pidx-stage { position: sticky; top: calc(var(--nav-h) + 28px); }
-.pidx-frame { position: relative; aspect-ratio: 4 / 4.6; border-radius: 28px; overflow: hidden; background: var(--surface-2); box-shadow: 0 40px 70px -44px rgba(60, 40, 10, 0.5); }
-.pidx-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); clip-path: inset(0 0 100% 0); transition: opacity 0.6s linear, transform 1.2s var(--ease), clip-path 0.9s var(--ease); }
+/* Same 960×717 shape as the artwork, so nothing is ever cropped. */
+.pidx-frame { position: relative; aspect-ratio: 960 / 717; border-radius: 24px; overflow: hidden; background: var(--surface-2); box-shadow: 0 40px 70px -44px rgba(60, 40, 10, 0.5); }
+.pidx-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.1); clip-path: inset(0 0 100% 0); transition: opacity 0.6s linear, transform 1.2s var(--ease), clip-path 0.9s var(--ease); }
 .pidx-frame img.on { opacity: 1; transform: none; clip-path: inset(0); z-index: 1; }
-.pidx-num { position: absolute; left: 20px; bottom: 14px; z-index: 2; font-family: var(--display); font-weight: 760; font-stretch: 122%; font-size: clamp(3rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.05em; color: var(--white); mix-blend-mode: difference; }
+.pidx-cap { display: flex; align-items: baseline; gap: 16px; margin-top: 18px; }
+.pidx-num { font-family: var(--display); font-weight: 760; font-stretch: 122%; font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.2px var(--accent-ink); }
+.pidx-name { font-family: var(--display); font-weight: 680; font-stretch: 108%; font-size: 1.0625rem; letter-spacing: -0.02em; color: var(--ink); }
+
+/* Phones: every practice is a picture card, and the cards stack as you scroll. */
 @media (max-width: 960px) {
-    .pidx { grid-template-columns: 1fr; }
+    .pidx { display: block; }
     .pidx-stage { display: none; }
-    .prow summary { grid-template-columns: 2.4rem minmax(0, 1fr) 2.4rem; gap: 0 10px; }
-    .prow-body { padding-left: 0; }
+    .pidx-list { border-top: 0; display: grid; gap: 18px; padding-bottom: 8px; }
+    .prow {
+        position: sticky; top: calc(var(--nav-h) + 10px + var(--i) * 7px);
+        border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+        background: var(--white);
+        box-shadow: 0 -18px 40px -30px rgba(60, 40, 10, 0.55);
+        transform-origin: 50% 0;
+    }
+    .prow.in { transform: scale(calc(1 - var(--k, 0) * 0.06)); filter: brightness(calc(1 - var(--k, 0) * 0.12)); transition: top 0.6s var(--ease); }
+    .prow-media { display: block; aspect-ratio: 16 / 8.2; overflow: hidden; background: var(--surface-2); }
+    .prow-media img { width: 100%; height: 100%; object-fit: cover; }
+    .prow-head { grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; padding: 18px 20px 0; pointer-events: none; align-items: baseline; }
+    .prow-head:hover { padding-left: 20px; }
+    .prow-n { color: var(--accent-ink); }
+    .prow-t, .prow.open .prow-t { font-size: 1.5rem; color: var(--ink); }
+    .prow-ic { display: none; }
+    .prow-panel { display: block; }
+    .prow-body { opacity: 1; padding: 8px 20px 20px; overflow: visible; }
+    .prow-tag { font-size: 0.9063rem; margin-bottom: 14px; }
+    /* One swipeable line of services with a soft fade at the edge. */
+    .prow-links { display: flex; gap: 8px; margin: 0 -20px 16px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 36px), transparent); }
+    .prow-links::-webkit-scrollbar { display: none; }
+    .prow-links li { flex: none; scroll-snap-align: start; }
+    .prow-links a { padding: 9px 15px; border: 1px solid var(--line-2); border-radius: 100px; background: var(--paper); font-size: 0.8438rem; white-space: nowrap; }
+    .prow-links a::after { display: none; }
+    .prow-links a:hover { padding-left: 15px; }
+    .prow-body > .link-arrow { margin-bottom: 0; }
+
+    /* The three signature cards stack the same way. */
+    .stack-m { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .stack-m > .card { position: sticky; top: calc(var(--nav-h) + 10px + var(--i, 0) * 8px); transform-origin: 50% 0; box-shadow: 0 -18px 40px -30px rgba(60, 40, 10, 0.55); }
+    .stack-m > .card.in { transform: scale(calc(1 - var(--k, 0) * 0.06)); filter: brightness(calc(1 - var(--k, 0) * 0.14)); transition: top 0.6s var(--ease); }
+
+    /* Card rows become a swipe rail instead of a long column. */
+    .rail-m { display: flex; gap: 14px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+    .rail-m::-webkit-scrollbar { display: none; }
+    .rail-m > .card { flex: 0 0 82%; scroll-snap-align: center; }
+    .rail-m > .reveal { opacity: 1; transform: none; filter: none; }
+    /* When the menu bar has tucked away, the stack rises to use the space. */
+    .prow, .stack-m > .card { transition: top 0.6s var(--ease); }
+    :root:has(.nav.nav-away) .prow { top: calc(14px + var(--i) * 7px); }
+    :root:has(.nav.nav-away) .stack-m > .card { top: calc(14px + var(--i, 0) * 8px); }
 }
 
 /* Automation flow — the departments on one line, with a pulse running through. */
