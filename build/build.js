@@ -1190,8 +1190,10 @@ function syncFaqSchema(html) {
   return html.replace(re, jsonld(Object.assign({ '@context': 'https://schema.org' }, faqSchema(faqs))));
 }
 function homeServiceGroups() {
-  return `<div class="grid svc-groups" data-stagger="0.05">${groups.map((g) => `<div class="card reveal"><span class="card-idx">${pad2(g.order + 3)} · ${esc(g.menuName || g.name)}</span><h3>${esc(g.tagline)}</h3><ul>${groupEntries(g).slice(0, 8).map((s) => `<li><a href="${s.href}">${esc(g.services ? s.name : (s.svc.shortName || s.name))}</a></li>`).join('')}</ul><a class="link-arrow" href="${groupUrl(g)}">All ${esc(lowerName(g.menuName || g.name))} services <span class="arr">&rarr;</span></a></div>`).join('')}</div>
-      <p style="margin-top:24px"><a class="link-arrow" href="/services">View all services <span class="arr">&rarr;</span></a></p>`;
+  const img = (g) => { const e = groupEntries(g).find((s) => s.svc && s.svc.images && s.svc.images.card); return e ? e.svc.images.card.src : ''; };
+  const rows = groups.map((g, i) => `<details class="prow reveal" name="practice" data-i="${i}"${i === 0 ? ' open' : ''}><summary><span class="prow-n">${pad2(i + 1)}</span><span class="prow-t">${esc(g.menuName || g.name)}</span><span class="prow-tag">${esc(g.tagline)}</span><span class="prow-ic" aria-hidden="true"></span></summary><div class="prow-body"><ul class="prow-links">${groupEntries(g).slice(0, 8).map((s) => `<li><a href="${s.href}">${esc(g.services ? s.name : (s.svc.shortName || s.name))}</a></li>`).join('')}</ul><a class="link-arrow" href="${groupUrl(g)}">All ${esc(lowerName(g.menuName || g.name))} services <span class="arr">&rarr;</span></a></div></details>`).join('');
+  const stage = groups.map((g, i) => `<img${i === 0 ? ' class="on"' : ''} src="${img(g)}" alt="" width="960" height="717" loading="lazy" decoding="async">`).join('');
+  return `<div class="pidx"><div class="pidx-list">${rows}</div><div class="pidx-stage" aria-hidden="true"><div class="pidx-frame">${stage}<span class="pidx-num">01</span></div></div></div>`;
 }
 function homeFaqCommerce() {
   const items = faqCommerce.flatMap((g) => g.items).filter((i) => i.home).slice(0, 5);

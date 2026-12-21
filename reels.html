@@ -117,12 +117,13 @@
 
   <section class="section tight">
     <div class="wrap">
-      <div class="chips reveal" style="margin-bottom:28px" role="group" aria-label="Filter reels">
-        <button class="chip filter on active" data-f="all">All</button>
-        <button class="chip filter" data-f="ai">AI-based ads</button>
-        <button class="chip filter" data-f="ugc">Influencer &amp; UGC</button>
-        <button class="chip filter" data-f="clone">AI cloning</button>
-        <button class="chip filter" data-f="reels">Reels &amp; shorts</button>
+      <div class="chips reel-nav reveal" role="navigation" aria-label="Reel categories">
+        <a class="chip" href="#seg-ai-ads">AI ads</a>
+        <a class="chip" href="#seg-ai-clone">AI clones</a>
+        <a class="chip" href="#seg-reels">Reels</a>
+        <a class="chip" href="#seg-ugc-reels">UGC</a>
+        <a class="chip" href="#seg-shorts-ads">Short ads</a>
+        <a class="chip" href="#seg-influencer-ads">Influencer reels</a>
       </div>
 
       <div id="reelGrid" data-stagger="0.04">
@@ -292,23 +293,27 @@
 <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script defer src="gaatha.js"></script>
 <script defer src="gaatha-data.js"></script>
+
 <script>
-var currentReelFilter = 'all';
-function applyReelFilter() {
-    document.querySelectorAll('.reel').forEach(function (r) {
-        var hide = currentReelFilter !== 'all' && r.dataset.cat !== currentReelFilter;
-        r.hidden = hide;
-    });
-}
-window.gaathaApplyReelFilter = applyReelFilter;
-document.querySelectorAll('.filter').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-        document.querySelectorAll('.filter').forEach(function (b) { b.classList.remove('on', 'active'); });
-        btn.classList.add('on', 'active');
-        currentReelFilter = btn.dataset.f;
-        applyReelFilter();
-    });
-});
+/* Highlight the chip for the chapter on screen. */
+(function () {
+    if (!('IntersectionObserver' in window)) return;
+    var grid = document.getElementById('reelGrid');
+    var watch = function () {
+        var segs = grid.querySelectorAll('.reel-seg'); if (!segs.length) return false;
+        var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                document.querySelectorAll('.reel-nav a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+            });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        segs.forEach(function (x) { io.observe(x); }); return true;
+    };
+    if (!watch() && 'MutationObserver' in window) {
+        var mo = new MutationObserver(function () { if (watch()) mo.disconnect(); });
+        mo.observe(grid, { childList: true });
+    }
+})();
 </script>
 </body>
 </html>
