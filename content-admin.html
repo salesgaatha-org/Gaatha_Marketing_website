@@ -223,7 +223,7 @@
   var db = firebase.database();
   var R2_ENDPOINT = 'https://upload.gaa-tha.com';
   // Cloudflare worker that triggers the GitHub rebuild (see workers/publish-hook.js). Leave empty to publish from GitHub Actions manually.
-  var PUBLISH_HOOK = 'https://gaatha-publish.moxshang.workers.dev';
+  var PUBLISH_HOOK = 'https://publish.gaa-tha.com';
   var SIZES = [480, 768, 1200, 1920];
   var SLOT_RATIO = { hero: '16:9', card: '4:3', og: '1200×630', gallery: '4:5', workstreams: '16:10', logo: 'logo', cover: '16:9' };
   var RATIO_CLASS = { '16:9': 'r-16x9', '4:3': 'r-4x3', '4:5': 'r-4x5', '16:10': 'r-16x10', '1200×630': 'r-og', 'logo': 'r-logo' };
