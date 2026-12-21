@@ -21,8 +21,8 @@ connected to the domain.
 | Worker variable | `R2_CUSTOM_DOMAIN` = `https://media.gaa-tha.com` | Used to build the public link |
 | Worker secret | `UPLOAD_KEY` | The upload password admins type once per browser |
 
-The website code refers only to `media.gaa-tha.com` and `upload.gaa-tha.com`.
-Neither address depends on a Cloudflare account name.
+The website code refers only to `media.gaa-tha.com`, `upload.gaa-tha.com` and
+`publish.gaa-tha.com`. None of them depends on a Cloudflare account name.
 
 ## Rules that prevent another outage
 
@@ -31,7 +31,7 @@ Neither address depends on a Cloudflare account name.
 2. **Do not move `gaa-tha.com` to another Cloudflare account** without first
    recreating the bucket, its files and the Worker there. Moving the domain
    alone breaks `media.gaa-tha.com` (Cloudflare "Error 1000").
-3. **Do not edit the `media` or `upload` DNS records by hand.** Cloudflare
+3. **Do not edit the `media`, `upload` or `publish` DNS records by hand.** Cloudflare
    creates them when the custom domains are connected.
 4. **Keep the R2 payment method valid** and have at least two people with
    access to the Cloudflare account.
@@ -101,6 +101,28 @@ npx wrangler deploy
 
 ## Publish button
 
-The "Publish site" button in the content admin uses a second Worker,
-`workers/publish-hook.js`. Its address is set in `content-admin.html`
-(`PUBLISH_HOOK`).
+The "Publish site" button in the content admin calls a second Worker, which
+asks GitHub to rebuild and redeploy the site. Media uploaded in the reels,
+clients, websites and branding panels appears on the site straight away; the
+Publish button is only needed to bake content-admin changes into the service,
+case-study and blog pages.
+
+| Piece | Name |
+|---|---|
+| Worker | `gaatha-publish` (code: `workers/publish-hook.js`) |
+| Worker custom domain | `publish.gaa-tha.com` |
+| Worker variable | `GITHUB_REPO` = `salesgaatha-org/Gaatha_Marketing_website` |
+| Worker secret | `UPLOAD_KEY` — the same upload password as above |
+| Worker secret | `GITHUB_TOKEN` — a GitHub fine-grained token (below) |
+
+Creating the GitHub token: GitHub → Settings → Developer settings → Personal
+access tokens → Fine-grained tokens → Generate new token. Resource owner
+`salesgaatha-org`, repository access "Only select repositories" →
+`Gaatha_Marketing_website`, repository permission **Contents: Read and write**.
+The token has an expiry date; when it expires the Publish button fails with
+"Publish hook returned 502" and a new token must be saved in `GITHUB_TOKEN`.
+
+Check: `https://publish.gaa-tha.com` shows `{"error":"POST only"}`.
+
+If the button is unavailable, the same rebuild can be started by hand:
+GitHub → the repository → Actions → "Deploy to Netlify" → Run workflow.
