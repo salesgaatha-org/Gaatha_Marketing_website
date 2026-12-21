@@ -82,6 +82,13 @@
   "author": "gaa-tha",
   "readMinutes": 9,
   "cover": "cov-e",
+  "image": {
+    "src": "/assets/blog/outsource-reel-video-editing-guide.webp",
+    "width": 1600,
+    "height": 893,
+    "srcset": "/assets/blog/outsource-reel-video-editing-guide-800.webp 800w, /assets/blog/outsource-reel-video-editing-guide.webp 1600w"
+  },
+  "ogImage": "/assets/og/blog/outsource-reel-video-editing-guide.jpg",
   "mark": "Rl",
   "datePublished": "2026-11-03",
   "dateModified": "2026-11-03"

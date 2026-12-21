@@ -81,6 +81,13 @@
   "author": "gaa-tha",
   "readMinutes": 10,
   "cover": "cov-e",
+  "image": {
+    "src": "/assets/blog/white-label-agreements-nda-non-solicitation.webp",
+    "width": 1600,
+    "height": 893,
+    "srcset": "/assets/blog/white-label-agreements-nda-non-solicitation-800.webp 800w, /assets/blog/white-label-agreements-nda-non-solicitation.webp 1600w"
+  },
+  "ogImage": "/assets/og/blog/white-label-agreements-nda-non-solicitation.jpg",
   "mark": "NDA",
   "datePublished": "2026-11-03",
   "dateModified": "2026-11-03"
