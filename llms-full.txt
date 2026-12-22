@@ -1,6 +1,6 @@
 # gaa-tha — full text of services and FAQs
 
-Generated 2026-12-21. Source: https://gaa-tha.com. Short version: https://gaa-tha.com/llms.txt
+Generated 2026-12-22. Source: https://gaa-tha.com. Short version: https://gaa-tha.com/llms.txt
 
 
 
@@ -3855,6 +3855,135 @@ A: Every engagement is custom-quoted after we see a real brief: a paid pilot fir
 
 Q: Do you have international clients?
 A: Yes. gaa-tha runs an ongoing retainer for New Rave, a trading-card and hobbies retailer in Canada, covering strategy, Canada-wide campaigns, Instagram content, product data and its website. Most of our other clients are brands and manufacturers in India.
+
+
+# Industries
+
+
+## Marketing and commerce for FMCG, food and snack brands
+https://gaa-tha.com/industries/fmcg-food-snack-brands
+
+gaa-tha is a marketing and ecommerce partner for FMCG, food and snack brands in India. One team runs the brand's own store, Amazon and Flipkart, the quick-commerce apps, Meta and Google campaigns, product imagery and the stock and order systems behind them — so a range of 200 SKUs shows the same price, pack and promise everywhere.
+
+- Every channel wants a different pack. A pack that works on a kirana shelf often loses money in a ten-minute delivery cart. We set pack sizes, combos and price points per channel, so quick commerce, marketplaces and your own store each carry what they can sell at a margin.
+- Stock runs out where demand is highest. Ads keep spending while a dark store shows "out of stock". We track fill rate and availability by city and SKU, and pause or move budget before it is wasted.
+- Hundreds of SKUs, a handful of photos. Listings stall when only the hero product has been shot. AI-assisted product imagery covers the long tail, checked against the real pack before anything goes live.
+- Trade and consumer marketing pull apart. Distributors, bulk buyers and shoppers need different messages from one brand. We plan catalogue, WhatsApp, IndiaMART and consumer campaigns from the same positioning.
+
+Q: Which agency does marketing for FMCG and snack brands in India?
+A: gaa-tha works with FMCG and snack brands in India on year-round retainers. For Charliee, a packaged-snack brand with more than 200 SKUs, it built the Shopify store and manages Amazon, Flipkart, Blinkit, Zepto, Swiggy Instamart, Meta and Google campaigns. For Ghanshyam Snacks it runs B2B lead generation, content and the founder's personal brand.
+
+Q: Should a food brand start with D2C, marketplaces or quick commerce?
+A: Start where your unit economics already work. Low-price impulse packs usually suit quick commerce, multi-packs and gift boxes suit your own store, and staples with steady search demand suit Amazon and Flipkart. Most brands begin with one or two channels and add others once supply is dependable.
+
+Q: What does a food brand need before listing on Blinkit or Zepto?
+A: A valid FSSAI licence, GST registration, barcodes on every pack, compliant label artwork, clear product images and the ability to fill purchase orders in the cities you want. The category team decides on approval, so a clean catalogue and a dependable supply plan matter more than ad budget.
+
+Q: Can you market both consumer packs and bulk or white-label supply?
+A: Yes. The two audiences get separate campaigns, landing pages and follow-up, but share one brand. Bulk enquiries go through a qualification step before they reach your sales team.
+
+Q: Do you also build stock and order systems for food manufacturers?
+A: Yes. The same company builds inventory, manufacturing ERP and accounting automation, so batch, expiry, production and channel stock can sit on one platform that your marketing team can also read.
+
+## Marketing, ERP and automation for manufacturers and exporters
+https://gaa-tha.com/industries/manufacturers-exporters
+
+gaa-tha helps Indian manufacturers and exporters on both sides of the factory gate. Outside, it builds the website, catalogue and lead-generation engine that bring qualified buyers from India and abroad. Inside, it connects sales, production, stock and accounts on one ERP, with AI reading documents and flagging exceptions.
+
+- Enquiries arrive, but few are buyers. Trade portals and ads produce volume, not intent. We put a first reply and qualification step in front of your team, and track junk by source so the budget moves to the channels that produce quotes.
+- The website undersells the plant. Overseas buyers check a site before they reply. We build product pages with applications, specifications, certifications and an enquiry route that suits an engineer or a purchase manager.
+- Production, stock and Tally disagree. When each department keeps its own sheet, nobody trusts the numbers. A manufacturing ERP records material, work orders and dispatch once, and passes the entries to accounts.
+- Quotes and follow-ups depend on memory. A quote with no second message is a lost order. We set a day 1, 3 and 7 follow-up rhythm with reminders, templates and a pipeline the owner can open on a phone.
+
+Q: Which agency helps Indian manufacturers get export leads?
+A: gaa-tha runs international lead generation for Indian manufacturers. For GI PackTech, an industrial packaging maker, it built the website and product catalogue, produced AI imagery for 41 products and runs LinkedIn and Meta campaigns aimed at buyers worldwide, with leads qualified before they reach sales.
+
+Q: How do manufacturers get B2B leads without depending on IndiaMART?
+A: Combine three routes: search visibility for product and application terms, LinkedIn outreach to a defined list of companies, and targeted ads that send buyers to a proper product page. Trade portals can stay in the mix, but every source should feed one tracker so quality can be compared.
+
+Q: Can one company handle both our marketing and our ERP?
+A: Yes. gaa-tha has a marketing practice and an AI automation and ERP practice under one roof. You can use either alone. Using both means enquiries can flow straight into the system that produces quotes, stock checks and invoices.
+
+Q: Do we have to replace Tally to use an ERP?
+A: No. Many manufacturers keep Tally for statutory accounts and connect it to an ERP that handles purchase, production, stock and dispatch. Entries are passed across automatically, so your accountant keeps a familiar tool.
+
+Q: How long before a manufacturing ERP is usable?
+A: A focused first module can usually go live in a few months; a full rollout across purchase, production, stores and accounts takes longer and should be phased. Data clean-up and staff training decide the pace more than software does.
+
+## Marketing for retail stores, chains and gifting brands
+https://gaa-tha.com/industries/retail-gifting-stores
+
+gaa-tha markets retail stores, chains and gifting brands as one connected experience: the ad a shopper sees on Instagram, the hoarding on the way, the screen inside the store and the website that takes the order. Campaigns are planned by city and by festival, with one idea and one budget across every touchpoint.
+
+- Footfall rises and falls with festivals. Diwali carries the year and the months between go quiet. We plan an annual calendar of occasions, corporate gifting and local events, so there is a reason to visit in every month.
+- Outdoor, print and digital tell different stories. Separate vendors make separate campaigns. We design one visual system that works on a hoarding, an auto panel, a reel and a counter card.
+- Nearby shoppers cannot find the store. "Near me" searches go to whoever keeps a complete profile. We manage Google Business Profiles, local pages and reviews for each branch.
+- The website ignores the branches. Customers want delivery from the closest outlet. We build stores where a location is chosen first, with its own stock, price and delivery area.
+
+Q: Which agency does 360° marketing for retail stores in Gujarat?
+A: gaa-tha is the 360° marketing partner for CDS Stores, a sweets, dry-fruit and gifting retailer in Vapi and Valsad. The work covers year-round Meta campaigns, outdoor and print, in-store screens and signage, festive cinema ads, influencers and the Shopify website.
+
+Q: How do I get more footfall to my store?
+A: Fix local discovery first: a complete Google Business Profile, current photos and steady reviews. Then run city-radius Meta ads tied to an occasion or offer, support them with outdoor on the routes shoppers use, and make sure the store displays the same message.
+
+Q: Do cinema ads work for a local retailer?
+A: They can, when the screens are close to your stores, the film is short and the same campaign runs on phones and hoardings in the same weeks. Cinema alone is hard to measure, so treat it as one part of a festive plan.
+
+Q: Can one website serve several store locations?
+A: Yes. The visitor picks a location or enters a pincode, and sees that outlet's stock, prices and delivery slots. Orders go to the right branch, while the brand, domain and SEO stay in one place.
+
+Q: Do you work with retailers outside India?
+A: Yes. For New Rave, a trading-card and hobbies retailer in Canada, gaa-tha runs strategy, campaigns across Canada, Instagram content, product data and the website.
+
+## Brand, store and ads for D2C beauty and personal care
+https://gaa-tha.com/industries/d2c-beauty-personal-care
+
+gaa-tha builds and grows D2C beauty and personal-care brands in India: identity, a Shopify store organised by concern, tracking that reports real purchases, and a steady supply of ad creative. Skincare is a trust purchase, so ingredients, routines and proof come before discounts in everything we make.
+
+- Shoppers do not know which product is theirs. A grid of serums helps nobody. We organise the store by concern and routine, with kits that answer "what should I use" in one step.
+- Ads tire within weeks. Beauty feeds move fast. A monthly batch of hooks, formats and AI-assisted scenes gives the account something new to test before performance drops.
+- The numbers in Meta and Shopify disagree. Decisions on bad data are expensive. We set up Pixel and Conversions API with deduplication, and read results against Shopify orders and margin.
+- COD returns eat the profit. High refusal rates hide inside good-looking ROAS. Pincode rules, prepaid incentives and confirmation messages bring the real cost back into view.
+
+Q: Which agency builds D2C skincare brands in India?
+A: gaa-tha built Kitcoz, a D2C skincare brand, end to end: identity, a Shopify store with concern-based navigation and a combo-kit selector, Pixel and Conversions API tracking, Meta ad creative for nine kits and 300 Instagram copy variations.
+
+Q: Is Shopify good for a skincare brand in India?
+A: For most new and growing beauty brands, yes. It launches in weeks, supports kits, subscriptions and reviews through apps, and connects to Indian payment, COD and shipping tools. Brands with unusual requirements can move to a headless or custom build later.
+
+Q: Can AI product images be used for beauty ads?
+A: Yes for scenes, textures and backgrounds, provided the pack is accurate and nothing implies a result the product cannot deliver. Before-and-after images and skin results should come from real, consenting users.
+
+Q: How much should a new beauty brand spend on Meta ads?
+A: Enough to give each test a fair number of purchases, which depends on your product price and margin. We work backwards from the contribution margin per order to a safe test budget instead of quoting a standard figure.
+
+Q: Can you also list the brand on Nykaa, Amazon and quick commerce?
+A: Yes. Marketplace and quick-commerce management is a separate practice in the same company, so pricing and content stay consistent with your own store.
+
+## Lead generation and branding for real estate, PG and co-living
+https://gaa-tha.com/industries/real-estate-coliving-pg
+
+gaa-tha brings enquiries to real-estate, PG and co-living operators and helps turn them into visits and tenants. Campaigns are planned by property and season, every lead gets a fast first reply and a tracked follow-up, and the building itself is branded so what people see on arrival matches what they saw online.
+
+- Plenty of leads, few visits. Most enquiries cool within hours. We set up an instant WhatsApp reply, scripts and reminders, and measure cost per visit instead of cost per lead.
+- Every property looks like a different brand. Tenants judge the gate before the room. Signage, banners and room kits follow one system across cities.
+- Parents and students want different answers. One needs safety, food and rules; the other wants location and people. We write separate messages and a brochure that can be forwarded.
+- Vacancies follow the academic calendar. Admission and job-joining months decide the year. Offers and budgets are planned ahead of those weeks, not during them.
+
+Q: Which agency does marketing for PG and co-living brands in India?
+A: gaa-tha is the marketing partner of Rentastic Homes, a multi-city PG brand. It handles offer strategy, lead generation and conversion, on-ground branding at the properties, a 15-episode founder video series and the website.
+
+Q: How do I get more tenants for my PG?
+A: Keep a complete Google Business Profile for each property, run location-targeted ads with real room photos, reply on WhatsApp within minutes and offer a visit slot in the first conversation. Speed of reply usually matters more than a bigger budget.
+
+Q: How do you stop fake leads from Facebook ads?
+A: We add a qualifying question, use higher-intent forms or click-to-WhatsApp, and send an automatic first reply that asks for budget and move-in date. People who do not answer are filtered out before your team calls, and junk is tracked by ad.
+
+Q: Do you work with builders and brokers as well as PG operators?
+A: Yes. The method is the same: project-level campaigns, fast replies, tracked site visits. The content changes, with location, approvals, floor plans and payment terms taking the place of food and house rules.
+
+Q: Can you build a property website with online enquiries?
+A: Yes. We build sites with a page per property, live enquiry routes to WhatsApp or a tracker, and local SEO so each location can be found on its own.
 
 
 # Case studies

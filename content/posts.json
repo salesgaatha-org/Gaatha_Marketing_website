@@ -1,11 +1,173 @@
 [
-  { "key": "blog-what-is-marketing", "url": "/blog-what-is-marketing", "title": "What is marketing? The complete plain-English guide", "tag": "Marketing 101", "category": "Marketing", "minutes": 11, "cover": "cov-a", "mark": "M", "date": "2026-08-04" },
-  { "key": "blog-how-to-do-better-marketing", "url": "/blog-how-to-do-better-marketing", "title": "How to do better marketing: a practical 10-step framework", "tag": "Playbook", "category": "Marketing", "minutes": 12, "cover": "cov-b", "mark": "10", "date": "2026-07-30" },
-  { "key": "blog-what-is-graphic-design", "url": "/blog-what-is-graphic-design", "title": "What is graphic design in 2026? Definition, types & where it's heading", "tag": "Design", "category": "Branding & Design", "minutes": 11, "cover": "cov-e", "mark": "G", "date": "2026-07-24" },
-  { "key": "blog-marketing-strategy-guide", "url": "/blog-marketing-strategy-guide", "title": "What is marketing strategy? The complete guide + free framework", "tag": "Strategy", "category": "Marketing", "minutes": 13, "cover": "cov-d", "mark": "S", "date": "2026-07-18" },
-  { "key": "blog-best-digital-marketing-agency-india", "url": "/blog-best-digital-marketing-agency-india", "title": "How to choose the best digital marketing agency in India", "tag": "Agency Playbook", "category": "Marketing", "minutes": 12, "cover": "cov-c", "mark": "01", "date": "2026-07-02" },
-  { "key": "blog-ai-ads-and-ai-ad-shoots-guide", "url": "/blog-ai-ads-and-ai-ad-shoots-guide", "title": "AI ads & AI ad shoots: the complete 2026 guide for brands", "tag": "AI Ads", "category": "AI & Creative", "minutes": 10, "cover": "cov-e", "mark": "Ai", "date": "2026-06-24" },
-  { "key": "blog-seo-aeo-geo-guide", "url": "/blog-seo-aeo-geo-guide", "title": "SEO vs AEO vs GEO: how to rank on Google, ChatGPT, Claude & Gemini", "tag": "SEO · AEO · GEO", "category": "Search & AI", "minutes": 11, "cover": "cov-b", "mark": "G", "date": "2026-06-15" },
-  { "key": "blog-instagram-reels-strategy", "url": "/blog-instagram-reels-strategy", "title": "Instagram Reels strategy that actually converts (2026)", "tag": "Short-form", "category": "AI & Creative", "minutes": 9, "cover": "cov-d", "mark": "R", "date": "2026-06-05" },
-  { "key": "blog-branding-vs-marketing", "url": "/blog-branding-vs-marketing", "title": "Branding vs marketing: what your business needs first", "tag": "Branding", "category": "Branding & Design", "minutes": 8, "cover": "cov-c", "mark": "B", "date": "2026-05-27" }
+  {
+    "key": "blog-what-is-marketing",
+    "url": "/blog-what-is-marketing",
+    "title": "What is marketing? The complete plain-English guide",
+    "tag": "Marketing 101",
+    "category": "Marketing",
+    "minutes": 11,
+    "cover": "cov-a",
+    "mark": "M",
+    "date": "2026-08-04",
+    "excerpt": "A definition that actually holds up, the five things marketing really covers, the 4 Ps, and how it differs from advertising, sales and branding.",
+    "image": {
+      "src": "/assets/blog/blog-what-is-marketing.webp",
+      "srcset": "/assets/blog/blog-what-is-marketing-800.webp 800w, /assets/blog/blog-what-is-marketing.webp 1600w",
+      "width": 1600,
+      "height": 893,
+      "alt": "Illustration: What is marketing? The complete plain-English guide"
+    }
+  },
+  {
+    "key": "blog-how-to-do-better-marketing",
+    "url": "/blog-how-to-do-better-marketing",
+    "title": "How to do better marketing: a practical 10-step framework",
+    "tag": "Playbook",
+    "category": "Marketing",
+    "minutes": 12,
+    "cover": "cov-b",
+    "mark": "10",
+    "date": "2026-07-30",
+    "excerpt": "Better marketing usually means narrowing, not spending more. Ten concrete steps that improve results without a bigger budget.",
+    "image": {
+      "src": "/assets/blog/blog-how-to-do-better-marketing.webp",
+      "srcset": "/assets/blog/blog-how-to-do-better-marketing-800.webp 800w, /assets/blog/blog-how-to-do-better-marketing.webp 1600w",
+      "width": 1600,
+      "height": 893,
+      "alt": "Illustration: How to do better marketing: a practical 10-step framework"
+    }
+  },
+  {
+    "key": "blog-what-is-graphic-design",
+    "url": "/blog-what-is-graphic-design",
+    "title": "What is graphic design in 2026? Definition, types & where it's heading",
+    "tag": "Design",
+    "category": "Branding & Design",
+    "minutes": 11,
+    "cover": "cov-e",
+    "mark": "G",
+    "date": "2026-07-24",
+    "excerpt": "Visual problem-solving, not decoration. The definition, the main branches, the principles — and how AI and design systems changed the job.",
+    "image": {
+      "src": "/assets/blog/blog-what-is-graphic-design.webp",
+      "srcset": "/assets/blog/blog-what-is-graphic-design-800.webp 800w, /assets/blog/blog-what-is-graphic-design.webp 1600w",
+      "width": 1600,
+      "height": 893,
+      "alt": "Illustration: What is graphic design in 2026? Definition, types & where it's heading"
+    }
+  },
+  {
+    "key": "blog-marketing-strategy-guide",
+    "url": "/blog-marketing-strategy-guide",
+    "title": "What is marketing strategy? The complete guide + free framework",
+    "tag": "Strategy",
+    "category": "Marketing",
+    "minutes": 13,
+    "cover": "cov-d",
+    "mark": "S",
+    "date": "2026-07-18",
+    "excerpt": "Strategy is choosing; tactics are doing. What belongs in a real strategy, and a one-page framework you can fill in today.",
+    "image": {
+      "src": "/assets/blog/blog-marketing-strategy-guide.webp",
+      "srcset": "/assets/blog/blog-marketing-strategy-guide-800.webp 800w, /assets/blog/blog-marketing-strategy-guide.webp 1600w",
+      "width": 1600,
+      "height": 893,
+      "alt": "Illustration: What is marketing strategy? The complete guide + free framework"
+    }
+  },
+  {
+    "key": "blog-best-digital-marketing-agency-india",
+    "url": "/blog-best-digital-marketing-agency-india",
+    "title": "How to choose the best digital marketing agency in India",
+    "tag": "Agency Playbook",
+    "category": "Marketing",
+    "minutes": 12,
+    "cover": "cov-c",
+    "mark": "01",
+    "date": "2026-07-02",
+    "excerpt": "Retainers, red flags, questions to ask, and why AI-first agencies are pulling ahead. The honest checklist we'd use ourselves.",
+    "image": {
+      "src": "/assets/blog/blog-best-digital-marketing-agency-india.webp",
+      "srcset": "/assets/blog/blog-best-digital-marketing-agency-india-800.webp 800w, /assets/blog/blog-best-digital-marketing-agency-india.webp 1600w",
+      "width": 1600,
+      "height": 893,
+      "alt": "Illustration: How to choose the best digital marketing agency in India"
+    }
+  },
+  {
+    "key": "blog-ai-ads-and-ai-ad-shoots-guide",
+    "url": "/blog-ai-ads-and-ai-ad-shoots-guide",
+    "title": "AI ads & AI ad shoots: the complete 2026 guide for brands",
+    "tag": "AI Ads",
+    "category": "AI & Creative",
+    "minutes": 10,
+    "cover": "cov-e",
+    "mark": "Ai",
+    "date": "2026-06-24",
+    "excerpt": "What AI ads really are, what an AI ad shoot costs versus a traditional one, and how to keep the output premium — not robotic.",
+    "image": {
+      "src": "/assets/blog/blog-ai-ads-and-ai-ad-shoots-guide.webp",
+      "srcset": "/assets/blog/blog-ai-ads-and-ai-ad-shoots-guide-800.webp 800w, /assets/blog/blog-ai-ads-and-ai-ad-shoots-guide.webp 1600w",
+      "width": 1600,
+      "height": 893,
+      "alt": "Illustration: AI ads & AI ad shoots: the complete 2026 guide for brands"
+    }
+  },
+  {
+    "key": "blog-seo-aeo-geo-guide",
+    "url": "/blog-seo-aeo-geo-guide",
+    "title": "SEO vs AEO vs GEO: how to rank on Google, ChatGPT, Claude & Gemini",
+    "tag": "SEO · AEO · GEO",
+    "category": "Search & AI",
+    "minutes": 11,
+    "cover": "cov-b",
+    "mark": "G",
+    "date": "2026-06-15",
+    "excerpt": "Search split into three battlegrounds. Here's how each one works — and the playbook to win all three.",
+    "image": {
+      "src": "/assets/blog/blog-seo-aeo-geo-guide.webp",
+      "srcset": "/assets/blog/blog-seo-aeo-geo-guide-800.webp 800w, /assets/blog/blog-seo-aeo-geo-guide.webp 1600w",
+      "width": 1600,
+      "height": 893,
+      "alt": "Illustration: SEO vs AEO vs GEO: how to rank on Google, ChatGPT, Claude & Gemini"
+    }
+  },
+  {
+    "key": "blog-instagram-reels-strategy",
+    "url": "/blog-instagram-reels-strategy",
+    "title": "Instagram Reels strategy that actually converts (2026)",
+    "tag": "Short-form",
+    "category": "AI & Creative",
+    "minutes": 9,
+    "cover": "cov-d",
+    "mark": "R",
+    "date": "2026-06-05",
+    "excerpt": "Hooks, retention curves, posting cadence and the 3-second rule — the system behind 1000+ reels and 50M+ reach.",
+    "image": {
+      "src": "/assets/blog/blog-instagram-reels-strategy.webp",
+      "srcset": "/assets/blog/blog-instagram-reels-strategy-800.webp 800w, /assets/blog/blog-instagram-reels-strategy.webp 1600w",
+      "width": 1600,
+      "height": 893,
+      "alt": "Illustration: Instagram Reels strategy that actually converts (2026)"
+    }
+  },
+  {
+    "key": "blog-branding-vs-marketing",
+    "url": "/blog-branding-vs-marketing",
+    "title": "Branding vs marketing: what your business needs first",
+    "tag": "Branding",
+    "category": "Branding & Design",
+    "minutes": 8,
+    "cover": "cov-c",
+    "mark": "B",
+    "date": "2026-05-27",
+    "excerpt": "One builds memory, the other builds momentum. Get the order wrong and you burn budget. Here's how to sequence them.",
+    "image": {
+      "src": "/assets/blog/blog-branding-vs-marketing.webp",
+      "srcset": "/assets/blog/blog-branding-vs-marketing-800.webp 800w, /assets/blog/blog-branding-vs-marketing.webp 1600w",
+      "width": 1600,
+      "height": 893,
+      "alt": "Illustration: Branding vs marketing: what your business needs first"
+    }
+  }
 ]

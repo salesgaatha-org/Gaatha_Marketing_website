@@ -46,7 +46,7 @@ function fileToUrl(file) {
   const p = file.match(/^pontai\/(blogs|faqs)\/(?:([a-z0-9-]+)\/)?index\.html$/);
   if (p) return `${PONTAI_URL}/${p[1]}/${p[2] ? p[2] + '/' : ''}`;
   if (file === 'sitemap.xml') return null;
-  const m = file.match(/^((?:services|work|blog)\/)?([a-z0-9-]+)\.html$/);
+  const m = file.match(/^((?:services|work|blog|industries)\/)?([a-z0-9-]+)\.html$/);
   return m ? `${SITE_URL}/${m[1] || ''}${m[2]}` : null;
 }
 

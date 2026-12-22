@@ -4,7 +4,7 @@
   "type": "pillar",
   "category": "AI & Software",
   "title": "How to automate your business with AI: a step-by-step guide for Indian companies",
-  "excerpt": "A step-by-step guide to automating an Indian business with AI: what to automate, automation vs AI agents vs ERP, department-wise ideas, stack, phases, risks and return.",
+  "excerpt": "A step-by-step guide to automating an Indian business with AI: what to automate first, AI agents vs ERP, ideas by department, phases, risks and return.",
   "intro": "To automate a business with AI, list the repetitive work in each department, pick one frequent, rule-heavy process with clean data, and automate it as a fixed workflow with AI only at the steps that need reading or judgement. Use workflow automation for predictable tasks, an AI agent where the steps vary from case to case, and an ERP when the underlying records live in scattered spreadsheets. Keep a person approving anything that moves money or goes to a customer, measure the hours and errors saved, then move to the next process.",
   "takeaways": [
     "Automate work that is frequent, follows a pattern and has a clear right answer; keep negotiation, exceptions and sign-offs with people.",
@@ -100,5 +100,6 @@
   "ogImage": "/assets/og/blog/how-to-automate-your-business-with-ai.jpg",
   "mark": "AI",
   "datePublished": "2026-12-21",
-  "dateModified": "2026-12-21"
+  "dateModified": "2026-12-21",
+  "metaTitle": "How to Automate Your Business with AI: Step-by-Step"
 }

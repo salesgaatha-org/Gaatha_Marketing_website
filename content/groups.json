@@ -32,7 +32,8 @@
         "q": "How long does an AI agent or ERP project take?",
         "a": "A focused AI agent or automation is usually live in two to six weeks. An Odoo or ERPNext implementation takes six to sixteen weeks depending on modules and data migration, and a custom ERP or software platform is delivered in phases, with the first module live in eight to twelve weeks."
       }
-    ]
+    ],
+    "metaTitle": "AI Automation, ERP & AI Agent Agency in India | gaa-tha"
   },
   {
     "slug": "brand-and-creative",
@@ -371,6 +372,7 @@
         "title": "Marketing consulting & fractional CMO",
         "text": "Strategy, channel and budget plans and monthly reviews in your hours."
       }
-    ]
+    ],
+    "cover": "app-design-development"
   }
 ]

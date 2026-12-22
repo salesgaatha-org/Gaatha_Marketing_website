@@ -1,18 +1,45 @@
 {
   "h1": "Everything your brand needs to be seen, chosen and bought.",
   "intro": "From the first logo to the ten-minute delivery — one team, one story, every channel.",
-  "summary": "gaa-tha offers six practices — plus an outsourcing and white-label practice for US and UK agencies and brands — from one in-house team in Gujarat, India: AI Automation, ERP & Business Systems (business process automation, AI agents, AI workflow automation, AI-powered ERP, manufacturing ERP, accounting automation, inventory systems, AI chatbots, custom software), Brand & Creative (identity, design, reels, AI and cinema ads, product imagery, copy), Growth Marketing (strategy, social, Meta and Google ads, SEO/AEO/GEO, influencers, B2B leads, campaigns), D2C Ecommerce (Shopify, Shopify Plus, headless and custom stores, migrations, CRO, shopping ads), Marketplaces & Quick Commerce (Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho, JioMart, Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now, BigBasket) and Websites & Apps (websites, portfolio and brand sites, UI/UX, iOS and Android apps, ecommerce and sales apps, SaaS products).",
+  "summary": "gaa-tha runs six practices from one in-house team in Gujarat, India: AI automation and ERP, brand and creative, growth marketing, D2C ecommerce, marketplaces and quick commerce, and websites and apps. A seventh, outsourcing and white-label, serves agencies and brands in the US and UK. Start with one service and add more when it works.",
   "stages": [
-    { "title": "Build", "text": "Brand, website, store, app and the systems and content behind them." },
-    { "title": "Launch", "text": "Go live on your store, on marketplaces and on quick-commerce platforms." },
-    { "title": "Operate", "text": "Listings, availability, purchase orders and monthly reporting." },
-    { "title": "Grow", "text": "Ads, content, search and AI visibility that compound month on month." }
+    {
+      "title": "Build",
+      "text": "Brand, website, store, app and the systems and content behind them."
+    },
+    {
+      "title": "Launch",
+      "text": "Go live on your store, on marketplaces and on quick-commerce platforms."
+    },
+    {
+      "title": "Operate",
+      "text": "Listings, availability, purchase orders and monthly reporting."
+    },
+    {
+      "title": "Grow",
+      "text": "Ads, content, search and AI visibility that compound month on month."
+    }
   ],
   "faq": [
-    { "q": "What services does gaa-tha offer?", "a": "Branding and graphic design, reels and short-form video, AI ads and cinema films, product photography and copywriting; marketing strategy, social media, Meta and Google ads, SEO/AEO/GEO, local SEO, influencer marketing, B2B lead generation and campaign planning; Shopify and ecommerce development, CRO and D2C performance marketing; marketplace onboarding and account management for Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart; quick-commerce onboarding and management for Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now and BigBasket; websites, portfolio sites, UI/UX, iOS and Android apps, ecommerce apps and SaaS products; and business process automation, AI agents, AI workflow automation, AI-powered ERP, manufacturing ERP, accounting and finance automation, inventory systems, AI chatbots and custom software." },
-    { "q": "Do I have to buy a package, or can I start with one service?", "a": "Start with one. Most clients begin with a single project — a website, a brand identity, a marketplace onboarding — and add channels once the first one is working. Every service page lists what it includes on its own." },
-    { "q": "Which services are one-time projects and which are monthly?", "a": "Branding, websites, Shopify builds and migrations, apps, SaaS MVPs, AI agents, ERP implementations, catalogues, films and onboarding are one-time projects. Social media, ads management, SEO/AEO/GEO, store management and marketplace or quick-commerce account management are monthly retainers. Each service page shows its engagement model in the At a glance strip." },
-    { "q": "Is everything done in-house?", "a": "Yes. Strategy, design, video, AI production, copy, web and app development, AI and software engineering, media buying and marketplace operations are in-house. For influencer campaigns we bring in creators from our network." },
-    { "q": "How do we start?", "a": "Use the contact form and tell us the service you are interested in, or email digimarketing@gaa-tha.com or call +91 97372 80309. We reply with a plan, scope and timeline, usually within 48 hours." }
+    {
+      "q": "What services does gaa-tha offer?",
+      "a": "Branding and graphic design, reels and short-form video, AI ads and cinema films, product photography and copywriting; marketing strategy, social media, Meta and Google ads, SEO/AEO/GEO, local SEO, influencer marketing, B2B lead generation and campaign planning; Shopify and ecommerce development, CRO and D2C performance marketing; marketplace onboarding and account management for Amazon, Flipkart, Myntra, Nykaa, AJIO, Meesho and JioMart; quick-commerce onboarding and management for Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now and BigBasket; websites, portfolio sites, UI/UX, iOS and Android apps, ecommerce apps and SaaS products; and business process automation, AI agents, AI workflow automation, AI-powered ERP, manufacturing ERP, accounting and finance automation, inventory systems, AI chatbots and custom software."
+    },
+    {
+      "q": "Do I have to buy a package, or can I start with one service?",
+      "a": "Start with one. Most clients begin with a single project — a website, a brand identity, a marketplace onboarding — and add channels once the first one is working. Every service page lists what it includes on its own."
+    },
+    {
+      "q": "Which services are one-time projects and which are monthly?",
+      "a": "Branding, websites, Shopify builds and migrations, apps, SaaS MVPs, AI agents, ERP implementations, catalogues, films and onboarding are one-time projects. Social media, ads management, SEO/AEO/GEO, store management and marketplace or quick-commerce account management are monthly retainers. Each service page shows its engagement model in the At a glance strip."
+    },
+    {
+      "q": "Is everything done in-house?",
+      "a": "Yes. Strategy, design, video, AI production, copy, web and app development, AI and software engineering, media buying and marketplace operations are in-house. For influencer campaigns we bring in creators from our network."
+    },
+    {
+      "q": "How do we start?",
+      "a": "Use the contact form and tell us the service you are interested in, or email digimarketing@gaa-tha.com or call +91 97372 80309. We reply with a plan, scope and timeline, usually within 48 hours."
+    }
   ]
 }

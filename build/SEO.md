@@ -50,3 +50,17 @@ Facebook page from `content/site.json`).
   from the page's `og` image (`assets/og/services/`, `assets/og/blog/`) or
   `assets/og-default.jpg`.
 - New share images must be **1200×630 JPG**; the build warns otherwise.
+
+## Videos and industry pages
+
+- `build/media.js` runs on every publish. For each reel or website film uploaded
+  in the admin panel it makes a poster, a 9-second silent preview and, when the
+  original is heavy or not H.264, a web-sized copy in `assets/reels/`. Results
+  are listed in `content/videos.json`. After uploading reels, press Publish.
+- Titles and descriptions for videos live in `content/video-notes.json`, keyed by
+  the uploaded file name. They feed the page, VideoObject schema, the video
+  sitemap and `llms.txt`.
+- Industry pages come from `content/industries/*.json` and are published at
+  `/industries/<slug>` (plus a `.md` copy).
+- Titles stay within about 60 characters and descriptions within 155;
+  `node build/build.js --check` reports anything longer.

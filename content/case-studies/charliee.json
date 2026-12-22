@@ -17,7 +17,18 @@
     "branding",
     "b2b-export"
   ],
-  "services": ["shopify-development", "shopify-store-management", "marketplace-management", "quick-commerce-agency", "meta-ads-agency", "google-ads-agency", "product-photography-ecommerce", "ai-ads-ai-ad-shoots", "catalogues-presentations", "business-tools-automation"],
+  "services": [
+    "shopify-development",
+    "shopify-store-management",
+    "marketplace-management",
+    "quick-commerce-agency",
+    "meta-ads-agency",
+    "google-ads-agency",
+    "product-photography-ecommerce",
+    "ai-ads-ai-ad-shoots",
+    "catalogues-presentations",
+    "business-tools-automation"
+  ],
   "metrics": [
     {
       "label": "Quick-commerce sales growth",
@@ -114,7 +125,7 @@
     }
   ],
   "meta": {
-    "title": "Charliee case study — Shopify, marketplaces & quick commerce | gaa-tha",
+    "title": "Charliee Case Study: Shopify & Quick Commerce | gaa-tha",
     "description": "How gaa-tha runs Charliee's Shopify website, Amazon and Flipkart, Blinkit, Zepto and Instamart, and Meta and Google brand campaigns as one 360° retainer."
   },
   "updated": "2026-10-01"
