@@ -1,0 +1,111 @@
+{
+  "slug": "d2c-beauty-personal-care",
+  "order": 4,
+  "name": "D2C beauty & personal care",
+  "menuName": "Beauty & D2C",
+  "h1": "Brand, store and ads for D2C beauty and personal care",
+  "meta": {
+    "title": "D2C Beauty & Skincare Marketing Agency India | gaa-tha",
+    "description": "Brand identity, Shopify stores, Meta ads, CAPI tracking and AI creative for D2C beauty and skincare brands in India — built and grown by one team."
+  },
+  "intro": "gaa-tha builds and grows D2C beauty and personal-care brands in India: identity, a Shopify store organised by concern, tracking that reports real purchases, and a steady supply of ad creative. Skincare is a trust purchase, so ingredients, routines and proof come before discounts in everything we make.",
+  "image": "d2c-brand-launch",
+  "problems": [
+    {
+      "title": "Shoppers do not know which product is theirs",
+      "text": "A grid of serums helps nobody. We organise the store by concern and routine, with kits that answer \"what should I use\" in one step."
+    },
+    {
+      "title": "Ads tire within weeks",
+      "text": "Beauty feeds move fast. A monthly batch of hooks, formats and AI-assisted scenes gives the account something new to test before performance drops."
+    },
+    {
+      "title": "The numbers in Meta and Shopify disagree",
+      "text": "Decisions on bad data are expensive. We set up Pixel and Conversions API with deduplication, and read results against Shopify orders and margin."
+    },
+    {
+      "title": "COD returns eat the profit",
+      "text": "High refusal rates hide inside good-looking ROAS. Pincode rules, prepaid incentives and confirmation messages bring the real cost back into view."
+    }
+  ],
+  "services": [
+    {
+      "slug": "branding-agency",
+      "why": "Name, look, voice and packaging direction"
+    },
+    {
+      "slug": "shopify-development",
+      "why": "Concern-led navigation, kits, pincode checks and fast checkout"
+    },
+    {
+      "slug": "d2c-performance-marketing",
+      "why": "Meta and Google run to margin, not vanity ROAS"
+    },
+    {
+      "slug": "ai-ads-ai-ad-shoots",
+      "why": "A steady supply of on-brand product and model creative"
+    },
+    {
+      "slug": "influencer-ugc-marketing",
+      "why": "Creators and reviews that feel native"
+    },
+    {
+      "slug": "conversion-rate-optimisation",
+      "why": "Tests on product page, cart and checkout"
+    }
+  ],
+  "plan": [
+    {
+      "title": "Set the position and claims",
+      "text": "We decide who the brand is for and which claims can be supported before design starts."
+    },
+    {
+      "title": "Build the store around concerns",
+      "text": "Collections, kits and product pages follow the way shoppers describe their skin or hair."
+    },
+    {
+      "title": "Verify tracking before spending",
+      "text": "Purchases are tested end to end from ad click to Shopify order."
+    },
+    {
+      "title": "Test creative in batches",
+      "text": "Each batch isolates one variable: hook, format, offer or face."
+    },
+    {
+      "title": "Scale on contribution margin",
+      "text": "Budgets rise only on products that stay profitable after shipping, returns and COD fees."
+    }
+  ],
+  "cases": [
+    "kitcoz"
+  ],
+  "reading": [
+    "d2c-ecommerce-growth-guide",
+    "roas-vs-mer-vs-contribution-margin",
+    "cod-vs-prepaid"
+  ],
+  "faq": [
+    {
+      "q": "Which agency builds D2C skincare brands in India?",
+      "a": "gaa-tha built Kitcoz, a D2C skincare brand, end to end: identity, a Shopify store with concern-based navigation and a combo-kit selector, Pixel and Conversions API tracking, Meta ad creative for nine kits and 300 Instagram copy variations."
+    },
+    {
+      "q": "Is Shopify good for a skincare brand in India?",
+      "a": "For most new and growing beauty brands, yes. It launches in weeks, supports kits, subscriptions and reviews through apps, and connects to Indian payment, COD and shipping tools. Brands with unusual requirements can move to a headless or custom build later."
+    },
+    {
+      "q": "Can AI product images be used for beauty ads?",
+      "a": "Yes for scenes, textures and backgrounds, provided the pack is accurate and nothing implies a result the product cannot deliver. Before-and-after images and skin results should come from real, consenting users."
+    },
+    {
+      "q": "How much should a new beauty brand spend on Meta ads?",
+      "a": "Enough to give each test a fair number of purchases, which depends on your product price and margin. We work backwards from the contribution margin per order to a safe test budget instead of quoting a standard figure."
+    },
+    {
+      "q": "Can you also list the brand on Nykaa, Amazon and quick commerce?",
+      "a": "Yes. Marketplace and quick-commerce management is a separate practice in the same company, so pricing and content stay consistent with your own store."
+    }
+  ],
+  "published": true,
+  "updated": "2026-12-22"
+}

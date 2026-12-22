@@ -1,0 +1,111 @@
+{
+  "slug": "real-estate-coliving-pg",
+  "order": 5,
+  "name": "Real estate, PG & co-living",
+  "menuName": "Real estate & PG",
+  "h1": "Lead generation and branding for real estate, PG and co-living",
+  "meta": {
+    "title": "Real Estate, PG & Co-living Marketing Agency | gaa-tha",
+    "description": "Lead generation, follow-up systems, on-ground branding, founder videos and websites for real-estate, PG and co-living operators in India."
+  },
+  "intro": "gaa-tha brings enquiries to real-estate, PG and co-living operators and helps turn them into visits and tenants. Campaigns are planned by property and season, every lead gets a fast first reply and a tracked follow-up, and the building itself is branded so what people see on arrival matches what they saw online.",
+  "image": "meta-ads-agency",
+  "problems": [
+    {
+      "title": "Plenty of leads, few visits",
+      "text": "Most enquiries cool within hours. We set up an instant WhatsApp reply, scripts and reminders, and measure cost per visit instead of cost per lead."
+    },
+    {
+      "title": "Every property looks like a different brand",
+      "text": "Tenants judge the gate before the room. Signage, banners and room kits follow one system across cities."
+    },
+    {
+      "title": "Parents and students want different answers",
+      "text": "One needs safety, food and rules; the other wants location and people. We write separate messages and a brochure that can be forwarded."
+    },
+    {
+      "title": "Vacancies follow the academic calendar",
+      "text": "Admission and job-joining months decide the year. Offers and budgets are planned ahead of those weeks, not during them."
+    }
+  ],
+  "services": [
+    {
+      "slug": "meta-ads-agency",
+      "why": "Property-level lead campaigns with fake-lead filters"
+    },
+    {
+      "slug": "google-ads-agency",
+      "why": "Search campaigns for \"PG near\" and project searches"
+    },
+    {
+      "slug": "local-seo-google-business-profile",
+      "why": "A Maps presence for every property"
+    },
+    {
+      "slug": "reels-short-form-video",
+      "why": "Room tours, tenant stories and founder videos"
+    },
+    {
+      "slug": "graphic-design",
+      "why": "Signage, brochures and on-site branding"
+    },
+    {
+      "slug": "business-tools-automation",
+      "why": "Lead trackers, visit reminders and check-out forms"
+    }
+  ],
+  "plan": [
+    {
+      "title": "List properties and vacancies",
+      "text": "We rank locations by vacancy, price and season to decide where budget goes first."
+    },
+    {
+      "title": "Prepare the proof",
+      "text": "Real photos, a room video, rules, food and pricing are collected for each property."
+    },
+    {
+      "title": "Set up replies and tracking",
+      "text": "The first response, follow-up script and tracker are live before the first ad."
+    },
+    {
+      "title": "Run campaigns by location",
+      "text": "Each property has its own audience, creative and target cost per visit."
+    },
+    {
+      "title": "Review visits and move-ins weekly",
+      "text": "Budget shifts to the properties and ads that fill rooms."
+    }
+  ],
+  "cases": [
+    "rentastic-homes"
+  ],
+  "reading": [
+    "filtering-fake-leads-from-meta-ads",
+    "portfolio-and-brand-website-guide",
+    "website-development-cost-in-india"
+  ],
+  "faq": [
+    {
+      "q": "Which agency does marketing for PG and co-living brands in India?",
+      "a": "gaa-tha is the marketing partner of Rentastic Homes, a multi-city PG brand. It handles offer strategy, lead generation and conversion, on-ground branding at the properties, a 15-episode founder video series and the website."
+    },
+    {
+      "q": "How do I get more tenants for my PG?",
+      "a": "Keep a complete Google Business Profile for each property, run location-targeted ads with real room photos, reply on WhatsApp within minutes and offer a visit slot in the first conversation. Speed of reply usually matters more than a bigger budget."
+    },
+    {
+      "q": "How do you stop fake leads from Facebook ads?",
+      "a": "We add a qualifying question, use higher-intent forms or click-to-WhatsApp, and send an automatic first reply that asks for budget and move-in date. People who do not answer are filtered out before your team calls, and junk is tracked by ad."
+    },
+    {
+      "q": "Do you work with builders and brokers as well as PG operators?",
+      "a": "Yes. The method is the same: project-level campaigns, fast replies, tracked site visits. The content changes, with location, approvals, floor plans and payment terms taking the place of food and house rules."
+    },
+    {
+      "q": "Can you build a property website with online enquiries?",
+      "a": "Yes. We build sites with a page per property, live enquiry routes to WhatsApp or a tracker, and local SEO so each location can be found on its own."
+    }
+  ],
+  "published": true,
+  "updated": "2026-12-22"
+}

@@ -49,6 +49,16 @@ jobs:
         with:
           node-version: '22'
 
+      # New reels and website films uploaded in the admin panel get a poster, a
+      # light preview and a web-sized copy. Already processed files are skipped;
+      # a failure here never blocks the publish (the page then plays the original).
+      - name: Optimise newly uploaded videos
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          node build/media.js
+
       - name: Build pages (merge admin overrides from Firebase)
         run: node build/build.js
 

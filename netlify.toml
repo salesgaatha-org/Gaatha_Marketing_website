@@ -353,6 +353,12 @@
 # The detailed marketplace and quick-commerce pages were folded into two
 # pages. Old addresses (and their Markdown copies) go to the page that now
 # covers them.
+# Industry pages are listed on the services hub.
+[[redirects]]
+  from = "/industries"
+  to = "/services#industries"
+  status = 301
+
 [[redirects]]
   from = "/services/quick-commerce"
   to = "/services/marketplaces"
@@ -945,6 +951,13 @@
 # The HTML page is the canonical, indexable version.
 [[headers]]
   for = "/services/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+    X-Robots-Tag = "noindex, follow"
+
+[[headers]]
+  for = "/industries/*.md"
   [headers.values]
     Content-Type = "text/markdown; charset=utf-8"
     Cache-Control = "public, max-age=3600"

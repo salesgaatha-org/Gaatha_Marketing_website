@@ -4,7 +4,7 @@
   "type": "pillar",
   "category": "AI & Software",
   "title": "Accounting automation in India: what to automate with Tally, GST and AI",
-  "excerpt": "What Indian businesses can automate in accounting, from invoice capture and GST data flows to bank reconciliation, reminders and MIS, and what stays with the CA.",
+  "excerpt": "What Indian businesses can automate in accounting, from invoice capture and GST data to reconciliation, reminders and MIS — and what stays with the CA.",
   "intro": "Accounting automation in India means letting software capture invoices, prepare GST and e-invoice data, match bank entries, chase receivables, route expense approvals and assemble the month-end MIS, while the accountant reviews exceptions and the chartered accountant keeps responsibility for tax positions and filings. Most firms can do this without leaving Tally: AI reads the documents, code validates them, and draft vouchers are posted through Tally’s interfaces for a person to confirm. Start with purchase invoice entry and payment reminders, then move to reconciliation and the close.",
   "takeaways": [
     "Automate capture, matching, reminders and report assembly; keep judgement, tax positions and sign-off with the accountant and CA.",
@@ -96,5 +96,6 @@
   "ogImage": "/assets/og/blog/accounting-automation-guide.jpg",
   "mark": "₹",
   "datePublished": "2026-12-21",
-  "dateModified": "2026-12-21"
+  "dateModified": "2026-12-21",
+  "metaTitle": "Accounting Automation in India: Tally, GST & AI Guide"
 }

@@ -7,31 +7,10 @@
 (function () {
     'use strict';
 
-    /* ----------------------------- Firebase init ----------------------------- */
-    var firebaseConfig = {
-        apiKey: "AIzaSyBQlBj179byUqKjjXGH1TmpqT36nlDhwaY",
-        authDomain: "gaatha-b9ee5.firebaseapp.com",
-        databaseURL: "https://gaatha-b9ee5-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "gaatha-b9ee5",
-        storageBucket: "gaatha-b9ee5.firebasestorage.app",
-        messagingSenderId: "661713784587",
-        appId: "1:661713784587:web:2b7bbcb40b18e53c361c0e",
-        measurementId: "G-75RTC8CXEE"
-    };
-
-    var db = null;
-    try {
-        if (typeof firebase !== 'undefined') {
-            if (!firebase.apps || !firebase.apps.length) {
-                firebase.initializeApp(firebaseConfig);
-            }
-            db = firebase.database();
-            // Expose for the contact form + any admin tooling that expects it.
-            window.database = db;
-        }
-    } catch (err) {
-        db = null;
-    }
+    /* ------------------------------- Database --------------------------------
+       Plain HTTPS reads and writes. The public pages only ever fetch a list or
+       post one enquiry, so they don't load the Firebase SDK. */
+    var DB_URL = 'https://gaatha-b9ee5-default-rtdb.asia-southeast1.firebasedatabase.app';
 
     /* ------------------------------- Helpers --------------------------------- */
     function esc(str) {
@@ -61,10 +40,14 @@
     }
 
     function once(path) {
-        if (!db) return Promise.resolve(null);
-        return db.ref(path).once('value')
-            .then(function (snap) { return snap.val(); })
+        return fetch(DB_URL + '/' + path + '.json')
+            .then(function (r) { return r.ok ? r.json() : null; })
             .catch(function () { return null; });
+    }
+    function push(path, data) {
+        return fetch(DB_URL + '/' + path + '.json', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     }
 
     function onReady(fn) {
@@ -104,6 +87,10 @@
             .filter(function (c) { return c.src; });
 
         if (!cells.length) return; // keep the designed fallback
+
+        /* The page is built with these same logos; redraw only if they changed. */
+        var have = Array.prototype.map.call(grid.querySelectorAll('img'), function (i) { return i.getAttribute('src'); }).join('|');
+        if (have === cells.map(function (c) { return c.src; }).join('|')) return;
 
         var html = cells.map(function (c) {
             return '<div><img src="' + esc(c.src) + '" alt="' + esc(c.name) + '" loading="lazy"></div>';
@@ -195,11 +182,7 @@
                 source: 'website'
             });
 
-            var save = db
-                ? db.ref('contactMessages').push(payload)
-                : Promise.reject(new Error('offline'));
-
-            save.then(function () {
+            push('contactMessages', payload).then(function () {
                 form.reset();
                 if (btn) { btn.disabled = false; }
                 flash('Sent — talk soon ✦', true);
@@ -223,7 +206,6 @@
 
     function initHome() {
         wireContactForm();
-        if (!db) return;
         Promise.all([once('clients'), once('siteConfig/clientsGridLive')])
             .then(function (res) {
                 renderClientLogos(toArray(res[0]), res[1] === true);
@@ -231,147 +213,179 @@
         once('cms/testimonials').then(function (v) { renderTestimonials(toArray(v)); });
     }
 
-    /* ============================== REELS =================================== */
-    var REEL_BUCKET = {
-        'ai-ads': 'ai', 'ai-clone': 'clone',
-        'influencer-ads': 'ugc', 'ugc-reels': 'ugc',
-        'reels': 'reels', 'shorts-ads': 'reels'
-    };
+    /* ============================== REELS ===================================
+       build.js writes every processed reel into the page (poster, light loop,
+       schema). Here we only reconcile with the live list, so something uploaded
+       or removed a minute ago is right without waiting for the next publish. */
     var REEL_LABEL = {
-        'ai-ads': 'AI Ad', 'ai-clone': 'AI Clone',
+        'ai-ads': 'AI ad', 'ai-clone': 'AI clone',
         'influencer-ads': 'Influencer', 'ugc-reels': 'UGC',
-        'reels': 'Reel', 'shorts-ads': 'Short'
+        'reels': 'Reel', 'shorts-ads': 'Short ad'
     };
+    var REEL_SEGMENTS = [
+        ['ai-ads', 'AI ads'], ['ai-clone', 'AI clones'], ['reels', 'Reels'],
+        ['ugc-reels', 'UGC'], ['shorts-ads', 'Short ads'], ['influencer-ads', 'Influencer reels']
+    ];
+    var PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>';
 
-    function reelCardHTML(reel, i) {
+    function fileOf(url) { return String(url || '').split('?')[0].split('/').pop(); }
+
+    function reelCardHTML(reel) {
         var cat = String(reel.category || 'reels').toLowerCase();
-        var bucket = REEL_BUCKET[cat] || 'reels';
         var label = REEL_LABEL[cat] || 'Reel';
-        var title = esc(reel.title || reel.company || 'gaa-tha reel');
-        var views = esc(reel.views || '');
-        var link = ensureHttp(reel.link || reel.instagramUrl || '');
-        var media = ensureHttp(reel.video || reel.videoUrl || reel.image || reel.imageUrl || '');
-        var g = 'g' + ((i % 4) + 1);
-
-        var mediaHTML = '';
-        if (media && isVideo(media)) {
-            mediaHTML = '<video src="' + esc(media) + '" muted loop playsinline preload="metadata"></video>';
-        } else if (media) {
-            mediaHTML = '<img src="' + esc(media) + '" alt="' + title + '" loading="lazy">';
-        }
-        var posterClass = 'reel-poster ' + (mediaHTML ? 'has-media' : g);
-
-        var inner =
-            '<div class="' + posterClass + '">' +
-                '<span class="reel-cat">' + esc(label) + '</span>' +
-                '<div class="reel-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>' +
-                '<div class="reel-meta"><span class="reel-label">' + title + '</span>' +
-                (views ? '<span class="reel-views">' + views + '</span>' : '') +
-                '</div>' +
-            '</div>';
-
-        var attrs = 'class="reel reveal" data-cat="' + bucket + '" data-cursor="Play"';
-        return link
-            ? '<a ' + attrs + ' href="' + esc(link) + '" target="_blank" rel="noopener">' + mediaHTML + inner + '</a>'
-            : '<div ' + attrs + '>' + mediaHTML + inner + '</div>';
+        var own = /^gaa-?tha$/i.test(String(reel.company || '').trim());
+        var title = esc(reel.title || (own || !reel.company ? label : reel.company));
+        var src = esc(ensureHttp(reel.video || reel.videoUrl || ''));
+        return '<button type="button" class="reel is-raw" data-id="' + esc(reel.id) + '" data-file="' + esc(fileOf(reel.video || reel.videoUrl)) + '" data-full="' + src + '" data-title="' + title + '" data-label="' + esc(label) + '">' +
+            '<video data-src="' + src + '" muted loop playsinline preload="none"></video>' +
+            '<span class="reel-poster has-media"><span class="reel-play">' + PLAY + '</span>' +
+            '<span class="reel-meta"><span class="reel-label">' + title + '</span></span></span></button>';
     }
 
-    var REEL_SEGMENTS = [
-        ['ai-ads', 'AI ads', 'Generated product films and ad spots.'],
-        ['ai-clone', 'AI clones', 'Consent-first digital presenters.'],
-        ['reels', 'Reels', 'Brand reels made for the re-watch.'],
-        ['ugc-reels', 'UGC', 'Creator-style content that feels native.'],
-        ['shorts-ads', 'Short ads', 'Fast cuts built to sell in seconds.'],
-        ['influencer-ads', 'Influencer reels', 'Creator collaborations and drops.']
-    ];
+    /* Loads a card's video only when it is near the screen, plays it only while
+       it is on screen. Nothing is fetched for someone who never scrolls there. */
+    function lazyVideos(scope) {
+        var vids = (scope || document).querySelectorAll('video[data-src]');
+        if (!vids.length) return;
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var conn = navigator.connection || {};
+        var saver = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+        function load(v) {
+            if (v.src) return;
+            v.addEventListener('playing', function () { v.classList.add('is-on'); }, { once: true });
+            v.addEventListener('loadeddata', function () { if (!v.poster) v.classList.add('is-on'); }, { once: true });
+            v.src = v.getAttribute('data-src');
+        }
+        if (still || saver || !('IntersectionObserver' in window)) {
+            /* The poster stays; cards without one still need a first frame. */
+            Array.prototype.forEach.call(vids, function (v) { if (v.closest('.is-raw')) { v.preload = 'metadata'; load(v); } });
+            return;
+        }
+        var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                var v = e.target;
+                if (e.isIntersecting) { load(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+                else if (v.src) v.pause();
+            });
+        }, { rootMargin: '80px 0px', threshold: 0.2 });
+        Array.prototype.forEach.call(vids, function (v) { if (!v._lazy) { v._lazy = true; io.observe(v); } });
+    }
+
+    /* ---- Full-screen player: any .reel[data-full] opens it with sound ------ */
+    function initPlayer() {
+        if (!document.querySelector('.reel[data-full]') && !document.getElementById('reelGrid')) return;
+        var dlg, video, cap, count, list = [], at = 0, opener;
+        function build() {
+            dlg = document.createElement('dialog');
+            dlg.className = 'player';
+            dlg.setAttribute('aria-label', 'Reel player');
+            dlg.innerHTML = '<div class="player-in"><video controls playsinline preload="metadata"></video>' +
+                '<div class="player-bar"><p class="player-cap"></p><span class="player-n"></span></div></div>' +
+                '<button type="button" class="player-x" aria-label="Close">&times;</button>' +
+                '<button type="button" class="player-prev" aria-label="Previous reel">&larr;</button>' +
+                '<button type="button" class="player-next" aria-label="Next reel">&rarr;</button>';
+            document.body.appendChild(dlg);
+            video = dlg.querySelector('video'); cap = dlg.querySelector('.player-cap'); count = dlg.querySelector('.player-n');
+            dlg.querySelector('.player-x').addEventListener('click', function () { dlg.close(); });
+            dlg.querySelector('.player-prev').addEventListener('click', function () { show(at - 1); });
+            dlg.querySelector('.player-next').addEventListener('click', function () { show(at + 1); });
+            dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+            dlg.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+            });
+            dlg.addEventListener('close', function () {
+                video.pause(); video.removeAttribute('src'); video.load();
+                document.documentElement.classList.remove('player-open');
+                if (opener) opener.focus();
+            });
+        }
+        function show(i) {
+            at = (i + list.length) % list.length;
+            var c = list[at], img = c.querySelector('img');
+            video.poster = img ? img.currentSrc || img.src : '';
+            video.src = c.getAttribute('data-full');
+            cap.textContent = c.getAttribute('data-title') + ' · ' + c.getAttribute('data-label');
+            count.textContent = (at + 1) + ' / ' + list.length;
+            var p = video.play(); if (p && p.catch) p.catch(function () {});
+        }
+        document.addEventListener('click', function (e) {
+            var card = e.target.closest && e.target.closest('.reel[data-full]');
+            if (!card) return;
+            if (!dlg) build();
+            if (!dlg.showModal) { window.open(card.getAttribute('data-full')); return; }
+            opener = card;
+            list = Array.prototype.slice.call(document.querySelectorAll('.reel[data-full]'));
+            document.documentElement.classList.add('player-open');
+            dlg.showModal();
+            show(list.indexOf(card));
+        });
+    }
 
     function initReels() {
-        if (!db) return;
         var grid = document.getElementById('reelGrid');
         if (!grid) return;
+        var hidden = (grid.getAttribute('data-hidden') || '').split(',');
         once('reels').then(function (v) {
-            /* Only entries with a real hosted file are shown. */
-            var reels = toArray(v).filter(function (r) {
-                return /^https?:\/\//i.test(String(r.video || r.videoUrl || r.image || r.imageUrl || ''));
+            if (!v) return; // keep what the page already has
+            var live = toArray(v).filter(function (r) {
+                return isVideo(r.video || r.videoUrl) && /^https?:\/\//i.test(r.video || r.videoUrl) && hidden.indexOf(fileOf(r.video || r.videoUrl)) < 0;
             });
-            if (!reels.length) return; // keep designed fallback
+            /* Gone, or its file was replaced: drop the card (a new one is added below). */
+            var now = {}; live.forEach(function (r) { now[r.id] = fileOf(r.video || r.videoUrl); });
+            grid.querySelectorAll('.reel[data-id]').forEach(function (c) { if (now[c.getAttribute('data-id')] !== c.getAttribute('data-file')) c.remove(); });
             var known = REEL_SEGMENTS.map(function (s) { return s[0]; });
-            var html = REEL_SEGMENTS.map(function (seg) {
-                var list = reels.filter(function (r) {
-                    var c = String(r.category || 'reels').toLowerCase();
-                    return c === seg[0] || (seg[0] === 'reels' && known.indexOf(c) < 0);
-                });
-                if (!list.length) return '';
-                return '<section class="reel-seg" id="seg-' + seg[0] + '">' +
-                    '<div class="reel-seg-head reveal"><span class="reel-seg-n">' + (list.length < 10 ? '0' : '') + list.length + '</span>' +
-                    '<h2 class="display">' + esc(seg[1]) + '</h2><p>' + esc(seg[2]) + '</p></div>' +
-                    '<div class="reel-grid" data-stagger="0.05">' + list.map(reelCardHTML).join('') + '</div></section>';
-            }).join('');
-            grid.removeAttribute('data-stagger');
-            grid.classList.add('reel-sections');
-            grid.innerHTML = html;
-            grid.querySelectorAll('[data-stagger]').forEach(function (g) {
-                Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--d', ((i % 5) * 0.05).toFixed(2) + 's'); });
+            live.forEach(function (r) {
+                if (grid.querySelector('.reel[data-id="' + r.id + '"]')) return;
+                var cat = String(r.category || 'reels').toLowerCase();
+                if (known.indexOf(cat) < 0) cat = 'reels';
+                var sec = document.getElementById('seg-' + cat);
+                if (!sec) {
+                    sec = document.createElement('section');
+                    sec.className = 'reel-seg'; sec.id = 'seg-' + cat;
+                    sec.innerHTML = '<div class="reel-seg-head"><span class="reel-seg-n"></span><h2 class="display">' + esc(REEL_SEGMENTS[known.indexOf(cat)][1]) + '</h2></div><div class="reel-grid"></div>';
+                    grid.appendChild(sec);
+                }
+                sec.querySelector('.reel-grid').insertAdjacentHTML('beforeend', reelCardHTML(r));
             });
-            /* Hide jump links for empty categories. */
-            document.querySelectorAll('.reel-nav a').forEach(function (a) {
-                if (!document.querySelector(a.getAttribute('href'))) a.hidden = true;
+            grid.querySelectorAll('.reel-seg').forEach(function (s) {
+                var n = s.querySelectorAll('.reel').length;
+                if (!n) { s.remove(); return; }
+                s.querySelector('.reel-seg-n').textContent = (n < 10 ? '0' : '') + n;
             });
-            /* Play only what is on screen. */
-            if ('IntersectionObserver' in window) {
-                var vio = new IntersectionObserver(function (es) {
-                    es.forEach(function (e) {
-                        if (e.isIntersecting) { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); }
-                        else e.target.pause();
-                    });
-                }, { rootMargin: '120px 0px', threshold: 0.15 });
-                grid.querySelectorAll('video').forEach(function (vd) { vio.observe(vd); });
-            }
-            refreshReveals(grid);
+            document.querySelectorAll('.reel-nav a').forEach(function (a) { a.hidden = !document.querySelector(a.getAttribute('href')); });
+            lazyVideos(grid);
         });
     }
 
     /* ============================= WEBSITES ================================= */
-    function websiteCardHTML(site, i) {
-        var title = esc(site.title || site.company || 'Project');
-        var desc = esc(site.description || site.company || '');
-        var tag = esc(site.category || site.views || 'Website');
+    function websiteCardHTML(site) {
+        var title = esc(site.title || site.company || 'Website');
         var link = ensureHttp(site.link || site.websiteUrl || '');
-        var media = ensureHttp(site.image || site.imageUrl || site.video || '');
-        var c = 'c' + ((i % 4) + 1);
-
-        var shot;
-        if (media && isVideo(media)) {
-            shot = '<video src="' + esc(media) + '" autoplay muted loop playsinline preload="metadata" class="proj-fill"></video>';
-        } else if (media) {
-            shot = '<img src="' + esc(media) + '" alt="' + title + '" loading="lazy" class="proj-fill">';
-        } else {
-            shot = '<div class="proj-canvas ' + c + '"><span class="pc-word">' + title + '</span><span class="pc-line"></span><span class="pc-line sm"></span></div>';
-        }
-
-        var card =
-            '<div class="proj-shot">' +
-                '<div class="browser-bar"><i></i><i></i><i></i></div>' +
-                shot +
-            '</div>' +
-            '<div class="proj-meta"><div><h3>' + title + '</h3>' +
-            (desc ? '<p>' + desc + '</p>' : '') + '</div>' +
-            '<span class="tag">' + tag + '</span></div>';
-
+        var film = ensureHttp(site.video || ''), img = ensureHttp(site.image || site.imageUrl || '');
+        var host = link ? esc(link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')) : '';
+        var shot = film && isVideo(film)
+            ? '<video data-src="' + esc(film) + '" muted loop playsinline preload="none" class="proj-fill"></video>'
+            : (img ? '<img src="' + esc(img) + '" alt="' + title + ' website" loading="lazy" class="proj-fill">' : '');
+        if (!shot) return '';
+        var card = '<div class="proj-shot"><div class="browser-bar"><i></i><i></i><i></i><span>' + host + '</span></div><div class="proj-view">' + shot + '</div></div>' +
+            '<div class="proj-meta"><div><h3>' + title + '</h3></div>' + (link ? '<span class="link-arrow">Visit site <span class="arr">&rarr;</span></span>' : '') + '</div>';
         return link
-            ? '<a class="proj reveal" href="' + esc(link) + '" target="_blank" rel="noopener" data-cursor="Visit">' + card + '</a>'
-            : '<div class="proj reveal" data-cursor="View">' + card + '</div>';
+            ? '<a class="proj is-raw" data-id="' + esc(site.id) + '" href="' + esc(link) + '" target="_blank" rel="noopener">' + card + '</a>'
+            : '<div class="proj is-raw" data-id="' + esc(site.id) + '">' + card + '</div>';
     }
 
     function initWebsites() {
-        if (!db) return;
         var grid = document.getElementById('projGrid');
         if (!grid) return;
         once('websites').then(function (v) {
-            var sites = toArray(v);
-            if (!sites.length) return; // keep designed fallback
-            grid.innerHTML = sites.map(websiteCardHTML).join('');
-            refreshReveals(grid);
+            if (!v) return;
+            var sites = toArray(v), ids = sites.map(function (s) { return s.id; });
+            grid.querySelectorAll('.proj[data-id]').forEach(function (c) { if (ids.indexOf(c.getAttribute('data-id')) < 0) c.remove(); });
+            sites.forEach(function (s) {
+                if (!grid.querySelector('.proj[data-id="' + s.id + '"]')) grid.insertAdjacentHTML('beforeend', websiteCardHTML(s));
+            });
+            lazyVideos(grid);
         });
     }
 
@@ -394,7 +408,6 @@
     }
 
     function initBranding() {
-        if (!db) return;
         var grid = document.getElementById('brandGrid');
         if (!grid) return;
         Promise.all([once('logos'), once('posts'), once('banners')]).then(function (res) {
@@ -421,6 +434,8 @@
     /* =============================== Boot =================================== */
     onReady(function () {
         var page = (document.body.getAttribute('data-page') || '').toLowerCase();
+        lazyVideos(document);
+        initPlayer();
         if (page === 'home' || document.querySelector('form.cform')) initHome();
         if (page === 'reels' || document.getElementById('reelGrid')) initReels();
         if (page === 'websites' || document.getElementById('projGrid')) initWebsites();

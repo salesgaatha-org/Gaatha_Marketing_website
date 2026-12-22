@@ -52,14 +52,26 @@
       "a": "Because claims about other companies’ results and fees cannot be verified from outside and change constantly. A framework you can apply is more useful, and more honest, than a ranked list."
     }
   ],
-  "relatedServices": ["quick-commerce-agency", "marketplace-management", "shopify-development", "marketing-strategy", "d2c-performance-marketing"],
+  "relatedServices": [
+    "quick-commerce-agency",
+    "marketplace-management",
+    "shopify-development",
+    "marketing-strategy",
+    "d2c-performance-marketing"
+  ],
   "relatedCase": "charliee",
   "author": "gaa-tha",
   "readMinutes": 5,
   "cover": "cov-c",
-  "image": {"src":"/assets/blog/top-ecommerce-quick-commerce-agencies-in-india.webp","width":1600,"height":893,"srcset":"/assets/blog/top-ecommerce-quick-commerce-agencies-in-india-800.webp 800w, /assets/blog/top-ecommerce-quick-commerce-agencies-in-india.webp 1600w"},
+  "image": {
+    "src": "/assets/blog/top-ecommerce-quick-commerce-agencies-in-india.webp",
+    "width": 1600,
+    "height": 893,
+    "srcset": "/assets/blog/top-ecommerce-quick-commerce-agencies-in-india-800.webp 800w, /assets/blog/top-ecommerce-quick-commerce-agencies-in-india.webp 1600w"
+  },
   "ogImage": "/assets/og/blog/top-ecommerce-quick-commerce-agencies-in-india.jpg",
   "mark": "Ag",
   "datePublished": "2026-09-25",
-  "dateModified": "2026-09-25"
+  "dateModified": "2026-09-25",
+  "metaTitle": "Top Ecommerce & Quick Commerce Agencies in India (2026)"
 }
