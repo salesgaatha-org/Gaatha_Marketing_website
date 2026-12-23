@@ -340,6 +340,10 @@ function footerHtml(ctaHref) {
     </div>
   </div>
 </footer>
+<div class="qbar" role="region" aria-label="Quick contact">
+  <a class="qbar-call" href="tel:${site.phonesTel[0]}" aria-label="Call gaa-tha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <a class="btn btn-primary" href="${esc(cta)}">Start a project <span class="arr">&rarr;</span></a>
+</div>
 <!-- /chrome:footer -->`;
 }
 
@@ -532,9 +536,10 @@ function caseCard(c) {
 }
 function logoWall() {
   if (!roster.length) roster = clients.filter((c) => c.logoWall && resolveImage(c.logo)).sort((a, b) => a.order - b.order).map((c) => ({ name: c.name, src: resolveImage(c.logo).src }));
-  const cells = roster.map((c) => { return `<div><img src="${esc(c.src)}" alt="${esc(c.name)}" loading="lazy" width="560" height="218"></div>`; });
-  while (cells.length % 4 !== 0) cells.push('<div aria-hidden="true"></div>');
-  return `<div class="client-logos reveal">${cells.join('\n        ')}</div>`;
+  // Two rows drifting in opposite directions. Each set is repeated once so the loop has no seam.
+  const cell = (c, copy) => `<div><img src="${esc(c.src)}" alt="${copy ? '' : esc(c.name)}" loading="lazy" decoding="async" width="560" height="218"></div>`;
+  const half = Math.ceil(roster.length / 2);
+  return `<div class="client-logos logo-rows reveal">${[roster.slice(0, half), roster.slice(half)].filter((r) => r.length).map((r) => `<div class="lrow"><div class="lset">${r.map((c) => cell(c)).join('\n        ')}</div><div class="lset" aria-hidden="true">${r.map((c) => cell(c, true)).join('')}</div></div>`).join('')}</div>`;
 }
 /* ----------------------------------------------------- reels + websites */
 const REEL_SEGMENTS = [
@@ -1438,10 +1443,24 @@ function groupImage(g) {
   const svc = [svcBySlug(g.cover)].concat(groupEntries(g).map((e) => e.svc)).find((x) => x && resolveImage(x.images && x.images.card));
   return svc ? resolveImage(svc.images.card) : null;
 }
+// The homepage's work scene: live websites and reels on one track that travels
+// sideways with the scroll on desktop and swipes on phones.
+const HOME_SITES = ['charliee', 'japaate', 'manovruti', 'colortek'];
 function homeReels() {
   const all = readyReels();
-  const list = all.filter((r) => (videoNotes[fileStem(r.src)] || {}).featured).concat(all).filter((r, i, a) => a.indexOf(r) === i && r.width < r.height).slice(0, 5);
-  return list.length < 4 ? '' : `<section class="section tight" aria-label="Recent reels"><div class="wrap"><div class="head-row"><div class="section-head"><p class="eyebrow">Recent work</p><h2 class="section-title display">Press play.</h2></div><a class="link-arrow" href="/reels">All reels <span class="arr">&rarr;</span></a></div><div class="reel-strip">${list.map((r) => reelCard(r)).join('')}</div></div></section>`;
+  const reels = all.filter((r) => (videoNotes[fileStem(r.src)] || {}).featured).concat(all).filter((r, i, a) => a.indexOf(r) === i && r.width < r.height).slice(0, 5);
+  const ready = readySites();
+  const sites = HOME_SITES.map((k) => ready.find((w) => fileStem(w.src) === k)).filter(Boolean).concat(ready).filter((w, i, a) => a.indexOf(w) === i).slice(0, 4);
+  if (reels.length < 4 || !sites.length) return '';
+  // One site, then one or two reels, so wide and tall frames alternate.
+  const items = [];
+  let r = 0;
+  sites.forEach((w, i) => {
+    items.push(siteCard(w).replace('class="proj"', 'class="proj" data-hover'));
+    const left = reels.length - r, take = i === sites.length - 1 ? left : Math.min(left, Math.max(1, Math.round(left / (sites.length - i))));
+    for (let k = 0; k < take; k++) items.push(reelCard(reels[r++]));
+  });
+  return `<section class="hscroll" id="work" aria-labelledby="workTitle"><div class="hs-pin"><div class="wrap hs-head"><div class="section-head"><p class="eyebrow">Recent work</p><h2 class="section-title display" id="workTitle">Made here. <em>Out there.</em></h2></div><div class="hs-links"><a class="link-arrow" href="/websites">All websites <span class="arr">&rarr;</span></a><a class="link-arrow" href="/reels">All reels <span class="arr">&rarr;</span></a></div></div><div class="hs-view"><div class="hs-track">${items.join('')}<div class="hs-end"><p>There is more where that came from.</p><a href="/reels">Reels <span class="arr">&rarr;</span></a><a href="/websites">Websites <span class="arr">&rarr;</span></a><a href="/branding">Branding <span class="arr">&rarr;</span></a><a href="/work">Case studies <span class="arr">&rarr;</span></a></div></div></div><div class="wrap"><div class="hs-bar" aria-hidden="true"><i></i></div></div></div></section>`;
 }
 function homeServiceGroups() {
   const img = (g) => (groupImage(g) || {}).src || '';
