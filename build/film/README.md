@@ -24,11 +24,3 @@ node build/film/make.js --encode                      # only compress again, a f
 ```
 
 ## Homepage cards
-
-The moving pieces on the homepage feature cards use the same kit. Scenes are in `cards.js`, one per card, and each ends where it began so it loops.
-
-    node build/film/make-cards.js                  draw all of them into assets/cards/
-    node build/film/make-cards.js yantra pal       only these two
-    node build/film/make-cards.js --look 0.3 out.png yantra   one frame, to check a change
-
-Which card shows which piece, its Hindi word and its line are in `FEATURES` in `build/build.js`. The words are drawn shapes in `content/words.json`.

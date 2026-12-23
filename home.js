@@ -1,4 +1,4 @@
-/* Homepage: the opening, the feature cards' loops and the sheets behind them. */
+/* Homepage: the opening, and the laptop that opens as you scroll. */
 (function () {
     'use strict';
     var root = document.documentElement, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -69,45 +69,38 @@
     }
     opening();
 
-    /* -------------------------------------------------------- moving pieces */
-    var loops = document.querySelectorAll('video[data-loop]'), lite = navigator.connection && navigator.connection.saveData;
-    if (loops.length && !reduce && !lite && 'IntersectionObserver' in window) {
-        var load = new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-                if (!e.isIntersecting) return; var v = e.target, b = v.getAttribute('data-loop'); load.unobserve(v);
-                [['-av1.mp4', 'video/mp4; codecs="av01.0.05M.10"'], ['.mp4', 'video/mp4']].forEach(function (s) { var x = document.createElement('source'); x.src = b + s[0]; x.type = s[1]; v.appendChild(x); }); v.load(); play.observe(v);
-            });
-        }, { rootMargin: '60% 0px' });
-        var play = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } else e.target.pause(); }); }, { threshold: 0.05 });
-        Array.prototype.forEach.call(loops, function (v) { load.observe(v); });
-    }
+    /* -------------------------------------------- the laptop that opens */
+    /* The section stays put while the page scrolls past it, and the scroll turns the frames. */
+    (function () {
+        var sec = document.querySelector('.scene'), cv = sec && sec.querySelector('canvas');
+        if (!cv || reduce || !('IntersectionObserver' in window)) return;
+        var c = cv.getContext('2d'), N = 40, kind = '', set = [], want = 0, seen = -1, at = 0, on = false, nodes = sec.querySelectorAll('.flow-node'), flow = sec.querySelector('.flow'), copy = sec.querySelector('.scene-copy');
+        root.classList.add('scene-on');
+        function pick() { return window.innerWidth <= 760 ? 't' : 'w'; }
+        /* every eighth frame first, then the ones between, so there is always something close to show */
+        function load() {
+            var k = pick(); if (k === kind) return; kind = k; set = []; seen = -1; var order = [], s, i;
+            for (s = 8; s >= 1; s = s / 2) for (i = 0; i < N; i += s) if (order.indexOf(i) < 0) order.push(i);
+            if (order.indexOf(N - 1) > 4) { order.splice(order.indexOf(N - 1), 1); order.splice(4, 0, N - 1); }
+            var mine = set, live = 0; (function next() { while (live < 6 && order.length) { (function (n) { var m = new Image(); live++; m.onload = m.onerror = function () { live--; if (m.naturalWidth) mine[n] = m; if (mine === set) { seen = -1; } next(); }; m.src = '/assets/home/open/' + k + (n < 10 ? '0' : '') + n + '.webp'; })(order.shift()); } })();
+        }
+        function size() { var d = Math.min(window.devicePixelRatio || 1, 2), b = cv.getBoundingClientRect(); cv.width = Math.round(b.width * d); cv.height = Math.round(b.height * d); seen = -1; if (kind) load(); }
+        function paint(n) {
+            var m = null, k; for (k = 0; k < N && !m; k++) m = set[n - k] || set[n + k]; if (!m) return; var id = kind + set.indexOf(m); if (id === seen) return; seen = id;
+            var W = cv.width, H = cv.height, s = Math.max(W / m.naturalWidth, H / m.naturalHeight); if (kind === 'w') s = Math.min(s, H / m.naturalHeight * 1.12);
+            var w = m.naturalWidth * s, h = m.naturalHeight * s; c.clearRect(0, 0, W, H); c.drawImage(m, (W - w) / 2, kind === 'w' ? H - h : (H - h) / 2, w, h);
+        }
+        function tick() {
+            if (!on) return; var r = sec.getBoundingClientRect(), vh = window.innerHeight, p = cl((-r.top + vh * 0.35) / Math.max(1, r.height - vh * 0.75));
+            want += (p - want) * 0.18; if (Math.abs(p - want) < 0.0008) want = p; paint(Math.round(io(P(want, 0.04, 0.78)) * (N - 1)));
+            var f = P(want, 0.56, 0.96); flow.style.setProperty('--p', f.toFixed(3)); Array.prototype.forEach.call(nodes, function (n, i) { n.classList.toggle('lit', f > 0 && f >= i / (nodes.length - 1) - 0.02); });
+            at = requestAnimationFrame(tick);
+        }
+        new IntersectionObserver(function (e) { if (e[0].isIntersecting) load(); }, { rootMargin: '120% 0px' }).observe(sec);
+        new IntersectionObserver(function (e) { var now = e[e.length - 1].isIntersecting; if (now === on) return; on = now; if (on) at = requestAnimationFrame(tick); else cancelAnimationFrame(at); }).observe(sec);
+        size(); window.addEventListener('resize', size);
+    })();
 
-    /* --------------------------------------------------------------- sheets */
-    /* The card grows into its sheet and folds back into it. Without scripts, or
-       with a modifier key, the card is a plain link to the service page. */
-    var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-    function rectClip(card, sheet) { var a = card.getBoundingClientRect(), b = sheet.getBoundingClientRect(); return 'inset(' + [a.top - b.top, b.right - a.right, b.bottom - a.bottom, a.left - b.left].map(function (n) { return Math.max(0, n).toFixed(1) + 'px'; }).join(' ') + ' round 32px)'; }
-    document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('[data-sheet]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-        var d = document.getElementById(a.getAttribute('data-sheet')); if (!d || !d.showModal) return;
-        e.preventDefault(); var card = a.closest('.fcard'); d.showModal(); d._card = card; d._from = a; root.classList.add('sheet-open'); if (window.gaathaLenis) window.gaathaLenis.stop();
-        var box = d.querySelector('.sheet-in'); box.scrollTop = 0; if (reduce || !box.animate) return;
-        box.animate([{ clipPath: rectClip(card, box), opacity: 0.4 }, { clipPath: 'inset(0px round 32px)', opacity: 1 }], { duration: 620, easing: EASE });
-        Array.prototype.forEach.call(d.querySelectorAll('.sheet-word, .sheet-name, .sheet-tag, li, .sheet-end'), function (n, i) { n.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 160 + i * 28, easing: EASE, fill: 'backwards' }); });
-    });
-    function shut(d, then) {
-        if (d._shut) return; var done = function () { d._shut = false; d.close(); root.classList.remove('sheet-open'); if (window.gaathaLenis) window.gaathaLenis.start(); if (then) then(); };
-        var box = d.querySelector('.sheet-in'); if (reduce || !box.animate || !d._card) return done();
-        d._shut = true; d.classList.add('going'); var q = box.animate([{ clipPath: 'inset(0px round 32px)', opacity: 1 }, { clipPath: rectClip(d._card, box), opacity: 0 }], { duration: 340, easing: 'cubic-bezier(0.5, 0, 0.2, 1)', fill: 'forwards' }); q.onfinish = function () { done(); d.classList.remove('going'); q.cancel(); };
-    }
-    Array.prototype.forEach.call(document.querySelectorAll('.sheet'), function (d) {
-        d.addEventListener('click', function (e) {
-            var x = e.target.closest && e.target.closest('[data-close]'); if (e.target !== d && !x) return;
-            var to = x && x.getAttribute('href') && document.querySelector(x.getAttribute('href')); if (to) e.preventDefault();
-            shut(d, to && function () { if (window.gaathaLenis) window.gaathaLenis.scrollTo(to, { offset: -90 }); else to.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
-        });
-        d.addEventListener('cancel', function (e) { e.preventDefault(); shut(d); });
-    });
     /* A link to a part of the form that is folded away opens it. */
     var type = /[?&]type=/.test(location.search), more = document.querySelector('.cf-more'); if (type && more) more.open = true;
 })();

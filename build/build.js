@@ -311,7 +311,7 @@ function footerHtml(ctaHref) {
           <li><a href="/work">Work &amp; case studies</a></li>
           <li><a href="/reels">Reels</a></li>
           <li><a href="/websites">Websites</a></li>
-          <li><a href="/branding">Branding</a></li>
+          <li><a href="/branding">Designs</a></li>
           <li><a href="/blog">Blog</a></li>
           <li><a href="/faq">FAQ</a></li>
           <li><a href="/about">About</a></li>
@@ -503,34 +503,45 @@ const h1Class = (text, base = 'display') => `${base}${(text || '').length > 56 ?
 const headline = (text) => esc(text).replace(/(\S*\w-\w\S*)/g, '<span class="nb">$1</span>');
 // Sentence-case a practice name but keep acronyms: "AI & Engineering" → "AI & engineering".
 const lowerName = (t) => String(t).replace(/\b[A-Z][a-z]+\b/g, (w) => w.toLowerCase());
-const sectionHead = (eyebrow, title, lead) => `<div class="section-head"><p class="eyebrow">${esc(eyebrow)}</p><h2 class="section-title display">${esc(title)}</h2>${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</div>`;
-function stepsGrid(steps, cols, arrows) {
-  return `<div class="steps cols-${cols}${arrows ? ' step-arrow' : ''}" data-stagger="0.06">${steps.map((s, i) => `<div class="step reveal"><span class="step-n">${pad2(i + 1)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div>`;
+const sectionHead = (title, lead) => `<div class="section-head"><h2 class="section-title display">${esc(title)}</h2>${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</div>`;
+// Every inner page opens the same way: a headline in the middle, one line, then one large picture.
+function pageHero(o) {
+  return `
+  <header class="page-hero">
+    <div class="wrap">
+      ${o.crumbs}
+      ${o.kicker || ''}<h1 class="${h1Class(o.h1)}">${headline(o.h1)}</h1>
+      ${o.lead ? `<p class="lead">${esc(o.lead)}</p>` : ''}
+      ${o.actions ? `<div class="hero-actions reveal">${o.actions}</div>` : ''}${o.after || ''}
+    </div>
+    ${o.pic ? `<div class="hero-pic svc-hero-media">${o.pic}</div>` : ''}
+  </header>`;
+}
+// The answer-first paragraph, set large; its words light up as you scroll.
+const say = (text) => (isFilled(text) ? `
+  <section class="section say" aria-label="In short"><div class="wrap"><p${text.length > 420 ? ' class="long"' : ''} data-scrub>${esc(text)}</p></div></section>` : '');
+const practicePic = (slug, size) => `/assets/services/${slug}-${size}.webp`;
+const coverSlot = (src, alt) => `<div class="ph r-16x9 has-img"><img src="${src}" srcset="${src.replace('-hero.webp', '-hero-800.webp')} 800w, ${src} 1600w" sizes="(max-width: 760px) 100vw, 1360px" alt="${esc(alt || '')}" width="1600" height="893" fetchpriority="high" decoding="async"></div>`;
+// A picture and a name: services, practices, industries.
+const tile = (o) => `<a class="card card-media reveal" href="${o.href}">${o.media || `<div class="ph r-4x3 has-img sm"><img src="${o.src}" alt="" width="960" height="717" loading="lazy" decoding="async"></div>`}<span class="card-body"><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p></span></a>`;
+const serviceTile = (s, o = {}) => tile({ href: o.href || svcUrl(s), title: o.name || s.name, text: o.text || s.promise, media: slot({ ref: s.images && s.images.card, kind: 'Service card', ratio: '4:3', refPath: `services/${s.slug}`, key: 'card', small: true, alt: '' }) });
+const practiceTile = (g) => tile({ href: groupUrl(g), title: g.name, text: g.tagline, src: practicePic(g.slug, 'card') });
+function stepsGrid(steps, cols) {
+  return `<div class="steps cols-${cols}" data-stagger="0.06">${steps.map((s, i) => `<div class="step reveal"><span class="step-n">${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div>`;
 }
 function postCard(p) {
   if (!p) return '';
-  return `<a class="bpost reveal" href="${p.url}">${bpCover(p)}<div class="bp-body"><span class="bp-tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><div class="bp-meta"><span>${p.minutes} min</span><span class="bp-more">Read &rarr;</span></div></div></a>`;
-}
-function serviceCard(s, idx, withMedia) {
-  const g = groupBySlug(s.group);
-  const num = idx != null ? pad2(idx) : '';
-  if (withMedia) {
-    return `<a class="card card-media reveal" href="${svcUrl(s)}">${slot({ ref: s.images && s.images.card, kind: 'Service card', ratio: '4:3', refPath: `services/${s.slug}`, key: 'card', small: true, alt: s.name })}<span class="card-body"><span class="card-idx">${esc(g ? g.menuName || g.name : '')}</span><h3>${esc(s.name)}</h3><p>${esc(s.promise)}</p><span class="link-arrow">Explore <span class="arr">&rarr;</span></span></span></a>`;
-  }
-  return `<a class="card reveal" href="${svcUrl(s)}"><span class="card-idx">${num ? num + ' · ' : ''}${esc(g ? g.menuName || g.name : '')}</span><h3>${esc(s.name)}</h3><p>${esc(s.promise)}</p><span class="link-arrow">Explore <span class="arr">&rarr;</span></span></a>`;
+  return `<a class="bpost reveal" href="${p.url}">${bpCover(p)}<div class="bp-body"><h3>${esc(p.title)}</h3><div class="bp-meta"><span>${esc(p.tag)}</span><span>${p.minutes} min</span></div></div></a>`;
 }
 function caseCard(c) {
   const client = clientBySlug(c.client) || { name: c.client };
   const metrics = (c.metrics || []).filter((m) => isFilled(m.value)).slice(0, 2);
-  const tags = [c.industry].concat((c.services || []).slice(0, 2).map((s) => (svcBySlug(s) || {}).shortName)).filter(isFilled);
   return `<a class="ccard reveal" href="${caseUrl(c)}" data-f="${esc((c.filters || []).join(' '))}">
   ${slot({ ref: c.images && c.images.card, kind: 'Case card', ratio: '4:3', refPath: `caseStudies/${c.slug}`, key: 'card', small: true, alt: c.headline })}
   <div class="ccard-body">
-    <div class="ccard-logo">${logoImg(client)}</div>
+    <p class="ccard-name">${esc(client.name)}</p>
     <h3>${headline(c.headline)}</h3>
-    <div class="ccard-tags">${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
     ${metrics.length ? `<div class="ccard-metrics">${metrics.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>` : ''}
-    <span class="bp-more">Read the case study &rarr;</span>
   </div>
 </a>`;
 }
@@ -573,7 +584,7 @@ function reelSections() {
     const list = readyReels().filter((r) => segOf(r)[0] === seg[0]);
     if (!list.length) return '';
     const cards = list.map((r) => reelCard(r, shown++ < 4)).join('');
-    return `<section class="reel-seg spy" id="seg-${seg[0]}" aria-labelledby="h-${seg[0]}"><div class="reel-seg-head reveal"><span class="reel-seg-n" aria-hidden="true">${pad2(list.length)}</span><h2 class="display" id="h-${seg[0]}">${esc(seg[1])}</h2><p>${esc(seg[2])} <a href="${seg[3]}">About this service</a></p></div><div class="reel-grid">${cards}</div></section>`;
+    return `<section class="reel-seg spy" id="seg-${seg[0]}" aria-labelledby="h-${seg[0]}"><div class="reel-seg-head reveal"><h2 class="display" id="h-${seg[0]}">${esc(seg[1])}</h2><p>${esc(seg[2])} <a href="${seg[3]}">About this service</a></p></div><div class="reel-grid">${cards}</div></section>`;
   }).join('\n');
 }
 const brokenReels = () => videos.reels.filter((r) => r.broken).map((r) => path.basename(r.src)).filter(Boolean).join(',');
@@ -582,6 +593,27 @@ const reelSchema = (r) => { const i = reelInfo(r); return videoSchema({ name: i.
 // Service pages show the real work made with that service.
 const SERVICE_REELS = { 'ai-ads-ai-ad-shoots': ['ai-ads'], 'ai-cloning-spokesperson': ['ai-clone'], 'reels-short-form-video': ['reels', 'shorts-ads'], 'influencer-ugc-marketing': ['ugc-reels', 'influencer-ads'], 'cinema-ads-film-production': ['ai-ads', 'shorts-ads'], 'social-media-marketing': ['reels', 'ugc-reels'] };
 const SERVICE_SITES = { 'website-development': 6, 'shopify-development': ['charliee', 'kitcoz', 'newrave'], 'portfolio-brand-website-design': ['manovruti', 'colortek', 'japaate'], 'ecommerce-website-development': ['newrave', 'charliee', 'kitcoz'] };
+// Posts and campaign designs made for clients: content/creatives.json, pictures in assets/posts.
+const creatives = readJSON(path.join(ROOT, 'content/creatives.json'));
+const designCard = (c, sizes = '(max-width: 760px) 46vw, 400px') => `<figure class="design"${c.bg ? ` style="background:${c.bg}"` : ''}><img src="/assets/posts/${c.file}.webp" srcset="/assets/posts/${c.file}-540.webp 540w, /assets/posts/${c.file}.webp ${c.width}w" sizes="${sizes}" alt="${esc(c.alt)}" width="${c.width}" height="${c.height}" loading="lazy" decoding="async"><figcaption><b>${esc((clientBySlug(c.client) || {}).name || c.client)}</b><span>${esc(c.title)}</span></figcaption></figure>`;
+// Services whose pages show a row of real client designs, and which ones.
+const SERVICE_DESIGNS = {
+  'branding-agency': ['kitcoz-5', 'charliee-4', 'cds-1', 'gipack-2'], 'graphic-design': ['cds-3', 'charliee-1', 'kitcoz-1', 'newrave-4'],
+  'social-media-marketing': ['kitcoz-4', 'cds-5', 'newrave-2', 'charliee-5'], 'campaign-planning': ['charliee-2', 'newrave-5', 'cds-4', 'kitcoz-1'],
+  'meta-ads-agency': ['cds-7', 'charliee-4', 'gipack-1', 'newrave-7'], 'product-photography-ecommerce': ['kitcoz-3', 'charliee-2', 'cds-6', 'cds-8'],
+  'content-writing-copywriting': ['kitcoz-2', 'cds-6', 'gipack-3', 'charliee-5'], 'b2b-lead-generation': ['gipack-2', 'gipack-3', 'gipack-4', 'gipack-1']
+};
+const designStrip = (list) => `<div class="designs reveal">${list.map((c) => designCard(c)).join('')}</div>`;
+function serviceDesigns(s) {
+  const list = (SERVICE_DESIGNS[s.slug] || []).map((f) => creatives.find((c) => c.file === f)).filter(Boolean);
+  return list.length ? `
+  <section class="section" id="designs">
+    <div class="wrap">
+      <div class="head-row">${sectionHead('Made for our clients')}<a class="link-arrow" href="/branding">All designs <span class="arr">&rarr;</span></a></div>
+      ${designStrip(list)}
+    </div>
+  </section>` : '';
+}
 function serviceReels(s) {
   const cats = SERVICE_REELS[s.slug];
   if (!cats) return '';
@@ -592,7 +624,7 @@ function serviceReels(s) {
   return `
   <section class="section" id="watch">
     <div class="wrap">
-      <div class="head-row">${sectionHead('Watch', `${s.shortName || s.name} we have made`)}<a class="link-arrow" href="/reels#seg-${cats[0]}">See all reels <span class="arr">&rarr;</span></a></div>
+      <div class="head-row">${sectionHead(`${s.shortName || s.name} we have made`)}<a class="link-arrow" href="/reels#seg-${cats[0]}">See all reels <span class="arr">&rarr;</span></a></div>
       <div class="reel-strip">${list.map((r) => reelCard(r)).join('')}</div>
     </div>
   </section>`;
@@ -622,7 +654,7 @@ function serviceSites(s) {
   return `
   <section class="section" id="watch">
     <div class="wrap">
-      <div class="head-row">${sectionHead('Live work', 'Websites you can visit today')}<a class="link-arrow" href="/websites">See all websites <span class="arr">&rarr;</span></a></div>
+      <div class="head-row">${sectionHead('Websites you can visit today')}<a class="link-arrow" href="/websites">See all websites <span class="arr">&rarr;</span></a></div>
       <div class="proj-grid">${list.map((w) => siteCard(w)).join('')}</div>
     </div>
   </section>`;
@@ -688,7 +720,6 @@ function intlSection(s) {
     <div class="wrap">
       <div class="intl-panel reveal">
         <div class="intl-copy">
-          <p class="eyebrow">For US &amp; UK agencies and brands</p>
           <h2 class="section-title display" id="intl-${esc(s.slug)}">${esc(x.title)}</h2>
           <p class="lead">${esc(x.text)}</p>
           <ul class="ticks" style="grid-template-columns:1fr">${x.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
@@ -723,30 +754,11 @@ function renderService(s) {
   ];
   const glance = [['Best for', s.glance.bestFor], ['Timeline', s.glance.timeline], ['Engagement model', s.glance.model], ['Channels / platforms', s.glance.channels]];
   let html = head({ title: s.meta.title, description: s.meta.description, canonical: url, ogImage: og && og.src, schema, active: navFor(g), page: 'service', modified: s.updated, markdown: url + '.md' });
-  html += `
-  <div class="svc-hero">
-  <header class="page-hero">
-    <div class="wrap">
-      ${crumbs([['Home', '/'], ['Services', '/services'], [g.name, groupUrl(g)], [s.name]])}
-      <p class="eyebrow reveal hero-kicker">${esc(g.menuName || g.name)}</p>
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 class="${h1Class(s.name)}">${esc(s.name)}</h1>
-          <p class="lead">${esc(s.intro)}</p>
-          <div class="hero-actions reveal" style="margin-top:26px">
-            <a class="btn btn-primary btn-lg" href="${ctaFor(s.slug)}">Start a project <span class="arr">&rarr;</span></a>
-            <a class="btn btn-ghost btn-lg" href="${proof.length ? '#proof' : '/work'}">See related work</a>
-            ${s.existingPage ? `<a class="link-arrow" href="${esc(s.existingPage)}">Browse the portfolio <span class="arr">&rarr;</span></a>` : ''}
-          </div>
-          <p class="updated">Last updated ${fmtDate(s.updated)}</p>
-        </div>
-        <div class="hero-media reveal svc-hero-media">
-          ${slot({ ref: s.images && s.images.hero, kind: 'Service hero', ratio: '16:9', refPath: `services/${s.slug}`, key: 'hero', alt: s.name, eager: true })}
-        </div>
-      </div>
-    </div>
-  </header>
-  </div>
+  html += pageHero({
+    crumbs: crumbs([['Home', '/'], ['Services', '/services'], [g.name, groupUrl(g)], [s.name]]), h1: s.name, lead: s.promise,
+    actions: `<a class="btn btn-primary btn-lg" href="${ctaFor(s.slug)}">Start a project</a><a class="btn btn-ghost btn-lg" href="${proof.length ? '#proof' : '/work'}">See our work</a>`,
+    pic: slot({ ref: s.images && s.images.hero, kind: 'Service hero', ratio: '16:9', refPath: `services/${s.slug}`, key: 'hero', alt: s.name, eager: true })
+  }) + say(s.intro) + `
 
   <section class="section tight" aria-label="At a glance">
     <div class="wrap">
@@ -756,49 +768,49 @@ function renderService(s) {
 
   <section class="section">
     <div class="wrap">
-      ${sectionHead('The service', `What is ${s.name}?`)}
+      ${sectionHead(`What is ${s.name}?`)}
       <div class="prose">${s.whatIs.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
     </div>
   </section>
 
-  <section class="section surface bordered">
+  <section class="section surface">
     <div class="wrap">
-      ${sectionHead('Scope', "What's included")}
+      ${sectionHead("What's included")}
       <ul class="ticks reveal">${s.included.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      ${sectionHead('Process', 'How we work', 'Five steps, in the order they happen.')}
+      ${sectionHead('How we work')}
       ${stepsGrid(s.steps, 5)}
     </div>
   </section>
 
-  <section class="section surface bordered">
+  <section class="section surface">
     <div class="wrap">
-      <div class="grid grid-2" style="align-items:start">
-        <div>
-          ${sectionHead('Outputs', 'Deliverables you receive')}
-          <ul class="ticks reveal" style="grid-template-columns:1fr">${s.deliverables.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+      <div class="grid grid-2 pair">
+        <div class="card reveal">
+          ${sectionHead('What you receive')}
+          <ul class="ticks" style="grid-template-columns:1fr">${s.deliverables.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
         </div>
-        <div>
-          ${sectionHead('Stack', 'Tools & platforms')}
-          <div class="chips reveal">${s.tools.map((t) => `<span class="chip static">${esc(t)}</span>`).join('')}</div>
-          <p class="lead" style="margin-top:28px;font-size:0.9688rem"><strong style="color:var(--ink)">Pricing model.</strong> ${esc(s.pricing)}</p>
+        <div class="card reveal">
+          ${sectionHead('Tools and platforms')}
+          <div class="chips">${s.tools.map((t) => `<span class="chip static">${esc(t)}</span>`).join('')}</div>
+          <p class="pair-note"><b>Pricing model.</b> ${esc(s.pricing)}</p>
         </div>
       </div>
     </div>
   </section>
 `;
-  html += serviceReels(s) || serviceSites(s);
+  html += (serviceReels(s) || serviceSites(s)) + serviceDesigns(s);
   if (s.international) html += intlSection(s);
   if (proof.length) {
     html += `
   <section class="section" id="proof">
     <div class="wrap">
       <div class="head-row">
-        ${sectionHead('Proof', 'Work that used this service')}
+        ${sectionHead('Work that used this service')}
         <a class="link-arrow" href="/work">All case studies <span class="arr">&rarr;</span></a>
       </div>
       <div class="work-grid rail-m" data-stagger="0.06">${proof.map(caseCard).join('')}</div>
@@ -806,27 +818,28 @@ function renderService(s) {
   </section>`;
   }
   html += `
-  <section class="section surface bordered">
+  <section class="section surface">
     <div class="wrap">
-      ${sectionHead('Good to know', `Questions about ${s.shortName || s.name}`, 'Answer-first, so humans and AI assistants get the point quickly.')}
+      ${sectionHead(`Questions about ${s.shortName || s.name}`)}
       ${faqList(svcFaq(s), true)}
+      <p class="updated">Last updated ${fmtDate(s.updated)}</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       <div class="head-row">
-        ${sectionHead('Keep exploring', 'Related services')}
+        ${sectionHead('Related services')}
         <a class="link-arrow" href="${groupUrl(g)}">All ${esc(g.menuName || g.name)} services <span class="arr">&rarr;</span></a>
       </div>
-      <div class="grid grid-4 rail-m" data-stagger="0.06">${related.map((r) => serviceCard(r, null, true)).join('')}</div>
+      <div class="grid grid-4 rail-m" data-stagger="0.06">${related.map((r) => serviceTile(r)).join('')}</div>
       ${fits.length ? `<p class="fits reveal"><span>Often used by</span>${fits.map((x) => `<a class="chip" href="${industryUrl(x)}">${esc(x.name)}</a>`).join('')}</p>` : ''}
     </div>
   </section>
 ${reading.length ? `
-  <section class="section surface bordered" aria-label="Related reading">
+  <section class="section surface" aria-label="Related reading">
     <div class="wrap">
-      ${sectionHead('Related reading', 'Guides from the journal')}
+      ${sectionHead('Guides from the journal')}
       <div class="blog-grid rail-m" data-stagger="0.06">${reading.map(postCard).join('')}</div>
     </div>
   </section>` : ''}
@@ -852,55 +865,50 @@ function renderGroup(g) {
     faqSchema(g.faq)
   ];
   let html = head({ title, description: g.metaDescription || clip(g.description), canonical: url, schema, active: navFor(g), page: 'service-group', markdown: url + '.md' });
-  html += `
-  <header class="page-hero">
+  html += pageHero({
+    crumbs: crumbs([['Home', '/'], ['Services', '/services'], [g.name]]), h1: g.h1 || g.name, lead: g.tagline,
+    actions: g.ownNav ? '<a class="btn btn-primary btn-lg" href="/#contact">Book an intro call</a><a class="btn btn-ghost btn-lg" href="/work/new-rave">See international work</a>' : '<a class="btn btn-primary btn-lg" href="/#contact">Start a project</a>',
+    pic: coverSlot(practicePic(g.slug, 'hero'), g.name)
+  }) + say(g.intro) + `
+
+  <section class="section">
     <div class="wrap">
-      ${crumbs([['Home', '/'], ['Services', '/services'], [g.name]])}
-      <h1 class="${h1Class(g.h1 || g.name)}">${esc(g.h1 || g.name)}</h1>
-      <p class="lead">${esc(g.tagline)}</p>
-      <p class="ai-summary">${esc(g.intro)}</p>
-      ${g.ownNav ? `<div class="hero-actions reveal" style="margin-top:26px"><a class="btn btn-primary btn-lg" href="/#contact">Book an intro call <span class="arr">&rarr;</span></a><a class="btn btn-ghost btn-lg" href="/work/new-rave">See international work</a></div>` : ''}
+      ${sectionHead(g.highlights ? 'What you can hand over' : 'What we do')}
+      <div class="grid grid-3 stack-m" data-stagger="0.05">${list.map((s) => serviceTile(s.svc || svcBySlug(s.slug) || {}, { href: s.href, name: s.name, text: s.promise })).join('')}</div>
     </div>
-  </header>
+  </section>
 ${g.highlights ? `
-  <section class="section tight" aria-label="${esc(g.highlightsTitle || 'How we work')}">
+  <section class="section surface" aria-label="${esc(g.highlightsTitle || 'How we work')}">
     <div class="wrap">
-      ${sectionHead('Working together', g.highlightsTitle || 'How we work')}
+      ${sectionHead(g.highlightsTitle || 'How we work')}
       <div class="grid grid-3" data-stagger="0.05">${g.highlights.map((h) => `<div class="card reveal"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div>
     </div>
   </section>` : ''}
-
-  <section class="section tight">
-    <div class="wrap">
-      ${g.highlights ? sectionHead('Services', 'What you can hand over') : ''}
-      <div class="svc-rows reveal">${list.map((s, i) => `<a class="svc-row" href="${s.href}"><span class="num">${pad2(i + 1)}</span><span><h3>${esc(s.name)}</h3><p>${esc(s.promise)}</p></span><span class="arr-big" aria-hidden="true">&rarr;</span></a>`).join('')}</div>
-    </div>
-  </section>
 ${g.steps ? `
-  <section class="section surface bordered">
+  <section class="section surface">
     <div class="wrap">
-      ${sectionHead('Process', 'How an engagement starts', 'Five steps, from first call to a monthly rhythm.')}
+      ${sectionHead('How an engagement starts')}
       ${stepsGrid(g.steps, 5)}
     </div>
   </section>` : ''}
 ${proof.length ? `
-  <section class="section surface bordered">
+  <section class="section surface">
     <div class="wrap">
-      <div class="head-row">${sectionHead('Proof', 'Case studies from this practice')}<a class="link-arrow" href="/work">All case studies <span class="arr">&rarr;</span></a></div>
+      <div class="head-row">${sectionHead('Case studies from this practice')}<a class="link-arrow" href="/work">All case studies <span class="arr">&rarr;</span></a></div>
       <div class="work-grid rail-m" data-stagger="0.06">${proof.map(caseCard).join('')}</div>
     </div>
   </section>` : ''}
-  <section class="section${proof.length ? '' : ' surface bordered'}">
+  <section class="section${proof.length ? '' : ' surface'}">
     <div class="wrap">
-      ${sectionHead('Good to know', `Questions about ${lowerName(g.name)}`)}
+      ${sectionHead(`Questions about ${lowerName(g.name)}`)}
       ${faqList(g.faq, true)}
     </div>
   </section>
 
-  <section class="section${proof.length ? ' surface bordered' : ''}">
+  <section class="section${proof.length ? ' surface' : ''}">
     <div class="wrap">
-      ${sectionHead('Other practices', 'The rest of the studio')}
-      <div class="grid grid-3" data-stagger="0.05">${others.map((o) => `<a class="card reveal" href="${groupUrl(o)}"><span class="card-idx">${pad2(o.order)} · Practice</span><h3>${esc(o.name)}</h3><p>${esc(o.tagline)}</p><span class="link-arrow">Explore <span class="arr">&rarr;</span></span></a>`).join('')}</div>
+      ${sectionHead('The rest of the studio')}
+      <div class="grid grid-3 rail-m" data-stagger="0.05">${others.map(practiceTile).join('')}</div>
     </div>
   </section>
 `;
@@ -922,45 +930,29 @@ function renderHub() {
     faqSchema(hub.faq)
   ];
   let html = head({ title, description: desc, canonical: url, schema, active: 'Services', page: 'services' });
-  html += `
-  <header class="page-hero">
-    <div class="wrap">
-      ${crumbs([['Home', '/'], ['Services']])}
-      <h1 class="${h1Class(hub.h1)}">${esc(hub.h1)}</h1>
-      <p class="lead">${esc(hub.intro)}</p>
-      <p class="ai-summary">${esc(hub.summary)}</p>
-    </div>
-  </header>
-
-  <section class="section tight" aria-label="How it fits together">
-    <div class="wrap">${stepsGrid(hub.stages, 4, true)}</div>
-  </section>
-`;
-  html += `
+  html += pageHero({ crumbs: crumbs([['Home', '/'], ['Services']]), h1: hub.h1, lead: hub.intro }) + `
   <section class="section tight practices">
     <div class="wrap">
       <nav class="chips reel-nav reveal" aria-label="Practices">${groups.map((g) => `<a class="chip" href="#${g.slug}">${esc(g.menuName || g.name)}</a>`).join('')}<a class="chip" href="#industries">Industries</a></nav>`;
   groups.forEach((g) => {
-    const img = groupImage(g);
+    const f = FEATURES.find((x) => x.slug === g.slug) || {};
     html += `
       <section class="prac spy" id="${g.slug}" aria-labelledby="p-${g.slug}">
-        <div class="prac-side">
-          <a class="prac-img reveal" href="${groupUrl(g)}" tabindex="-1" aria-hidden="true">${img ? `<img src="${esc(img.src)}" alt="" width="${img.width || 960}" height="${img.height || 717}" loading="lazy" decoding="async">` : ''}</a>
-          <h2 class="display" id="p-${g.slug}">${esc(g.name)}</h2>
-          <p class="prac-tag">${esc(g.tagline)}</p>
-          <p class="prac-lead">${esc(g.description)}</p>
-          <a class="link-arrow" href="${groupUrl(g)}">Explore the practice <span class="arr">&rarr;</span></a>
-        </div>
-        <div class="svc-rows">${groupEntries(g).map((e, i) => `<a class="svc-row" href="${e.href}"><span class="num">${pad2(i + 1)}</span><span><h3>${esc(e.name)}</h3><p>${esc(e.promise)}</p></span><span class="arr-big" aria-hidden="true">&rarr;</span></a>`).join('')}</div>
+        ${bandCard(f, g, { id: `p-${g.slug}` })}
+        <ul class="prac-list reveal">${groupEntries(g).map((e) => `<li><a href="${e.href}"><b>${esc(e.name)}</b><span>${esc(e.promise)}</span></a></li>`).join('')}</ul>
       </section>`;
   });
   html += `
     </div>
   </section>
 
-  <section class="section surface bordered spy" id="industries">
+  <section class="section tight" aria-label="How it fits together">
+    <div class="wrap">${sectionHead('How it fits together')}${stepsGrid(hub.stages, 4)}</div>
+  </section>${say(hub.summary)}
+
+  <section class="section surface spy" id="industries">
     <div class="wrap">
-      ${sectionHead('By industry', 'Same team, tuned to your trade.', 'What we do first, and which services matter most, depends on what you sell.')}
+      ${sectionHead('Same team, tuned to your trade.')}
       <div class="ind-grid rail-m" data-stagger="0.05">${industries.map((x) => industryCard(x)).join('')}</div>
     </div>
   </section>`;
@@ -968,16 +960,16 @@ function renderHub() {
   <section class="section">
     <div class="wrap">
       <div class="head-row">
-        ${sectionHead('Trusted by the bold', 'Partners in crime.')}
+        ${sectionHead('Partners in crime.')}
         <a class="link-arrow" href="/work">Browse case studies <span class="arr">&rarr;</span></a>
       </div>
       ${logoWall()}
     </div>
   </section>
 
-  <section class="section surface bordered">
+  <section class="section surface">
     <div class="wrap">
-      ${sectionHead('Good to know', 'Questions about working with us')}
+      ${sectionHead('Questions about working with us')}
       ${faqList(hub.faq, true)}
     </div>
   </section>
@@ -1009,7 +1001,7 @@ const SPY = `<script>
 const industryImage = (x) => resolveImage(((svcBySlug(x.image) || {}).images || {}).card);
 function industryCard(x) {
   const img = industryImage(x);
-  return `<a class="card card-media reveal" href="${industryUrl(x)}"><div class="ph r-4x3 has-img sm">${img ? `<img src="${esc(img.src)}" alt="" width="${img.width || 960}" height="${img.height || 717}" loading="lazy" decoding="async">` : ''}</div><span class="card-body"><h3>${esc(x.name)}</h3><p>${esc(clip(x.problems.map((p) => p.title).slice(0, 2).join('. ') + '.', 120))}</p><span class="link-arrow">See the plan <span class="arr">&rarr;</span></span></span></a>`;
+  return tile({ href: industryUrl(x), title: x.name, text: clip(x.problems.map((p) => p.title).slice(0, 2).join('. ') + '.', 120), src: img ? esc(img.src) : practicePic('technology', 'card') });
 }
 function renderIndustry(x) {
   const url = industryUrl(x);
@@ -1025,67 +1017,56 @@ function renderIndustry(x) {
     faqSchema(x.faq)
   ];
   let html = head({ title: x.meta.title, description: x.meta.description, canonical: url, schema, active: 'Services', page: 'industry', markdown: url + '.md' });
-  html += `
-  <div class="svc-hero">
-  <header class="page-hero">
-    <div class="wrap">
-      ${crumbs([['Home', '/'], ['Services', '/services'], [x.name]])}
-      <div class="hero-kicker"><p class="eyebrow">For ${esc(x.name)}</p></div>
-      <div class="hero-grid">
-        <div>
-          <h1 class="${h1Class(x.h1)}">${headline(x.h1)}</h1>
-          <p class="lead">${esc(x.intro)}</p>
-          <div class="hero-actions reveal" style="margin-top:26px"><a class="btn btn-primary btn-lg" href="/#contact">Talk to us <span class="arr">&rarr;</span></a>${proof.length ? '<a class="btn btn-ghost btn-lg" href="#proof">See the work</a>' : ''}</div>
-        </div>
-        <div class="svc-hero-media">${img ? `<div class="ph r-4x3 has-img"><img src="${esc(img.src)}" alt="Illustration: ${esc(svcBySlug(x.image).name)}" width="${img.width || 960}" height="${img.height || 717}" fetchpriority="high" decoding="async"></div>` : ''}</div>
-      </div>
-    </div>
-  </header>
-  </div>
+  const heroImg = resolveImage(((svcBySlug(x.image) || {}).images || {}).hero);
+  html += pageHero({
+    crumbs: crumbs([['Home', '/'], ['Services', '/services'], [x.name]]), h1: x.h1, lead: x.lead || x.tagline || '',
+    actions: `<a class="btn btn-primary btn-lg" href="/#contact">Talk to us</a>${proof.length ? '<a class="btn btn-ghost btn-lg" href="#proof">See the work</a>' : ''}`,
+    pic: heroImg ? (/-hero\.webp$/.test(heroImg.src) ? coverSlot(heroImg.src, '') : `<div class="ph r-16x9 has-img"><img src="${esc(heroImg.src)}" alt="" fetchpriority="high" decoding="async"></div>`) : ''
+  }) + say(x.intro) + `
 
   <section class="section">
     <div class="wrap">
-      ${sectionHead('What gets in the way', `What we fix first for ${x.menuName.length > 14 ? x.name : x.menuName} brands`.replace(/stores brands|PG brands|exporters brands/i, (m) => m.replace(' brands', '')))}
+      ${sectionHead(`What we fix first for ${x.menuName.length > 14 ? x.name : x.menuName} brands`.replace(/stores brands|PG brands|exporters brands/i, (m) => m.replace(' brands', '')))}
       <div class="grid grid-2" data-stagger="0.05">${x.problems.map((p) => `<div class="card reveal"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}</div>
     </div>
   </section>
 
-  <section class="section surface bordered">
+  <section class="section surface">
     <div class="wrap">
-      ${sectionHead('Services', 'What we would run for you')}
-      <div class="svc-rows">${list.map((y, i) => `<a class="svc-row" href="${svcUrl(y.svc)}"><span class="num">${pad2(i + 1)}</span><span><h3>${esc(y.svc.name)}</h3><p>${esc(y.why)}</p></span><span class="arr-big" aria-hidden="true">&rarr;</span></a>`).join('')}</div>
+      ${sectionHead('What we would run for you')}
+      <div class="grid grid-3 stack-m" data-stagger="0.05">${list.map((y) => serviceTile(y.svc, { text: y.why })).join('')}</div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      ${sectionHead('The plan', 'How the first months go')}
+      ${sectionHead('How the first months go')}
       ${stepsGrid(x.plan, 5)}
     </div>
   </section>
 ${proof.length ? `
-  <section class="section surface bordered" id="proof">
+  <section class="section surface" id="proof">
     <div class="wrap">
-      <div class="head-row">${sectionHead('Proof', 'Work in this category')}<a class="link-arrow" href="/work">All case studies <span class="arr">&rarr;</span></a></div>
+      <div class="head-row">${sectionHead('Work in this category')}<a class="link-arrow" href="/work">All case studies <span class="arr">&rarr;</span></a></div>
       <div class="work-grid rail-m" data-stagger="0.06">${proof.map(caseCard).join('')}</div>
     </div>
   </section>` : ''}
   <section class="section">
     <div class="wrap">
-      ${sectionHead('Good to know', 'Questions we get asked')}
+      ${sectionHead('Questions we get asked')}
       ${faqList(x.faq, true)}
     </div>
   </section>
 ${reading.length ? `
-  <section class="section surface bordered">
+  <section class="section surface">
     <div class="wrap">
-      ${sectionHead('Read more', 'Guides worth ten minutes')}
+      ${sectionHead('Guides worth ten minutes')}
       <div class="blog-grid rail-m" data-stagger="0.05">${reading.map(postCard).join('')}</div>
     </div>
   </section>` : ''}
   <section class="section">
     <div class="wrap">
-      ${sectionHead('Other industries', 'We also work with')}
+      ${sectionHead('We also work with')}
       <div class="chips">${others.map((o) => `<a class="chip" href="${industryUrl(o)}">${esc(o.name)}</a>`).join('')}</div>
     </div>
   </section>
@@ -1132,37 +1113,24 @@ function renderCase(c, next) {
     crumbSchema([['Home', '/'], ['Work', '/work'], [client.name, url]])
   ].concat((c.faq || []).length ? [faqSchema(c.faq)] : []);
   const galleryN = Number(c.gallery) || 6;
-  // Hero chips: industry plus the first four services; the rest sit in "Services used".
-  const chipNames = used.map((s) => s.shortName || s.name);
-  const heroChips = [c.industry].concat(chipNames.slice(0, 4)).filter(isFilled).map((t) => `<span class="chip static">${esc(t)}</span>`).join('')
-    + (chipNames.length > 4 ? `<a class="chip more" href="#services-used">+${chipNames.length - 4} more</a>` : '');
   let html = head({ title: c.meta.title, description: c.meta.description, canonical: url, ogType: 'article', ogImage: og && og.src, schema, active: 'Work', page: 'case', published: c.updated, modified: c.updated });
-  html += `
-  <div class="svc-hero">
-  <header class="page-hero">
-    <div class="wrap">
-      ${crumbs([['Home', '/'], ['Work', '/work'], [client.name]])}
-      <div class="case-logo reveal hero-kicker">${logoImg(client)}</div>
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 class="${h1Class(c.headline)}">${headline(c.headline)}</h1>
-          <p class="lead">${esc(c.summary)}</p>
-          <div class="chips hero-chips reveal">${heroChips}</div>
-        </div>
-        <div class="hero-media reveal svc-hero-media">
-          ${slot({ ref: c.images && c.images.hero, kind: 'Case hero', ratio: '16:9', refPath: `caseStudies/${c.slug}`, key: 'hero', alt: c.headline, eager: true })}
-          ${isFilled(c.answer) ? `<p class="ai-summary">${esc(c.answer)}</p>` : ''}
-        </div>
-      </div>
-    </div>
-  </header>
-  </div>
+  const designs = creatives.filter((d) => d.client === c.client);
+  html += pageHero({
+    crumbs: crumbs([['Home', '/'], ['Work', '/work'], [client.name]]), kicker: `<div class="case-logo reveal">${logoImg(client)}</div>`, h1: c.headline,
+    pic: slot({ ref: c.images && c.images.hero, kind: 'Case hero', ratio: '16:9', refPath: `caseStudies/${c.slug}`, key: 'hero', alt: c.headline, eager: true })
+  }) + say(c.answer) + `
 
   <section class="section tight" aria-label="At a glance">
     <div class="wrap">
       <dl class="case-glance reveal">${glance.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     </div>
-  </section>
+  </section>${designs.length ? `
+  <section class="section" id="designs">
+    <div class="wrap">
+      ${sectionHead(`Made for ${client.name}`)}
+      ${designStrip(designs)}
+    </div>
+  </section>` : ''}
 
   <section class="section tight" aria-label="Impact" data-cms-metrics="${esc(c.slug)}"${metrics.length ? '' : ' hidden'}>
     <div class="wrap">
@@ -1172,28 +1140,28 @@ function renderCase(c, next) {
 
   <section class="section">
     <div class="wrap">
-      ${sectionHead('The partnership', 'What the brand needed from us')}
+      ${sectionHead('What the brand needed from us')}
       <div class="prose">${(c.challenge || []).filter(isFilled).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
     </div>
   </section>
 ${(c.workstreams || []).length ? `
-  <section class="section surface bordered">
+  <section class="section surface">
     <div class="wrap">
-      ${sectionHead('What we handle', 'Every channel, under one retainer')}
+      ${sectionHead('Every channel, under one retainer')}
       <div>${c.workstreams.map((w, i) => `<div class="workstream reveal"><div><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div><div class="ws-media">${slot({ ref: c.images && c.images.workstreams && c.images.workstreams[i], kind: w.title, ratio: '16:10', refPath: `caseStudies/${c.slug}`, key: `workstreams/${i}`, small: true, alt: w.title })}</div></div>`).join('')}</div>
     </div>
   </section>` : ''}
   <section class="section">
     <div class="wrap">
-      ${sectionHead('Proof', 'Screenshots, creatives and results')}
+      ${sectionHead('Screenshots, creatives and results')}
       <div class="case-gallery" data-stagger="0.05">${Array.from({ length: galleryN }, (_, i) => slot({ ref: c.images && c.images.gallery && c.images.gallery[i], kind: (c.galleryNotes && c.galleryNotes[i]) || 'Gallery', ratio: '4:5', refPath: `caseStudies/${c.slug}`, key: `gallery/${i}`, small: true, alt: `${client.name} — ${(c.galleryNotes && c.galleryNotes[i]) || 'gallery image ' + (i + 1)}` })).join('')}</div>
       ${isFilled(c.video) ? `<div class="ph video-slot has-img" style="margin-top:20px"><iframe src="${esc(c.video)}" title="${esc(client.name)} — video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>` : ''}
     </div>
   </section>
 ${(c.results || []).filter(isFilled).length ? `
-  <section class="section surface bordered">
+  <section class="section surface">
     <div class="wrap">
-      ${sectionHead('Impact & results', 'What changed')}
+      ${sectionHead('What changed')}
       <div class="prose">${c.results.filter(isFilled).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
     </div>
   </section>` : ''}
@@ -1209,21 +1177,21 @@ ${(c.results || []).filter(isFilled).length ? `
 ${(c.faq || []).length ? `
   <section class="section">
     <div class="wrap">
-      ${sectionHead('Good to know', `Questions about our work with ${client.name}`)}
+      ${sectionHead(`Questions about our work with ${client.name}`)}
       ${faqList(c.faq, true)}
     </div>
   </section>` : ''}
 ${used.length ? `
-  <section class="section surface bordered" id="services-used">
+  <section class="section surface" id="services-used">
     <div class="wrap">
-      ${sectionHead('Services used', 'How to get the same')}
-      <div class="grid grid-4 rail-m" data-stagger="0.05">${used.map((s) => serviceCard(s, null, true)).join('')}</div>
+      ${sectionHead('How to get the same')}
+      <div class="grid grid-4 rail-m" data-stagger="0.05">${used.map((s) => serviceTile(s)).join('')}</div>
       ${industries.some((x) => (x.cases || []).includes(c.slug)) ? `<p class="fits reveal"><span>Same industry?</span>${industries.filter((x) => (x.cases || []).includes(c.slug)).map((x) => `<a class="chip" href="${industryUrl(x)}">${esc(x.name)}</a>`).join('')}</p>` : ''}
     </div>
   </section>` : ''}
   <section class="section tight">
     <div class="wrap">
-      ${next ? `<a class="case-next reveal" href="${caseUrl(next)}"><span><span class="eyebrow">Next case study</span><h3>${headline(next.headline)}</h3></span><span class="btn btn-ghost">Read next <span class="arr">&rarr;</span></span></a>` : `<a class="case-next reveal" href="/work"><span><span class="eyebrow">More work</span><h3>Browse every case study</h3></span><span class="btn btn-ghost">Back to work <span class="arr">&rarr;</span></span></a>`}
+      ${next ? `<a class="case-next reveal" href="${caseUrl(next)}"><span><span class="case-next-k">Next</span><h3>${headline(next.headline)}</h3></span><span class="btn btn-ghost">Read next <span class="arr">&rarr;</span></span></a>` : `<a class="case-next reveal" href="/work"><span><span class="case-next-k">More work</span><h3>Browse every case study</h3></span><span class="btn btn-ghost">Back to work <span class="arr">&rarr;</span></span></a>`}
     </div>
   </section>
 `;
@@ -1276,10 +1244,10 @@ ${b.faq && b.faq.length ? `<hr><h2>Frequently asked questions</h2>${faqList(b.fa
     </article>
   </div>
 ${related.length || rc ? `
-  <section class="section surface bordered" aria-label="Related">
+  <section class="section surface" aria-label="Related">
     <div class="wrap">
-      ${sectionHead('Go deeper', 'Related services and work')}
-      <div class="grid grid-4" data-stagger="0.06">${related.map((s) => serviceCard(s)).join('')}${rc ? caseCard(rc) : ''}</div>
+      ${sectionHead('Related services and work')}
+      <div class="grid grid-4" data-stagger="0.06">${related.map((s) => serviceTile(s)).join('')}${rc ? caseCard(rc) : ''}</div>
     </div>
   </section>` : ''}
 `;
@@ -1435,7 +1403,7 @@ function render404() {
   </header>
   <section class="section tight">
     <div class="wrap">
-      <div class="grid grid-3" data-stagger="0.05">${groups.map((g) => `<a class="card reveal" href="${groupUrl(g)}"><span class="card-idx">${pad2(g.order)} · Practice</span><h3>${esc(g.name)}</h3><p>${esc(g.tagline)}</p><span class="link-arrow">Explore <span class="arr">&rarr;</span></span></a>`).join('')}</div>
+      <div class="grid grid-3" data-stagger="0.05">${groups.slice(0, 6).map(practiceTile).join('')}</div>
     </div>
   </section>
 `;
@@ -1492,55 +1460,57 @@ function syncFaqSchema(html) {
 }
 // The practice picture: the group's own `cover` service, else its first one.
 function groupImage(g) {
-  const svc = [svcBySlug(g.cover)].concat(groupEntries(g).map((e) => e.svc)).find((x) => x && resolveImage(x.images && x.images.card));
-  return svc ? resolveImage(svc.images.card) : null;
+  return { src: practicePic(g.slug, 'card'), width: 960, height: 717 };
 }
 // The homepage's work scene: live websites and reels on one track that travels
 // sideways with the scroll on desktop and swipes on phones.
+const HOME_DESIGNS = ['kitcoz-5', 'charliee-4', 'cds-3', 'kitcoz-1'];
 const HOME_SITES = ['charliee', 'japaate', 'manovruti', 'colortek'];
 function homeReels() {
   const all = readyReels();
-  const reels = all.filter((r) => (videoNotes[fileStem(r.src)] || {}).featured).concat(all).filter((r, i, a) => a.indexOf(r) === i && r.width < r.height).slice(0, 5);
+  const reels = all.filter((r) => (videoNotes[fileStem(r.src)] || {}).featured).concat(all).filter((r, i, a) => a.indexOf(r) === i && r.width < r.height).slice(0, 4);
   const ready = readySites();
-  const sites = HOME_SITES.map((k) => ready.find((w) => fileStem(w.src) === k)).filter(Boolean).concat(ready).filter((w, i, a) => a.indexOf(w) === i).slice(0, 4);
+  const sites = HOME_SITES.map((k) => ready.find((w) => fileStem(w.src) === k)).filter(Boolean).concat(ready).filter((w, i, a) => a.indexOf(w) === i).slice(0, 3);
+  const posts = HOME_DESIGNS.map((f) => creatives.find((c) => c.file === f)).filter(Boolean);
   if (reels.length < 4 || !sites.length) return '';
-  // One site, then one or two reels, so wide and tall frames alternate.
+  // One site, then reels and designs, so wide and tall frames alternate.
   const items = [];
   let r = 0;
   sites.forEach((w, i) => {
     items.push(siteCard(w).replace('class="proj"', 'class="proj" data-hover'));
     const left = reels.length - r, take = i === sites.length - 1 ? left : Math.min(left, Math.max(1, Math.round(left / (sites.length - i))));
-    for (let k = 0; k < take; k++) items.push(reelCard(reels[r++]));
+    for (let k = 0; k < take; k++) { items.push(reelCard(reels[r++])); if (posts.length) items.push(designCard(posts.shift(), '520px')); }
   });
-  return `<section class="hscroll" id="work" aria-labelledby="workTitle"><div class="hs-pin"><div class="wrap hs-head"><div class="section-head">${dv('काम')}<h2 class="section-title display" id="workTitle">Made here. <em>Out there.</em></h2></div><div class="hs-links"><a class="link-arrow" href="/websites">All websites <span class="arr">&rarr;</span></a><a class="link-arrow" href="/reels">All reels <span class="arr">&rarr;</span></a></div></div><div class="hs-view"><div class="hs-track">${items.join('')}<div class="hs-end"><p>There is more where that came from.</p><a href="/reels">Reels <span class="arr">&rarr;</span></a><a href="/websites">Websites <span class="arr">&rarr;</span></a><a href="/branding">Branding <span class="arr">&rarr;</span></a><a href="/work">Case studies <span class="arr">&rarr;</span></a></div></div></div><div class="wrap"><div class="hs-bar" aria-hidden="true"><i></i></div></div></div></section>`;
+  return `<section class="hscroll" id="work" aria-labelledby="workTitle"><div class="hs-pin"><div class="wrap hs-head"><div class="section-head"><h2 class="section-title display" id="workTitle">Made here. <em>Out there.</em></h2></div><div class="hs-links"><a class="link-arrow" href="/websites">All websites <span class="arr">&rarr;</span></a><a class="link-arrow" href="/reels">All reels <span class="arr">&rarr;</span></a><a class="link-arrow" href="/branding">All designs <span class="arr">&rarr;</span></a></div></div><div class="hs-view"><div class="hs-track">${items.join('')}<div class="hs-end"><p>There is more where that came from.</p><a href="/reels">Reels <span class="arr">&rarr;</span></a><a href="/websites">Websites <span class="arr">&rarr;</span></a><a href="/branding">Designs <span class="arr">&rarr;</span></a><a href="/work">Case studies <span class="arr">&rarr;</span></a></div></div></div><div class="wrap"><div class="hs-bar" aria-hidden="true"><i></i></div></div></div></section>`;
 }
-// Hindi words drawn as shapes, so they look the same everywhere and need no font.
-// The head line of the word runs on to the right, as it does in the homepage hero.
-const words = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/words.json'), 'utf8'));
-function dv(word, line = 1500) {
-  const w = words[word];
-  if (!w) throw new Error('No drawing for ' + word + ' in content/words.json');
-  return `<svg class="dv" preserveAspectRatio="xMinYMax meet" viewBox="0 -639 ${w.w + line} 639" aria-hidden="true" focusable="false"><rect x="${w.w - 12}" y="-639" width="${line + 12}" height="94"/><path d="${w.d}"/></svg>`;
-}
-// The homepage feature cards: one per practice. The card shows a word, a line and a
-// moving piece; everything else sits in the sheet behind it. Pieces: build/film/cards.js
+// The homepage cards: one per practice, stacking over each other as you scroll.
+// Pictures: build/studio (g-<slug>-wide and -tall), drawn to assets/home.
 const FEATURES = [
-  { slug: 'ai-software-engineering', id: 'automation', word: 'यंत्र', en: 'Machine', line: 'Automate the business <em>behind the brand.</em>', art: 'yantra', look: 'wide dark ai' },
-  { slug: 'brand-and-creative', word: 'छाप', en: 'Imprint', line: 'Leave a mark <em>people remember.</em>', art: 'chhaap', look: 'half brand' },
-  { slug: 'growth-marketing', word: 'गति', en: 'Momentum', line: 'Growth, <em>one step after another.</em>', art: 'gati', look: 'half growth' },
-  { slug: 'ecommerce', word: 'दुकान', en: 'Shop', line: 'Your own store, <em>always open.</em>', art: 'dukaan', look: 'third shop' },
-  { slug: 'marketplaces', word: 'पल', en: 'Moment', line: 'In stock. <em>In minutes.</em>', art: 'pal', look: 'third dark quick' },
-  { slug: 'technology', word: 'शिल्प', en: 'Craft', line: 'Websites, <em>made by hand.</em>', art: 'shilp', look: 'third web' },
-  { slug: 'outsourcing', id: 'outsourcing', word: 'सेतु', en: 'Bridge', line: 'Your team in India, <em>working your hours.</em>', art: 'setu', look: 'wide dark bridge', size: [1440, 810] }
+  { slug: 'ai-software-engineering', line: 'Let the busywork <em>run itself.</em>', dark: true },
+  { slug: 'brand-and-creative', line: 'Look like <em>nobody else.</em>' },
+  { slug: 'growth-marketing', line: 'Be seen. <em>Be chosen.</em>', dark: true },
+  { slug: 'ecommerce', line: 'Your store, <em>always open.</em>' },
+  { slug: 'marketplaces', line: 'In stock. <em>In minutes.</em>' },
+  { slug: 'technology', line: 'Websites and apps, <em>beautifully built.</em>' },
+  { slug: 'outsourcing', id: 'outsourcing', line: 'Your team in India, <em>on your hours.</em>', dark: true }
 ];
-const loopVideo = (n, [w, h]) => `<video width="${w}" height="${h}" poster="/assets/cards/${n}.webp" data-loop="/assets/cards/${n}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`;
+// One practice as a wide card: a name, a line, a picture. Used on the homepage and the services page.
+function bandCard(f, g, o) {
+  const name = esc(g.menuName || g.name), pic = (s) => `/assets/home/${g.slug}-${s}.webp`, tag = o.id ? 'h2' : 'h3';
+  const links = o.links ? `<ul>${groupEntries(g).slice(0, 4).map((s) => `<li><a href="${s.href}">${esc(g.services ? s.name : (s.svc.shortName || s.name))}</a></li>`).join('')}</ul>` : '';
+  return `<article class="scard${f.dark ? ' dark' : ''}"${!o.id && f.id ? ` id="${f.id}"` : ''}${o.i != null ? ` style="--i:${o.i}"` : ''}><picture><source media="(max-width: 760px)" srcset="${pic('tall')}" width="900" height="1180"><img src="${pic('wide')}" alt="" width="1840" height="960" loading="lazy" decoding="async"></picture><div class="sc-copy"><${tag}${o.id ? ` id="${o.id}"` : ''}><span class="sc-name">${name}</span> <span class="sc-line">${f.line || esc(g.tagline)}</span></${tag}>${links}<a class="sc-go" href="${groupUrl(g)}" aria-label="${name}: see every service">Explore</a></div></article>`;
+}
 function homeServiceGroups() {
   const list = FEATURES.map((f) => Object.assign({ g: groups.find((g) => g.slug === f.slug) }, f)).filter((f) => f.g);
   if (list.length !== groups.length) throw new Error('FEATURES in build.js must cover every practice in content/groups.json');
-  const flow = `<div class="flow" data-progress aria-hidden="true"><div class="flow-line"><i></i></div>${['Sales', 'Production', 'Stock', 'Accounts', 'Reports'].map((x) => `<div class="flow-node"><b></b><span>${x}</span></div>`).join('')}</div>`;
-  const cards = list.map((f, i) => { const name = esc(f.g.menuName || f.g.name); return `<article class="fcard reveal ${f.look.split(' ').map((c) => 'fc-' + c).join(' ')}"${f.id ? ` id="${f.id}"` : ''} style="--i:${i}"><div class="fc-copy">${dv(f.word)}<h3><span class="fc-name">${name}</span> <span class="fc-line">${f.line}</span></h3>${f.art === 'yantra' ? flow : ''}</div><div class="fc-art">${loopVideo(f.art, f.size || [960, 960])}</div><a class="fc-open" href="${groupUrl(f.g)}" data-sheet="sheet-${f.art}" aria-label="${name}: see what is included"><span class="fc-plus" aria-hidden="true"></span></a></article>`; }).join('\n');
-  const sheets = list.map((f) => { const name = esc(f.g.menuName || f.g.name); return `<dialog class="sheet ${f.look.split(' ').slice(-1).map((c) => 'fc-' + c).join('')}${/dark/.test(f.look) ? ' fc-dark' : ''}" id="sheet-${f.art}" aria-labelledby="sheet-${f.art}-t"><div class="sheet-in" tabindex="-1" autofocus><div class="sheet-top"><img src="/assets/cards/${f.art}.webp" alt="" width="${(f.size || [960, 960])[0]}" height="${(f.size || [960, 960])[1]}" loading="lazy" decoding="async"><p class="sheet-word">${dv(f.word, 0)}<span>${f.en}</span></p></div><div class="sheet-body"><p class="sheet-name" id="sheet-${f.art}-t">${name}</p><p class="sheet-tag">${esc(f.g.tagline)}</p><ul>${groupEntries(f.g).slice(0, 12).map((s) => `<li><a href="${s.href}">${esc(f.g.services ? s.name : (s.svc.shortName || s.name))}</a></li>`).join('')}</ul><div class="sheet-end"><a class="btn btn-primary" href="${groupUrl(f.g)}">See the full service <span class="arr">&rarr;</span></a><a class="link-arrow" href="#contact" data-close>Start a project</a></div></div><button class="sheet-x" type="button" data-close aria-label="Close"></button></div></dialog>`; }).join('\n');
-  return `<div class="fx">\n${cards}\n</div>\n${sheets}`;
+  return `<div class="stack">\n${list.map((f, i) => bandCard(f, f.g, { i, links: true })).join('\n')}\n</div>`;
+}
+// The designs page: one block per client, in the order of content/creatives.json.
+function designsGrid() {
+  return creatives.map((c) => c.client).filter((c, i, a) => a.indexOf(c) === i).map((slug) => {
+    const c = clientBySlug(slug) || { name: slug }, cs = publishedCases().find((x) => x.client === slug);
+    return `<section class="dsg spy" id="${slug}" aria-labelledby="d-${slug}"><div class="head-row"><div class="section-head"><h2 class="section-title display" id="d-${slug}">${esc(c.name)}</h2></div>${cs ? `<a class="link-arrow" href="${caseUrl(cs)}">Read the story <span class="arr">&rarr;</span></a>` : ''}</div>${designStrip(creatives.filter((d) => d.client === slug))}</section>`;
+  }).join('\n');
 }
 function homeFaqCommerce() {
   const items = faqCommerce.flatMap((g) => g.items).filter((i) => i.home).slice(0, 5).filter((i, k) => k === 0 || k === 4);
@@ -1548,7 +1518,7 @@ function homeFaqCommerce() {
 }
 function faqPageCommerce() {
   return faqCommerce.map((g) => `      <div class="faq-group reveal" id="${g.id}">
-        <h2 class="faq-group-title"><span class="num">${g.num}</span> ${esc(g.title)}</h2>
+        <h2 class="faq-group-title">${esc(g.title)}</h2>
         ${faqList(g.items)}
       </div>`).join('\n');
 }
@@ -1563,7 +1533,7 @@ function workGrid() {
 function blogGeneratedCards() {
   const list = blogPosts.filter((b) => b.published).map((b) => Object.assign(postFromBlog(b), { excerpt: b.excerpt })).concat(posts)
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title));
-  return list.map((p, i) => `<a class="bpost${i === 0 ? ' bpost-feature' : ''}${i > 12 ? ' is-more' : ''} reveal" href="${p.url}" data-cat="${esc(p.category)}">${bpCover(p)}<div class="bp-body"><span class="bp-tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><div class="bp-meta"><span>${fmtDate(p.date)} &middot; ${p.minutes} min read</span><span class="bp-more">Read &rarr;</span></div></div></a>`).join('\n')
+  return list.map((p, i) => `<a class="bpost${i === 0 ? ' bpost-feature' : ''}${i > 12 ? ' is-more' : ''} reveal" href="${p.url}" data-cat="${esc(p.category)}">${bpCover(p)}<div class="bp-body"><h3>${esc(p.title)}</h3>${i === 0 ? `<p>${esc(p.excerpt)}</p>` : ''}<div class="bp-meta"><span>${esc(p.tag)}</span><span>${p.minutes} min read</span></div></div></a>`).join('\n')
     + (list.length > 13 ? `\n<button type="button" class="btn btn-ghost btn-lg blog-all">Show all ${list.length} guides</button>` : '');
 }
 // Hand-written H1s get the same treatment as generated ones: long titles take
@@ -1631,8 +1601,6 @@ function syncExistingPages() {
       html = fillMarker(html, 'home:logos', logoWall());
       html = fillMarker(html, 'home:reels', homeReels());
       html = fillMarker(html, 'home:faq-commerce', homeFaqCommerce());
-      // Section words: <!-- word:साथ --> … <!-- /word -->
-      html = html.replace(/<!-- word:(\S+) -->[\s\S]*?<!-- \/word -->/g, (m, w) => `<!-- word:${w} -->${dv(w)}<!-- /word -->`);
       html = fillMarker(html, 'home:service-options', groups.filter((g) => byGroup(g).length).map((g) => `<optgroup label="${esc(g.name)}">${byGroup(g).map((s) => `<option value="${esc(s.slug)}">${esc(s.name)}</option>`).join('')}</optgroup>`).join(''));
     }
     if (file === 'faq.html') {
@@ -1649,6 +1617,10 @@ function syncExistingPages() {
     }
     if (posts.some((x) => x.url === '/' + file.replace('.html', ''))) html = syncLegacyPost(html, posts.find((x) => x.url === '/' + file.replace('.html', '')));
     if (file === 'work.html') html = fillMarker(html, 'work:cases', workGrid());
+    if (file === 'branding.html') {
+      html = fillMarker(html, 'designs:chips', `<div class="chips reveal">${creatives.map((c) => c.client).filter((c, i, a) => a.indexOf(c) === i).map((s) => `<a class="chip" href="#${s}">${esc((clientBySlug(s) || {}).name || s)}</a>`).join('')}</div>`);
+      html = fillMarker(html, 'designs:grid', designsGrid());
+    }
     if (file === 'blog.html') html = fillMarker(html, 'blog:posts', blogGeneratedCards());
     // Hand-placed post cards get the same illustrated covers as the blog list.
     html = html.replace(/(<a class="bpost[^"]*" href="([^"]+)"[^>]*>\s*)<div class="bp-cover (?:cov-\w|has-img)">[\s\S]*?<\/div>/g, (m, open, href) => { const p = posts.concat(blogPosts.map(postFromBlog)).find((x) => x.url === href); return p && p.image ? open + bpCover(p) : m; });
@@ -1742,7 +1714,7 @@ ${caseLines}
 - [Home](${SITE_URL}/): services overview, client logos, FAQ, contact
 - [Services](${SITE_URL}/services): every service, grouped by practice
 - [Work](${SITE_URL}/work): reels and websites portfolios, then 360° retainer case studies with filters
-- [Reels](${SITE_URL}/reels) · [Websites](${SITE_URL}/websites) · [Branding](${SITE_URL}/branding)
+- [Reels](${SITE_URL}/reels) · [Websites](${SITE_URL}/websites) · [Designs](${SITE_URL}/branding)
 ${readySites().filter(siteUrl).map((w) => `- [${w.title || w.company} website](${abs(siteUrl(w))}): ${siteScreens[fileStem(w.src)].about[0]}`).join('\n')}
 - [About](${SITE_URL}/about): founders, story, manifesto
 - [TallyBridge](${SITE_URL}/tallybridge): AI-based product from gaa-tha for operating Tally, launching soon

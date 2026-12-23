@@ -188,7 +188,7 @@ Hub: https://gaa-tha.com/work
 - [Home](https://gaa-tha.com/): services overview, client logos, FAQ, contact
 - [Services](https://gaa-tha.com/services): every service, grouped by practice
 - [Work](https://gaa-tha.com/work): reels and websites portfolios, then 360° retainer case studies with filters
-- [Reels](https://gaa-tha.com/reels) · [Websites](https://gaa-tha.com/websites) · [Branding](https://gaa-tha.com/branding)
+- [Reels](https://gaa-tha.com/reels) · [Websites](https://gaa-tha.com/websites) · [Designs](https://gaa-tha.com/branding)
 - [Nits Overseas website](https://gaa-tha.com/websites/nitsoverseas): The website of NITS Overseas, a study-abroad consultancy and test-preparation institute in Vapi. Students can start from a country, a course or an exam.
 - [Colortek website](https://gaa-tha.com/websites/colortek): A new website for Colortek's specialty coatings, designed, built and managed by gaa-tha. We audited the old site first, then rebuilt it with clear product lines and accurate company facts.
 - [Japaate website](https://gaa-tha.com/websites/japaate): The website for Japaate, a sales force automation and distribution platform for FMCG. It explains one system to four different people: the salesman, the retailer, the distributor and the sales head.

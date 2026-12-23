@@ -1,0 +1,4 @@
+/* A small local server for the repo root, used by the picture scripts. */
+const http = require('http'), fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '../..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
+module.exports = () => new Promise((ok) => { const s = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || '' }); fs.createReadStream(f).pipe(r); }); s.listen(0, () => ok({ url: `http://localhost:${s.address().port}`, close: () => s.close() })); });

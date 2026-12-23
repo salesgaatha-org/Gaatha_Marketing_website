@@ -91,9 +91,9 @@
   "notes": "Do not display third-party IP (e.g. Pokémon artwork or logos) in case-study imagery unless cleared; use our own creative frames or blurred versions.",
   "video": "",
   "images": {
-    "hero": "",
-    "card": "",
-    "og": ""
+    "hero": {"src": "/assets/work/new-rave-hero.webp", "width": 1600, "height": 893, "srcset": "/assets/work/new-rave-hero-800.webp 800w, /assets/work/new-rave-hero.webp 1600w", "sizes": "(max-width: 760px) 100vw, 1360px"},
+    "card": {"src": "/assets/work/new-rave-card.webp", "width": 960, "height": 717},
+    "og": {"src": "/assets/og/work/new-rave.jpg", "width": 1200, "height": 630}
   },
   "faq": [
     {

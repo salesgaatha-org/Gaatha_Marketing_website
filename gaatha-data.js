@@ -371,15 +371,13 @@
                 if (!sec) {
                     sec = document.createElement('section');
                     sec.className = 'reel-seg'; sec.id = 'seg-' + cat;
-                    sec.innerHTML = '<div class="reel-seg-head"><span class="reel-seg-n"></span><h2 class="display">' + esc(REEL_SEGMENTS[known.indexOf(cat)][1]) + '</h2></div><div class="reel-grid"></div>';
+                    sec.innerHTML = '<div class="reel-seg-head"><h2 class="display">' + esc(REEL_SEGMENTS[known.indexOf(cat)][1]) + '</h2></div><div class="reel-grid"></div>';
                     grid.appendChild(sec);
                 }
                 sec.querySelector('.reel-grid').insertAdjacentHTML('beforeend', reelCardHTML(r));
             });
             grid.querySelectorAll('.reel-seg').forEach(function (s) {
-                var n = s.querySelectorAll('.reel').length;
-                if (!n) { s.remove(); return; }
-                s.querySelector('.reel-seg-n').textContent = (n < 10 ? '0' : '') + n;
+                if (!s.querySelector('.reel')) s.remove();
             });
             document.querySelectorAll('.reel-nav a').forEach(function (a) { a.hidden = !document.querySelector(a.getAttribute('href')); });
             lazyVideos(grid);

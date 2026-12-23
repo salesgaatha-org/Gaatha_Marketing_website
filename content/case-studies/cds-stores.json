@@ -99,9 +99,9 @@
   ],
   "video": "",
   "images": {
-    "hero": "",
-    "card": "",
-    "og": ""
+    "hero": {"src": "/assets/work/cds-stores-hero.webp", "width": 1600, "height": 893, "srcset": "/assets/work/cds-stores-hero-800.webp 800w, /assets/work/cds-stores-hero.webp 1600w", "sizes": "(max-width: 760px) 100vw, 1360px"},
+    "card": {"src": "/assets/work/cds-stores-card.webp", "width": 960, "height": 717},
+    "og": {"src": "/assets/og/work/cds-stores.jpg", "width": 1200, "height": 630}
   },
   "faq": [
     {
