@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { SVGLoader } from 'three';
 export { T };
-export const W = 1920, H = 1080, TAU = Math.PI * 2;
+export const [W, H] = window.SIZE || [1920, 1080], TAU = Math.PI * 2;
 export const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), P = (t, a, b) => cl((t - a) / (b - a)), mix = (a, b, p) => a + (b - a) * p;
 export const E = {
     l: (x) => x, s: (x) => x * x * (3 - 2 * x), io: (x) => x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2, io5: (x) => x < 0.5 ? 16 * x ** 5 : 1 - (-2 * x + 2) ** 5 / 2,

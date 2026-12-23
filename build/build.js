@@ -1512,17 +1512,38 @@ function homeReels() {
     const left = reels.length - r, take = i === sites.length - 1 ? left : Math.min(left, Math.max(1, Math.round(left / (sites.length - i))));
     for (let k = 0; k < take; k++) items.push(reelCard(reels[r++]));
   });
-  return `<section class="hscroll" id="work" aria-labelledby="workTitle"><div class="hs-pin"><div class="wrap hs-head"><div class="section-head"><p class="eyebrow">Recent work</p><h2 class="section-title display" id="workTitle">Made here. <em>Out there.</em></h2></div><div class="hs-links"><a class="link-arrow" href="/websites">All websites <span class="arr">&rarr;</span></a><a class="link-arrow" href="/reels">All reels <span class="arr">&rarr;</span></a></div></div><div class="hs-view"><div class="hs-track">${items.join('')}<div class="hs-end"><p>There is more where that came from.</p><a href="/reels">Reels <span class="arr">&rarr;</span></a><a href="/websites">Websites <span class="arr">&rarr;</span></a><a href="/branding">Branding <span class="arr">&rarr;</span></a><a href="/work">Case studies <span class="arr">&rarr;</span></a></div></div></div><div class="wrap"><div class="hs-bar" aria-hidden="true"><i></i></div></div></div></section>`;
+  return `<section class="hscroll" id="work" aria-labelledby="workTitle"><div class="hs-pin"><div class="wrap hs-head"><div class="section-head">${dv('काम')}<h2 class="section-title display" id="workTitle">Made here. <em>Out there.</em></h2></div><div class="hs-links"><a class="link-arrow" href="/websites">All websites <span class="arr">&rarr;</span></a><a class="link-arrow" href="/reels">All reels <span class="arr">&rarr;</span></a></div></div><div class="hs-view"><div class="hs-track">${items.join('')}<div class="hs-end"><p>There is more where that came from.</p><a href="/reels">Reels <span class="arr">&rarr;</span></a><a href="/websites">Websites <span class="arr">&rarr;</span></a><a href="/branding">Branding <span class="arr">&rarr;</span></a><a href="/work">Case studies <span class="arr">&rarr;</span></a></div></div></div><div class="wrap"><div class="hs-bar" aria-hidden="true"><i></i></div></div></div></section>`;
 }
+// Hindi words drawn as shapes, so they look the same everywhere and need no font.
+// The head line of the word runs on to the right, as it does in the homepage hero.
+const words = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/words.json'), 'utf8'));
+function dv(word, line = 1500) {
+  const w = words[word];
+  if (!w) throw new Error('No drawing for ' + word + ' in content/words.json');
+  return `<svg class="dv" preserveAspectRatio="xMinYMax meet" viewBox="0 -639 ${w.w + line} 639" aria-hidden="true" focusable="false"><rect x="${w.w - 12}" y="-639" width="${line + 12}" height="94"/><path d="${w.d}"/></svg>`;
+}
+// The homepage feature cards: one per practice. The card shows a word, a line and a
+// moving piece; everything else sits in the sheet behind it. Pieces: build/film/cards.js
+const FEATURES = [
+  { slug: 'ai-software-engineering', id: 'automation', word: 'यंत्र', en: 'Machine', line: 'Automate the business <em>behind the brand.</em>', art: 'yantra', look: 'wide dark ai' },
+  { slug: 'brand-and-creative', word: 'छाप', en: 'Imprint', line: 'Leave a mark <em>people remember.</em>', art: 'chhaap', look: 'half brand' },
+  { slug: 'growth-marketing', word: 'गति', en: 'Momentum', line: 'Growth, <em>one step after another.</em>', art: 'gati', look: 'half growth' },
+  { slug: 'ecommerce', word: 'दुकान', en: 'Shop', line: 'Your own store, <em>always open.</em>', art: 'dukaan', look: 'third shop' },
+  { slug: 'marketplaces', word: 'पल', en: 'Moment', line: 'In stock. <em>In minutes.</em>', art: 'pal', look: 'third dark quick' },
+  { slug: 'technology', word: 'शिल्प', en: 'Craft', line: 'Websites, <em>made by hand.</em>', art: 'shilp', look: 'third web' },
+  { slug: 'outsourcing', id: 'outsourcing', word: 'सेतु', en: 'Bridge', line: 'Your team in India, <em>working your hours.</em>', art: 'setu', look: 'wide dark bridge', size: [1440, 810] }
+];
+const loopVideo = (n, [w, h]) => `<video width="${w}" height="${h}" poster="/assets/cards/${n}.webp" data-loop="/assets/cards/${n}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`;
 function homeServiceGroups() {
-  const img = (g) => (groupImage(g) || {}).src || '';
-  const name = (g) => esc(g.menuName || g.name);
-  const rows = groups.map((g, i) => `<article class="prow reveal${i === 0 ? ' open' : ''}" style="--i:${i}"><div class="prow-media"><img src="${img(g)}" alt="" width="960" height="717" loading="lazy" decoding="async"></div><button class="prow-head" type="button" aria-expanded="${i === 0 ? 'true' : 'false'}"><span class="prow-n">${pad2(i + 1)}</span><span class="prow-t">${name(g)}</span><span class="prow-ic" aria-hidden="true"></span></button><div class="prow-panel"><div class="prow-body"><p class="prow-tag">${esc(g.tagline)}</p><ul class="prow-links">${groupEntries(g).slice(0, 8).map((s) => `<li><a href="${s.href}">${esc(g.services ? s.name : (s.svc.shortName || s.name))}</a></li>`).join('')}</ul><a class="link-arrow" href="${groupUrl(g)}">All ${esc(lowerName(g.menuName || g.name))} services <span class="arr">&rarr;</span></a></div></div></article>`).join('');
-  const stage = groups.map((g, i) => `<img${i === 0 ? ' class="on"' : ''} src="${img(g)}" alt="" width="960" height="717" loading="lazy" decoding="async">`).join('');
-  return `<div class="pidx"><div class="pidx-list">${rows}</div><div class="pidx-stage" aria-hidden="true"><div class="pidx-frame">${stage}</div><p class="pidx-cap"><span class="pidx-num">01</span><span class="pidx-name" data-names="${groups.map(name).join('|')}">${name(groups[0])}</span></p></div></div>`;
+  const list = FEATURES.map((f) => Object.assign({ g: groups.find((g) => g.slug === f.slug) }, f)).filter((f) => f.g);
+  if (list.length !== groups.length) throw new Error('FEATURES in build.js must cover every practice in content/groups.json');
+  const flow = `<div class="flow" data-progress aria-hidden="true"><div class="flow-line"><i></i></div>${['Sales', 'Production', 'Stock', 'Accounts', 'Reports'].map((x) => `<div class="flow-node"><b></b><span>${x}</span></div>`).join('')}</div>`;
+  const cards = list.map((f, i) => { const name = esc(f.g.menuName || f.g.name); return `<article class="fcard reveal ${f.look.split(' ').map((c) => 'fc-' + c).join(' ')}"${f.id ? ` id="${f.id}"` : ''} style="--i:${i}"><div class="fc-copy">${dv(f.word)}<h3><span class="fc-name">${name}</span> <span class="fc-line">${f.line}</span></h3>${f.art === 'yantra' ? flow : ''}</div><div class="fc-art">${loopVideo(f.art, f.size || [960, 960])}</div><a class="fc-open" href="${groupUrl(f.g)}" data-sheet="sheet-${f.art}" aria-label="${name}: see what is included"><span class="fc-plus" aria-hidden="true"></span></a></article>`; }).join('\n');
+  const sheets = list.map((f) => { const name = esc(f.g.menuName || f.g.name); return `<dialog class="sheet ${f.look.split(' ').slice(-1).map((c) => 'fc-' + c).join('')}${/dark/.test(f.look) ? ' fc-dark' : ''}" id="sheet-${f.art}" aria-labelledby="sheet-${f.art}-t"><div class="sheet-in" tabindex="-1" autofocus><div class="sheet-top"><img src="/assets/cards/${f.art}.webp" alt="" width="${(f.size || [960, 960])[0]}" height="${(f.size || [960, 960])[1]}" loading="lazy" decoding="async"><p class="sheet-word">${dv(f.word, 0)}<span>${f.en}</span></p></div><div class="sheet-body"><p class="sheet-name" id="sheet-${f.art}-t">${name}</p><p class="sheet-tag">${esc(f.g.tagline)}</p><ul>${groupEntries(f.g).slice(0, 12).map((s) => `<li><a href="${s.href}">${esc(f.g.services ? s.name : (s.svc.shortName || s.name))}</a></li>`).join('')}</ul><div class="sheet-end"><a class="btn btn-primary" href="${groupUrl(f.g)}">See the full service <span class="arr">&rarr;</span></a><a class="link-arrow" href="#contact" data-close>Start a project</a></div></div><button class="sheet-x" type="button" data-close aria-label="Close"></button></div></dialog>`; }).join('\n');
+  return `<div class="fx">\n${cards}\n</div>\n${sheets}`;
 }
 function homeFaqCommerce() {
-  const items = faqCommerce.flatMap((g) => g.items).filter((i) => i.home).slice(0, 5);
+  const items = faqCommerce.flatMap((g) => g.items).filter((i) => i.home).slice(0, 5).filter((i, k) => k === 0 || k === 4);
   return faqList(items).replace(/^<div class="faq-list">/, '').replace(/<\/div>$/, '');
 }
 function faqPageCommerce() {
@@ -1610,6 +1631,8 @@ function syncExistingPages() {
       html = fillMarker(html, 'home:logos', logoWall());
       html = fillMarker(html, 'home:reels', homeReels());
       html = fillMarker(html, 'home:faq-commerce', homeFaqCommerce());
+      // Section words: <!-- word:साथ --> … <!-- /word -->
+      html = html.replace(/<!-- word:(\S+) -->[\s\S]*?<!-- \/word -->/g, (m, w) => `<!-- word:${w} -->${dv(w)}<!-- /word -->`);
       html = fillMarker(html, 'home:service-options', groups.filter((g) => byGroup(g).length).map((g) => `<optgroup label="${esc(g.name)}">${byGroup(g).map((s) => `<option value="${esc(s.slug)}">${esc(s.name)}</option>`).join('')}</optgroup>`).join(''));
     }
     if (file === 'faq.html') {

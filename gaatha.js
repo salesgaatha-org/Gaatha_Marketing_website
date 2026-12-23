@@ -295,36 +295,10 @@
     });
     var flowNodes = document.querySelectorAll('.flow-node');
 
-    /* Practice index: rows open one at a time on desktop, and the picture
-       follows the row being hovered or opened. */
-    var prows = document.querySelectorAll('.prow'), pimgs = document.querySelectorAll('.pidx-frame img');
-    var pnum = document.querySelector('.pidx-num'), pname = document.querySelector('.pidx-name');
-    var pnames = pname ? (pname.getAttribute('data-names') || '').split('|') : [];
-    function showPractice(i) {
-        for (var k = 0; k < pimgs.length; k++) pimgs[k].classList.toggle('on', k === i);
-        if (pnum) pnum.textContent = (i < 9 ? '0' : '') + (i + 1);
-        if (pname && pnames[i]) pname.innerHTML = pnames[i];
-    }
-    function openPractice(i) {
-        Array.prototype.forEach.call(prows, function (r, k) {
-            var on = k === i && !r.classList.contains('open');
-            if (k !== i || !on) r.classList.remove('open'); if (on) r.classList.add('open');
-            var h = r.querySelector('.prow-head'); if (h) h.setAttribute('aria-expanded', r.classList.contains('open') ? 'true' : 'false');
-        });
-    }
-    Array.prototype.forEach.call(prows, function (row, i) {
-        var head = row.querySelector('.prow-head');
-        if (head) head.addEventListener('click', function () { openPractice(i); showPractice(i); });
-        row.addEventListener('pointerenter', function () { showPractice(i); });
-        row.addEventListener('pointerleave', function () {
-            for (var k = 0; k < prows.length; k++) if (prows[k].classList.contains('open')) { showPractice(k); return; }
-        });
-    });
-
     /* Stacked cards on phones: each card shrinks and dims as the next covers it. */
     var stacks = [];
-    Array.prototype.forEach.call(document.querySelectorAll('.pidx-list, .stack-m'), function (g) {
-        var kids = Array.prototype.filter.call(g.children, function (c) { return c.classList.contains('prow') || c.classList.contains('card'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.fx, .stack-m'), function (g) {
+        var kids = Array.prototype.filter.call(g.children, function (c) { return c.classList.contains('fcard') || c.classList.contains('card'); });
         kids.forEach(function (c, i) { if (!c.style.getPropertyValue('--i')) c.style.setProperty('--i', i); });
         stacks.push(kids);
     });

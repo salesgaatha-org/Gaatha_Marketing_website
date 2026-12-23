@@ -1,14 +1,7 @@
 /* 4 · the laptop.  5 · the phones. */
-import { T, TAU, W, H, cl, P, mix, E, kf, C, DARK, LIGHT, gold, std, flat, rr, slab, card, wire, archPts, tex, txt, reel, site, screen, shade, backdrop, shot, mark } from './kit.js';
+import { T, TAU, P, mix, E, kf, DARK, LIGHT, tex, txt, reel, site, shade, backdrop, shot, mark } from './kit.js';
+import { PW, PH, laptop, phone } from './models.js';
 
-/* --------------------------------------------------------------- the laptop */
-export function laptop(src) {
-    const g = new T.Group(), alu = std(0xf0efee, 0.3, 1, { envMapIntensity: 1.12 }), dk = std(0x111215, 0.55, 0), base = new T.Mesh(slab(3.3, 2.24, 0.16, 0.085, 0.022), alu); base.rotation.x = -Math.PI / 2; base.position.y = 0.085; base.castShadow = base.receiveShadow = true; g.add(base);
-    const well = new T.Mesh(card(2.92, 1.12, 0.05), dk); well.rotation.x = -Math.PI / 2; well.position.set(0, 0.0862, -0.4); g.add(well); const pad = new T.Mesh(card(1.24, 0.72, 0.05), std(0xbfc0c4, 0.3, 1)); pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.0864, 0.63); g.add(pad);
-    const kg = slab(0.176, 0.176, 0.03, 0.02, 0.005, 3), keys = new T.InstancedMesh(kg, std(0x1c1d22, 0.5, 0), 74), m4 = new T.Matrix4().makeRotationX(-Math.PI / 2); let n = 0; for (let r = 0; r < 5; r++) for (let k = 0; k < 14; k++) { m4.setPosition((k - 6.5) * 0.2035, 0.1, -0.84 + r * 0.2); keys.setMatrixAt(n++, m4); } for (; n < 74; n++) { m4.setPosition((n - 71.5) * 0.7, 0.1, 0.12 - 0.08 * 0); keys.setMatrixAt(n, m4); } g.add(keys);
-    const lid = new T.Group(); lid.position.set(0, 0.095, -1.1); const back = new T.Mesh(slab(3.3, 2.14, 0.15, 0.05, 0.015), alu); back.position.set(0, 1.07, 0); back.castShadow = true; lid.add(back); const bez = new T.Mesh(card(3.25, 2.09, 0.13), std(0x08090a, 0.25)); bez.position.set(0, 1.07, 0.0015); lid.add(bez);
-    const mat = screen(src), scr = new T.Mesh(card(3.1, 1.94, 0.07), mat); scr.position.set(0, 1.085, 0.003); lid.add(scr); const cam = new T.Mesh(new T.CircleGeometry(0.012, 16), flat({ color: 0x1b2430 })); cam.position.set(0, 2.085, 0.003); lid.add(cam);
-    const em = wire(archPts(0.13, 0.19, 0.15), 0.009, gold({ roughness: 0.25 })); em.position.set(0, 1.05, -0.052); lid.add(em); g.add(lid); g.lid = lid; g.mat = mat; return g; }
 const LAPS = [['charliee-d', 'Charliee', 'Shopify store', '#D11F2A', [0xfdf3ea, 0xf3dfcf], [0, 0.4, 0.86, 1.42]], ['japaate-d', 'Japaate', 'SaaS platform', '#6A431F', [0xf7f0e6, 0xe6d8c4], [0, 0.49, 1.04, 1.2]], ['kitcoz-d', 'Kitcoz', 'D2C store', '#0B6B6D', [0xeff9f7, 0xcfe8e5], [0.54, 1.06, 1.62, 2.2]]];
 export const steps = (y, t, d) => { let q = y[0]; for (let i = 1; i < y.length; i++) q = mix(q, y[i], E.io5(P(t, (i - 1) * d, (i - 1) * d + d * 0.86))); return q; };
 const s4 = (() => {
@@ -27,11 +20,6 @@ const s4 = (() => {
         const pos = kf(t, [[0, [-2.7, 1.15, 5.6]], [1.7, [0, 1.95, 8.9]], [2.7, [0.35, 1.95, 8.6]], [3.7, [-0.7, 1.9, 8.5]], [4.6, [-0.9, 1.9, 8.3]], [5.6, [0.3, 1.9, 8.6]], [6.7, [0, 1.8, 8.2]]]); c.position.set(...pos); v.look.set(...kf(t, [[0, [0, 0.45, 0]], [1.7, [0, 1.5, 0]], [6.7, [0, 1.48, 0]]])); v.lens = kf(t, [[0, 0.07], [1.7, 0.035]]); v.focus = new T.Vector3(0, 0.9, 0.4); mk(t, 1.1, 6.2); } };
 })();
 
-/* --------------------------------------------------------------- the phones */
-const PW = 0.76, PH = 1.6, body = slab(PW, PH, 0.13, 0.085, 0.02, 8), glass = card(PW - 0.022, PH - 0.022, 0.12, 8), face = card(PW - 0.066, PH - 0.066, 0.1, 8), isl = card(0.2, 0.052, 0.026, 6), tit = std(0x6e6a64, 0.3, 1), blk = std(0x050506, 0.12, 0, { clearcoat: 1 });
-export function phone(src, full) { const g = new T.Group(), b = new T.Mesh(body, tit), k = new T.Mesh(glass, blk), m = screen(src), f = new T.Mesh(face, m), i = new T.Mesh(isl, flat({ color: 0x000000 })); k.position.z = 0.001; f.position.z = 0.002; i.position.set(0, PH / 2 - 0.085, 0.003); g.add(b, k, f, i); g.mat = m;
-    if (full) { const bk = new T.Mesh(card(PW - 0.03, PH - 0.03, 0.115), std(0x1b1a19, 0.42, 0.3, { clearcoat: 0.5 })); bk.rotation.y = Math.PI; bk.position.z = -0.0862; g.add(bk); const cb = new T.Mesh(slab(0.62, 0.2, 0.1, 0.03, 0.01), tit); cb.rotation.y = Math.PI; cb.position.set(0, 0.6, -0.085 + 0.0); cb.position.z = -0.115; g.add(cb); [-0.2, 0, 0.2].forEach((x) => { const l = new T.Mesh(new T.CylinderGeometry(0.068, 0.068, 0.02, 32), blk); l.rotation.x = Math.PI / 2; l.position.set(x, 0.6, -0.122); g.add(l); const r = wire(Array.from({ length: 32 }, (_, i) => [Math.cos(i / 32 * TAU) * 0.07, Math.sin(i / 32 * TAU) * 0.07]), 0.005, tit, true); r.position.set(x, 0.6, -0.132); g.add(r); });
-        const em = wire(archPts(0.1, 0.15, 0.12), 0.007, gold()); em.position.set(0, -0.08, -0.089); g.add(em); [[1, 0.25, 0.24], [-1, 0.32, 0.12], [-1, 0.14, 0.12]].forEach(([k, y, h]) => { const q = new T.Mesh(new T.BoxGeometry(0.012, h, 0.03), tit); q.position.set(k * (PW / 2 + 0.003), y, -0.042); g.add(q); }); } return g; }
 const s5 = (() => {
     const v = shot(27), { s, c } = v; s.environment = DARK; s.environmentIntensity = 1.15; backdrop(s, 0x2a2119, 0x0a0a0c, 0.5, 0.52); const wall = new T.Group(); s.add(wall);
     const CON = [['s', 'newrave-m'], ['r', '24'], ['s', 'charliee-m'], ['r', '17'], ['s', 'colortek-m'], ['r', '03'], ['s', 'spectrapack-m'], ['r', '28'], ['r', '11'], ['s', 'kitcoz-m'], ['r', '02'], ['s', 'manovruti-m'], ['r', '21'], ['s', 'japaate-m'], ['r', '06'], ['s', 'primewires-m'], ['r', '18'], ['s', 'gipacktech-m'], ['r', '07'], ['s', 'nitsoverseas-m'], ['r', '05'], ['r', '13'], ['s', 'newrave-m'], ['r', '19'], ['r', '22'], ['s', 'charliee-m'], ['r', '09'], ['s', 'kitcoz-m']];
