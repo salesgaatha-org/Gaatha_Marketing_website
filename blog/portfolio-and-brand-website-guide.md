@@ -67,7 +67,7 @@ Use motion to direct attention and reveal the story in order, and hold it to a p
 
 Budget page weight too: keep the first screen’s images and scripts to a few hundred kilobytes rather than several megabytes, and check every new effect in PageSpeed Insights before it ships.
 
-Story is structure as much as effects: a clear sequence from claim, to proof, to the person behind the work, to the next step. That is the idea behind our name; gaa-tha (गाथा) means “story”.
+Story is structure as much as effects: a clear sequence from claim, to proof, to the person behind the work, to the next step. That is the idea behind our name; gaa-tha means “story”.
 
 ## What proof and contact flow turn visitors into enquiries?
 

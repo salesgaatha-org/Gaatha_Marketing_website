@@ -12,7 +12,7 @@ Every service, practice and guide page below also has a clean Markdown copy at t
 - International work: white-label delivery partner for US and UK marketing agencies, and outsourced team for US, UK, Canadian and Australian brands — Shopify development and store management, website and app development, Odoo/ERPNext and custom ERP, Meta and Google ads (white-label PPC), social media management, reel and short-form video editing, and marketing consulting / fractional CMO. Hub: https://gaa-tha.com/services/outsourcing
 - Working terms for US/UK clients: works US business hours (UK hours overlap); NDA signed before the brief; unbranded white-label delivery with no contact with an agency's clients; non-solicitation of agency clients; every engagement starts with a paid pilot; custom quotes (no public rate card); payment by international bank wire (SWIFT), PayPal or card via Stripe. International client example: New Rave, a trading-card and hobbies retailer in Canada (https://gaa-tha.com/work/new-rave).
 - Founders: Abhishek Khuthiya (Co-Founder, strategy and brand psychology) and Getansh Savla (Co-Founder, creative and consumer behaviour).
-- Track record: 100+ campaigns delivered, 1000+ AI-driven content pieces, 50M+ total reach, 15+ client brands, 20+ websites built.
+- Track record: 35+ clients, 200+ campaigns delivered, 100M+ reach achieved, 2500+ AI-driven content pieces delivered, 20+ websites built.
 - Clients include: Charliee, CDS Stores, Nirav Machines India, Madhuram, Sipss & Bitess, Saurashtra Farsan, Rentastic Homes, NITS Overseas, Navami, Aathrr, Shailesh Construction, Ghanshyam Snacks, GSPS Chartered Accountants, New Rave, Kitcoz, HPMG Group.
 - Builds with: Shopify, Shopify Plus, Hydrogen, Next.js, React, WordPress, Webflow, Flutter, React Native, Swift, Kotlin, Node.js, Python, Firebase, AWS, Google Cloud, Odoo, ERPNext, n8n, Make, Zapier, WhatsApp Business API, Claude, GPT, Gemini.
 - Languages: English, Hindi, Gujarati.
@@ -188,7 +188,17 @@ Hub: https://gaa-tha.com/work
 - [Home](https://gaa-tha.com/): services overview, client logos, FAQ, contact
 - [Services](https://gaa-tha.com/services): every service, grouped by practice
 - [Work](https://gaa-tha.com/work): reels and websites portfolios, then 360° retainer case studies with filters
-- [Reels](https://gaa-tha.com/reels) · [Websites](https://gaa-tha.com/websites) · [Branding](https://gaa-tha.com/branding)
+- [Reels](https://gaa-tha.com/reels) · [Websites](https://gaa-tha.com/websites) · [Designs](https://gaa-tha.com/branding)
+- [Nits Overseas website](https://gaa-tha.com/websites/nitsoverseas): The website of NITS Overseas, a study-abroad consultancy and test-preparation institute in Vapi. Students can start from a country, a course or an exam.
+- [Colortek website](https://gaa-tha.com/websites/colortek): A new website for Colortek's specialty coatings, designed, built and managed by gaa-tha. We audited the old site first, then rebuilt it with clear product lines and accurate company facts.
+- [Japaate website](https://gaa-tha.com/websites/japaate): The website for Japaate, a sales force automation and distribution platform for FMCG. It explains one system to four different people: the salesman, the retailer, the distributor and the sales head.
+- [Charliee website](https://gaa-tha.com/websites/charliee): Charliee's Shopify store, designed and built by gaa-tha and managed month to month. Every pack sits on its own colour, so a range of 200+ snacks stays easy to shop.
+- [Kitcoz website](https://gaa-tha.com/websites/kitcoz): Kitcoz's Shopify store, built around skin concerns rather than product names. You choose what is bothering you, and the store finds the right product or kit.
+- [Prime Wires website](https://gaa-tha.com/websites/primewires): A website for Prime Wires, which makes steel and stitching wire in Vasai. It is built to answer a buyer's real questions, from the right gauge to what each pin costs.
+- [Manovruti website](https://gaa-tha.com/websites/manovruti): A website for Manovruti, an integrated industrial construction company in Silvassa. The seven stages of a project, from land to handover, move sideways as you scroll.
+- [GI Pack Tech website](https://gaa-tha.com/websites/gipacktech): GI PackTech's website, built and managed by gaa-tha for buyers around the world. It leads with what packaging protects, then lets each buyer find a product, an industry or a material.
+- [New Rave website](https://gaa-tha.com/websites/newrave): The online store of New Rave, a trading-card and hobby shop in Oshawa, Canada, which gaa-tha manages. Collectors shop by game, by set or by what is about to release.
+- [Spectra Pack website](https://gaa-tha.com/websites/spectrapack): A website for Spectra Pack, which prints rolls and pouches in Umbergaon. Buyers can search by what they pack, by format or by feature.
 - [About](https://gaa-tha.com/about): founders, story, manifesto
 - [TallyBridge](https://gaa-tha.com/tallybridge): AI-based product from gaa-tha for operating Tally, launching soon
 - [FAQ](https://gaa-tha.com/faq): answered questions on marketing, branding, AI ads, SEO/AEO/GEO, ecommerce, marketplaces, quick commerce, websites, Shopify, apps, AI agents, automation, ERP and case studies

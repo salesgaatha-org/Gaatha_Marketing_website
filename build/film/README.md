@@ -8,9 +8,19 @@ means a new render, not a new edit.
   Slots without a picture show a reel.
 - `sites/` — tall captures of client websites, desktop (`-d`) and phone (`-m`).
 - `logos/` — client logos. `reels.json` — which reels are used.
-- `film.js` — scenes in order: tiles, logo, headline, laptop, phones, collage, book, clients, end card.
+- `film.js` — the running order: when each scene starts and how one hands over to the next.
+- `opening.js` (gold word, arches, logo), `silk.js`, `devices.js` (laptop, phones), `work.js` (cards, book,
+  clients), `ending.js` (logo in metal, loops into the start) — the scenes, built in 3D. `logo.path` is the logo outline.
+- `kit.js` — light, materials, type and the lens. Every frame is an average of 14 to 32 pictures, which is where
+  the motion blur and the soft focus come from.
+- `three/` — the parts of three.js (MIT) the film uses.
+- `deva.woff2` is Mukta (OFL). The chapter words are रूप (form), गति (motion), कला (craft) and कथा (story).
 
 ```
 node build/film/make.js --still 12.5 /tmp/frame.jpg   # check one moment
-node build/film/make.js                               # full render, about 5 minutes
+node build/film/make.js                               # full render, about 25 minutes
+node build/film/make.js --only 0-9.8,34-40              # draw only these seconds again
+node build/film/make.js --encode                      # only compress again, a few minutes
 ```
+
+## Homepage cards

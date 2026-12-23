@@ -783,11 +783,16 @@
   status = 301
 
 [[redirects]]
+  from = "/websites/"
+  to = "/websites"
+  status = 301
+
+[[redirects]]
   from = "/services/"
   to = "/services"
   status = 301
 
-# Generated pages: /services/<slug>, /work/<slug>, /blog/<slug>.
+# Generated pages: /services/<slug>, /work/<slug>, /blog/<slug>, /websites/<slug>.
 [[redirects]]
   from = "/services/:slug"
   to = "/services/:slug.html"
@@ -801,6 +806,11 @@
 [[redirects]]
   from = "/blog/:slug"
   to = "/blog/:slug.html"
+  status = 200
+
+[[redirects]]
+  from = "/websites/:slug"
+  to = "/websites/:slug.html"
   status = 200
 
 # Short, shareable addresses for the US/UK outsourcing hub.

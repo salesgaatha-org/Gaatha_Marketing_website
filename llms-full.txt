@@ -8212,7 +8212,7 @@ For example, an agency scoring 4 on live work (4 × 20 = 80), 3 on discovery (45
 
 ### Where does gaa-tha fit among Shopify agencies?
 
-gaa-tha is a full-service D2C agency with in-house Shopify development, founded in 2024 in Gujarat and working with brands in India and abroad, including Canada. One team covers brand and creative, [Shopify development](https://gaa-tha.com/services/shopify-development), [migrations](https://gaa-tha.com/services/shopify-migration), [Shopify Plus and headless builds](https://gaa-tha.com/services/shopify-plus-headless-development), [ecommerce apps](https://gaa-tha.com/services/ecommerce-app-development), performance marketing, marketplaces and quick commerce. Our track record so far is 20+ websites built and 15+ client brands.
+gaa-tha is a full-service D2C agency with in-house Shopify development, founded in 2024 in Gujarat and working with brands in India and abroad, including Canada. One team covers brand and creative, [Shopify development](https://gaa-tha.com/services/shopify-development), [migrations](https://gaa-tha.com/services/shopify-migration), [Shopify Plus and headless builds](https://gaa-tha.com/services/shopify-plus-headless-development), [ecommerce apps](https://gaa-tha.com/services/ecommerce-app-development), performance marketing, marketplaces and quick commerce. Our track record so far is 20+ websites built and 35+ client brands.
 
 Two examples show how we work. The [Kitcoz](https://gaa-tha.com/work/kitcoz) store was built from identity to a concern-led Shopify store with a kit selector, combo builder, pincode checker, GoKwik checkout, Pixel and Conversions API tracking and Meta ad creative. The [Charliee](https://gaa-tha.com/work/charliee) retainer runs a Shopify website alongside Amazon, Flipkart, Blinkit, Zepto, Instamart and Meta and Google ads.
 
@@ -8424,7 +8424,7 @@ For example, gaa-tha’s team in India handled strategy, campaigns, Instagram, p
 
 ### Where does gaa-tha fit, and when should you choose someone else?
 
-gaa-tha is a full-service digital agency founded in 2024 in Gujarat, with one in-house team covering brand, content, websites, Shopify, apps, AI and marketing. Our track record so far is 20+ websites built and 15+ client brands served, in India and abroad.
+gaa-tha is a full-service digital agency founded in 2024 in Gujarat, with one in-house team covering brand, content, websites, Shopify, apps, AI and marketing. Our track record so far is 20+ websites built and 35+ client brands served, in India and abroad.
 
 **We are a good fit for:** corporate, manufacturer and B2B websites ([website development](https://gaa-tha.com/services/website-development)); portfolio and brand sites ([portfolio and brand website design](https://gaa-tha.com/services/portfolio-brand-website-design)); Shopify stores ([Shopify development](https://gaa-tha.com/services/shopify-development)); iOS and Android apps in Flutter or React Native ([mobile app development](https://gaa-tha.com/services/mobile-app-development) and [app design and development](https://gaa-tha.com/services/app-design-development)); SaaS MVPs ([SaaS product development](https://gaa-tha.com/services/saas-product-development)); and the systems behind them ([custom software development](https://gaa-tha.com/services/custom-software-development)). Our difference is that the people building your site or app also understand the brand, the content and the marketing that will send it traffic.
 
@@ -8687,7 +8687,7 @@ Use motion to direct attention and reveal the story in order, and hold it to a p
 
 Budget page weight too: keep the first screen’s images and scripts to a few hundred kilobytes rather than several megabytes, and check every new effect in PageSpeed Insights before it ships.
 
-Story is structure as much as effects: a clear sequence from claim, to proof, to the person behind the work, to the next step. That is the idea behind our name; gaa-tha (गाथा) means “story”.
+Story is structure as much as effects: a clear sequence from claim, to proof, to the person behind the work, to the next step. That is the idea behind our name; gaa-tha means “story”.
 
 ### What proof and contact flow turn visitors into enquiries?
 
@@ -11560,7 +11560,7 @@ Q: How much does a brand identity cost in India?
 A: For small businesses and startups in India, a basic logo package typically runs from a few thousand rupees to around ₹50,000, while a full identity system — naming support, logo, colour and type system, applications and guidelines — generally starts around ₹50,000 and rises with scope.The variable is depth, not drawing time: strategy, research, application design and documentation are where most of the cost and most of the long-term value sit. gaa-tha scopes identity work to the business stage rather than a fixed price list.
 
 Q: What is gaa-tha and what makes it different?
-A: gaa-tha is a storytelling-led digital marketing, branding and AI agency based in India, working with brands worldwide. What makes us different is the mix: strategy-first thinking, cinematic storytelling and an AI-powered production engine that ships premium creative in days, not months.Founded in 2024, we've delivered 100+ campaigns, 1000+ AI-driven content pieces and 50M+ total reach for 15+ brands.
+A: gaa-tha is a storytelling-led digital marketing, branding and AI agency based in India, working with brands worldwide. What makes us different is the mix: strategy-first thinking, cinematic storytelling and an AI-powered production engine that ships premium creative in days, not months.Founded in 2024, we've delivered 200+ campaigns, 2500+ AI-driven content pieces and 100M+ total reach for 15+ brands.
 
 Q: What does the word “gaa-tha” mean?
 A: “gaa-tha” (गाथा) is a Sanskrit-rooted word meaning story, tale or ballad. We tell your brand's story so well that thumbs stop scrolling, audiences hit follow, and followers become customers.

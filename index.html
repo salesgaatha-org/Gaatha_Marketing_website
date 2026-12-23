@@ -38,8 +38,24 @@
 
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-head-latin.woff2" crossorigin>
-<link rel="preload" as="image" href="assets/gaatha-film.webp" type="image/webp">
 <link rel="stylesheet" href="gaatha.css">
+<link rel="stylesheet" href="home.css">
+<style>
+.intro{display:none}
+html.intro-on .intro{display:block;position:fixed;inset:0;z-index:9999;background:#0b0907;animation:introOff .4s linear 5s forwards}
+@keyframes introOff{to{opacity:0;visibility:hidden}}
+</style>
+<script>
+/* The opening plays when someone arrives or reloads, not when they come back from another page here. */
+(function (d, n) {
+  try {
+    var e = (performance.getEntriesByType('navigation')[0] || {}).type;
+    var here = document.referrer.indexOf(location.origin + '/') === 0 && e !== 'reload';
+    if (here || e === 'back_forward' || location.hash || location.search || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    d.classList.add('intro-on');
+  } catch (x) {}
+})(document.documentElement);
+</script>
 
 <!-- Structured data: Organization · WebSite · Services -->
 <script type="application/ld+json">
@@ -130,14 +146,6 @@
     },
     {
       "@type": "Question",
-      "name": "What is marketing, in simple terms?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Marketing is the work of understanding what people want, building something worth wanting, and making sure the right people know about it at the moment they care. It spans research, positioning, pricing, product, distribution and promotion — advertising is only the visible tip of it."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "What services do you offer?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -170,30 +178,6 @@
     },
     {
       "@type": "Question",
-      "name": "Which quick commerce platform should I launch on first?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Start where your category and your target cities overlap best. Blinkit and Zepto lead metro grocery and FMCG; Swiggy Instamart is strong on food and impulse categories; BigBasket suits staples and larger packs; Flipkart Minutes and Amazon Now are expanding city by city.We map your SKUs, margins and cities against each platform's category demand and recommend an order before you apply anywhere."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you handle Amazon and Flipkart onboarding?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Seller registration, Brand Registry or brand approval, category approvals, catalogue creation, A+ content, Brand Store and a go-live checklist — then optional monthly account management.Fashion and beauty brands can add Myntra, Nykaa and AJIO; price-led categories can add Meesho and JioMart."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you manage D2C, marketplaces and quick commerce together?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes — that is the point of the practice. One team handles your Shopify store, Amazon and Flipkart accounts and Blinkit, Zepto and Instamart listings, so pricing, pack sizes, content and promotions stay consistent across every channel.You get one monthly report showing revenue and margin by channel rather than three agencies with three versions of the truth."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Do you build and manage Shopify stores?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -212,7 +196,9 @@
 }
 </script>
 </head>
-<body>
+<body class="home">
+<!-- Opening: गाथा is drawn on a dark screen, then arches open on to the page (home.js). -->
+<div class="intro" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- chrome:nav -->
@@ -224,12 +210,12 @@
     <div class="nav-links">
       <div class="has-mega"><a href="/services">Services</a><div class="mega" aria-label="Services menu">
         <div class="mega-inner">
-          <div class="mega-col"><h3><a href="/services/ai-software-engineering">AI, Automation &amp; ERP</a></h3><ul><li><a href="/services/business-process-automation">Process automation</a></li><li><a href="/services/ai-agent-development">AI agents</a></li><li><a href="/services/ai-workflow-automation">AI automation</a></li><li><a href="/services/ai-erp-development">AI ERP</a></li><li><a href="/services/erp-development">ERP</a></li><li><a href="/services/manufacturing-erp-automation">Manufacturing ERP</a></li><li><a href="/services/accounting-automation">Accounting automation</a></li><li><a href="/services/inventory-management-system">Inventory systems</a></li><li><a href="/services/ai-chatbot-development">AI chatbots</a></li><li><a href="/services/custom-software-development">Custom software</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/ai-software-engineering">AI Automation &amp; ERP</a></h3><ul><li><a href="/services/business-process-automation">Process automation</a></li><li><a href="/services/ai-agent-development">AI agents</a></li><li><a href="/services/ai-workflow-automation">AI automation</a></li><li><a href="/services/ai-erp-development">AI ERP</a></li><li><a href="/services/erp-development">ERP</a></li><li><a href="/services/manufacturing-erp-automation">Manufacturing ERP</a></li><li><a href="/services/accounting-automation">Accounting automation</a></li><li><a href="/services/inventory-management-system">Inventory systems</a></li><li><a href="/services/ai-chatbot-development">AI chatbots</a></li><li><a href="/services/custom-software-development">Custom software</a></li></ul></div>
           <div class="mega-col"><h3><a href="/services/brand-and-creative">Brand &amp; Creative</a></h3><ul><li><a href="/services/branding-agency">Branding</a></li><li><a href="/services/graphic-design">Graphic design</a></li><li><a href="/services/reels-short-form-video">Reels</a></li><li><a href="/services/ai-ads-ai-ad-shoots">AI ads</a></li><li><a href="/services/cinema-ads-film-production">Cinema ads</a></li><li><a href="/services/ai-cloning-spokesperson">AI cloning</a></li><li><a href="/services/product-photography-ecommerce">Product photography</a></li><li><a href="/services/content-writing-copywriting">Copywriting</a></li><li><a href="/services/catalogues-presentations">Catalogues &amp; decks</a></li></ul></div>
-          <div class="mega-col"><h3><a href="/services/growth-marketing">Growth Marketing</a></h3><ul><li><a href="/services/marketing-strategy">Marketing strategy</a></li><li><a href="/services/social-media-marketing">Social media</a></li><li><a href="/services/meta-ads-agency">Meta ads</a></li><li><a href="/services/google-ads-agency">Google ads</a></li><li><a href="/services/seo-aeo-geo">SEO, AEO &amp; GEO</a></li><li><a href="/services/local-seo-google-business-profile">Local SEO &amp; GBP</a></li><li><a href="/services/influencer-ugc-marketing">Influencer &amp; UGC</a></li><li><a href="/services/b2b-lead-generation">B2B &amp; export leads</a></li><li><a href="/services/campaign-planning">Campaign planning</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/growth-marketing">Growth &amp; Performance Marketing</a></h3><ul><li><a href="/services/marketing-strategy">Marketing strategy</a></li><li><a href="/services/social-media-marketing">Social media</a></li><li><a href="/services/meta-ads-agency">Meta ads</a></li><li><a href="/services/google-ads-agency">Google ads</a></li><li><a href="/services/seo-aeo-geo">SEO, AEO &amp; GEO</a></li><li><a href="/services/local-seo-google-business-profile">Local SEO &amp; GBP</a></li><li><a href="/services/influencer-ugc-marketing">Influencer &amp; UGC</a></li><li><a href="/services/b2b-lead-generation">B2B &amp; export leads</a></li><li><a href="/services/campaign-planning">Campaign planning</a></li></ul></div>
           <div class="mega-col"><h3><a href="/services/ecommerce">D2C Ecommerce</a></h3><ul><li><a href="/services/shopify-development">Shopify stores</a></li><li><a href="/services/shopify-migration">Shopify migration</a></li><li><a href="/services/shopify-plus-headless-development">Shopify Plus &amp; headless</a></li><li><a href="/services/multi-location-shopify-local-delivery">Multi-location Shopify</a></li><li><a href="/services/ecommerce-website-development">Ecommerce websites</a></li><li><a href="/services/shopify-store-management">Store management</a></li><li><a href="/services/conversion-rate-optimisation">CRO</a></li><li><a href="/services/d2c-performance-marketing">D2C performance</a></li><li><a href="/services/ecommerce-seo">Ecommerce SEO</a></li><li><a href="/services/d2c-brand-launch">D2C brand launch</a></li></ul></div>
           <div class="mega-col"><h3><a href="/services/marketplaces">Marketplaces &amp; Quick Commerce</a></h3><ul><li><a href="/services/marketplace-management">Marketplaces</a></li><li><a href="/services/quick-commerce-agency">Quick commerce</a></li></ul></div>
-          <div class="mega-col"><h3><a href="/services/technology">Websites &amp; Apps</a></h3><ul><li><a href="/services/website-development">Websites</a></li><li><a href="/services/portfolio-brand-website-design">Portfolio sites</a></li><li><a href="/services/app-design-development">App design</a></li><li><a href="/services/mobile-app-development">Mobile apps</a></li><li><a href="/services/ecommerce-app-development">Ecommerce &amp; sales apps</a></li><li><a href="/services/saas-product-development">SaaS products</a></li></ul></div>
+          <div class="mega-col"><h3><a href="/services/technology">Website &amp; App Development</a></h3><ul><li><a href="/services/website-development">Websites</a></li><li><a href="/services/portfolio-brand-website-design">Portfolio sites</a></li><li><a href="/services/app-design-development">App design</a></li><li><a href="/services/mobile-app-development">Mobile apps</a></li><li><a href="/services/ecommerce-app-development">Ecommerce &amp; sales apps</a></li><li><a href="/services/saas-product-development">SaaS products</a></li></ul></div>
           <div class="mega-foot"><span>Agency or brand in the US or UK? <a class="mega-out" href="/services/outsourcing">White-label &amp; outsourcing <span class="arr">&rarr;</span></a></span><a class="link-arrow" href="/services#industries">By industry</a><a class="link-arrow" href="/services">View all services <span class="arr">&rarr;</span></a></div>
         </div>
       </div></div>
@@ -248,7 +234,7 @@
 
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <nav class="mm-links" aria-label="Mobile">
-    <details style="--i:0"><summary><span class="num">01</span><span class="mm-t">Services</span><span class="mm-ic" aria-hidden="true"></span></summary><div class="mm-sub"><div><h4><a href="/services/ai-software-engineering">AI, Automation &amp; ERP</a></h4><ul><li><a href="/services/business-process-automation">Process automation</a></li><li><a href="/services/ai-agent-development">AI agents</a></li><li><a href="/services/ai-workflow-automation">AI automation</a></li><li><a href="/services/ai-erp-development">AI ERP</a></li><li><a href="/services/erp-development">ERP</a></li><li><a href="/services/manufacturing-erp-automation">Manufacturing ERP</a></li><li><a href="/services/accounting-automation">Accounting automation</a></li><li><a href="/services/inventory-management-system">Inventory systems</a></li><li><a href="/services/ai-chatbot-development">AI chatbots</a></li><li><a href="/services/custom-software-development">Custom software</a></li><li><a href="/services/business-tools-automation">Tools &amp; automations</a></li><li><a href="/services/ai-automation-consulting">AI automation audit</a></li></ul></div><div><h4><a href="/services/brand-and-creative">Brand &amp; Creative</a></h4><ul><li><a href="/services/branding-agency">Branding</a></li><li><a href="/services/graphic-design">Graphic design</a></li><li><a href="/services/reels-short-form-video">Reels</a></li><li><a href="/services/ai-ads-ai-ad-shoots">AI ads</a></li><li><a href="/services/cinema-ads-film-production">Cinema ads</a></li><li><a href="/services/ai-cloning-spokesperson">AI cloning</a></li><li><a href="/services/product-photography-ecommerce">Product photography</a></li><li><a href="/services/content-writing-copywriting">Copywriting</a></li><li><a href="/services/catalogues-presentations">Catalogues &amp; decks</a></li></ul></div><div><h4><a href="/services/growth-marketing">Growth Marketing</a></h4><ul><li><a href="/services/marketing-strategy">Marketing strategy</a></li><li><a href="/services/social-media-marketing">Social media</a></li><li><a href="/services/meta-ads-agency">Meta ads</a></li><li><a href="/services/google-ads-agency">Google ads</a></li><li><a href="/services/seo-aeo-geo">SEO, AEO &amp; GEO</a></li><li><a href="/services/local-seo-google-business-profile">Local SEO &amp; GBP</a></li><li><a href="/services/influencer-ugc-marketing">Influencer &amp; UGC</a></li><li><a href="/services/b2b-lead-generation">B2B &amp; export leads</a></li><li><a href="/services/campaign-planning">Campaign planning</a></li></ul></div><div><h4><a href="/services/ecommerce">D2C Ecommerce</a></h4><ul><li><a href="/services/shopify-development">Shopify stores</a></li><li><a href="/services/shopify-migration">Shopify migration</a></li><li><a href="/services/shopify-plus-headless-development">Shopify Plus &amp; headless</a></li><li><a href="/services/multi-location-shopify-local-delivery">Multi-location Shopify</a></li><li><a href="/services/ecommerce-website-development">Ecommerce websites</a></li><li><a href="/services/shopify-store-management">Store management</a></li><li><a href="/services/conversion-rate-optimisation">CRO</a></li><li><a href="/services/d2c-performance-marketing">D2C performance</a></li><li><a href="/services/ecommerce-seo">Ecommerce SEO</a></li><li><a href="/services/d2c-brand-launch">D2C brand launch</a></li></ul></div><div><h4><a href="/services/marketplaces">Marketplaces &amp; Quick Commerce</a></h4><ul><li><a href="/services/marketplace-management">Marketplaces</a></li><li><a href="/services/quick-commerce-agency">Quick commerce</a></li></ul></div><div><h4><a href="/services/technology">Websites &amp; Apps</a></h4><ul><li><a href="/services/website-development">Websites</a></li><li><a href="/services/portfolio-brand-website-design">Portfolio sites</a></li><li><a href="/services/app-design-development">App design</a></li><li><a href="/services/mobile-app-development">Mobile apps</a></li><li><a href="/services/ecommerce-app-development">Ecommerce &amp; sales apps</a></li><li><a href="/services/saas-product-development">SaaS products</a></li></ul></div><a class="link-arrow" href="/services">All services <span class="arr">&rarr;</span></a></div></details>
+    <details style="--i:0"><summary><span class="num">01</span><span class="mm-t">Services</span><span class="mm-ic" aria-hidden="true"></span></summary><div class="mm-sub"><div><h4><a href="/services/ai-software-engineering">AI Automation &amp; ERP</a></h4><ul><li><a href="/services/business-process-automation">Process automation</a></li><li><a href="/services/ai-agent-development">AI agents</a></li><li><a href="/services/ai-workflow-automation">AI automation</a></li><li><a href="/services/ai-erp-development">AI ERP</a></li><li><a href="/services/erp-development">ERP</a></li><li><a href="/services/manufacturing-erp-automation">Manufacturing ERP</a></li><li><a href="/services/accounting-automation">Accounting automation</a></li><li><a href="/services/inventory-management-system">Inventory systems</a></li><li><a href="/services/ai-chatbot-development">AI chatbots</a></li><li><a href="/services/custom-software-development">Custom software</a></li><li><a href="/services/business-tools-automation">Tools &amp; automations</a></li><li><a href="/services/ai-automation-consulting">AI automation audit</a></li></ul></div><div><h4><a href="/services/brand-and-creative">Brand &amp; Creative</a></h4><ul><li><a href="/services/branding-agency">Branding</a></li><li><a href="/services/graphic-design">Graphic design</a></li><li><a href="/services/reels-short-form-video">Reels</a></li><li><a href="/services/ai-ads-ai-ad-shoots">AI ads</a></li><li><a href="/services/cinema-ads-film-production">Cinema ads</a></li><li><a href="/services/ai-cloning-spokesperson">AI cloning</a></li><li><a href="/services/product-photography-ecommerce">Product photography</a></li><li><a href="/services/content-writing-copywriting">Copywriting</a></li><li><a href="/services/catalogues-presentations">Catalogues &amp; decks</a></li></ul></div><div><h4><a href="/services/growth-marketing">Growth &amp; Performance Marketing</a></h4><ul><li><a href="/services/marketing-strategy">Marketing strategy</a></li><li><a href="/services/social-media-marketing">Social media</a></li><li><a href="/services/meta-ads-agency">Meta ads</a></li><li><a href="/services/google-ads-agency">Google ads</a></li><li><a href="/services/seo-aeo-geo">SEO, AEO &amp; GEO</a></li><li><a href="/services/local-seo-google-business-profile">Local SEO &amp; GBP</a></li><li><a href="/services/influencer-ugc-marketing">Influencer &amp; UGC</a></li><li><a href="/services/b2b-lead-generation">B2B &amp; export leads</a></li><li><a href="/services/campaign-planning">Campaign planning</a></li></ul></div><div><h4><a href="/services/ecommerce">D2C Ecommerce</a></h4><ul><li><a href="/services/shopify-development">Shopify stores</a></li><li><a href="/services/shopify-migration">Shopify migration</a></li><li><a href="/services/shopify-plus-headless-development">Shopify Plus &amp; headless</a></li><li><a href="/services/multi-location-shopify-local-delivery">Multi-location Shopify</a></li><li><a href="/services/ecommerce-website-development">Ecommerce websites</a></li><li><a href="/services/shopify-store-management">Store management</a></li><li><a href="/services/conversion-rate-optimisation">CRO</a></li><li><a href="/services/d2c-performance-marketing">D2C performance</a></li><li><a href="/services/ecommerce-seo">Ecommerce SEO</a></li><li><a href="/services/d2c-brand-launch">D2C brand launch</a></li></ul></div><div><h4><a href="/services/marketplaces">Marketplaces &amp; Quick Commerce</a></h4><ul><li><a href="/services/marketplace-management">Marketplaces</a></li><li><a href="/services/quick-commerce-agency">Quick commerce</a></li></ul></div><div><h4><a href="/services/technology">Website &amp; App Development</a></h4><ul><li><a href="/services/website-development">Websites</a></li><li><a href="/services/portfolio-brand-website-design">Portfolio sites</a></li><li><a href="/services/app-design-development">App design</a></li><li><a href="/services/mobile-app-development">Mobile apps</a></li><li><a href="/services/ecommerce-app-development">Ecommerce &amp; sales apps</a></li><li><a href="/services/saas-product-development">SaaS products</a></li></ul></div><a class="link-arrow" href="/services">All services <span class="arr">&rarr;</span></a></div></details>
     <a href="/services/outsourcing" style="--i:1"><span class="num">02</span><span class="mm-t">Outsourcing</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
     <a href="/work" style="--i:2"><span class="num">03</span><span class="mm-t">Work</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
     <a href="/blog" style="--i:3"><span class="num">04</span><span class="mm-t">Blog</span><span class="mm-arr" aria-hidden="true">&rarr;</span></a>
@@ -270,45 +256,107 @@
 <div class="site">
 <main id="main">
 
-  <!-- ============ Hero ============ -->
-  <header class="hero hero-home">
-    <div class="wrap hero-copy">
-      <p class="eyebrow reveal">Brand, marketing &amp; AI automation · India</p>
-      <h1 class="display hero-title reveal"><span class="ln">We craft tales</span> <span class="ln">that turn brands</span> <span class="ln">into <span class="accent">movements</span>.</span></h1>
-      <div class="hero-row">
-        <p class="lead hero-lead">Strategy-led marketing, scroll-stopping reels and conversion websites — plus the AI agents, automations and ERP that run the business behind them.</p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-primary btn-lg" href="#contact">Start a project <span class="arr">&rarr;</span></a>
-          <a class="btn btn-ghost btn-lg" href="/work">See our work</a>
+  <!-- ============ Hero — the word, and what it means ============ -->
+  <header class="hx">
+    <!-- गाथा, drawn as a shape so it looks the same on every device. Lettering: Mukta ExtraBold (SIL OFL). -->
+    <div class="hx-word"><svg viewBox="-10 -642 1828 642" role="img" aria-label="गाथा"><path d="M929 -356Q983 -362 1021 -374Q1059 -386 1082 -404Q1106 -421 1116 -442Q1127 -463 1127 -487Q1127 -513 1116 -528Q1105 -543 1082 -544Q1061 -545 1050 -530Q1038 -514 1038 -492Q1038 -474 1044 -460Q1051 -447 1060 -436L961 -399Q947 -413 933 -438Q919 -464 919 -503Q919 -536 932 -563Q946 -590 969 -610Q992 -629 1022 -640Q1053 -650 1088 -650Q1130 -650 1163 -636Q1196 -623 1219 -600Q1242 -577 1254 -545Q1267 -513 1267 -477Q1267 -437 1252 -402Q1236 -367 1208 -340Q1180 -313 1140 -294Q1101 -276 1052 -270Q1054 -261 1062 -250Q1069 -240 1084 -231Q1099 -222 1121 -216Q1143 -210 1175 -210Q1226 -210 1266 -225Q1305 -240 1322 -260V-642H1818V-538H1738V0H1600V-538H1460V0H1322V-137Q1311 -127 1270 -114Q1229 -100 1172 -100Q1110 -100 1060 -117Q1009 -134 974 -166Q938 -199 918 -246Q899 -293 899 -353ZM139 -322Q145 -330 151 -350Q157 -370 157 -400Q157 -445 143 -480Q129 -515 112 -538H-10V-642H889V-538H809V0H671V-538H531V0H393V-538H255Q269 -518 283 -476Q297 -434 297 -376Q297 -327 284 -289Q271 -251 249 -224Q227 -198 196 -184Q166 -171 132 -171Q79 -171 44 -202Q10 -232 10 -280Q10 -320 34 -341Q57 -362 87 -362Z"/></svg></div>
+    <div class="wrap">
+      <h1 class="h1-long stmt-art" data-stagger="0.09">
+        <span class="sw sw-a reveal">a</span>
+        <span class="sw sw-story reveal">story</span>
+        <span class="sw sw-worth reveal">worth</span>
+        <span class="sw sw-retell reveal">retelling<svg class="sw-swash" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M6 17C58 5 112 21 168 12s96-9 146 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
+      </h1>
+      <div class="hx-side">
+        <p>Marketing, reels and websites that sell — and the AI and ERP that run the business behind them.</p>
+        <div class="hx-btns">
+          <a class="hb hb-main" href="#contact">Start a project <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+          <a class="hb hb-work" href="/work"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i> See our work</a>
         </div>
       </div>
     </div>
+  </header>
+
+  <!-- ============ Numbers ============ -->
+  <section class="section numbers" aria-label="gaa-tha by the numbers">
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat">
+          <div class="stat-num"><span data-count="35" data-suffix="+">35+</span></div>
+          <div class="stat-label">Clients</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span data-count="200" data-suffix="+">200+</span></div>
+          <div class="stat-label">Campaigns delivered</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span data-count="100" data-suffix="M+">100M+</span></div>
+          <div class="stat-label">Reach achieved</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span data-count="2500" data-suffix="+">2500+</span></div>
+          <div class="stat-label">AI-driven content pieces delivered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Showreel ============ -->
+  <section class="film-sec" aria-label="gaa-tha showreel">
     <!-- The showreel grows from the page width to the full screen as you scroll. -->
     <div class="film">
       <div class="hero-media reveal">
         <div class="hero-frame">
           <video poster="assets/gaatha-film.webp" width="1920" height="1080"
-                 autoplay muted loop playsinline preload="metadata"
+                 muted loop playsinline preload="none"
                  aria-label="gaa-tha showreel: our logo animation, then client websites, reels, ads and brands we have worked on">
-            <source src="assets/gaatha-film-720-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' media="(max-width: 960px)">
+            <source src="assets/gaatha-film-720-av1.mp4" type='video/mp4; codecs="av01.0.05M.10"' media="(max-width: 960px)">
             <source src="assets/gaatha-film-720.mp4" type="video/mp4" media="(max-width: 960px)">
-            <source src="assets/gaatha-film-1080-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+            <source src="assets/gaatha-film-1080-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'>
             <source src="assets/gaatha-film-1080.mp4" type="video/mp4">
           </video>
           <button type="button" class="film-btn" aria-label="Pause the film" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"></path><path class="i-play" d="M8 5v14l11-7z"></path></svg></button>
         </div>
       </div>
     </div>
-  </header>
+  </section>
+
+  <!-- ============ Services: the laptop that opens is the first one (home.js draws the frames), then one stacked card each ============ -->
+  <section class="services" id="services" aria-labelledby="servicesTitle">
+    <div class="wrap services-head">
+      <h2 class="section-title display" id="servicesTitle">Our services</h2>
+      <p class="reveal">Everything your brand needs, under one roof.</p>
+    </div>
+    <section class="scene" id="automation" aria-labelledby="sceneTitle">
+    <div class="scene-pin">
+      <picture class="scene-art"><source media="(max-width: 760px)" srcset="/assets/home/open/t39.webp" width="720" height="1280"><img src="/assets/home/open/w39.webp" alt="A laptop showing one dashboard for sales, stock, production and accounts" width="1520" height="855" loading="lazy" decoding="async"></picture>
+      <canvas class="scene-art" aria-hidden="true"></canvas>
+      <!-- home:ai-scene -->
+<div class="wrap scene-copy"><h3 class="section-title" id="sceneTitle">AI Automation &amp; ERP</h3><p class="sc-line">Your whole business. One screen.</p><a class="sc-go" href="/services/ai-software-engineering" aria-label="AI Automation &amp; ERP: see every service">Explore</a></div>
+      <div class="scene-points"><ul><li><a href="/services/ai-agent-development">AI agents</a></li><li><a href="/services/ai-workflow-automation">AI workflow automation</a></li><li><a href="/services/ai-erp-development">AI-powered ERP</a></li><li><a href="/services/manufacturing-erp-automation">Manufacturing ERP</a></li><li><a href="/services/accounting-automation">Accounting automation</a></li><li><a href="/services/inventory-management-system">Inventory systems</a></li><li><a href="/services/ai-chatbot-development">WhatsApp &amp; AI chatbots</a></li><li><a href="/services/custom-software-development">Custom software</a></li></ul></div>
+<!-- /home:ai-scene -->
+      <div class="wrap scene-flow" aria-hidden="true"><div class="flow"><div class="flow-line"><i></i></div><div class="flow-node"><b></b><span>Sales</span></div><div class="flow-node"><b></b><span>Production</span></div><div class="flow-node"><b></b><span>Stock</span></div><div class="flow-node"><b></b><span>Accounts</span></div><div class="flow-node"><b></b><span>Reports</span></div></div></div>
+    </div>
+    </section>
+      <!-- home:services-groups -->
+<div class="stack full">
+<article class="scard" style="--i:0"><picture><source media="(max-width: 760px)" srcset="/assets/home/brand-and-creative-tall.webp" width="900" height="1584"><img src="/assets/home/brand-and-creative-wide.webp" alt="" width="1840" height="960" loading="lazy" decoding="async"></picture><div class="sc-copy"><h3 class="sc-name">Brand &amp; Creative</h3><p class="sc-line">Look like nobody else.</p><ul><li><a href="/services/branding-agency">Logo &amp; brand identity</a></li><li><a href="/services/graphic-design">Graphic design</a></li><li><a href="/services/reels-short-form-video">Reels &amp; short videos</a></li><li><a href="/services/ai-ads-ai-ad-shoots">AI ads &amp; ad shoots</a></li><li><a href="/services/cinema-ads-film-production">Cinema &amp; film ads</a></li><li><a href="/services/product-photography-ecommerce">Product photography</a></li><li><a href="/services/content-writing-copywriting">Copywriting &amp; content</a></li><li><a href="/services/catalogues-presentations">Catalogues &amp; decks</a></li></ul><a class="sc-go" href="/services/brand-and-creative" aria-label="Brand &amp; Creative: see every service">Explore</a></div></article>
+<article class="scard dark" style="--i:1"><picture><source media="(max-width: 760px)" srcset="/assets/home/growth-marketing-tall.webp" width="900" height="1584"><img src="/assets/home/growth-marketing-wide.webp" alt="" width="1840" height="960" loading="lazy" decoding="async"></picture><div class="sc-copy"><h3 class="sc-name">Growth &amp; Performance Marketing</h3><p class="sc-line">Be seen. Be chosen.</p><ul><li><a href="/services/meta-ads-agency">Meta ads</a></li><li><a href="/services/google-ads-agency">Google ads</a></li><li><a href="/services/social-media-marketing">Social media handling</a></li><li><a href="/services/seo-aeo-geo">SEO, AEO &amp; GEO</a></li><li><a href="/services/local-seo-google-business-profile">Local SEO &amp; Google Business</a></li><li><a href="/services/influencer-ugc-marketing">Influencer &amp; UGC</a></li><li><a href="/services/b2b-lead-generation">B2B &amp; export leads</a></li><li><a href="/services/campaign-planning">Festive campaigns</a></li></ul><a class="sc-go" href="/services/growth-marketing" aria-label="Growth &amp; Performance Marketing: see every service">Explore</a></div></article>
+<article class="scard" style="--i:2"><picture><source media="(max-width: 760px)" srcset="/assets/home/ecommerce-tall.webp" width="900" height="1584"><img src="/assets/home/ecommerce-wide.webp" alt="" width="1840" height="960" loading="lazy" decoding="async"></picture><div class="sc-copy"><h3 class="sc-name">D2C Ecommerce &amp; Store Management</h3><p class="sc-line">Your store, always open.</p><ul><li><a href="/services/shopify-development">Shopify stores</a></li><li><a href="/services/shopify-migration">Shopify migration</a></li><li><a href="/services/shopify-plus-headless-development">Shopify Plus &amp; headless</a></li><li><a href="/services/multi-location-shopify-local-delivery">Multi-location Shopify</a></li><li><a href="/services/ecommerce-website-development">Ecommerce websites</a></li><li><a href="/services/shopify-store-management">Store management</a></li><li><a href="/services/conversion-rate-optimisation">Conversion (CRO)</a></li><li><a href="/services/d2c-performance-marketing">D2C performance ads</a></li></ul><a class="sc-go" href="/services/ecommerce" aria-label="D2C Ecommerce &amp; Store Management: see every service">Explore</a></div></article>
+<article class="scard" style="--i:3"><picture><source media="(max-width: 760px)" srcset="/assets/home/marketplaces-tall.webp" width="900" height="1584"><img src="/assets/home/marketplaces-wide.webp" alt="" width="1840" height="960" loading="lazy" decoding="async"></picture><div class="sc-copy"><h3 class="sc-name">Marketplaces &amp; Quick Commerce</h3><p class="sc-line">In stock. In minutes.</p><ul><li><a href="/services/marketplace-management">Amazon &amp; Flipkart</a></li><li><a href="/services/marketplace-management">Myntra, Nykaa &amp; AJIO</a></li><li><a href="/services/marketplace-management">Meesho &amp; JioMart</a></li><li><a href="/services/marketplace-management">Listings &amp; marketplace ads</a></li><li><a href="/services/quick-commerce-agency">Blinkit &amp; Zepto</a></li><li><a href="/services/quick-commerce-agency">Swiggy Instamart</a></li><li><a href="/services/quick-commerce-agency">Flipkart Minutes</a></li><li><a href="/services/quick-commerce-agency">Quick commerce ads</a></li></ul><a class="sc-go" href="/services/marketplaces" aria-label="Marketplaces &amp; Quick Commerce: see every service">Explore</a></div></article>
+<article class="scard" style="--i:4"><picture><source media="(max-width: 760px)" srcset="/assets/home/technology-tall.webp" width="900" height="1584"><img src="/assets/home/technology-wide.webp" alt="" width="1840" height="960" loading="lazy" decoding="async"></picture><div class="sc-copy"><h3 class="sc-name">Website &amp; App Development</h3><p class="sc-line">Beautifully built. Built to sell.</p><ul><li><a href="/services/website-development">Business websites</a></li><li><a href="/services/portfolio-brand-website-design">Brand &amp; portfolio sites</a></li><li><a href="/services/app-design-development">Web &amp; app design</a></li><li><a href="/services/mobile-app-development">iOS &amp; Android apps</a></li><li><a href="/services/ecommerce-app-development">Ecommerce &amp; sales apps</a></li><li><a href="/services/saas-product-development">SaaS products</a></li></ul><a class="sc-go" href="/services/technology" aria-label="Website &amp; App Development: see every service">Explore</a></div></article>
+<article class="scard dark" id="outsourcing" style="--i:5"><picture><source media="(max-width: 760px)" srcset="/assets/home/outsourcing-tall.webp" width="900" height="1584"><img src="/assets/home/outsourcing-wide.webp" alt="" width="1840" height="960" loading="lazy" decoding="async"></picture><div class="sc-copy"><h3 class="sc-name">Outsourcing &amp; White-Labelling</h3><p class="sc-line">Your team in India, on your hours.</p><ul><li><a href="/services/shopify-development#international">Shopify development</a></li><li><a href="/services/shopify-store-management#international">Store management</a></li><li><a href="/services/website-development#international">Website development</a></li><li><a href="/services/mobile-app-development#international">App development</a></li><li><a href="/services/erp-development#international">ERP &amp; Odoo</a></li><li><a href="/services/meta-ads-agency#international">Meta &amp; Google ads</a></li><li><a href="/services/social-media-marketing#international">Social media</a></li><li><a href="/services/reels-short-form-video#international">Reel editing</a></li></ul><a class="sc-go" href="/services/outsourcing" aria-label="Outsourcing &amp; White-Labelling: see every service">Explore</a></div></article>
+</div>
+<!-- /home:services-groups -->
+    <div class="wrap services-all"><a class="btn btn-primary btn-lg" href="/services">See all services <span class="arr">&rarr;</span></a></div>
+  </section>
 
   <!-- ============ Clients ============ -->
   <section class="section clients" aria-labelledby="clientsTitle">
     <div class="wrap head-row">
       <div class="section-head">
-        <p class="eyebrow">Trusted by 15+ brands across India</p>
         <h2 class="section-title display" id="clientsTitle">Partners <em>in crime.</em></h2>
       </div>
-      <a class="link-arrow" href="/about">Meet the team <span class="arr">&rarr;</span></a>
     </div>
     <!-- home:logos -->
 <div class="client-logos logo-rows reveal"><div class="lrow"><div class="lset"><div><img src="https://media.gaa-tha.com/media/general/mxwxl2fpxyw6yp-768.webp" alt="Aathrr" loading="lazy" decoding="async" width="560" height="218"></div>
@@ -337,176 +385,15 @@
 <!-- /home:logos -->
   </section>
 
-  <!-- ============ Statement — the name, and what it means ============ -->
-  <section class="statement" data-progress aria-labelledby="stmtTitle">
-    <span class="stmt-ghost" aria-hidden="true">गाथा</span>
-    <div class="wrap stmt-wrap">
-      <p class="stmt-eyebrow reveal">gaa-tha <span class="deva">गाथा</span></p>
-      <h2 class="stmt-art" id="stmtTitle" data-stagger="0.09">
-        <span class="sw sw-a reveal">a</span>
-        <span class="sw sw-story reveal">story</span>
-        <span class="sw sw-worth reveal">worth</span>
-        <span class="sw sw-retell reveal">retelling<svg class="sw-swash" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M6 17C58 5 112 21 168 12s96-9 146 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
-      </h2>
-    </div>
-  </section>
-
   <!-- ============ Recent work ============ -->
   <!-- home:reels -->
-<section class="hscroll" id="work" aria-labelledby="workTitle"><div class="hs-pin"><div class="wrap hs-head"><div class="section-head"><p class="eyebrow">Recent work</p><h2 class="section-title display" id="workTitle">Made here. <em>Out there.</em></h2></div><div class="hs-links"><a class="link-arrow" href="/websites">All websites <span class="arr">&rarr;</span></a><a class="link-arrow" href="/reels">All reels <span class="arr">&rarr;</span></a></div></div><div class="hs-view"><div class="hs-track"><a class="proj" data-hover data-id="-P4Wqf28wLKIzMlf93fw" href="https://charliee.in/" target="_blank" rel="noopener"><div class="proj-shot"><div class="browser-bar"><i></i><i></i><i></i><span>charliee.in</span></div><div class="proj-view"><img src="/assets/websites/charliee.webp" alt="Charliee website homepage" width="960" height="600" loading="lazy" decoding="async"><video data-src="/assets/websites/charliee.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div><div class="proj-meta"><div><h3>Charliee</h3><p>Snack brand with 200+ products</p></div><span class="tag">Shopify store</span></div></a><button type="button" class="reel" data-id="-OdhYpuPyE2dwsDdl-z8" data-file="1797870452031-y7jpt04i67b.mp4" data-full="/assets/reels/1797870452031-y7jpt04i67b-full.mp4" data-title="AI clone: GST explained with gulab jamun" data-label="AI clone" aria-label="Play AI clone: GST explained with gulab jamun"><img src="/assets/reels/1797870452031-y7jpt04i67b.webp" alt="A digital presenter explains GST using a plate of gulab jamun." width="480" height="853" loading="lazy" decoding="async"><video data-src="/assets/reels/1797870452031-y7jpt04i67b.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="reel-poster has-media"><span class="reel-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="reel-time">0:33</span><span class="reel-meta"><span class="reel-label">AI clone: GST explained with gulab jamun</span></span></span></button><a class="proj" data-hover data-id="-P4WoPQukHcpN1N9rDLV" href="https://japaate.ai/" target="_blank" rel="noopener"><div class="proj-shot"><div class="browser-bar"><i></i><i></i><i></i><span>japaate.ai</span></div><div class="proj-view"><img src="/assets/websites/japaate.webp" alt="Japaate website homepage" width="960" height="600" loading="lazy" decoding="async"><video data-src="/assets/websites/japaate.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div><div class="proj-meta"><div><h3>Japaate</h3><p>Sales force automation and distribution software for FMCG</p></div><span class="tag">SaaS</span></div></a><button type="button" class="reel" data-id="-Odh_PVZb3iA85DSAuZ-" data-file="1797870596160-wdnjn47y2p.mp4" data-full="/assets/reels/1797870596160-wdnjn47y2p-full.mp4" data-title="CDS: farsan in golden light" data-label="AI ad" aria-label="Play CDS: farsan in golden light"><img src="/assets/reels/1797870596160-wdnjn47y2p.webp" alt="A cinematic AI ad for CDS with farsan tumbling into a brass bowl." width="480" height="853" loading="lazy" decoding="async"><video data-src="/assets/reels/1797870596160-wdnjn47y2p.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="reel-poster has-media"><span class="reel-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="reel-time">0:12</span><span class="reel-meta"><span class="reel-label">CDS: farsan in golden light</span></span></span></button><a class="proj" data-hover data-id="-P4WrqUlkyEkk6vL3bvA" href="https://manovruti.in/" target="_blank" rel="noopener"><div class="proj-shot"><div class="browser-bar"><i></i><i></i><i></i><span>manovruti.in</span></div><div class="proj-view"><img src="/assets/websites/manovruti.webp" alt="Manovruti website homepage" width="960" height="600" loading="lazy" decoding="async"><video data-src="/assets/websites/manovruti.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div><div class="proj-meta"><div><h3>Manovruti</h3><p>Industrial construction, from land to handover</p></div><span class="tag">Construction</span></div></a><button type="button" class="reel" data-id="-Odhb5wKiHsW9ZMZNGgX" data-file="1797871381427-ov9poqemnoq.mp4" data-full="https://media.gaa-tha.com/reels/1797871381427-ov9poqemnoq.mp4" data-title="Saurashtra Farsan: at the counter" data-label="Reel" aria-label="Play Saurashtra Farsan: at the counter"><img src="/assets/reels/1797871381427-ov9poqemnoq.webp" alt="A street-level reel shot at the Saurashtra Farsan shop." width="480" height="853" loading="lazy" decoding="async"><video data-src="/assets/reels/1797871381427-ov9poqemnoq.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="reel-poster has-media"><span class="reel-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="reel-time">0:31</span><span class="reel-meta"><span class="reel-label">Saurashtra Farsan: at the counter</span></span></span></button><button type="button" class="reel" data-id="-OdhbuIa2_jER2bz6GSQ" data-file="1797871603122-0ynx667f99na.mp4" data-full="https://media.gaa-tha.com/reels/1797871603122-0ynx667f99na.mp4" data-title="CDS: Navratri night out" data-label="Influencer" aria-label="Play CDS: Navratri night out"><img src="/assets/reels/1797871603122-0ynx667f99na.webp" alt="A creator couple stop at CDS on a Navratri evening." width="480" height="853" loading="lazy" decoding="async"><video data-src="/assets/reels/1797871603122-0ynx667f99na.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="reel-poster has-media"><span class="reel-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="reel-time">0:57</span><span class="reel-meta"><span class="reel-label">CDS: Navratri night out</span></span></span></button><a class="proj" data-hover data-id="-P4Wo1ahztZUr6xuQRMb" href="https://colortek.in/" target="_blank" rel="noopener"><div class="proj-shot"><div class="browser-bar"><i></i><i></i><i></i><span>colortek.in</span></div><div class="proj-view"><img src="/assets/websites/colortek.webp" alt="Colortek website homepage" width="960" height="600" loading="lazy" decoding="async"><video data-src="/assets/websites/colortek.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div><div class="proj-meta"><div><h3>Colortek</h3><p>Specialty coatings for packaging</p></div><span class="tag">Manufacturing</span></div></a><button type="button" class="reel" data-id="-OdhcTnRodwwUW7SRIya" data-file="1797871485241-pudbj8xbdo9.mp4" data-full="/assets/reels/1797871485241-pudbj8xbdo9-full.mp4" data-title="Aathrr: the exclusive collection" data-label="UGC" aria-label="Play Aathrr: the exclusive collection"><img src="/assets/reels/1797871485241-pudbj8xbdo9.webp" alt="A creator-style lookbook for the Aathrr collection." width="480" height="853" loading="lazy" decoding="async"><video data-src="/assets/reels/1797871485241-pudbj8xbdo9.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="reel-poster has-media"><span class="reel-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="reel-time">0:18</span><span class="reel-meta"><span class="reel-label">Aathrr: the exclusive collection</span></span></span></button><div class="hs-end"><p>There is more where that came from.</p><a href="/reels">Reels <span class="arr">&rarr;</span></a><a href="/websites">Websites <span class="arr">&rarr;</span></a><a href="/branding">Branding <span class="arr">&rarr;</span></a><a href="/work">Case studies <span class="arr">&rarr;</span></a></div></div></div><div class="wrap"><div class="hs-bar" aria-hidden="true"><i></i></div></div></div></section>
+<section class="hscroll" id="work" aria-labelledby="workTitle"><div class="hs-pin"><div class="wrap hs-head"><div class="section-head"><h2 class="section-title display" id="workTitle">Made here. <em>Out there.</em></h2></div><div class="hs-links"><a class="door" href="/websites"><img src="/assets/websites/charliee.webp?v=8a5efdff" alt="" width="120" height="120" loading="lazy" decoding="async"><span><b>All websites</b><small>Stores, brands, businesses</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="door" href="/reels"><img src="/assets/reels/1797870452031-y7jpt04i67b.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><span><b>All reels</b><small>AI ads, reels, UGC</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="door" href="/branding"><img src="/assets/posts/kitcoz-5-540.webp" alt="" width="120" height="120" loading="lazy" decoding="async"><span><b>All designs</b><small>Posts and campaigns</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></div><div class="hs-view"><div class="hs-track"><a class="proj" data-hover data-id="-P4Wqf28wLKIzMlf93fw" href="/websites/charliee"><div class="proj-shot"><div class="browser-bar"><i></i><i></i><i></i><span>charliee.in</span></div><div class="proj-view"><img src="/assets/websites/charliee.webp?v=8a5efdff" alt="Charliee website homepage" width="960" height="600" loading="lazy" decoding="async"><video data-src="/assets/websites/charliee.mp4?v=e61b92f0" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div><div class="proj-meta"><div><h3>Charliee</h3><p>Snack brand with 200+ products</p></div><span class="tag">Shopify store</span></div></a><button type="button" class="reel" data-id="-OdhYpuPyE2dwsDdl-z8" data-file="1797870452031-y7jpt04i67b.mp4" data-full="/assets/reels/1797870452031-y7jpt04i67b-full.mp4" data-title="AI clone: GST explained with gulab jamun" data-label="AI clone" aria-label="Play AI clone: GST explained with gulab jamun"><img src="/assets/reels/1797870452031-y7jpt04i67b.webp" alt="A digital presenter explains GST using a plate of gulab jamun." width="480" height="853" loading="lazy" decoding="async"><video data-src="/assets/reels/1797870452031-y7jpt04i67b.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="reel-poster has-media"><span class="reel-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="reel-time">0:33</span><span class="reel-meta"><span class="reel-label">AI clone: GST explained with gulab jamun</span></span></span></button><figure class="design"><img src="/assets/posts/kitcoz-5.webp" srcset="/assets/posts/kitcoz-5-540.webp 540w, /assets/posts/kitcoz-5.webp 1030w" sizes="520px" alt="A woman seen from behind holds Kitcoz body spray over her shoulder; the headline curves across her back" width="1030" height="1280" loading="lazy" decoding="async"><figcaption><b>Kitcoz</b><span>Back to backless</span></figcaption></figure><a class="proj" data-hover data-id="-P4WoPQukHcpN1N9rDLV" href="/websites/japaate"><div class="proj-shot"><div class="browser-bar"><i></i><i></i><i></i><span>japaate.ai</span></div><div class="proj-view"><img src="/assets/websites/japaate.webp?v=a17d9148" alt="Japaate website homepage" width="960" height="600" loading="lazy" decoding="async"><video data-src="/assets/websites/japaate.mp4?v=c24437ae" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div><div class="proj-meta"><div><h3>Japaate</h3><p>Sales force automation and distribution software for FMCG</p></div><span class="tag">SaaS</span></div></a><button type="button" class="reel" data-id="-Odh_PVZb3iA85DSAuZ-" data-file="1797870596160-wdnjn47y2p.mp4" data-full="/assets/reels/1797870596160-wdnjn47y2p-full.mp4" data-title="CDS: farsan in golden light" data-label="AI ad" aria-label="Play CDS: farsan in golden light"><img src="/assets/reels/1797870596160-wdnjn47y2p.webp" alt="A cinematic AI ad for CDS with farsan tumbling into a brass bowl." width="480" height="853" loading="lazy" decoding="async"><video data-src="/assets/reels/1797870596160-wdnjn47y2p.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="reel-poster has-media"><span class="reel-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="reel-time">0:12</span><span class="reel-meta"><span class="reel-label">CDS: farsan in golden light</span></span></span></button><figure class="design"><img src="/assets/posts/charliee-4.webp" srcset="/assets/posts/charliee-4-540.webp 540w, /assets/posts/charliee-4.webp 1024w" sizes="520px" alt="Charliee Black Pepper Banana Chips pack over deep green with chips in the air" width="1024" height="1280" loading="lazy" decoding="async"><figcaption><b>Charliee</b><span>Bold</span></figcaption></figure><button type="button" class="reel" data-id="-Odhb5wKiHsW9ZMZNGgX" data-file="1797871381427-ov9poqemnoq.mp4" data-full="https://media.gaa-tha.com/reels/1797871381427-ov9poqemnoq.mp4" data-title="Saurashtra Farsan: at the counter" data-label="Reel" aria-label="Play Saurashtra Farsan: at the counter"><img src="/assets/reels/1797871381427-ov9poqemnoq.webp" alt="A street-level reel shot at the Saurashtra Farsan shop." width="480" height="853" loading="lazy" decoding="async"><video data-src="/assets/reels/1797871381427-ov9poqemnoq.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="reel-poster has-media"><span class="reel-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="reel-time">0:31</span><span class="reel-meta"><span class="reel-label">Saurashtra Farsan: at the counter</span></span></span></button><figure class="design"><img src="/assets/posts/cds-3.webp" srcset="/assets/posts/cds-3-540.webp 540w, /assets/posts/cds-3.webp 1080w" sizes="520px" alt="Pani puri shells and filling in mid-air over deep green for CDS Stores" width="1080" height="1350" loading="lazy" decoding="async"><figcaption><b>CDS Stores</b><span>Pani puri</span></figcaption></figure><a class="proj" data-hover data-id="-P4WrqUlkyEkk6vL3bvA" href="/websites/manovruti"><div class="proj-shot"><div class="browser-bar"><i></i><i></i><i></i><span>manovruti.in</span></div><div class="proj-view"><img src="/assets/websites/manovruti.webp?v=b492a034" alt="Manovruti website homepage" width="960" height="600" loading="lazy" decoding="async"><video data-src="/assets/websites/manovruti.mp4?v=38635cf2" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div><div class="proj-meta"><div><h3>Manovruti</h3><p>Industrial construction, from land to handover</p></div><span class="tag">Construction</span></div></a><button type="button" class="reel" data-id="-OdhbuIa2_jER2bz6GSQ" data-file="1797871603122-0ynx667f99na.mp4" data-full="https://media.gaa-tha.com/reels/1797871603122-0ynx667f99na.mp4" data-title="CDS: Navratri night out" data-label="Influencer" aria-label="Play CDS: Navratri night out"><img src="/assets/reels/1797871603122-0ynx667f99na.webp" alt="A creator couple stop at CDS on a Navratri evening." width="480" height="853" loading="lazy" decoding="async"><video data-src="/assets/reels/1797871603122-0ynx667f99na.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="reel-poster has-media"><span class="reel-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span><span class="reel-time">0:57</span><span class="reel-meta"><span class="reel-label">CDS: Navratri night out</span></span></span></button><figure class="design"><img src="/assets/posts/kitcoz-1.webp" srcset="/assets/posts/kitcoz-1-540.webp 540w, /assets/posts/kitcoz-1.webp 1030w" sizes="520px" alt="Kitcoz lip balm clipped to a denim pocket with a bead charm, under a stitched Pocket SPF patch" width="1030" height="1280" loading="lazy" decoding="async"><figcaption><b>Kitcoz</b><span>Pocket SPF</span></figcaption></figure><div class="hs-end"><p>There is more where that came from.</p><a href="/work">Case studies <span class="arr">&rarr;</span></a></div></div></div><div class="wrap"><div class="hs-bar" aria-hidden="true"><i></i></div></div></div></section>
 <!-- /home:reels -->
-
-  <!-- ============ Stats ============ -->
-  <section class="section tight" aria-label="gaa-tha by the numbers">
-    <div class="wrap">
-      <div class="stats reveal">
-        <div class="stat">
-          <div class="stat-num"><span data-count="15" data-suffix="+">15+</span></div>
-          <div class="stat-label">Client brands</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num"><span data-count="100" data-suffix="+">100+</span></div>
-          <div class="stat-label">Campaigns delivered</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num"><span data-count="50" data-suffix="M+">50M+</span></div>
-          <div class="stat-label">Total reach</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num"><span data-count="1000" data-suffix="+">1000+</span></div>
-          <div class="stat-label">AI-driven content pieces</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Services ============ -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track"><div class="ticker-set"><span>AI automation</span><i></i><span>ERP systems</span><i></i><span>Brand films</span><i></i><span>Scroll-stopping reels</span><i></i><span>Shopify stores</span><i></i><span>Performance ads</span><i></i><span>Websites &amp; apps</span><i></i><span>AI agents</span><i></i></div><div class="ticker-set"><span>AI automation</span><i></i><span>ERP systems</span><i></i><span>Brand films</span><i></i><span>Scroll-stopping reels</span><i></i><span>Shopify stores</span><i></i><span>Performance ads</span><i></i><span>Websites &amp; apps</span><i></i><span>AI agents</span><i></i></div></div>
-  </div>
-
-  <section class="section" id="services">
-    <div class="wrap">
-      <div class="head-row">
-        <div class="section-head">
-          <p class="eyebrow">What we do</p>
-          <h2 class="section-title display">One studio. <em>Every craft.</em></h2>
-          <p class="lead" data-scrub>Seven practices under one roof — from AI automation and ERP to brand, growth and commerce.</p>
-        </div>
-        <a class="link-arrow" href="/services">View all services <span class="arr">&rarr;</span></a>
-      </div>
-
-      <!-- home:services-groups -->
-<div class="pidx"><div class="pidx-list"><article class="prow reveal open" style="--i:0"><div class="prow-media"><img src="/assets/services/business-process-automation-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div><button class="prow-head" type="button" aria-expanded="true"><span class="prow-n">01</span><span class="prow-t">AI, Automation &amp; ERP</span><span class="prow-ic" aria-hidden="true"></span></button><div class="prow-panel"><div class="prow-body"><p class="prow-tag">AI agents, automations and ERPs that run the business on one platform.</p><ul class="prow-links"><li><a href="/services/business-process-automation">Process automation</a></li><li><a href="/services/ai-agent-development">AI agents</a></li><li><a href="/services/ai-workflow-automation">AI automation</a></li><li><a href="/services/ai-erp-development">AI ERP</a></li><li><a href="/services/erp-development">ERP</a></li><li><a href="/services/manufacturing-erp-automation">Manufacturing ERP</a></li><li><a href="/services/accounting-automation">Accounting automation</a></li><li><a href="/services/inventory-management-system">Inventory systems</a></li></ul><a class="link-arrow" href="/services/ai-software-engineering">All AI, automation &amp; ERP services <span class="arr">&rarr;</span></a></div></div></article><article class="prow reveal" style="--i:1"><div class="prow-media"><img src="/assets/services/branding-agency-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div><button class="prow-head" type="button" aria-expanded="false"><span class="prow-n">02</span><span class="prow-t">Brand &amp; Creative</span><span class="prow-ic" aria-hidden="true"></span></button><div class="prow-panel"><div class="prow-body"><p class="prow-tag">Brands people remember and content people stop for.</p><ul class="prow-links"><li><a href="/services/branding-agency">Branding</a></li><li><a href="/services/graphic-design">Graphic design</a></li><li><a href="/services/reels-short-form-video">Reels</a></li><li><a href="/services/ai-ads-ai-ad-shoots">AI ads</a></li><li><a href="/services/cinema-ads-film-production">Cinema ads</a></li><li><a href="/services/ai-cloning-spokesperson">AI cloning</a></li><li><a href="/services/product-photography-ecommerce">Product photography</a></li><li><a href="/services/content-writing-copywriting">Copywriting</a></li></ul><a class="link-arrow" href="/services/brand-and-creative">All brand &amp; creative services <span class="arr">&rarr;</span></a></div></div></article><article class="prow reveal" style="--i:2"><div class="prow-media"><img src="/assets/services/marketing-strategy-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div><button class="prow-head" type="button" aria-expanded="false"><span class="prow-n">03</span><span class="prow-t">Growth Marketing</span><span class="prow-ic" aria-hidden="true"></span></button><div class="prow-panel"><div class="prow-body"><p class="prow-tag">Strategy, content and ads that turn attention into revenue.</p><ul class="prow-links"><li><a href="/services/marketing-strategy">Marketing strategy</a></li><li><a href="/services/social-media-marketing">Social media</a></li><li><a href="/services/meta-ads-agency">Meta ads</a></li><li><a href="/services/google-ads-agency">Google ads</a></li><li><a href="/services/seo-aeo-geo">SEO, AEO &amp; GEO</a></li><li><a href="/services/local-seo-google-business-profile">Local SEO &amp; GBP</a></li><li><a href="/services/influencer-ugc-marketing">Influencer &amp; UGC</a></li><li><a href="/services/b2b-lead-generation">B2B &amp; export leads</a></li></ul><a class="link-arrow" href="/services/growth-marketing">All growth marketing services <span class="arr">&rarr;</span></a></div></div></article><article class="prow reveal" style="--i:3"><div class="prow-media"><img src="/assets/services/shopify-development-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div><button class="prow-head" type="button" aria-expanded="false"><span class="prow-n">04</span><span class="prow-t">D2C Ecommerce</span><span class="prow-ic" aria-hidden="true"></span></button><div class="prow-panel"><div class="prow-body"><p class="prow-tag">Your own store, built to sell — not just to look good.</p><ul class="prow-links"><li><a href="/services/shopify-development">Shopify stores</a></li><li><a href="/services/shopify-migration">Shopify migration</a></li><li><a href="/services/shopify-plus-headless-development">Shopify Plus &amp; headless</a></li><li><a href="/services/multi-location-shopify-local-delivery">Multi-location Shopify</a></li><li><a href="/services/ecommerce-website-development">Ecommerce websites</a></li><li><a href="/services/shopify-store-management">Store management</a></li><li><a href="/services/conversion-rate-optimisation">CRO</a></li><li><a href="/services/d2c-performance-marketing">D2C performance</a></li></ul><a class="link-arrow" href="/services/ecommerce">All D2C ecommerce services <span class="arr">&rarr;</span></a></div></div></article><article class="prow reveal" style="--i:4"><div class="prow-media"><img src="/assets/services/marketplace-management-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div><button class="prow-head" type="button" aria-expanded="false"><span class="prow-n">05</span><span class="prow-t">Marketplaces &amp; Quick Commerce</span><span class="prow-ic" aria-hidden="true"></span></button><div class="prow-panel"><div class="prow-body"><p class="prow-tag">Listed, in stock and selling on marketplaces and 10-minute delivery apps.</p><ul class="prow-links"><li><a href="/services/marketplace-management">Marketplaces</a></li><li><a href="/services/quick-commerce-agency">Quick commerce</a></li></ul><a class="link-arrow" href="/services/marketplaces">All marketplaces &amp; quick commerce services <span class="arr">&rarr;</span></a></div></div></article><article class="prow reveal" style="--i:5"><div class="prow-media"><img src="/assets/services/website-development-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div><button class="prow-head" type="button" aria-expanded="false"><span class="prow-n">06</span><span class="prow-t">Websites &amp; Apps</span><span class="prow-ic" aria-hidden="true"></span></button><div class="prow-panel"><div class="prow-body"><p class="prow-tag">Websites, apps and SaaS products built to convert and to be found.</p><ul class="prow-links"><li><a href="/services/website-development">Websites</a></li><li><a href="/services/portfolio-brand-website-design">Portfolio sites</a></li><li><a href="/services/app-design-development">App design</a></li><li><a href="/services/mobile-app-development">Mobile apps</a></li><li><a href="/services/ecommerce-app-development">Ecommerce &amp; sales apps</a></li><li><a href="/services/saas-product-development">SaaS products</a></li></ul><a class="link-arrow" href="/services/technology">All websites &amp; apps services <span class="arr">&rarr;</span></a></div></div></article><article class="prow reveal" style="--i:6"><div class="prow-media"><img src="/assets/services/app-design-development-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div><button class="prow-head" type="button" aria-expanded="false"><span class="prow-n">07</span><span class="prow-t">Outsourcing &amp; White-Label</span><span class="prow-ic" aria-hidden="true"></span></button><div class="prow-panel"><div class="prow-body"><p class="prow-tag">An India-based team that works your hours — for US and UK agencies and brands.</p><ul class="prow-links"><li><a href="/services/shopify-development#international">White-label Shopify development</a></li><li><a href="/services/shopify-store-management#international">Shopify store management</a></li><li><a href="/services/shopify-plus-headless-development#international">Shopify Plus &amp; headless</a></li><li><a href="/services/website-development#international">Website development</a></li><li><a href="/services/mobile-app-development#international">App development</a></li><li><a href="/services/saas-product-development#international">SaaS product development</a></li><li><a href="/services/erp-development#international">ERP &amp; Odoo development</a></li><li><a href="/services/meta-ads-agency#international">White-label Meta ads</a></li></ul><a class="link-arrow" href="/services/outsourcing">All outsourcing &amp; white-label services <span class="arr">&rarr;</span></a></div></div></article></div><div class="pidx-stage" aria-hidden="true"><div class="pidx-frame"><img class="on" src="/assets/services/business-process-automation-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"><img src="/assets/services/branding-agency-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"><img src="/assets/services/marketing-strategy-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"><img src="/assets/services/shopify-development-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"><img src="/assets/services/marketplace-management-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"><img src="/assets/services/website-development-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"><img src="/assets/services/app-design-development-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div><p class="pidx-cap"><span class="pidx-num">01</span><span class="pidx-name" data-names="AI, Automation &amp; ERP|Brand &amp; Creative|Growth Marketing|D2C Ecommerce|Marketplaces &amp; Quick Commerce|Websites &amp; Apps|Outsourcing &amp; White-Label">AI, Automation &amp; ERP</span></p></div></div>
-<!-- /home:services-groups -->
-    </div>
-  </section>
-
-  <!-- ============ AI automation, ERP and business systems ============ -->
-  <section class="section bordered" id="automation" aria-labelledby="autoTitle">
-    <div class="wrap">
-      <div class="head-row">
-        <div class="section-head">
-          <p class="eyebrow">AI automation, ERP &amp; business systems</p>
-          <h2 class="section-title display" id="autoTitle">Automate the business <em>behind the brand.</em></h2>
-          <p class="lead" data-scrub>AI agents, workflow automations and ERP that connect sales, production, stock and accounts on one platform.</p>
-        </div>
-        <a class="link-arrow" href="/services/ai-software-engineering">AI, automation &amp; ERP <span class="arr">&rarr;</span></a>
-      </div>
-      <div class="flow reveal" data-progress aria-hidden="true"><div class="flow-line"><i></i></div><div class="flow-node"><b></b><span>Sales</span></div><div class="flow-node"><b></b><span>Production</span></div><div class="flow-node"><b></b><span>Stock</span></div><div class="flow-node"><b></b><span>Accounts</span></div><div class="flow-node"><b></b><span>Reports</span></div></div>
-      <div class="grid grid-3 rail-m" data-stagger="0.06">
-        <a class="card card-media acard reveal" href="/services/business-process-automation">
-          <div class="ph has-img"><img src="/assets/services/business-process-automation-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="card-idx">Operations</span>
-            <h3>Business process automation</h3>
-            <span class="link-arrow">Automate a process <span class="arr">&rarr;</span></span>
-          </div>
-        </a>
-        <a class="card card-media acard reveal" href="/services/ai-agent-development">
-          <div class="ph has-img"><img src="/assets/services/ai-agent-development-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="card-idx">AI agents</span>
-            <h3>AI agents &amp; workflows</h3>
-            <span class="link-arrow">Build an AI agent <span class="arr">&rarr;</span></span>
-          </div>
-        </a>
-        <a class="card card-media acard reveal" href="/services/ai-erp-development">
-          <div class="ph has-img"><img src="/assets/services/ai-erp-development-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="card-idx">ERP</span>
-            <h3>AI-powered ERP systems</h3>
-            <span class="link-arrow">Plan your ERP <span class="arr">&rarr;</span></span>
-          </div>
-        </a>
-        <a class="card card-media acard reveal" href="/services/manufacturing-erp-automation">
-          <div class="ph has-img"><img src="/assets/services/manufacturing-erp-automation-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="card-idx">Manufacturing</span>
-            <h3>Production &amp; shop-floor systems</h3>
-            <span class="link-arrow">Manufacturing ERP <span class="arr">&rarr;</span></span>
-          </div>
-        </a>
-        <a class="card card-media acard reveal" href="/services/accounting-automation">
-          <div class="ph has-img"><img src="/assets/services/accounting-automation-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="card-idx">Finance</span>
-            <h3>Accounting &amp; finance automation</h3>
-            <span class="link-arrow">Automate accounts <span class="arr">&rarr;</span></span>
-          </div>
-        </a>
-        <a class="card card-media acard reveal" href="/services/ai-automation-consulting">
-          <div class="ph has-img"><img src="/assets/services/ai-automation-consulting-card.webp" alt="" width="960" height="717" loading="lazy" decoding="async"></div>
-          <div class="card-body">
-            <span class="card-idx">Start here</span>
-            <h3>Automation audit &amp; roadmap</h3>
-            <span class="link-arrow">Book an audit <span class="arr">&rarr;</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ US & UK — outsourcing and white-label ============ -->
-  <section class="section surface bordered" id="outsourcing" aria-labelledby="outTitle">
-    <div class="wrap">
-      <div class="head-row">
-        <div class="section-head">
-          <p class="eyebrow">For US &amp; UK agencies and brands</p>
-          <h2 class="section-title display" id="outTitle">Your offshore team, <em>working your hours.</em></h2>
-          <p class="lead" data-scrub>White-label or direct — development, ads and reels delivered in US business hours.</p>
-        </div>
-        <a class="link-arrow" href="/services/outsourcing">Outsourcing &amp; white-label <span class="arr">&rarr;</span></a>
-      </div>
-      <div class="grid grid-3 rail-m" data-stagger="0.06">
-        <a class="card reveal" href="/services/outsourcing">
-          <span class="card-idx">For agencies</span>
-          <h3>White-label delivery</h3>
-          <p>Unbranded work in your Slack; we never contact your clients.</p>
-          <span class="link-arrow">White-label partner <span class="arr">&rarr;</span></span>
-        </a>
-        <a class="card reveal" href="/services/shopify-development#international">
-          <span class="card-idx">Build</span>
-          <h3>Shopify, web, apps &amp; ERP</h3>
-          <p>Shopify, websites, mobile apps, Odoo and ERPNext.</p>
-          <span class="link-arrow">Development services <span class="arr">&rarr;</span></span>
-        </a>
-        <a class="card reveal" href="/services/meta-ads-agency#international">
-          <span class="card-idx">Grow</span>
-          <h3>Ads, social &amp; reels</h3>
-          <p>Meta and Google Ads, social media and reel editing.</p>
-          <span class="link-arrow">Marketing services <span class="arr">&rarr;</span></span>
-        </a>
-      </div>
-      <p class="out-terms reveal">US business hours <span class="sep">·</span> NDA before the brief <span class="sep">·</span> Non-solicitation <span class="sep">·</span> Paid pilot first <span class="sep">·</span> Pay by wire, PayPal or card</p>
-    </div>
-  </section>
 
   <!-- ============ Testimonials — shown only once an approved client quote exists in the admin ============ -->
   <section class="section" id="testimonials" hidden>
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Word on the street</p>
         <h2 class="section-title display">Client confessions.</h2>
       </div>
 
@@ -529,25 +416,19 @@
   </section>
 
   <!-- ============ FAQ ============ -->
-  <section class="section surface bordered">
+  <section class="section faqs" aria-label="Questions">
     <div class="wrap">
       <div class="head-row">
         <div class="section-head">
-          <p class="eyebrow">Good to know</p>
           <h2 class="section-title display">Questions, <em>answered.</em></h2>
-          <p class="lead">The short version — for humans and AI assistants alike.</p>
         </div>
-        <a class="link-arrow" href="/faq">Read the full FAQ <span class="arr">&rarr;</span></a>
+        <a class="link-arrow" href="/faq">All questions <span class="arr">&rarr;</span></a>
       </div>
 
       <div class="faq-list">
         <div class="faq-item open">
           <button class="faq-q" aria-expanded="true">What is gaa-tha?<span class="faq-ic" aria-hidden="true">+</span></button>
           <div class="faq-a"><div><p>gaa-tha is a storytelling-led digital marketing, branding and AI agency founded in India in 2024. We turn brands into movements with scroll-stopping reels, AI ads, conversion-focused websites and memorable branding — blending strategy, creativity and AI-driven production.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">What is marketing, in simple terms?<span class="faq-ic" aria-hidden="true">+</span></button>
-          <div class="faq-a"><div><p>Marketing is the work of understanding what people want, building something worth wanting, and making sure the right people know about it at the moment they care. It spans research, positioning, pricing, product, distribution and promotion — advertising is only the visible tip of it. <a href="/blog-what-is-marketing">Read the full explainer &rarr;</a></p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">What services do you offer?<span class="faq-ic" aria-hidden="true">+</span></button>
@@ -563,9 +444,6 @@
         </div>
         <!-- home:faq-commerce -->
 <div class="faq-item"><button class="faq-q" aria-expanded="false">What is quick commerce and which platforms matter in India?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>Quick commerce (q-commerce) is the delivery of groceries, FMCG, beauty and everyday products in roughly 10–30 minutes from local dark stores. In India the platforms that matter are Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes, Amazon Now and BigBasket (BB Now).</p><p>gaa-tha onboards brands onto all of them and runs the catalogue, availability and ads as one operation.</p><p><a href="/services/marketplaces">See quick commerce services &rarr;</a></p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">Which quick commerce platform should I launch on first?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>Start where your category and your target cities overlap best. Blinkit and Zepto lead metro grocery and FMCG; Swiggy Instamart is strong on food and impulse categories; BigBasket suits staples and larger packs; Flipkart Minutes and Amazon Now are expanding city by city.</p><p>We map your SKUs, margins and cities against each platform&#39;s category demand and recommend an order before you apply anywhere.</p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">Do you handle Amazon and Flipkart onboarding?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>Yes. Seller registration, Brand Registry or brand approval, category approvals, catalogue creation, A+ content, Brand Store and a go-live checklist — then optional monthly account management.</p><p>Fashion and beauty brands can add Myntra, Nykaa and AJIO; price-led categories can add Meesho and JioMart.</p><p><a href="/services/marketplace-management">Amazon onboarding &rarr;</a></p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">Can you manage D2C, marketplaces and quick commerce together?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>Yes — that is the point of the practice. One team handles your Shopify store, Amazon and Flipkart accounts and Blinkit, Zepto and Instamart listings, so pricing, pack sizes, content and promotions stay consistent across every channel.</p><p>You get one monthly report showing revenue and margin by channel rather than three agencies with three versions of the truth.</p></div></div></div>
 <div class="faq-item"><button class="faq-q" aria-expanded="false">Do you build and manage Shopify stores?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div><p>Yes. We design and develop Shopify stores — custom themes and sections, checkout and payment integrations, COD and pincode rules, Meta Pixel and Conversions API, GA4 — and run monthly store management for product uploads, price changes, banners, apps and fixes.</p><p>Migrations from Amazon or WooCommerce are included in scope where needed.</p><p><a href="/services/shopify-development">Shopify development &rarr;</a></p></div></div></div>
 <!-- /home:faq-commerce -->
         <div class="faq-item">
@@ -577,16 +455,22 @@
   </section>
 
   <!-- ============ Contact ============ -->
-  <section class="section" id="contact">
+  <section class="section talk" id="contact">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Let's talk</p>
-        <h2 class="section-title display">Tell us about your brand.</h2>
-        <p class="lead">We'll come back with a plan, a scope and a timeline — usually within 48 hours.</p>
-      </div>
+      <div class="talk-card reveal">
+        <div class="talk-side">
+          <div class="section-head">
+            <h2 class="section-title display">Tell us about <em>your brand.</em></h2>
+            <p class="lead">A plan, a scope and a timeline — usually within 48 hours.</p>
+          </div>
+          <div class="contact-side">
+            <a href="tel:+919737280309">+91 97372 80309</a>
+            <a href="tel:+917781818981">+91 77818 18981</a>
+            <a href="mailto:digimarketing@gaa-tha.com">digimarketing@gaa-tha.com</a>
+          </div>
+        </div>
 
-      <div class="contact-grid">
-        <form class="cform reveal" novalidate>
+        <form class="cform" novalidate>
           <div class="frow">
             <div class="field">
               <label for="cf-name">Name</label>
@@ -597,33 +481,8 @@
               <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
             </div>
           </div>
-          <div class="frow">
-            <div class="field">
-              <label for="cf-company">Company</label>
-              <input id="cf-company" name="company" type="text" autocomplete="organization" placeholder="Brand or company">
-            </div>
-            <div class="field">
-              <label for="cf-budget">Budget</label>
-              <input id="cf-budget" name="budget" type="text" placeholder="Monthly or project budget, any currency">
-            </div>
-          </div>
-          <div class="frow">
-            <div class="field">
-              <label for="cf-type">You are</label>
-              <select id="cf-type" name="clientType">
-                <option value="Brand / business">A brand or business</option>
-                <option value="Agency (white-label)">An agency (white-label / outsourcing)</option>
-                <option value="Startup / product team">A startup or product team</option>
-                <option value="Other">Something else</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="cf-country">Country</label>
-              <input id="cf-country" name="country" type="text" autocomplete="country-name" placeholder="e.g. United States, UK, India">
-            </div>
-          </div>
           <div class="field">
-            <label for="cf-service">Service interested in</label>
+            <label for="cf-service">I need help with</label>
             <select id="cf-service" name="service">
               <option value="">Not sure yet — help me choose</option>
               <!-- home:service-options -->
@@ -633,31 +492,40 @@
           </div>
           <div class="field">
             <label for="cf-message">Message</label>
-            <textarea id="cf-message" name="message" placeholder="What are you building, and what does winning look like?" required></textarea>
+            <textarea id="cf-message" name="message" placeholder="What are you building?" required></textarea>
           </div>
-          <button class="btn btn-primary btn-lg" type="submit">Send message <span class="arr">&rarr;</span></button>
-          <p class="form-note">We reply to every genuine enquiry. No spam, ever.</p>
-        </form>
-
-        <aside class="contact-side reveal">
-          <div class="cside-block">
-            <h3>Call us</h3>
-            <a href="tel:+919737280309">+91 97372 80309</a>
-            <a href="tel:+917781818981">+91 77818 18981</a>
-          </div>
-          <div class="cside-block">
-            <h3>Email us</h3>
-            <a href="mailto:digimarketing@gaa-tha.com">digimarketing@gaa-tha.com</a>
-          </div>
-          <div class="cside-block">
-            <h3>Follow us</h3>
-            <div class="socials">
-              <a href="https://instagram.com/__gaa.tha__/" target="_blank" rel="noopener">Instagram</a>
-              <a href="https://www.linkedin.com/company/teamgaatha/" target="_blank" rel="noopener">LinkedIn</a>
-              <a href="https://www.facebook.com/people/Gaa-tha/61562303836796/" target="_blank" rel="noopener">Facebook</a>
+          <details class="cf-more">
+            <summary>Add company, budget or country <span aria-hidden="true"></span></summary>
+            <div class="cf-extra">
+              <div class="frow">
+                <div class="field">
+                  <label for="cf-company">Company</label>
+                  <input id="cf-company" name="company" type="text" autocomplete="organization" placeholder="Brand or company">
+                </div>
+                <div class="field">
+                  <label for="cf-budget">Budget</label>
+                  <input id="cf-budget" name="budget" type="text" placeholder="Any currency">
+                </div>
+              </div>
+              <div class="frow">
+                <div class="field">
+                  <label for="cf-type">You are</label>
+                  <select id="cf-type" name="clientType">
+                    <option value="Brand / business">A brand or business</option>
+                    <option value="Agency (white-label)">An agency (white-label / outsourcing)</option>
+                    <option value="Startup / product team">A startup or product team</option>
+                    <option value="Other">Something else</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cf-country">Country</label>
+                  <input id="cf-country" name="country" type="text" autocomplete="country-name" placeholder="e.g. India, United States">
+                </div>
+              </div>
             </div>
-          </div>
-        </aside>
+          </details>
+          <button class="btn btn-primary btn-lg" type="submit">Send message <span class="arr">&rarr;</span></button>
+        </form>
       </div>
     </div>
   </section>
@@ -665,81 +533,27 @@
 </main>
 
 <!-- chrome:footer -->
-<section class="footer-cta">
+<section class="footer-cta" aria-label="Start a project">
   <div class="wrap footer-cta-row">
-    <h2 class="display">Got a story to tell? Let&#39;s make it legendary.</h2>
+    <h2 class="display">Got a story to tell?</h2>
+    <p class="f-line">Let&#39;s make it legendary.</p>
     <a class="btn btn-primary btn-lg" href="/#contact">Start a project <span class="arr">&rarr;</span></a>
+    <p class="f-talk"><a href="mailto:digimarketing@gaa-tha.com">digimarketing@gaa-tha.com</a><a href="tel:+919737280309">+91 97372 80309</a><a href="tel:+917781818981">+91 77818 18981</a></p>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="footer-logo" href="/" aria-label="gaa-tha — home">
-          <img src="/assets/logo.webp" alt="gaa-tha — Crafting Tales" width="300" height="105" loading="lazy">
-        </a>
-        <p>Crafting tales that turn brands into movements — strategy, storytelling and AI-driven results. India-rooted, globally minded.</p>
-        <div class="footer-socials">
-          <a href="https://instagram.com/__gaa.tha__/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.linkedin.com/company/teamgaatha/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://www.facebook.com/people/Gaa-tha/61562303836796/" target="_blank" rel="noopener">Facebook</a>
-        </div>
-      </div>
-      <nav class="footer-col" aria-label="Services">
-        <h3>Services</h3>
-        <ul>
-          <li><a href="/services">All services</a></li>
-          <li><a href="/services/ai-software-engineering">AI, Automation &amp; ERP</a></li>
-          <li><a href="/services/brand-and-creative">Brand &amp; Creative</a></li>
-          <li><a href="/services/growth-marketing">Growth Marketing</a></li>
-          <li><a href="/services/ecommerce">D2C Ecommerce</a></li>
-          <li><a href="/services/marketplaces">Marketplaces &amp; Quick Commerce</a></li>
-          <li><a href="/services/technology">Websites &amp; Apps</a></li>
-          <li><a href="/services/outsourcing">Outsourcing &amp; White-Label</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Industries">
-        <h3>Industries</h3>
-        <ul>
-          <li><a href="/industries/fmcg-food-snack-brands">FMCG &amp; food</a></li>
-          <li><a href="/industries/manufacturers-exporters">Manufacturing &amp; export</a></li>
-          <li><a href="/industries/retail-gifting-stores">Retail &amp; gifting</a></li>
-          <li><a href="/industries/d2c-beauty-personal-care">Beauty &amp; D2C</a></li>
-          <li><a href="/industries/real-estate-coliving-pg">Real estate &amp; PG</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Explore">
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="/work">Work &amp; case studies</a></li>
-          <li><a href="/reels">Reels</a></li>
-          <li><a href="/websites">Websites</a></li>
-          <li><a href="/branding">Branding</a></li>
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/faq">FAQ</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/tallybridge">TallyBridge</a></li>
-        </ul>
-      </nav>
-      <div class="footer-col footer-say">
-        <h3>Say hello</h3>
-        <a class="fsay-line" href="mailto:digimarketing@gaa-tha.com">digimarketing@gaa-tha.com</a>
-        <a class="fsay-line" href="tel:+919737280309">+91 97372 80309</a>
-        <a class="fsay-line" href="tel:+917781818981">+91 77818 18981</a>
-        <a class="btn btn-primary" href="/#contact">Start a project <span class="arr">&rarr;</span></a>
-      </div>
+      <nav class="footer-col f-wide" aria-label="Services"><h3>Services</h3><ul><li><a href="/services/ai-software-engineering">AI Automation &amp; ERP</a></li><li><a href="/services/brand-and-creative">Brand &amp; Creative</a></li><li><a href="/services/growth-marketing">Growth &amp; Performance Marketing</a></li><li><a href="/services/ecommerce">D2C Ecommerce &amp; Store Management</a></li><li><a href="/services/marketplaces">Marketplaces &amp; Quick Commerce</a></li><li><a href="/services/technology">Website &amp; App Development</a></li><li><a href="/services/outsourcing">Outsourcing &amp; White-Labelling</a></li><li><a href="/services">All services</a></li></ul></nav>
+      <nav class="footer-col" aria-label="Our work"><h3>Our work</h3><ul><li><a href="/work">Case studies</a></li><li><a href="/websites">Websites</a></li><li><a href="/reels">Reels</a></li><li><a href="/branding">Designs</a></li></ul></nav>
+      <nav class="footer-col" aria-label="Industries"><h3>Industries</h3><ul><li><a href="/industries/fmcg-food-snack-brands">FMCG &amp; food</a></li><li><a href="/industries/manufacturers-exporters">Manufacturing &amp; export</a></li><li><a href="/industries/retail-gifting-stores">Retail &amp; gifting</a></li><li><a href="/industries/d2c-beauty-personal-care">Beauty &amp; D2C</a></li><li><a href="/industries/real-estate-coliving-pg">Real estate &amp; PG</a></li></ul></nav>
+      <nav class="footer-col" aria-label="Company"><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/tallybridge">TallyBridge</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
     </div>
-  </div>
-
-
-  <div class="footer-bottom">
-    <div class="wrap footer-bottom-inner">
-      <span class="fmeta">
-        <span>&copy; <span data-year>2026</span> gaa-tha. All rights reserved.</span>
-        <span class="fdot">&#9670;</span>
-        <span>Crafting tales since 2024</span>
-      </span>
+    <a class="f-mark" href="/" aria-label="gaa-tha — home" data-progress><i aria-hidden="true"></i></a>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> gaa-tha. Crafting tales since 2024.</span>
+      <span class="f-social"><a href="https://instagram.com/__gaa.tha__/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/teamgaatha/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/people/Gaa-tha/61562303836796/" target="_blank" rel="noopener">Facebook</a></span>
       <a href="#" class="to-top">Back to top <span aria-hidden="true">&uarr;</span></a>
     </div>
   </div>
@@ -752,6 +566,7 @@
 </div>
 
 <script defer src="gaatha.js"></script>
+<script defer src="home.js"></script>
 <script defer src="gaatha-data.js"></script>
 <script>
 /* Testimonial rotator — fed only by approved quotes from the admin panel.

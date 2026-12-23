@@ -197,7 +197,7 @@ For example, gaa-tha’s team in India handled strategy, campaigns, Instagram, p
 
 ## Where does gaa-tha fit, and when should you choose someone else?
 
-gaa-tha is a full-service digital agency founded in 2024 in Gujarat, with one in-house team covering brand, content, websites, Shopify, apps, AI and marketing. Our track record so far is 20+ websites built and 15+ client brands served, in India and abroad.
+gaa-tha is a full-service digital agency founded in 2024 in Gujarat, with one in-house team covering brand, content, websites, Shopify, apps, AI and marketing. Our track record so far is 20+ websites built and 35+ client brands served, in India and abroad.
 
 **We are a good fit for:** corporate, manufacturer and B2B websites ([website development](https://gaa-tha.com/services/website-development)); portfolio and brand sites ([portfolio and brand website design](https://gaa-tha.com/services/portfolio-brand-website-design)); Shopify stores ([Shopify development](https://gaa-tha.com/services/shopify-development)); iOS and Android apps in Flutter or React Native ([mobile app development](https://gaa-tha.com/services/mobile-app-development) and [app design and development](https://gaa-tha.com/services/app-design-development)); SaaS MVPs ([SaaS product development](https://gaa-tha.com/services/saas-product-development)); and the systems behind them ([custom software development](https://gaa-tha.com/services/custom-software-development)). Our difference is that the people building your site or app also understand the brand, the content and the marketing that will send it traffic.
 

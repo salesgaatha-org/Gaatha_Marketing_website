@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Homepage — the opening, the laptop scene, the stacked cards. Loaded by index.html only.
+   ========================================================================== */
+.home { --card-r: clamp(26px, 2.6vw, 36px); --big: clamp(2.375rem, 5.4vw, 4.75rem); }
+
+/* ---------- The opening (drawn by home.js) ---------- */
+.intro { cursor: default; }
+.intro svg { position: absolute; inset: 0; }
+html.intro-on:not(.intro-run) body { overflow: hidden; }
+/* The page waits behind the screen, then arrives as the arches open. */
+html.intro-run .hx-word { visibility: hidden; }
+html.intro-on .hx-word svg, html.intro-on .hx-word::before, html.intro-on .hx-word::after,
+html.intro-done .hx-word svg, html.intro-done .hx-word::before, html.intro-done .hx-word::after { animation: none; }
+html.intro-on:not(.intro-free) .stmt-art .sw.reveal { opacity: 0; transform: translateY(0.4em) rotate(var(--rot, 0deg)); transition: none; }
+html.intro-on:not(.intro-free) .sw-swash path { stroke-dashoffset: 660; transition: none; }
+html.intro-on:not(.intro-free) .hx-side { animation-play-state: paused; }
+html.intro-on:not(.intro-free) .nav { transform: translateY(-110%); transition: none; }
+html.intro-on .hx-side, html.intro-done .hx-side { animation-delay: 0.3s; }
+html.intro-free .stmt-art .sw { transition-delay: calc(var(--n, 0) * 90ms); }
+.stmt-art .sw:nth-child(2) { --n: 1; } .stmt-art .sw:nth-child(3) { --n: 2; } .stmt-art .sw:nth-child(4) { --n: 3; }
+
+/* ---------- Sections ---------- */
+.home .section { padding-block: clamp(64px, 9vw, 132px); }
+.home .section-head { gap: 18px; max-width: none; }
+.home .section-title, .home .hscroll .section-title { font-size: var(--big); line-height: 1; letter-spacing: -0.045em; }
+.home .head-row { margin-bottom: clamp(30px, 4vw, 56px); }
+
+/* ---------- Clients ---------- */
+.home .clients { padding-block: clamp(48px, 6vw, 88px) clamp(20px, 3vw, 40px); }
+.home .lset > div { border: 0; border-radius: 26px; background: #fff; box-shadow: 0 1px 0 rgba(60, 40, 10, 0.05), 0 18px 34px -30px rgba(60, 40, 10, 0.45); }
+
+/* ---------- Work ---------- */
+.home .hs-track > .reel, .home .hs-track > .proj, .home .hs-end { border-radius: 28px; overflow: hidden; }
+.home .hs-track > .proj { border: 0; background: #fff; box-shadow: 0 30px 60px -48px rgba(60, 40, 10, 0.6); }
+.home .hs-track .proj-meta p, .home .hs-track .reel-label { display: none; }
+.home .hs-track > .design { aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; }
+.home .design figcaption { display: none; }
+.home .design img { width: 100%; height: 100%; object-fit: cover; }
+.home .hs-pin { --h: min(60vh, 640px); }
+
+/* ---------- Numbers ---------- */
+.home .stats { background: none; box-shadow: none; border: 0; border-radius: 0; gap: clamp(28px, 4vw, 64px); overflow: visible; }
+.home .stat { background: none; padding: 0; border: 0; }
+.home .stat-num { font-size: clamp(2.875rem, 5.6vw, 5.25rem); letter-spacing: -0.06em; line-height: 1; }
+/* They follow the opening, so they get the room of an opening. */
+.home .numbers { padding-block: clamp(56px, 7.5vw, 112px) clamp(36px, 4.4vw, 64px); }
+@media (min-width: 961px) { .home .numbers .stats { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
+.home .stat-label { font-size: clamp(0.9375rem, 1.2vw, 1.0625rem); margin-top: 10px; color: var(--muted); }
+
+/* ---------- Our services ---------- */
+.services-head { padding-top: clamp(72px, 9vw, 140px); display: grid; justify-items: center; gap: 16px; text-align: center; }
+.services-head p { margin: 0; font-size: clamp(1.125rem, 1.7vw, 1.5rem); letter-spacing: -0.02em; color: var(--muted); }
+.services-all { display: grid; justify-items: center; padding-top: clamp(36px, 4.6vw, 64px); }
+
+/* ---------- The laptop that opens ---------- */
+/* Without scripts, or with less motion, it is one screen with the open laptop. */
+.scene { position: relative; background: var(--tile); --blend: #F1F0EA; }
+.scene-pin { position: relative; min-height: min(100vh, 900px); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; background: var(--blend); }
+.scene-pin::before, .scene-pin::after { content: ''; position: absolute; left: 0; right: 0; height: 90px; z-index: 1; pointer-events: none; }
+.scene-pin::before { top: 0; background: linear-gradient(180deg, var(--paper), transparent); }
+.scene-pin::after { bottom: 0; background: linear-gradient(0deg, var(--paper), transparent); }
+.scene-art, .scene-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+canvas.scene-art { display: none; }
+.scene { --soft: rgba(21, 22, 26, 0.56); --btn: var(--ink); --btn-ink: #fff; }
+.scene-copy { position: relative; z-index: 2; width: 100%; padding-top: clamp(68px, 9vh, 110px); display: grid; justify-items: center; text-align: center; }
+.home .scene .section-title { font-size: min(var(--big), 7vh); line-height: 1; letter-spacing: -0.045em; }
+.scene .sc-line { margin-top: 10px; }
+.scene .sc-go { position: relative; margin-top: 16px; padding: 11px 24px; }
+.scene .sc-go::before { display: none; }
+@media (min-width: 761px) { .scene-copy { padding-top: clamp(40px, 6.6vh, 74px); } }
+/* what it covers, on both sides of the laptop; each line arrives as the lid opens */
+.scene-points { position: relative; z-index: 2; width: 100%; }
+.scene-points a { display: inline-block; padding: 7px 0; font-weight: 700; font-size: clamp(1rem, 1.35vw, 1.25rem); letter-spacing: -0.02em; color: var(--ink); transition: color 0.3s; }
+.scene-points a:hover { color: var(--accent-ink); }
+html.scene-on .scene-points li { --o: clamp(0, (var(--open, 1) - var(--at)) * 5, 1); opacity: var(--o); transform: translateY(calc((1 - var(--o)) * 16px)); }
+.scene-points li:nth-child(1), .scene-points li:nth-child(5) { --at: 0.3; } .scene-points li:nth-child(2), .scene-points li:nth-child(6) { --at: 0.42; }
+.scene-points li:nth-child(3), .scene-points li:nth-child(7) { --at: 0.54; } .scene-points li:nth-child(4), .scene-points li:nth-child(8) { --at: 0.66; }
+@media (min-width: 1000px) and (min-aspect-ratio: 4/3) {
+    .scene-points { position: absolute; inset: 0; pointer-events: none; }
+    .scene-points ul { position: absolute; left: 50%; top: 52%; width: min(1360px, 100% - 2 * var(--pad)); transform: translate(-50%, -50%); display: grid; grid: repeat(4, auto) / auto-flow auto; justify-content: space-between; gap: 6px 0; }
+    .scene-points li:nth-child(n + 5) { text-align: right; }
+    .scene-points a { pointer-events: auto; }
+}
+@media (max-width: 999px), (max-aspect-ratio: 4/3) {
+    .scene-points { margin-top: auto; padding: 0 16px 20px; }
+    .scene-points ul { display: grid; grid: repeat(4, auto) / auto-flow auto; justify-content: space-between; width: min(100%, 460px); margin-inline: auto; }
+    .scene-points a { padding: 2px 0; font-size: 1rem; }
+}
+/* Very wide windows: keep the whole laptop, and let the picture's sides melt away. */
+@media (min-aspect-ratio: 16/9) { .scene-art { left: 50%; width: 177.8vh; height: 100%; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); } }
+.scene-flow { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(24px, 4vh, 44px); }
+.scene .flow { margin: 0 auto; max-width: 860px; --p: 1; }
+.scene .flow-line { top: 11px; background: rgba(60, 40, 10, 0.14); }
+.scene .flow-line::after { display: none; }
+.scene .flow-node { gap: 9px; }
+.scene .flow-node b { width: 12px; height: 12px; background: #DAD2C2; border: 0; }
+.scene .flow-node.lit b { background: var(--gold); box-shadow: 0 0 0 6px rgba(239, 165, 27, 0.2); }
+.scene .flow-node span { font-family: var(--sans); font-weight: 600; font-stretch: 100%; font-size: clamp(0.8125rem, 1.1vw, 1rem); letter-spacing: -0.005em; color: #A49C8C; }
+.scene .flow-node.lit span, html:not(.scene-on) .scene .flow-node span { color: var(--ink); }
+html:not(.scene-on) .scene .flow-node b { background: var(--gold); }
+html.scene-on .scene .flow { opacity: clamp(0, (var(--open, 1) - 0.55) * 4, 1); }
+html.scene-on .scene { height: 290vh; }
+html.scene-on .scene-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; }
+html.scene-on canvas.scene-art { display: block; }
+html.scene-on picture.scene-art { display: none; }
+
+@media (max-width: 760px) {
+    .scene-copy { padding-top: 78px; }
+    .home .scene .section-title { font-size: clamp(1.625rem, 7.6vw, 2.25rem); }
+    /* the whole laptop, whatever the phone's shape; the picture melts into the page above and below */
+    .scene-art { inset: auto; top: 50%; left: 50%; width: 108%; height: auto; aspect-ratio: 9 / 16; transform: translate(-50%, -50%); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+    .scene-art img { inset: 0; width: 100%; height: 100%; transform: none; }
+    .scene-points { padding: 0 24px 18px; } .scene-points a { font-size: 0.875rem; }
+    html.scene-on .scene { height: 250vh; }
+    .scene-flow { padding-bottom: 88px; }
+    .scene .flow-node span { font-size: 0.75rem; }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+    .scene-flow { display: none; } .scene-points { padding-bottom: 84px; }
+}
+
+/* ---------- Contact ---------- */
+.home .faqs .section-title { font-size: clamp(2.25rem, 4vw, 3.5rem); }
+.talk-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); padding: clamp(28px, 4.6vw, 68px); border-radius: clamp(30px, 3.4vw, 46px); background: #F4EFE5; }
+.talk-side { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.home .talk-card .section-title { font-size: clamp(2.25rem, 4.2vw, 3.75rem); }
+.talk-card .section-head { margin: 0; }
+.talk-card .contact-side { display: grid; gap: 8px; justify-items: start; }
+.talk-card .contact-side a { font-weight: 600; font-size: 1.0625rem; color: var(--ink); }
+.talk-card .contact-side a:hover { color: var(--accent-ink); }
+.talk-card .field input, .talk-card .field select, .talk-card .field textarea { border-color: transparent; border-radius: 16px; padding: 16px 18px; font-size: 1rem; }
+.talk-card .field select { padding-right: 42px; }
+.cf-more summary { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; font-weight: 600; font-size: 0.9375rem; color: var(--muted); }
+.cf-more summary::-webkit-details-marker { display: none; }
+.cf-more summary:hover { color: var(--ink); }
+.cf-more summary span { position: relative; width: 22px; height: 22px; border-radius: 50%; background: rgba(21, 22, 26, 0.08); }
+.cf-more summary span::before, .cf-more summary span::after { content: ''; position: absolute; left: 6px; top: 10px; width: 10px; height: 2px; background: var(--ink); transition: transform 0.4s var(--ease); }
+.cf-more summary span::after { transform: rotate(90deg); }
+.cf-more[open] summary span::after { transform: none; }
+.cf-extra { display: grid; gap: 16px; padding-top: 16px; }
+
+@media (max-width: 960px) {
+    .talk-card { grid-template-columns: minmax(0, 1fr); margin-inline: calc(var(--pad) * -0.45); }
+    .home .lset > div { border-radius: 20px; }
+    .home .hs-pin { --h: calc(min(80vw, 420px) * 0.625 + 84px); }
+    .home .stats { gap: 34px 22px; }
+}
+
+@media (scripting: none) {
+    .intro { display: none !important; }
+}

@@ -1,0 +1,832 @@
+{
+  "charliee": {
+    "services": [
+      "shopify-development",
+      "shopify-store-management",
+      "product-photography-ecommerce"
+    ],
+    "case": "charliee",
+    "about": [
+      "Charliee's Shopify store, designed and built by gaa-tha and managed month to month. Every pack sits on its own colour, so a range of 200+ snacks stays easy to shop.",
+      "Shoppers can start from a category, a mood or a price, and add to the cart without leaving the homepage."
+    ],
+    "screens": [
+      {
+        "file": "homepage",
+        "title": "Homepage"
+      },
+      {
+        "file": "shop-by-category",
+        "title": "Shop by category"
+      },
+      {
+        "file": "shop-by-mood",
+        "title": "Shop by mood"
+      },
+      {
+        "file": "pick-your-chikki",
+        "title": "Pick your chikki"
+      },
+      {
+        "file": "snack-drawer",
+        "title": "Snack drawer"
+      },
+      {
+        "file": "rs-60-and-under",
+        "title": "₹60 and under"
+      },
+      {
+        "file": "since-1992",
+        "title": "Since 1992"
+      },
+      {
+        "file": "videos-and-footer",
+        "title": "Videos and footer"
+      },
+      {
+        "file": "chikki-collection",
+        "title": "Chikki collection"
+      },
+      {
+        "file": "all-products",
+        "title": "All products"
+      },
+      {
+        "file": "product-page",
+        "title": "Product page"
+      },
+      {
+        "file": "about-charliee",
+        "title": "About Charliee"
+      },
+      {
+        "file": "gift-hampers",
+        "title": "Gift hampers"
+      },
+      {
+        "file": "journal",
+        "title": "Journal"
+      },
+      {
+        "file": "homepage-on-phone",
+        "title": "Homepage on phone",
+        "phone": true
+      },
+      {
+        "file": "shop-by-mood-on-phone",
+        "title": "Shop by mood on phone",
+        "phone": true
+      },
+      {
+        "file": "namkeen-on-phone",
+        "title": "Namkeen on phone",
+        "phone": true
+      },
+      {
+        "file": "product-page-on-phone",
+        "title": "Product page on phone",
+        "phone": true
+      }
+    ]
+  },
+  "japaate": {
+    "services": [
+      "website-development",
+      "saas-product-development",
+      "app-design-development"
+    ],
+    "about": [
+      "The website for Japaate, a sales force automation and distribution platform for FMCG. It explains one system to four different people: the salesman, the retailer, the distributor and the sales head.",
+      "Each product has its own page, and the homepage walks a visitor from the problem to a booked demo."
+    ],
+    "screens": [
+      {
+        "file": "homepage",
+        "title": "Homepage"
+      },
+      {
+        "file": "the-problem",
+        "title": "The problem"
+      },
+      {
+        "file": "the-brain-of-your-distribution",
+        "title": "The brain of your distribution"
+      },
+      {
+        "file": "ai-that-gets-smarter",
+        "title": "AI that gets smarter"
+      },
+      {
+        "file": "signals-into-answers",
+        "title": "Signals into answers"
+      },
+      {
+        "file": "built-for-the-sales-chain",
+        "title": "Built for the sales chain"
+      },
+      {
+        "file": "languages-and-integrations",
+        "title": "Languages and integrations"
+      },
+      {
+        "file": "live-in-14-days",
+        "title": "Live in 14 days"
+      },
+      {
+        "file": "built-for-every-category",
+        "title": "Built for every category"
+      },
+      {
+        "file": "salesman-app",
+        "title": "Salesman app"
+      },
+      {
+        "file": "ai-sales-assistant",
+        "title": "AI sales assistant"
+      },
+      {
+        "file": "admin-panel",
+        "title": "Admin panel"
+      },
+      {
+        "file": "fmcg-page",
+        "title": "FMCG page"
+      },
+      {
+        "file": "distributor-management",
+        "title": "Distributor management"
+      },
+      {
+        "file": "homepage-on-phone",
+        "title": "Homepage on phone",
+        "phone": true
+      },
+      {
+        "file": "the-brain-on-phone",
+        "title": "The brain on phone",
+        "phone": true
+      },
+      {
+        "file": "salesman-app-on-phone",
+        "title": "Salesman app on phone",
+        "phone": true
+      },
+      {
+        "file": "retailer-app-on-phone",
+        "title": "Retailer app on phone",
+        "phone": true
+      }
+    ]
+  },
+  "manovruti": {
+    "services": [
+      "portfolio-brand-website-design",
+      "website-development"
+    ],
+    "about": [
+      "A website for Manovruti, an integrated industrial construction company in Silvassa. The seven stages of a project, from land to handover, move sideways as you scroll.",
+      "Every stage has a page of its own in its own colour, next to the portfolio and plain-language guides on permissions."
+    ],
+    "screens": [
+      {
+        "file": "homepage",
+        "title": "Homepage"
+      },
+      {
+        "file": "seven-stages-one-partner",
+        "title": "Seven stages, one partner"
+      },
+      {
+        "file": "the-stages-in-motion",
+        "title": "The stages in motion"
+      },
+      {
+        "file": "why-choose-manovruti",
+        "title": "Why choose Manovruti"
+      },
+      {
+        "file": "architecture-and-planning",
+        "title": "Architecture and planning"
+      },
+      {
+        "file": "project-execution",
+        "title": "Project execution"
+      },
+      {
+        "file": "portfolio",
+        "title": "Portfolio"
+      },
+      {
+        "file": "about",
+        "title": "About"
+      },
+      {
+        "file": "insights",
+        "title": "Insights"
+      },
+      {
+        "file": "homepage-on-phone",
+        "title": "Homepage on phone",
+        "phone": true
+      },
+      {
+        "file": "seven-stages-on-phone",
+        "title": "Seven stages on phone",
+        "phone": true
+      },
+      {
+        "file": "portfolio-on-phone",
+        "title": "Portfolio on phone",
+        "phone": true
+      },
+      {
+        "file": "project-management-on-phone",
+        "title": "Project management on phone",
+        "phone": true
+      }
+    ]
+  },
+  "colortek": {
+    "services": [
+      "website-development",
+      "branding-agency",
+      "seo-aeo-geo"
+    ],
+    "case": "colortek",
+    "about": [
+      "A new website for Colortek's specialty coatings, designed, built and managed by gaa-tha. We audited the old site first, then rebuilt it with clear product lines and accurate company facts.",
+      "Buyers can start from the surface they need to coat, or from a gallery of real finishes."
+    ],
+    "screens": [
+      {
+        "file": "homepage",
+        "title": "Homepage"
+      },
+      {
+        "file": "rnd-focused-company",
+        "title": "R&D-focused company"
+      },
+      {
+        "file": "finishes-built-to-survive",
+        "title": "Finishes built to survive"
+      },
+      {
+        "file": "colour-across-every-surface",
+        "title": "Colour across every surface"
+      },
+      {
+        "file": "industries-we-serve",
+        "title": "Industries we serve"
+      },
+      {
+        "file": "responsibility",
+        "title": "Responsibility"
+      },
+      {
+        "file": "coating-ranges",
+        "title": "Coating ranges"
+      },
+      {
+        "file": "the-gallery",
+        "title": "The gallery"
+      },
+      {
+        "file": "about-colortek",
+        "title": "About Colortek"
+      },
+      {
+        "file": "glass-coatings",
+        "title": "Glass coatings"
+      },
+      {
+        "file": "plastic-coatings",
+        "title": "Plastic coatings"
+      },
+      {
+        "file": "metal-coatings",
+        "title": "Metal coatings"
+      },
+      {
+        "file": "notes-from-the-plant",
+        "title": "Notes from the plant"
+      },
+      {
+        "file": "homepage-on-phone",
+        "title": "Homepage on phone",
+        "phone": true
+      },
+      {
+        "file": "rnd-on-phone",
+        "title": "R&D on phone",
+        "phone": true
+      },
+      {
+        "file": "gallery-on-phone",
+        "title": "Gallery on phone",
+        "phone": true
+      },
+      {
+        "file": "glass-coatings-on-phone",
+        "title": "Glass coatings on phone",
+        "phone": true
+      }
+    ]
+  },
+  "kitcoz": {
+    "services": [
+      "shopify-development",
+      "branding-agency",
+      "conversion-rate-optimisation"
+    ],
+    "case": "kitcoz",
+    "about": [
+      "Kitcoz's Shopify store, built around skin concerns rather than product names. You choose what is bothering you, and the store finds the right product or kit.",
+      "The build included a combo-kit selector, concern filters, a pincode checker and a cart drawer with coupons."
+    ],
+    "screens": [
+      {
+        "file": "homepage",
+        "title": "Homepage"
+      },
+      {
+        "file": "bestsellers",
+        "title": "Bestsellers"
+      },
+      {
+        "file": "beat-the-winter",
+        "title": "Beat the winter"
+      },
+      {
+        "file": "find-your-fix",
+        "title": "Find your fix"
+      },
+      {
+        "file": "proof-not-promises",
+        "title": "Proof, not promises"
+      },
+      {
+        "file": "combo-kit-selector",
+        "title": "Combo kit selector"
+      },
+      {
+        "file": "back-to-backless",
+        "title": "Back to backless"
+      },
+      {
+        "file": "customer-reviews",
+        "title": "Customer reviews"
+      },
+      {
+        "file": "promises-we-keep",
+        "title": "Promises we keep"
+      },
+      {
+        "file": "hair-care",
+        "title": "Hair care"
+      },
+      {
+        "file": "product-page",
+        "title": "Product page"
+      },
+      {
+        "file": "combo-kits",
+        "title": "Combo kits"
+      },
+      {
+        "file": "about-kitcoz",
+        "title": "About Kitcoz"
+      },
+      {
+        "file": "homepage-on-phone",
+        "title": "Homepage on phone",
+        "phone": true
+      },
+      {
+        "file": "winter-care-on-phone",
+        "title": "Winter care on phone",
+        "phone": true
+      },
+      {
+        "file": "product-page-on-phone",
+        "title": "Product page on phone",
+        "phone": true
+      },
+      {
+        "file": "face-care-on-phone",
+        "title": "Face care on phone",
+        "phone": true
+      }
+    ]
+  },
+  "newrave": {
+    "services": [
+      "ecommerce-website-development",
+      "business-tools-automation",
+      "website-development"
+    ],
+    "case": "new-rave",
+    "about": [
+      "The online store of New Rave, a trading-card and hobby shop in Oshawa, Canada, which gaa-tha manages. Collectors shop by game, by set or by what is about to release.",
+      "Pre-orders, new arrivals and price drops each have their own shelf, and product data is prepared so new releases go up quickly."
+    ],
+    "screens": [
+      {
+        "file": "homepage",
+        "title": "Homepage"
+      },
+      {
+        "file": "pick-what-you-collect",
+        "title": "Pick what you collect"
+      },
+      {
+        "file": "pre-orders",
+        "title": "Pre-orders"
+      },
+      {
+        "file": "new-arrivals",
+        "title": "New arrivals"
+      },
+      {
+        "file": "deals-and-price-drops",
+        "title": "Deals and price drops"
+      },
+      {
+        "file": "your-local-card-shop",
+        "title": "Your local card shop"
+      },
+      {
+        "file": "yu-gi-oh-shelf",
+        "title": "Yu-Gi-Oh! shelf"
+      },
+      {
+        "file": "pokemon-cards",
+        "title": "Pokémon cards"
+      },
+      {
+        "file": "lego-sets",
+        "title": "LEGO sets"
+      },
+      {
+        "file": "all-pre-orders",
+        "title": "All pre-orders"
+      },
+      {
+        "file": "collector-guides",
+        "title": "Collector guides"
+      },
+      {
+        "file": "yu-gi-oh-cards",
+        "title": "Yu-Gi-Oh! cards"
+      },
+      {
+        "file": "homepage-on-phone",
+        "title": "Homepage on phone",
+        "phone": true
+      },
+      {
+        "file": "pre-orders-on-phone",
+        "title": "Pre-orders on phone",
+        "phone": true
+      },
+      {
+        "file": "pokemon-on-phone",
+        "title": "Pokémon on phone",
+        "phone": true
+      },
+      {
+        "file": "lego-on-phone",
+        "title": "LEGO on phone",
+        "phone": true
+      }
+    ]
+  },
+  "nitsoverseas": {
+    "services": [
+      "website-development",
+      "portfolio-brand-website-design"
+    ],
+    "about": [
+      "The website of NITS Overseas, a study-abroad consultancy and test-preparation institute in Vapi. Students can start from a country, a course or an exam.",
+      "Each destination has its own page, from Canada and the UK to MBBS abroad, and coaching has a clear home of its own."
+    ],
+    "screens": [
+      {
+        "file": "homepage",
+        "title": "Homepage"
+      },
+      {
+        "file": "who-we-are",
+        "title": "Who we are"
+      },
+      {
+        "file": "study-abroad-destinations",
+        "title": "Study abroad destinations"
+      },
+      {
+        "file": "our-coaching",
+        "title": "Our coaching"
+      },
+      {
+        "file": "services-overview",
+        "title": "Services overview"
+      },
+      {
+        "file": "why-choose-us",
+        "title": "Why choose us"
+      },
+      {
+        "file": "blog-and-inspiration",
+        "title": "Blog and inspiration"
+      },
+      {
+        "file": "about-nits-overseas",
+        "title": "About NITS Overseas"
+      },
+      {
+        "file": "study-in-canada",
+        "title": "Study in Canada"
+      },
+      {
+        "file": "study-in-the-uk",
+        "title": "Study in the UK"
+      },
+      {
+        "file": "coaching",
+        "title": "Coaching"
+      },
+      {
+        "file": "services",
+        "title": "Services"
+      },
+      {
+        "file": "mbbs-abroad",
+        "title": "MBBS abroad"
+      },
+      {
+        "file": "homepage-on-phone",
+        "title": "Homepage on phone",
+        "phone": true
+      },
+      {
+        "file": "destinations-on-phone",
+        "title": "Destinations on phone",
+        "phone": true
+      },
+      {
+        "file": "study-in-australia-on-phone",
+        "title": "Study in Australia on phone",
+        "phone": true
+      },
+      {
+        "file": "coaching-on-phone",
+        "title": "Coaching on phone",
+        "phone": true
+      }
+    ]
+  },
+  "primewires": {
+    "services": [
+      "website-development",
+      "seo-aeo-geo"
+    ],
+    "about": [
+      "A website for Prime Wires, which makes steel and stitching wire in Vasai. It is built to answer a buyer's real questions, from the right gauge to what each pin costs.",
+      "A cost-per-pin calculator, a machine compatibility finder and a library of wire guides sit beside the product pages."
+    ],
+    "screens": [
+      {
+        "file": "homepage",
+        "title": "Homepage"
+      },
+      {
+        "file": "product-range",
+        "title": "Product range"
+      },
+      {
+        "file": "how-we-make-our-wires",
+        "title": "How we make our wires"
+      },
+      {
+        "file": "tools-for-buyers",
+        "title": "Tools for buyers"
+      },
+      {
+        "file": "quality-control",
+        "title": "Quality control"
+      },
+      {
+        "file": "guides-and-articles",
+        "title": "Guides and articles"
+      },
+      {
+        "file": "stitching-wires",
+        "title": "Stitching wires"
+      },
+      {
+        "file": "steel-wires",
+        "title": "Steel wires"
+      },
+      {
+        "file": "wire-products",
+        "title": "Wire products"
+      },
+      {
+        "file": "about-prime-wires",
+        "title": "About Prime Wires"
+      },
+      {
+        "file": "cost-per-pin-calculator",
+        "title": "Cost per pin calculator"
+      },
+      {
+        "file": "machine-compatibility-finder",
+        "title": "Machine compatibility finder"
+      },
+      {
+        "file": "knowledge-centre",
+        "title": "Knowledge centre"
+      },
+      {
+        "file": "homepage-on-phone",
+        "title": "Homepage on phone",
+        "phone": true
+      },
+      {
+        "file": "product-range-on-phone",
+        "title": "Product range on phone",
+        "phone": true
+      },
+      {
+        "file": "stitching-wires-on-phone",
+        "title": "Stitching wires on phone",
+        "phone": true
+      },
+      {
+        "file": "calculator-on-phone",
+        "title": "Calculator on phone",
+        "phone": true
+      }
+    ]
+  },
+  "gipacktech": {
+    "services": [
+      "website-development",
+      "b2b-lead-generation",
+      "ai-ads-ai-ad-shoots"
+    ],
+    "case": "gi-packtech",
+    "about": [
+      "GI PackTech's website, built and managed by gaa-tha for buyers around the world. It leads with what packaging protects, then lets each buyer find a product, an industry or a material.",
+      "Many of the product pictures were made with AI, so the whole range looks consistent."
+    ],
+    "screens": [
+      {
+        "file": "homepage",
+        "title": "Homepage"
+      },
+      {
+        "file": "the-true-cost-of-packaging",
+        "title": "The true cost of packaging"
+      },
+      {
+        "file": "product-range",
+        "title": "Product range"
+      },
+      {
+        "file": "drum-liners-by-size",
+        "title": "Drum liners by size"
+      },
+      {
+        "file": "solutions-by-role",
+        "title": "Solutions by role"
+      },
+      {
+        "file": "featured-products",
+        "title": "Featured products"
+      },
+      {
+        "file": "product-images",
+        "title": "Product images"
+      },
+      {
+        "file": "industries-we-serve",
+        "title": "Industries we serve"
+      },
+      {
+        "file": "in-house-manufacturing",
+        "title": "In-house manufacturing"
+      },
+      {
+        "file": "round-drum-liners",
+        "title": "Round drum liners"
+      },
+      {
+        "file": "industries",
+        "title": "Industries"
+      },
+      {
+        "file": "all-products",
+        "title": "All products"
+      },
+      {
+        "file": "pharmaceutical-page",
+        "title": "Pharmaceutical page"
+      },
+      {
+        "file": "material-guide",
+        "title": "Material guide"
+      },
+      {
+        "file": "homepage-on-phone",
+        "title": "Homepage on phone",
+        "phone": true
+      },
+      {
+        "file": "the-true-cost-on-phone",
+        "title": "The true cost on phone",
+        "phone": true
+      },
+      {
+        "file": "jumbo-bags-on-phone",
+        "title": "Jumbo bags on phone",
+        "phone": true
+      },
+      {
+        "file": "industries-on-phone",
+        "title": "Industries on phone",
+        "phone": true
+      }
+    ]
+  },
+  "spectrapack": {
+    "services": [
+      "website-development",
+      "seo-aeo-geo"
+    ],
+    "about": [
+      "A website for Spectra Pack, which prints rolls and pouches in Umbergaon. Buyers can search by what they pack, by format or by feature.",
+      "The plant gets its own story, and guides from the shop floor explain films, artwork and minimum orders in plain words."
+    ],
+    "screens": [
+      {
+        "file": "homepage",
+        "title": "Homepage"
+      },
+      {
+        "file": "what-we-do",
+        "title": "What we do"
+      },
+      {
+        "file": "packaging-by-industry",
+        "title": "Packaging by industry"
+      },
+      {
+        "file": "find-your-format",
+        "title": "Find your format"
+      },
+      {
+        "file": "four-steps-one-roof",
+        "title": "Four steps, one roof"
+      },
+      {
+        "file": "from-the-shop-floor",
+        "title": "From the shop floor"
+      },
+      {
+        "file": "pouches-rolls-and-bags",
+        "title": "Pouches, rolls and bags"
+      },
+      {
+        "file": "industries",
+        "title": "Industries"
+      },
+      {
+        "file": "the-plant",
+        "title": "The plant"
+      },
+      {
+        "file": "vision",
+        "title": "Vision"
+      },
+      {
+        "file": "guides",
+        "title": "Guides"
+      },
+      {
+        "file": "homepage-on-phone",
+        "title": "Homepage on phone",
+        "phone": true
+      },
+      {
+        "file": "products-on-phone",
+        "title": "Products on phone",
+        "phone": true
+      },
+      {
+        "file": "the-plant-on-phone",
+        "title": "The plant on phone",
+        "phone": true
+      }
+    ]
+  }
+}
