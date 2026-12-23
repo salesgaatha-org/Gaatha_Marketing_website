@@ -37,6 +37,8 @@
         });
     });
 
+    /* The showreel is part of the opening, so it does not wait for a scroll. */
+    if (io) requestAnimationFrame(function () { document.querySelectorAll('.film .reveal').forEach(function (el) { el.classList.add('in'); }); });
     observe(document);
     /* Public hook used by the Firebase data layer for injected cards. */
     window.gaathaObserveReveals = observe;
@@ -85,22 +87,6 @@
             c.style.setProperty('--tx', (((e.clientY - r.top) / r.height - 0.5) * -4).toFixed(2) + 'deg');
         }, { passive: true });
 
-        /* The hero reel tilts a few degrees toward the pointer. */
-        var frame = document.querySelector('.hero-frame');
-        if (frame) {
-            var host = frame.closest('.hero') || frame;
-            host.addEventListener('pointermove', function (e) {
-                var r = frame.getBoundingClientRect();
-                var x = (e.clientX - r.left - r.width / 2) / r.width;
-                var y = (e.clientY - r.top - r.height / 2) / r.height;
-                frame.style.setProperty('--ry', (Math.max(-1, Math.min(1, x)) * 5).toFixed(2) + 'deg');
-                frame.style.setProperty('--rx', (Math.max(-1, Math.min(1, y)) * -4).toFixed(2) + 'deg');
-            }, { passive: true });
-            host.addEventListener('pointerleave', function () {
-                frame.style.setProperty('--ry', '0deg'); frame.style.setProperty('--rx', '0deg');
-            });
-        }
-
         /* Large buttons lean toward the pointer. */
         document.querySelectorAll('.btn-lg, .nav-cta, .hero-actions .btn').forEach(function (b) {
             b.addEventListener('pointermove', function (e) {
@@ -112,30 +98,29 @@
         });
     }
 
-    /* ------------------------------ Count-up -------------------------------- */
+    /* ------------------------------ Counters --------------------------------- */
+    /* Every digit gets a drum of numerals that rolls to its value. The real
+       figure stays in the page for assistive tech and search. */
     function countUp(el) {
-        var raw = el.dataset.count;
-        var num = parseFloat(raw);
-        var suffix = el.dataset.suffix || '';
-        if (isNaN(num)) { el.textContent = raw + suffix; return; }
-        var dur = 1500, start = 0;
-        function tick(now) {
-            if (!start) start = now;
-            var t = Math.min((now - start) / dur, 1);
-            var eased = 1 - Math.pow(1 - t, 3);
-            var val = num >= 100 ? Math.round(num * eased)
-                                 : Math.round(num * eased * 10) / 10;
-            el.textContent = val + suffix;
-            if (t < 1) requestAnimationFrame(tick);
-            else el.textContent = raw + suffix;
-        }
-        requestAnimationFrame(tick);
+        var text = el.textContent.trim(), odo = document.createElement('span'), k = 0;
+        odo.className = 'odo'; odo.setAttribute('aria-hidden', 'true');
+        text.split('').forEach(function (ch) {
+            var cell = document.createElement('span'), drum = document.createElement('i');
+            if (/\d/.test(ch)) {
+                drum.textContent = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9';
+                drum.style.setProperty('--i', k++);
+                requestAnimationFrame(function () { requestAnimationFrame(function () { drum.style.transform = 'translateY(-' + ch * 10 + '%)'; }); });
+            } else drum.textContent = ch;
+            cell.appendChild(drum); odo.appendChild(cell);
+        });
+        el.innerHTML = '<span class="sr-only">' + text + '</span>';
+        el.appendChild(odo);
     }
 
     var counters = document.querySelectorAll('[data-count]');
     if (counters.length) {
         if (reduce || !('IntersectionObserver' in window)) {
-            counters.forEach(function (el) { el.textContent = el.dataset.count + (el.dataset.suffix || ''); });
+            /* The figures are already in the page. */
         } else {
             var cIO = new IntersectionObserver(function (entries) {
                 entries.forEach(function (e) {
@@ -155,6 +140,7 @@
     document.body.appendChild(bar);
 
     var ticking = false, shrunk = null, lastY = window.scrollY;
+    var qbar = document.querySelector('.qbar'), qend = document.querySelector('.footer-cta'), qform = document.querySelector('.cform');
     var ghost = document.querySelector('.stmt-ghost');
     var ghostTop = ghost ? ghost.getBoundingClientRect().top + window.scrollY : 0;
     function onScroll() {
@@ -166,6 +152,13 @@
             if (nav) {
                 if (y > lastY + 6 && y > 320) nav.classList.add('nav-away');
                 else if (y < lastY - 6 || y <= 320) nav.classList.remove('nav-away');
+            }
+            if (qbar && nav) {
+                var end = qend && qend.getBoundingClientRect().top < window.innerHeight * 0.92;
+                var form = qform && qform.getBoundingClientRect();
+                var inForm = form && form.top < window.innerHeight * 0.8 && form.bottom > 0;
+                /* Only while the menu bar is tucked away, so there is never a bar at both ends. */
+                qbar.classList.toggle('on', nav.classList.contains('nav-away') && y > window.innerHeight * 0.9 && !end && !inForm);
             }
             if (ghost && !reduce) ghost.style.transform = 'translate3d(' + (-(y - ghostTop) * 0.06).toFixed(1) + 'px,0,0)';
             lastY = y;
@@ -280,7 +273,14 @@
 
     /* Blocks marked data-progress (and the footer call-to-action) get --p, 0 → 1,
        as they travel up through the viewport. */
-    var scenes = Array.prototype.slice.call(document.querySelectorAll('[data-progress], .footer-cta'));
+    var scenes = Array.prototype.slice.call(document.querySelectorAll('[data-progress], .footer-cta, .steps'));
+    document.querySelectorAll('.steps').forEach(function (s) {
+        s.style.setProperty('--n', s.children.length);
+        Array.prototype.forEach.call(s.children, function (c, i) { c.style.setProperty('--i', i); });
+    });
+    document.querySelectorAll('.ticks').forEach(function (u) {
+        Array.prototype.forEach.call(u.children, function (c, i) { c.style.setProperty('--i', i); });
+    });
     var flowNodes = document.querySelectorAll('.flow-node');
 
     /* Practice index: rows open one at a time on desktop, and the picture
@@ -318,8 +318,48 @@
     });
     var narrow = window.matchMedia('(max-width: 960px)');
 
-    var frame = document.querySelector('.hero .hero-frame');
-    var copy = document.querySelector('.hero .hero-copy');
+    /* Opening film: --fp runs 0 → 1 while the showreel travels from under the
+       headline to the middle of the screen. */
+    var film = document.querySelector('.film'), frame = film && film.querySelector('.hero-frame'), pinEl = film && film.querySelector('.hero-media');
+    var filmFrom = 0, filmTo = 0, filmP = -1;
+    /* Work track: on wide screens with a mouse the section pins and the track
+       travels sideways; everywhere else it is a plain swipe rail. */
+    var hs = document.querySelector('.hscroll'), hsTrack = hs && hs.querySelector('.hs-track'), hsMax = 0, hsTop = 0, hsP = -1;
+    var roomy = window.matchMedia('(min-width: 961px) and (min-height: 620px)');
+    var HS_PACE = 0.8; /* screens of scroll per screen of travel */
+    function measure() {
+        var y = window.scrollY;
+        if (hs) {
+            var pin = fine && roomy.matches;
+            hs.classList.toggle('pinned', pin);
+            if (pin) {
+                hsMax = Math.max(0, hsTrack.scrollWidth - document.documentElement.clientWidth);
+                hs.style.height = Math.round(window.innerHeight + hsMax * HS_PACE) + 'px';
+                hsTop = hs.getBoundingClientRect().top + y;
+            } else { hsMax = 0; hs.style.height = ''; hsTrack.style.transform = ''; }
+            hsP = -1;
+        }
+        if (film) {
+            filmFrom = film.getBoundingClientRect().top + y;
+            filmTo = filmFrom - (parseFloat(getComputedStyle(pinEl).top) || 0);
+            if (getComputedStyle(pinEl).position !== 'sticky') filmTo = Math.min(filmFrom, window.innerHeight * 0.42);
+            var wrap = document.querySelector('.hero-home .hero-row');
+            frame.style.setProperty('--k0', Math.min(1, wrap.clientWidth / pinEl.offsetWidth).toFixed(4));
+            filmP = -1;
+        }
+    }
+    measure();
+    window.addEventListener('load', measure);
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body); else window.addEventListener('resize', measure);
+    if (hs) {
+        /* Tabbing to a card that is off to the side scrolls the page to it. */
+        hs.addEventListener('focusin', function (e) {
+            if (!hsMax || !e.target.matches(':focus-visible')) return;
+            var c = e.target.closest('.hs-track > *'); if (!c) return;
+            var x = Math.max(0, Math.min(hsMax, c.offsetLeft - 80)), to = hsTop + x * HS_PACE;
+            if (window.gaathaLenis) window.gaathaLenis.scrollTo(to, { immediate: true }); else window.scrollTo(0, to);
+        });
+    }
     var ticker = document.querySelector('.ticker'), track = ticker && ticker.querySelector('.ticker-track');
     var tx = 0, dir = -1, lastY = window.scrollY, vel = 0, lastT = 0;
     if (ticker) ticker.classList.add('js-run');
@@ -331,13 +371,17 @@
         vel += (dy - vel) * 0.18;
         if (Math.abs(dy) > 0.5) dir = dy > 0 ? -1 : 1;
 
-        if (frame && y < vh * 1.2) {
-            var t = Math.min(1, y / vh);
-            frame.style.setProperty('--sy', (y * 0.1).toFixed(1) + 'px');
-            frame.style.setProperty('--ss', (1 - t * 0.07).toFixed(4));
-            if (copy && window.innerWidth > 960) {
-                copy.style.setProperty('--cy', (y * -0.06).toFixed(1) + 'px');
-                copy.style.setProperty('--co', (1 - t * 0.9).toFixed(3));
+        if (film && y < filmFrom + vh) {
+            var fp = Math.max(0, Math.min(1, y / Math.max(1, filmTo)));
+            fp = fp * fp * (3 - 2 * fp);
+            if (fp !== filmP) { filmP = fp; frame.style.setProperty('--fp', fp.toFixed(4)); }
+        }
+        if (hsMax) {
+            var hp = Math.max(0, Math.min(1, (y - hsTop) / (hsMax * HS_PACE)));
+            if (hp !== hsP) {
+                hsP = hp;
+                hsTrack.style.transform = 'translate3d(' + (-hp * hsMax).toFixed(1) + 'px,0,0)';
+                hs.style.setProperty('--hp', hp.toFixed(4));
             }
         }
         if (track) {
@@ -400,4 +444,31 @@
         }
     };
     if (base) document.head.appendChild(s);
+})();
+
+/* ==========================================================================
+   Page to page: the picture on the card you click becomes the picture at the
+   top of the page it opens. Browsers without cross-page transitions just follow
+   the link.
+   ========================================================================== */
+(function () {
+    'use strict';
+    if (!('onpagereveal' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var HERO = '.svc-hero-media .has-img, .article-hero .has-img';
+    var picked = null;
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || a.target === '_blank' || a.origin !== location.origin || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        var img = a.querySelector('.has-img, .card-media, .bp-cover, .prac-img, img');
+        if (!img || a.closest('.nav, .site-footer')) return;
+        document.querySelectorAll(HERO).forEach(function (h) { h.style.viewTransitionName = 'none'; });
+        if (picked) picked.style.viewTransitionName = '';
+        picked = img; img.style.viewTransitionName = 'cover';
+    });
+    /* Coming back with the browser's Back button: put the names back. */
+    window.addEventListener('pageshow', function (e) {
+        if (!e.persisted) return;
+        if (picked) { picked.style.viewTransitionName = ''; picked = null; }
+        document.querySelectorAll(HERO).forEach(function (h) { h.style.viewTransitionName = ''; });
+    });
 })();

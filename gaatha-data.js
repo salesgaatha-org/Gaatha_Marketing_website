@@ -89,17 +89,20 @@
         if (!cells.length) return; // keep the designed fallback
 
         /* The page is built with these same logos; redraw only if they changed. */
-        var have = Array.prototype.map.call(grid.querySelectorAll('img'), function (i) { return i.getAttribute('src'); }).join('|');
+        var have = Array.prototype.map.call(grid.querySelectorAll('.lset:not([aria-hidden]) img'), function (i) { return i.getAttribute('src'); }).join('|');
         if (have === cells.map(function (c) { return c.src; }).join('|')) return;
 
-        var html = cells.map(function (c) {
-            return '<div><img src="' + esc(c.src) + '" alt="' + esc(c.name) + '" loading="lazy"></div>';
-        });
-        // The grid is 4-up (2-up on phones) over a ruled background, so a
-        // partial last row would read as bare grey blocks — top it up.
-        while (html.length % 4 !== 0) html.push('<div aria-hidden="true"></div>');
-
-        grid.innerHTML = html.join('');
+        /* Same markup as logoWall() in build.js: two rows, each set repeated once. */
+        var set = function (row, copy) {
+            return '<div class="lset"' + (copy ? ' aria-hidden="true"' : '') + '>' + row.map(function (c) {
+                return '<div><img src="' + esc(c.src) + '" alt="' + (copy ? '' : esc(c.name)) + '" loading="lazy" decoding="async"></div>';
+            }).join('') + '</div>';
+        };
+        var half = Math.ceil(cells.length / 2);
+        grid.classList.add('logo-rows');
+        grid.innerHTML = [cells.slice(0, half), cells.slice(half)].filter(function (r) { return r.length; }).map(function (r) {
+            return '<div class="lrow">' + set(r) + set(r, true) + '</div>';
+        }).join('');
         refreshReveals(grid);
     }
 
@@ -151,6 +154,18 @@
             }
         }
 
+        /* Problems are named under the field they belong to, and clear as it is fixed. */
+        function mark(name, msg) {
+            var el = form.querySelector('[name="' + name + '"]'), box = el && el.closest('.field');
+            if (!box) return;
+            var note = box.querySelector('.field-err');
+            if (!msg) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); if (note) note.remove(); return; }
+            if (!note) { note = document.createElement('p'); note.className = 'field-err'; note.id = el.id + '-err'; box.appendChild(note); }
+            note.textContent = msg;
+            el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', note.id);
+        }
+        form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid')) mark(e.target.name, ''); });
+
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             var get = function (n) {
@@ -169,10 +184,11 @@
             };
 
             var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
-            if (!data.name || !emailOk || !data.message) {
-                flash('Please add your name, a valid email & a message');
-                return;
-            }
+            mark('name', data.name ? '' : 'Please add your name.');
+            mark('email', emailOk ? '' : 'Please add a valid email, so we can reply.');
+            mark('message', data.message ? '' : 'Tell us a line or two about the project.');
+            var bad = form.querySelector('[aria-invalid]');
+            if (bad) { bad.focus(); return; }
 
             if (btn) { btn.disabled = true; btn.innerHTML = 'Sending…'; }
 
@@ -185,8 +201,12 @@
             push('contactMessages', payload).then(function () {
                 form.reset();
                 if (btn) { btn.disabled = false; }
-                flash('Sent — talk soon ✦', true);
-                setTimeout(function () { if (btn) btn.innerHTML = defaultLabel; }, 5000);
+                if (btn) btn.innerHTML = defaultLabel;
+                var done = document.createElement('div');
+                done.className = 'form-done'; done.setAttribute('role', 'status'); done.tabIndex = -1;
+                done.innerHTML = '<svg viewBox="0 0 52 52" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L38 19"/></svg><h3>Thank you, ' + esc(data.name.split(' ')[0]) + '.</h3><p>Your message is with us. We usually reply within 48 hours.</p><button type="button" class="link-arrow">Send another message</button>';
+                form.hidden = true; form.parentNode.insertBefore(done, form); done.focus({ preventScroll: true });
+                done.querySelector('button').addEventListener('click', function () { done.remove(); form.hidden = false; });
             }).catch(function () {
                 if (btn) { btn.disabled = false; }
                 // Fallback: open the user's mail client so the lead is never lost.
@@ -268,7 +288,15 @@
                 else if (v.src) v.pause();
             });
         }, { rootMargin: '80px 0px', threshold: 0.2 });
-        Array.prototype.forEach.call(vids, function (v) { if (!v._lazy) { v._lazy = true; io.observe(v); } });
+        Array.prototype.forEach.call(vids, function (v) {
+            if (v._lazy) return;
+            v._lazy = true;
+            /* [data-hover] cards keep their still until someone points at them. */
+            var host = v.closest('[data-hover]');
+            if (!host) { io.observe(v); return; }
+            host.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { load(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
+            host.addEventListener('pointerleave', function () { if (v.src) v.pause(); });
+        });
     }
 
     /* ---- Full-screen player: any .reel[data-full] opens it with sound ------ */
