@@ -40,6 +40,23 @@
     /* The showreel is part of the opening, so it does not wait for a scroll. */
     if (io) requestAnimationFrame(function () { document.querySelectorAll('.film .reveal').forEach(function (el) { el.classList.add('in'); }); });
     observe(document);
+    /* The film rests when it is off screen, stays still for visitors who ask for
+       less motion, and always has a pause button. */
+    (function () {
+        var v = document.querySelector('.film video'), b = document.querySelector('.film-btn');
+        if (!v || !b) return;
+        var held = reduce;
+        function go() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        function label() { b.classList.toggle('paused', v.paused); b.setAttribute('aria-label', v.paused ? 'Play the film' : 'Pause the film'); }
+        if (held) { v.removeAttribute('autoplay'); v.pause(); }
+        b.hidden = false; label();
+        v.addEventListener('play', label); v.addEventListener('pause', label);
+        b.addEventListener('click', function () { held = !v.paused; if (held) v.pause(); else go(); });
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+            if (!es[es.length - 1].isIntersecting) v.pause(); else if (!held) go();
+        }).observe(v);
+    })();
+
     /* Public hook used by the Firebase data layer for injected cards. */
     window.gaathaObserveReveals = observe;
 
