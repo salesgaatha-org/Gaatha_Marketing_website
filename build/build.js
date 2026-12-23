@@ -269,18 +269,18 @@ function navHtml(active) {
 }
 function footerHtml(ctaHref) {
   const cta = ctaHref || '/#contact';
+  // The question is the headline, the answer a smaller line under it.
+  const [, ctaAsk, ctaLine] = site.ctaHeadline.match(/^(.*?\?)\s*(.*)$/) || ['', site.ctaHeadline, ''];
   const li = (href, t) => `<li><a href="${href}">${t}</a></li>`;
   const col = (t, rows, c) => `<nav class="footer-col${c || ''}" aria-label="${t}"><h3>${t}</h3><ul>${rows.join('')}</ul></nav>`;
   const social = ['Instagram', 'LinkedIn', 'Facebook'].map((n, i) => `<a href="${site.sameAs[i]}" target="_blank" rel="noopener">${n}</a>`).join('');
   return `<!-- chrome:footer -->
 <section class="footer-cta" aria-label="Start a project">
   <div class="wrap footer-cta-row">
-    <h2 class="display">${esc(site.ctaHeadline)}</h2>
-    <div class="f-talk">
-      <a class="f-mail" href="mailto:${site.email}">${site.email}</a>
-      <p>${site.phones.map((p, i) => `<a href="tel:${site.phonesTel[i]}">${p}</a>`).join('')}</p>
-      <a class="btn btn-primary btn-lg" href="${esc(cta)}">Start a project <span class="arr">&rarr;</span></a>
-    </div>
+    <h2 class="display">${esc(ctaAsk)}</h2>
+    <p class="f-line">${esc(ctaLine)}</p>
+    <a class="btn btn-primary btn-lg" href="${esc(cta)}">Start a project <span class="arr">&rarr;</span></a>
+    <p class="f-talk"><a href="mailto:${site.email}">${site.email}</a>${site.phones.map((p, i) => `<a href="tel:${site.phonesTel[i]}">${p}</a>`).join('')}</p>
   </div>
 </section>
 

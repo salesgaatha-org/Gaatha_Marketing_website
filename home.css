@@ -1,7 +1,7 @@
 /* ==========================================================================
    Homepage — the opening, the laptop scene, the stacked cards. Loaded by index.html only.
    ========================================================================== */
-.home { --gold: #EFA51B; --card-r: clamp(26px, 2.6vw, 36px); --big: clamp(2.375rem, 5.4vw, 4.75rem); }
+.home { --card-r: clamp(26px, 2.6vw, 36px); --big: clamp(2.375rem, 5.4vw, 4.75rem); }
 
 /* ---------- The opening (drawn by home.js) ---------- */
 .intro { cursor: default; }
