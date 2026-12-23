@@ -1,4 +1,4 @@
-/* 6 · the work, on cards.  7 · the book.  8 · the clients.  9 · the last card. */
+/* 6 · the work, on cards.  7 · the book.  8 · the clients. */
 import { T, TAU, W, H, cl, P, mix, E, kf, C, DARK, LIGHT, gold, std, flat, rr, slab, card, wire, archPts, shapeOf, tex, txt, img, reel, site, pic, pcard, screen, shade, backdrop, shot, mark, hud, jobs } from './kit.js';
 import { steps } from './devices.js';
 const GFX = window.GFX || [];
@@ -60,19 +60,4 @@ const s8 = (() => {
         gr.rotation.set(-0.5, 0, 0); gr.position.set(0, -0.82, 0); gr.scale.setScalar(0.77); c.position.set(mix(0.9, -0.3, E.s(P(t, 0, 3.8))), 0, mix(15.6, 14.3, E.o(P(t, 0, 3.8)))); v.look.set(0, 0, 0); v.lens = 0.03; } };
 })();
 
-/* ------------------------------------------------------------- the last card */
-const s9 = (() => {
-    const v = shot(28), { s, c } = v; s.environment = DARK; const bd = backdrop(s, 0x241b12, 0x070709, 0.5, 0.56); const gs = new T.Group(); s.add(gs); const g0 = gold({ roughness: 0.2 });
-    const ar = Array.from({ length: 7 }, (_, i) => { const k = 1 + i * 0.27, w = wire(archPts(4.3 * k, 3.5 * k, 9).map(([x, y]) => [x, y - 0.62, -i * 1.1]), 0.013 + i * 0.002, g0); gs.add(w); return w; });
-    const LW = 4.7, m = tex(null); m.flipY = false; m.needsUpdate = false; jobs.push(img('wordmark.webp').then((b) => { m.image = b; m.needsUpdate = true; }));
-    const lm = new T.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { m: { value: m }, p: { value: 0 }, q: { value: -1 }, o: { value: 1 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform sampler2D m;uniform float p,q,o;void main(){float e=smoothstep(0.,1.,(p*1.5-u.x)/.42);vec4 c=vec4(0.);for(int i=-3;i<=3;i++)c+=texture2D(m,u-vec2((1.-e)*.012+float(i)*.006*(1.-e),(1.-e)*.07))/7.;float s=exp(-pow((u.x+u.y*.12-q)/.07,2.));gl_FragColor=vec4(c.rgb/max(c.a,.001)*1.12+s*vec3(.9,.72,.4),c.a*e*o);}' });
-    const logo = new T.Mesh(new T.PlaneGeometry(LW, LW * 649 / 1901), lm); logo.position.set(0, 1.15, 0.2); s.add(logo);
-    const t1 = [txt('We craft tales that turn', { size: 0.6, fill: '#F6F1E7', ls: -0.035, stretch: 'semi-expanded' }), txt('brands into movements.', { size: 0.6, fill: '#F6F1E7', ls: -0.035, stretch: 'semi-expanded' })]; t1.forEach((g) => s.add(g));
-    const pill = new T.Mesh(slab(2.25, 0.62, 0.31, 0.12, 0.03), std(0xffa61a, 0.3, 0, { clearcoat: 1, clearcoatRoughness: 0.15 })), url = txt('gaa-tha.com', { font: 'Han', weight: 700, size: 0.27, fill: '#15161A', ls: -0.015 }); const lt = new T.DirectionalLight(0xffffff, 1.5); lt.position.set(0, 4, 8); s.add(lt, pill, url);
-    return { v, f(t) {
-        const out = E.i(P(t, 4.15, 4.85)), z = 1 - out; s.environmentRotation.y = mix(-1.1, 0.7, t / 5); s.environmentIntensity = 1.3; ar.forEach((w, i) => { w.draw(E.io(P(t, 0.1 + i * 0.1, 1.5 + i * 0.13)) * (1 - E.io(P(t, 4.0 + i * 0.03, 4.75 + i * 0.03)))); }); gs.position.z = -t * 0.16;
-        lm.uniforms.p.value = E.s(P(t, 0.5, 1.5)); lm.uniforms.q.value = mix(-0.3, 1.5, E.s(P(t, 1.7, 2.9))); lm.uniforms.o.value = z;
-        t1.forEach((g, i) => { const p = E.o(P(t, 1.15 + i * 0.13, 2.0 + i * 0.13)); g.position.set(0, -0.42 - i * 0.76 - (1 - p) * 0.35, 0.2); g.soft(Math.max(1 - p, out), p * z); }); const p = E.sp(P(t, 1.75, 2.75)); pill.scale.setScalar(Math.max(0.001, p * z)); pill.position.set(0, -2.32, 0.15); url.position.set(0, -2.36, 0.24); url.scale.setScalar(Math.max(0.001, p)); url.soft(1 - cl(p), cl(p) * z);
-        c.position.set(Math.sin(t * 0.5) * 0.5 - 0.3, 0.1, mix(13.6, 12.5, E.o(t / 4.9))); v.look.set(0, 0.05, 0); v.lens = 0.02; bd.set(new T.Color(0x241b12).multiplyScalar(z), new T.Color(0x070709).multiplyScalar(z)); } };
-})();
-export { s6, s7, s8, s9 };
+export { s6, s7, s8 };

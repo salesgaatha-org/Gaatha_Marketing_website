@@ -59,6 +59,14 @@ export function gatha(w, depth, mat) {
         const e = new T.ExtrudeGeometry(s, { depth: depth / k, bevelThickness: 9, bevelSize: 6, bevelOffset: -6, bevelSegments: 5, curveSegments: 14 }); e.translate(-904, 642, 0); e.scale(k, -k, k); { /* the drawing is upside down, so turn the faces back out */ const p2 = e.attributes.position, n2 = e.attributes.normal, u2 = e.attributes.uv; for (let i = 0; i < p2.count; i += 3) for (const at of [p2, n2, u2]) for (let c = 0; c < at.itemSize; c++) { const q = at.array, a = (i + 1) * at.itemSize + c, b = (i + 2) * at.itemSize + c, v = q[a]; q[a] = q[b]; q[b] = v; } } e.computeVertexNormals(); const m = new T.Mesh(e, mat); m.castShadow = true; g.add(m); })); return g;
 }
 
+/* a drawing (SVG path data, y down) cut from metal: w wide for a drawing vw wide, origin at ox, oy */
+export function relief(d, vw, ox, oy, w, depth, mat, bevel = 9) {
+    const g = new T.Group(), k = w / vw; new SVGLoader().parse(`<svg><path fill-rule="evenodd" d="${d}"/></svg>`).paths.forEach((p) => p.toShapes().forEach((s) => {
+        const e = new T.ExtrudeGeometry(s, { depth: depth / k, bevelThickness: bevel, bevelSize: bevel * 0.5, bevelOffset: -bevel * 0.5, bevelSegments: 4, curveSegments: 5 }); e.translate(-ox, -oy, 0); e.scale(k, -k, k); const n = e.attributes.position.count;
+        for (const at of [e.attributes.position, e.attributes.uv]) for (let i = 0; i < n; i += 3) for (let c = 0; c < at.itemSize; c++) { const a = (i + 1) * at.itemSize + c, b = (i + 2) * at.itemSize + c, v = at.array[a]; at.array[a] = at.array[b]; at.array[b] = v; }
+        e.computeVertexNormals(); e.computeBoundingBox(); const m = new T.Mesh(e, mat); m.castShadow = true; g.add(m); })); return g;
+}
+
 /* ----------------------------------------------------------------- text */
 const cv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
 export function tex(c, o = {}) { const t = new T.Texture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; Object.assign(t, o); t.needsUpdate = true; return t; }
@@ -102,12 +110,12 @@ const HF = { type: T.HalfFloatType, format: T.RGBAFormat, depthBuffer: false, mi
 const raw = new T.WebGLRenderTarget(W, H, { ...HF, depthBuffer: true }); const acc = [0, 1].map(() => new T.WebGLRenderTarget(W, H, { ...HF, type: T.FloatType }));
 const qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = (m) => { const s = new T.Scene(), q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; s.add(q); return s; };
 const QV = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
-const addM = new T.ShaderMaterial({ vertexShader: QV, fragmentShader: 'varying vec2 u;uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(t,u).rgb,vec3(14.))*k,1.);}', uniforms: { t: { value: raw.texture }, k: { value: 1 } }, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, depthTest: false, depthWrite: false }), addS = quad(addM);
+const addM = new T.ShaderMaterial({ vertexShader: QV, fragmentShader: 'varying vec2 u;uniform sampler2D t;uniform float k;void main(){vec4 c=texture2D(t,u);gl_FragColor=vec4(min(c.rgb,vec3(14.)),clamp(c.a,0.,1.))*k;}', uniforms: { t: { value: raw.texture }, k: { value: 1 } }, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, depthTest: false, depthWrite: false }), addS = quad(addM);
 const hal = (i, b) => { let f = 1, r = 0; for (i++; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r; };
 /* Averages n pictures taken while the shutter is open, each from a slightly
    different point on the lens: motion blur, depth of field and clean edges. */
 export function expose(sc, t, n, k, shutter) {
-    const a = acc[k]; R.setRenderTarget(a); R.setClearColor(0, 1); R.clear(); const { s, c } = sc.v;
+    const a = acc[k]; R.setRenderTarget(a); R.setClearColor(0, 0); R.clear(); const { s, c } = sc.v;
     for (let i = 0; i < n; i++) {
         sc.f(t + ((i + 0.5) / n - 0.5) * shutter, i, n); const v = sc.v, look = v.look, d = c.position.distanceTo(v.focus || look); c.up.copy(v.up); c.lookAt(look); if (v.roll) c.rotateZ(v.roll); c.updateMatrixWorld();
         const ang = hal(i, 2) * TAU, rad = Math.sqrt(hal(i, 3)) * v.lens, ox = Math.cos(ang) * rad, oy = Math.sin(ang) * rad; const e = c.matrixWorld.elements; c.position.x += e[0] * ox + e[4] * oy; c.position.y += e[1] * ox + e[5] * oy; c.position.z += e[2] * ox + e[6] * oy; c.updateMatrixWorld();
@@ -116,17 +124,17 @@ export function expose(sc, t, n, k, shutter) {
     }
 }
 /* The finished picture: one scene, or one scene inside a rounded card over another. */
-const FIN = new T.ShaderMaterial({ vertexShader: QV, depthTest: false, depthWrite: false, uniforms: { A: { value: acc[0].texture }, B: { value: acc[1].texture }, on: { value: 0 }, rect: { value: new T.Vector4(0, 0, W, H) }, rad: { value: 0 }, fade: { value: 1 }, back: { value: 1 }, dim: { value: 0 }, black: { value: 0 }, seed: { value: 0 } }, fragmentShader: `
-varying vec2 u;uniform sampler2D A,B;uniform float on,rad,fade,back,dim,black,seed;uniform vec4 rect;
+const FIN = new T.ShaderMaterial({ vertexShader: QV, depthTest: false, depthWrite: false, uniforms: { A: { value: acc[0].texture }, B: { value: acc[1].texture }, on: { value: 0 }, rect: { value: new T.Vector4(0, 0, W, H) }, rad: { value: 0 }, fade: { value: 1 }, back: { value: 1 }, dim: { value: 0 }, black: { value: 0 }, over: { value: 0 }, seed: { value: 0 } }, fragmentShader: `
+varying vec2 u;uniform sampler2D A,B;uniform float on,rad,fade,back,dim,black,seed,over;uniform vec4 rect;
 vec3 sh(vec3 x){return mix(x,.86+.14*(1.-exp(-(max(x,.86)-.86)/.3)),step(.86,x));}vec3 tone(vec3 c){float m=max(c.r,max(c.g,c.b));if(m>.86){vec3 q=c*sh(vec3(m)).r/m;c=mix(q,sh(c),.62);}return c;}
 vec3 enc(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));}
 float box(vec2 p,vec2 h,float r){vec2 d=abs(p)-h+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
-void main(){vec2 px=vec2(u.x*${W}.,(1.-u.y)*${H}.);vec2 bu=(u-.5)/back+.5;vec3 c=texture2D(A,bu).rgb;if(on>.5){
+void main(){vec2 px=vec2(u.x*${W}.,(1.-u.y)*${H}.);vec2 bu=(u-.5)/back+.5;vec3 c=texture2D(A,bu).rgb;if(over>.5){vec4 a=texture2D(A,u),b=texture2D(B,u);c=over<1.5?a.rgb+(1.-clamp(a.a,0.,1.))*b.rgb:b.rgb+(1.-clamp(b.a,0.,1.))*a.rgb;}if(on>.5){
  float cl2=back<.999?box((bu-.5)*vec2(${W}.,${H}.),vec2(${W / 2}.,${H / 2}.),46.):-1.;c*=1.-smoothstep(-.7,.7,cl2);c*=1.-dim;
  vec2 ctr=rect.xy+rect.zw*.5;float d=box(px-ctr,rect.zw*.5,rad);float sh=exp(-max(d,0.)*max(d,0.)/5200.)*.34*step(1.,rect.w-rect.z*0.);c*=1.-sh*fade*step(0.,d);
  float k=max(rect.z/${W}.,rect.w/${H}.);vec2 q=(px-ctr)/k;vec2 v=vec2(q.x/${W}.+.5,.5-q.y/${H}.);vec3 b=texture2D(B,v).rgb;c=mix(c,b,(1.-smoothstep(-.7,.7,d))*fade);}
  c*=1.-black;c=enc(tone(c));float g=fract(sin(dot(gl_FragCoord.xy+seed,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(c+(g-.5)*.012,1.);}` }), finS = quad(FIN);
-export function finish(o = {}) { const v = FIN.uniforms; v.on.value = o.rect ? 1 : 0; if (o.rect) v.rect.value.set(...o.rect); v.rad.value = o.rad || 0; v.fade.value = o.fade ?? 1; v.back.value = o.back ?? 1; v.dim.value = o.dim || 0; v.black.value = o.black || 0; v.seed.value = (o.seed || 0) % 97; v.A.value = acc[o.swap ? 1 : 0].texture; v.B.value = acc[o.swap ? 0 : 1].texture; R.setRenderTarget(null); R.render(finS, qc); }
+export function finish(o = {}) { const v = FIN.uniforms; v.on.value = o.rect ? 1 : 0; if (o.rect) v.rect.value.set(...o.rect); v.rad.value = o.rad || 0; v.fade.value = o.fade ?? 1; v.back.value = o.back ?? 1; v.dim.value = o.dim || 0; v.black.value = o.black || 0; v.over.value = o.over || 0; v.seed.value = (o.seed || 0) % 97; v.A.value = acc[o.swap ? 1 : 0].texture; v.B.value = acc[o.swap ? 0 : 1].texture; R.setRenderTarget(null); R.render(finS, qc); }
 /* where a point lands on the screen, in pixels */
 export const toPx = (v, c) => { const q = v.clone().project(c); return [(q.x * 0.5 + 0.5) * W, (0.5 - q.y * 0.5) * H]; };
 

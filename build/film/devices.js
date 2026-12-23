@@ -1,21 +1,5 @@
-/* 3 · your brand's story, on a wheel.  4 · the laptop.  5 · the phones. */
+/* 4 · the laptop.  5 · the phones. */
 import { T, TAU, W, H, cl, P, mix, E, kf, C, DARK, LIGHT, gold, std, flat, rr, slab, card, wire, archPts, tex, txt, reel, site, screen, shade, backdrop, shot, mark } from './kit.js';
-
-const s3 = (() => {
-    const v = shot(26), { s, c } = v; backdrop(s, 0x1c1712, 0x08090b, 0.5, 0.5);
-    const words = ['Your', 'brand’s', 'story'].map((w) => txt(w, { size: 1.08, fill: ['#ffffff', '#e9e3d6'], stretch: 'semi-expanded' })), sp = 0.33, tot = words.reduce((a, w) => a + w.w, 0) + sp * 2, line = new T.Group(); let x = -tot / 2; words.forEach((w) => { w.position.x = w._x = x + w.w / 2; x += w.w + sp; line.add(w); }); s.add(line);
-    const WD = ['Told.', 'Sold.', 'Scrolled.'], pool = []; for (let i = 0; i < 9; i++) { const g = txt(WD[i % 3], { size: 2.25, fill: ['#FFD98C', '#F5A31C', '#D9821A'], stretch: 'semi-expanded', ls: -0.045 }); s.add(g); pool.push(g); }
-    const rules = [1, -1].map((k) => { const m = new T.Mesh(new T.PlaneGeometry(1, 0.012), flat({ color: 0xf0a024, transparent: true })); s.add(m); m._k = k; return m; });
-    const Rd = 3.6, step = 0.7;
-    return { v, f(t) {
-        const up = E.io(P(t, 1.3, 2.0)), out = E.i(P(t, 3.95, 4.6)); line.position.y = mix(0, 2.35, up) + out * 3; line.scale.setScalar(mix(1, 0.7, up));
-        words.forEach((w, i) => { const p = E.o(P(t, 0.42 + i * 0.13, 1.3 + i * 0.13)); w.soft(1 - p, p * (1 - out)); w.position.y = -(1 - p) * 0.5; w.position.z = -(1 - p) * 0.6; });
-        /* the wheel turns one word at a time, then lets go */
-        const a = kf(t, [[1.35, -1], [2.05, 0], [2.4, 0], [2.95, 1], [3.25, 1], [3.8, 2], [4.0, 2], [4.75, 12, 'i']], 'io'), on = E.o(P(t, 1.45, 2.0)), n0 = Math.round(a); pool.forEach((g) => { g.visible = false; });
-        for (let k = n0 - 2; k <= n0 + 2; k++) { if (k < 0) continue; const th = (k - a) * step, g = pool[((k % 9) + 9) % 9], cs = Math.cos(th); if (cs < 0.1) continue; g.visible = true; g.position.set(0, -0.75 + Math.sin(th) * -Rd, (cs - 1) * Rd); g.rotation.x = th; const act = cl(1 - Math.abs(k - a) * 1.7); g.soft(cl((1 - act) * 0.22), on * Math.max(act, 0.15 * (k > a ? 1 : cl(1 - (a - k) * 1.05))) * cl(cs * 1.5)); }
-        rules.forEach((m) => { const p = E.io(P(t, 1.5, 2.3)); m.scale.x = p * 13; m.position.set(0, -0.75 + m._k * 1.42, 0.01); m.material.opacity = 0.75 * (1 - out); });
-        c.position.set(Math.sin(t * 0.6) * 0.25, 0.1, mix(13.6, 12.7, t / 4.6)); v.look.set(0, 0.1, 0); v.lens = 0.02; } };
-})();
 
 /* --------------------------------------------------------------- the laptop */
 export function laptop(src) {
@@ -60,4 +44,4 @@ const s5 = (() => {
         hero.g.rotation.set(mix(0.16, 0, sp), mix(-3.75, 0, sp) + 0.1 * Math.sin(t * 1.3) * (1 - pull), mix(-0.22, 0, sp)); hero.g.mat.uniforms.dim.value = E.s(P(t, 0.35, 1.0));
         c.position.set(...kf(t, [[0, [0.15, 0.1, 3.2]], [1.7, [0, 0, 4.15]], [3.1, [0.1, -0.1, 9.6]], [5.7, [-0.5, 0.35, 8.6]]])); v.look.set(...kf(t, [[1.7, [0, 0, 0]], [3.1, [0, 0, 0]], [5.7, [-0.3, 0.12, 0]]])); v.lens = kf(t, [[0, 0.05], [1.7, 0.02], [3.1, 0.075]]); v.focus = new T.Vector3(0, 0, 0.05); mk(t, 0.6, 2.15); } };
 })();
-export { s3, s4, s5 };
+export { s4, s5 };
