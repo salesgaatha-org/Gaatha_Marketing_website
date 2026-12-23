@@ -2356,7 +2356,7 @@ html.player-open { overflow: hidden; }
 
 /* Services page: a wide card, then every service in the practice. */
 .practices > .wrap { max-width: calc(1360px + 2 * var(--pad)); }
-.practices .reel-nav { position: static; width: auto; max-width: none; margin: 0; padding: 0; background: none; box-shadow: none; justify-content: center; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.practices .reel-nav { position: static; flex-wrap: wrap; width: auto; max-width: none; margin: 0; padding: 0; background: none; box-shadow: none; justify-content: center; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .practices .reel-nav .chip, .practices .reel-nav .chip.active { background: var(--tile); color: var(--ink-2); }
 .prac { padding-top: clamp(40px, 5vw, 72px); scroll-margin-top: 60px; }
 .prac .scard { position: relative; top: auto; height: min(560px, 78vh); }
@@ -2398,7 +2398,7 @@ main > .wrap > .ph { border: 0; border-radius: clamp(24px, 3vw, 40px); }
     .page-hero .hero-actions { width: 100%; }
     .prac-list { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .prac-list span { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-    .practices > .wrap { padding-inline: 12px; } .practices .reel-nav { justify-content: flex-start; margin-inline: -12px; padding-inline: 12px; border-radius: 0; } .prac .scard { height: min(120vw, 520px); }
+    .practices > .wrap { padding-inline: 12px; } .practices .reel-nav { justify-content: flex-start; flex-wrap: nowrap; margin-inline: -12px; padding-inline: 12px; border-radius: 0; } .prac .scard { height: min(120vw, 520px); }
     .designs { gap: 10px; } .designs > .design, .designs:has(> :last-child:nth-child(n)) > .design { grid-column: span 6; border-radius: 18px; } .designs:has(> :last-child:nth-child(odd)) > .design:first-child { grid-column: 1 / -1; }
     .steps { gap: 10px; } .step { grid-template-columns: 52px 1fr; padding: 22px 22px 24px; border-radius: 22px; } .step-n { grid-row: 1 / 3; font-size: 2.25rem; margin: 0; }
     .card, .ccard .ph, .bp-cover, .proj { border-radius: 24px; }
@@ -2422,7 +2422,7 @@ main > .wrap > .ph { border: 0; border-radius: clamp(24px, 3vw, 40px); }
 .sc-copy { height: 100%; width: 46%; padding: clamp(30px, 4.2vw, 64px); display: flex; flex-direction: column; align-items: flex-start; }
 .scard h2, .scard h3 { margin: 0; color: inherit; font-size: inherit; }
 .sc-name { display: block; font-family: var(--sans); font-weight: 600; font-stretch: 100%; font-size: clamp(0.9375rem, 1.2vw, 1.0625rem); letter-spacing: -0.01em; color: var(--soft); margin-bottom: 14px; }
-.sc-line { display: block; font-weight: 720; font-stretch: 112%; font-size: clamp(2.25rem, 4.3vw, 4rem); line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+.sc-line { display: block; font-weight: 720; font-stretch: 112%; font-size: clamp(2.125rem, 3.75vw, 3.75rem); line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
 .sc-line em { font-style: normal; color: var(--soft); }
 .scard ul { margin-top: auto; display: grid; gap: 2px; }
 .scard li a { display: inline-block; padding: 5px 0; font-weight: 600; font-size: clamp(0.9375rem, 1.15vw, 1.0625rem); color: var(--soft); transition: color 0.25s; position: relative; z-index: 2; }

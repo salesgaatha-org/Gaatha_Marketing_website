@@ -1116,7 +1116,7 @@ function renderCase(c, next) {
   let html = head({ title: c.meta.title, description: c.meta.description, canonical: url, ogType: 'article', ogImage: og && og.src, schema, active: 'Work', page: 'case', published: c.updated, modified: c.updated });
   const designs = creatives.filter((d) => d.client === c.client);
   html += pageHero({
-    crumbs: crumbs([['Home', '/'], ['Work', '/work'], [client.name]]), kicker: `<div class="case-logo reveal">${logoImg(client)}</div>`, h1: c.headline,
+    crumbs: crumbs([['Home', '/'], ['Work', '/work'], [client.name]]), kicker: `<div class="case-logo">${logoImg(client)}</div>`, h1: c.headline,
     pic: slot({ ref: c.images && c.images.hero, kind: 'Case hero', ratio: '16:9', refPath: `caseStudies/${c.slug}`, key: 'hero', alt: c.headline, eager: true })
   }) + say(c.answer) + `
 
