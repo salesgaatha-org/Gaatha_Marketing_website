@@ -4,6 +4,11 @@
 # llms.txt, llms-full.txt) are committed, so no build step is required here;
 # `node build/build.js` regenerates them locally or in the GitHub Actions
 # deploy workflow.
+#
+# Netlify's own Git connection puts every push to `main` live. Each live update
+# uses account credits; when they run out Netlify marks the update "Skipped" and
+# does not retry it, so the old site stays up while deploy previews still work.
+# Add credits, then push to `main` again or use Deploys > Trigger deploy.
 
 [build]
   publish = "."
