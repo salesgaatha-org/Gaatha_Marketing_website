@@ -2,9 +2,10 @@
    Base rules give a plain, readable page. The full-screen version applies only
    when scripts can run, and .wall-page is removed if WebGL is not available. */
 body[data-page="website"] { background: #101114; color: #F6F1E6; }
+body[data-page="website"]::before { display: none; } /* no paper grain on the dark page */
 .wall-top { display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(16px, 2.4vw, 34px); }
 .wall-logo img { display: block; width: auto; height: 40px; }
-.wall-back, .wall-more, .wall-visit, .wall-shut, .wall-prev, .wall-next { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 40px; background: rgba(16, 17, 20, 0.78); color: #fff; font: 600 0.9375rem/1 var(--font-body, 'Hanken Grotesk', sans-serif); text-decoration: none; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); transition: background 0.2s, color 0.2s; }
+.wall-back, .wall-more, .wall-visit, .wall-shut, .wall-prev, .wall-next { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 40px; background: rgba(16, 17, 20, 0.93); color: #fff; font: 600 0.9375rem/1 var(--font-body, 'Hanken Grotesk', sans-serif); text-decoration: none; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); transition: background 0.2s, color 0.2s; }
 .wall-back:hover, .wall-more:hover, .wall-visit:hover, .wall-shut:hover, .wall-prev:hover, .wall-next:hover { background: #fff; color: #101114; }
 .wall-back:focus-visible, .wall-acts > *:focus-visible, .wall-view button:focus-visible, .wall-close:focus-visible, .wall-list a:focus-visible, .wall-nextsite:focus-visible, .wall-cta:focus-visible { outline: 3px solid #FFC247; outline-offset: 3px; }
 .wall-visit { background: #FFC247; color: #15161A; box-shadow: none; }
@@ -37,21 +38,21 @@ body[data-page="website"] { background: #101114; color: #F6F1E6; }
     .wall-page { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; }
     .wall-page .wall-top { position: fixed; z-index: 6; inset: 0 0 auto; pointer-events: none; }
     .wall-page .wall-top a { pointer-events: auto; }
-    .wall-page .wall-logo { padding: 10px 14px 8px; margin: -4px 0 0 -8px; border-radius: 16px; background: rgba(16, 17, 20, 0.78); }
+    .wall-page .wall-logo { padding: 10px 14px 8px; margin: -4px 0 0 -8px; border-radius: 16px; background: rgba(16, 17, 20, 0.93); }
     .wall-page .wall-logo img { height: 34px; }
     .wall-page .wall-stage { display: block; position: fixed; inset: 0; overflow: hidden; view-transition-name: cover; touch-action: none; }
     .wall-page .wall-first, .wall-page .wall-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .wall-page .wall-stage canvas { opacity: 0; display: block; }
     .wall-page .wall-stage canvas.on { opacity: 1; }
     .wall-page .wall-name, .wall-page .wall-acts, .wall-page .wall-hint, .wall-page .wall-view { position: fixed; z-index: 5; bottom: max(20px, env(safe-area-inset-bottom)); transition: opacity 0.35s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .wall-page .wall-name { left: clamp(14px, 2.4vw, 34px); padding: 12px 20px 14px; border-radius: 20px; background: rgba(16, 17, 20, 0.78); pointer-events: none; }
+    .wall-page .wall-name { left: clamp(14px, 2.4vw, 34px); padding: 12px 20px 14px; border-radius: 20px; background: rgba(16, 17, 20, 0.93); pointer-events: none; }
     .wall-page .wall-name p { margin: 0 0 4px; font-size: 0.875rem; }
     .wall-page .wall-name h1 { font-size: 1.75rem; }
     .wall-page .wall-acts { right: clamp(14px, 2.4vw, 34px); padding: 0; }
     .wall-page .wall-more { display: inline-flex; }
-    .wall-page .wall-hint { display: block; left: 50%; bottom: 32px; transform: translateX(-50%); margin: 0; padding: 12px 20px; border-radius: 30px; background: rgba(16, 17, 20, 0.78); font-size: 0.9375rem; white-space: nowrap; pointer-events: none; }
+    .wall-page .wall-hint { display: block; left: 50%; bottom: 32px; transform: translateX(-50%); margin: 0; padding: 12px 20px; border-radius: 30px; background: rgba(16, 17, 20, 0.93); font-size: 0.9375rem; white-space: nowrap; pointer-events: none; }
     .wall-hint .by-touch { display: none; }
-    .wall-page .wall-view { left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 40px; background: rgba(16, 17, 20, 0.9); }
+    .wall-page .wall-view { left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 40px; background: rgba(16, 17, 20, 0.95); }
     .wall-page .wall-view[hidden] { display: none; }
     .wall-view p { margin: 0; padding: 0 12px; min-width: 250px; text-align: center; font-weight: 600; line-height: 1.25; }
     .wall-view span { display: block; font-size: 0.8125rem; font-weight: 500; color: #C9C3B6; }
