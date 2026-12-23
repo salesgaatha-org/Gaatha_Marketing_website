@@ -2207,6 +2207,8 @@ html.player-open { overflow: hidden; }
 .person { border: 0; border-radius: 30px; background: var(--tile); } .person-role { font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); margin-bottom: 4px; }
 .person-body { padding: 28px 30px 34px; } .person-body h3 { font-size: clamp(1.5rem, 2.4vw, 2.125rem); letter-spacing: -0.035em; } .person-body p { font-size: 1rem; }
 .proj { border: 0; border-radius: 28px; background: var(--tile); } .proj-shot { border: 0; } .browser-bar { border: 0; background: #E9E2D5; } .browser-bar i { background: #CBC2B0; }
+/* The kinds of video we make, numbered 1, 2, 3 … (not a count of videos) */
+body { counter-reset: seg; } .reel-seg { counter-increment: seg; } .reel-seg-head h2::before { content: counter(seg) '.'; margin-right: 0.32em; color: var(--quiet); }
 .reel-seg-head { display: block; border: 0; padding: 0; } .reel-seg-head h2 { font-size: var(--fs-h2); letter-spacing: -0.042em; } .reel-seg-head p { margin-top: 8px; font-size: 1.0625rem; }
 .reel, .reel.is-wide { border-radius: 24px; }
 .case-next { border: 0; border-radius: 30px; background: var(--tile); padding: clamp(28px, 4vw, 56px); transition: background 0.4s; } .case-next:hover { background: var(--surface-2); }
@@ -2311,7 +2313,7 @@ main > .wrap > .ph { border: 0; border-radius: clamp(24px, 3vw, 40px); }
     .hs-links { gap: 9px; }
     .door { position: relative; flex-direction: column; align-items: flex-start; gap: 10px; padding: 10px 11px 12px; border-radius: 20px; }
     .door img { width: 40px; height: 40px; border-radius: 11px; }
-    .door b { font-size: 0.875rem; } .door small { font-size: 0.75rem; }
+    .door b { font-size: 0.875rem; } .door small { display: none; }
     .door i { position: absolute; top: 15px; right: 11px; width: 30px; height: 30px; margin: 0; } .door svg { width: 14px; height: 14px; }
 }
 
