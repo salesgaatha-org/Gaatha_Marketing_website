@@ -616,65 +616,87 @@ a.card:hover { border-color: var(--ink); }
 }
 .card-feature .card-stat { color: var(--accent); }
 
-/* ---------- 10 · Statement — the name, set as a poster ---------- */
-/* An inset, rounded slab rather than a full-bleed band. The wrap inside is
-   pulled back by exactly the inset so its text still lands on the same left
-   edge as every other section — see --stmt-inset below. */
-.statement {
-    --stmt-inset: clamp(12px, 2.6vw, 40px);
-    position: relative;
-    overflow: hidden;
-    background: var(--ink);
-    color: var(--white);
-    margin-inline: var(--stmt-inset);
-    margin-top: clamp(12px, 2vw, 28px);
-    border-radius: clamp(20px, 3vw, 40px);
-    padding-block: clamp(56px, 8vw, 112px);
+/* ---------- 10 · Homepage hero — the word, and what it means ---------- */
+/* Hindi letters hang from a line. That line runs across the whole page, गाथा
+   hangs from it, and its meaning is set underneath. --w is the word's width. */
+.hx {
+    --w: min(51vw, 82vh, 760px);
+    --hy: calc(var(--nav-h) + clamp(40px, 7vh, 66px));
+    --gold: #EFA51B;
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+    min-height: 100vh; min-height: 100svh;
+    padding: calc(var(--hy) + var(--w) * 0.057) 0 clamp(28px, 5vh, 52px);
+    background: radial-gradient(46vw 52vh at 6% 74%, #FBEFD6 0, rgba(251, 239, 214, 0) 100%);
 }
-/* The 18px floor only bites below ~700px, where it buys the panel breathing
-   room at the cost of a few px of drift against the page grid. */
-.statement > .wrap {
-    max-width: calc(var(--maxw) - 2 * var(--stmt-inset));
-    padding-inline: max(18px, calc(var(--pad) - var(--stmt-inset)));
+.hx > .wrap {
+    position: relative; z-index: 2;
+    display: grid; align-items: end; column-gap: 24px;
+    grid-template-columns: 1fr max(calc(var(--w) * 0.503), 352px);
 }
-/* The word itself, oversized and barely there, bleeding off the right edge. */
-.stmt-ghost {
-    position: absolute; top: 50%; right: -0.06em;
-    transform: translateY(-50%);
-    font-family: var(--display), serif; font-weight: 600;
-    font-size: clamp(12rem, 36vw, 32rem);
-    line-height: 0.72;
-    letter-spacing: -0.05em;
-    color: rgba(255, 255, 255, 0.045);
-    white-space: nowrap;
-    pointer-events: none;
-    -webkit-user-select: none; user-select: none;
+.hx-word {
+    position: absolute; z-index: 1; top: var(--hy); width: var(--w);
+    right: max(var(--pad), calc((100% - var(--maxw)) / 2 + var(--pad)));
 }
-.stmt-wrap { position: relative; z-index: 1; }
-
-.stmt-eyebrow {
-    display: inline-flex; align-items: center; gap: 14px;
-    font-size: 0.75rem; font-weight: 700;
-    letter-spacing: 0.26em; text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.55);
-    margin-bottom: clamp(26px, 3.6vw, 44px);
+.hx-word svg { display: block; width: 100%; height: auto; overflow: visible; fill: var(--gold); animation: hxDrop 0.95s var(--ease) 0.5s both; }
+/* The head line, carried on to both edges of the page. */
+.hx-word::before, .hx-word::after { content: ''; position: absolute; top: 0; width: 100vw; height: 16.2%; background: var(--gold); }
+.hx-word::before { right: calc(100% - 2px); animation: hxLineIn 0.75s var(--ease) both; }
+.hx-word::after { left: calc(100% - 2px); transform-origin: 0 50%; animation: hxLineOut 0.6s var(--ease) 0.75s both; }
+@keyframes hxLineIn { from { transform: translateX(-100%); } }
+@keyframes hxLineOut { from { transform: scaleX(0); } }
+@keyframes hxDrop { from { clip-path: inset(-3% -1% 103% -1%); } to { clip-path: inset(-3% -1% -1% -1%); } }
+.hx .stmt-art { font-size: min(12.4vw, 18.8vh, 11rem); padding-bottom: 0.22em; }
+.hx-side p { margin: 0 0 24px; font-size: min(1.1875rem, 2.3vh); line-height: 1.5; color: var(--ink-2); }
+.hx-side { animation: hxUp 0.8s var(--ease) 0.75s both; }
+@keyframes hxUp { from { opacity: 0; transform: translateY(18px); } }
+.hx-btns { display: flex; align-items: center; gap: 16px; }
+.hb { display: inline-flex; align-items: center; gap: 14px; height: 58px; font-weight: 700; font-size: 1rem; color: var(--ink); text-decoration: none; white-space: nowrap; border-radius: 40px; }
+.hb i { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
+.hb svg { width: 20px; height: 20px; transition: transform 0.35s var(--ease); }
+.hb-main { padding: 0 6px 0 24px; background: var(--ink); color: #fff; }
+.hb-main i { background: #FFB91D; color: var(--ink); }
+.hb-work { gap: 11px; }
+.hb-work i { box-shadow: inset 0 0 0 2px var(--ink); }
+.hb:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (hover: hover) {
+    .hb-main:hover svg { transform: translateX(3px); }
+    .hb-work:hover i { background: var(--ink); color: #fff; }
+    .hb-work:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 }
-.stmt-eyebrow::before {
-    content: '';
-    width: 44px; height: 2px; flex: none;
-    background: var(--accent); border-radius: 2px;
+@media (max-width: 820px) {
+    .hx {
+        --w: calc(100vw - 2 * var(--pad)); --hy: calc(var(--nav-h) + 30px);
+        display: block; min-height: 0;
+        padding: calc(var(--hy) + var(--w) * 0.351 + 26px) 0 44px;
+        background: radial-gradient(90vw 40vh at 0% 58%, #FBEFD6 0, rgba(251, 239, 214, 0) 100%);
+    }
+    .hx > .wrap { display: block; }
+    .hx .stmt-art { font-size: 21.6vw; padding-bottom: 0.42em; }
+    .hx .sw-retell { margin-left: 0.06em; }
+    .hx .sw-a { font-size: 0.36em; }
+    .hx-side p { font-size: 1.0625rem; margin-bottom: 22px; }
+    .hx-btns { gap: 14px; }
+    .hb { height: 56px; gap: 11px; font-size: 0.9688rem; }
+    .hb i { width: 44px; height: 44px; }
+    .hb-main { padding-left: 20px; }
+    .hb-work { gap: 9px; }
 }
-.stmt-eyebrow .deva {
-    font-size: 1.0625rem; letter-spacing: 0.04em; text-transform: none;
-    color: var(--accent);
+@media (max-width: 385px) {
+    .hx-btns { flex-wrap: wrap; gap: 10px; }
+    .hb { height: 52px; font-size: 0.9063rem; gap: 9px; }
+    .hb i { width: 40px; height: 40px; }
+    .hb-main { padding-left: 16px; }
+    .hb-work { gap: 7px; }
 }
+@media (prefers-reduced-motion: reduce) { .hx-word svg, .hx-word::before, .hx-word::after, .hx-side { animation: none; } }
 
 .stmt-art {
     font-family: var(--display); font-weight: 600;
     font-size: clamp(3.25rem, 13vw, 9.5rem);
     line-height: 0.9;
     letter-spacing: -0.05em;
-    color: var(--white);
+    color: var(--ink);
 }
 .stmt-art .sw {
     display: block;
@@ -691,17 +713,17 @@ a.card:hover { border-color: var(--ink); }
     font-size: 0.3em;
     letter-spacing: 0.06em;
     color: var(--accent);
-    margin-bottom: 0.16em;
+    margin-bottom: 0.1em;
     --rot: 0deg;
 }
 /* Outlined — the one word you read as a shape before a word. */
 .sw-story {
     color: transparent;
-    -webkit-text-stroke: 2px rgba(252, 250, 246, 0.94);
+    -webkit-text-stroke: 2.25px var(--ink);
     --rot: -1.1deg;
 }
 @supports not ((-webkit-text-stroke: 2px #fff)) {
-    .sw-story { color: rgba(252, 250, 246, 0.94); }
+    .sw-story { color: var(--ink); }
 }
 .sw-worth  { margin-left: 0.12em; --rot: 0.5deg; }
 .sw-retell {
@@ -728,7 +750,7 @@ a.card:hover { border-color: var(--ink); }
 .sw-retell.in .sw-swash path { stroke-dashoffset: 0; }
 
 @media (max-width: 620px) {
-    .sw-story  { -webkit-text-stroke-width: 1.5px; }
+    .sw-story  { -webkit-text-stroke-width: 1.7px; }
     .sw-worth  { margin-left: 0.08em; }
     .sw-retell { margin-left: 0.14em; }
 }
@@ -2380,7 +2402,6 @@ body.menu-open .nav.nav-away { transform: none; }
 .acard .link-arrow { margin-top: 18px; }
 
 /* Scroll-linked scenes: --p runs 0 → 1 as the block crosses the viewport. */
-.statement[data-progress] { --p: 1; transform: scale(calc(0.9 + 0.1 * var(--p))); border-radius: calc(clamp(20px, 3vw, 40px) + (1 - var(--p)) * 40px); transform-origin: 50% 0; will-change: transform; }
 .footer-cta { --p: 1; }
 .footer-cta .footer-cta-row { transform: translateY(calc((1 - var(--p)) * 60px)); opacity: calc(0.25 + 0.75 * var(--p)); }
 
@@ -2397,7 +2418,6 @@ body.menu-open .nav.nav-away { transform: none; }
 .reel-seg-head p { color: var(--muted); font-size: 0.9375rem; }
 
 @media (prefers-reduced-motion: reduce) {
-    .statement[data-progress] { transform: none; }
     .footer-cta .footer-cta-row { transform: none; opacity: 1; }
     .flow-line::after { animation: none; }
     .flow-line i { transform: none; }
@@ -2524,12 +2544,8 @@ html.player-open { overflow: hidden; }
    30 · Signature scenes: opening film, work track, logo rows, closing line
    ========================================================================== */
 
-/* Opening — the headline at full size, then the showreel, which grows from the
-   text column to the whole screen as it scrolls up. Always 16:9, never cropped. */
-.hero-home { padding-top: calc(var(--nav-h) + clamp(28px, 5.4vh, 64px)); padding-bottom: 0; }
-.hero-home .hero-title { font-size: min(8.4vw, 14.6vh, 7.75rem); line-height: 0.98; letter-spacing: -0.045em; margin-bottom: clamp(20px, 3.2vh, 34px); }
-.hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; }
-.hero-row .hero-lead { margin: 0; max-width: 50ch; }
+/* Showreel — grows from the text column to the whole screen as it scrolls up.
+   Always 16:9, never cropped. */
 .film { --fw: min(calc(100vw - 40px), calc((100vh - 40px) * 16 / 9)); --fp: 1; margin-top: clamp(28px, 4.6vh, 52px); height: calc(var(--fw) * 9 / 16 + 34vh); }
 .film .hero-media { position: sticky; top: max(20px, calc((100vh - var(--fw) * 9 / 16) / 2)); width: var(--fw); margin-inline: auto; perspective: 1800px; perspective-origin: 50% 0; }
 .film .hero-frame {
@@ -2649,9 +2665,6 @@ html.player-open { overflow: hidden; }
 ::view-transition-old(cover), ::view-transition-new(cover) { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; overflow: clip; }
 
 @media (max-width: 960px) {
-    .hero-home { padding-top: calc(var(--nav-h) + 30px); }
-    .hero-home .hero-title { font-size: min(10.5vw, 5.5rem); }
-    .hero-row .hero-actions { flex: 1 1 100%; }
     .film { --fw: calc(100vw - 24px); height: auto; margin-top: 34px; }
     .film .hero-media { position: static; }
     .hs-pin { --h: calc(min(80vw, 420px) * 0.625 + 116px); padding-block: 48px 40px; }

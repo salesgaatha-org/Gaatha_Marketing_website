@@ -270,32 +270,22 @@
 <div class="site">
 <main id="main">
 
-  <!-- ============ Hero ============ -->
-  <header class="hero hero-home">
-    <div class="wrap hero-copy">
-      <p class="eyebrow reveal">Brand, marketing &amp; AI automation · India</p>
-      <h1 class="display hero-title reveal"><span class="ln">We craft tales</span> <span class="ln">that turn brands</span> <span class="ln">into <span class="accent">movements</span>.</span></h1>
-      <div class="hero-row">
-        <p class="lead hero-lead">Strategy-led marketing, scroll-stopping reels and conversion websites — plus the AI agents, automations and ERP that run the business behind them.</p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-primary btn-lg" href="#contact">Start a project <span class="arr">&rarr;</span></a>
-          <a class="btn btn-ghost btn-lg" href="/work">See our work</a>
-        </div>
-      </div>
-    </div>
-    <!-- The showreel grows from the page width to the full screen as you scroll. -->
-    <div class="film">
-      <div class="hero-media reveal">
-        <div class="hero-frame">
-          <video poster="assets/gaatha-film.webp" width="1920" height="1080"
-                 autoplay muted loop playsinline preload="metadata"
-                 aria-label="gaa-tha showreel: our logo animation, then client websites, reels, ads and brands we have worked on">
-            <source src="assets/gaatha-film-720-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' media="(max-width: 960px)">
-            <source src="assets/gaatha-film-720.mp4" type="video/mp4" media="(max-width: 960px)">
-            <source src="assets/gaatha-film-1080-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-            <source src="assets/gaatha-film-1080.mp4" type="video/mp4">
-          </video>
-          <button type="button" class="film-btn" aria-label="Pause the film" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"></path><path class="i-play" d="M8 5v14l11-7z"></path></svg></button>
+  <!-- ============ Hero — the word, and what it means ============ -->
+  <header class="hx">
+    <!-- गाथा, drawn as a shape so it looks the same on every device. Lettering: Mukta ExtraBold (SIL OFL). -->
+    <div class="hx-word"><svg viewBox="-10 -642 1828 642" role="img" aria-label="गाथा"><path d="M929 -356Q983 -362 1021 -374Q1059 -386 1082 -404Q1106 -421 1116 -442Q1127 -463 1127 -487Q1127 -513 1116 -528Q1105 -543 1082 -544Q1061 -545 1050 -530Q1038 -514 1038 -492Q1038 -474 1044 -460Q1051 -447 1060 -436L961 -399Q947 -413 933 -438Q919 -464 919 -503Q919 -536 932 -563Q946 -590 969 -610Q992 -629 1022 -640Q1053 -650 1088 -650Q1130 -650 1163 -636Q1196 -623 1219 -600Q1242 -577 1254 -545Q1267 -513 1267 -477Q1267 -437 1252 -402Q1236 -367 1208 -340Q1180 -313 1140 -294Q1101 -276 1052 -270Q1054 -261 1062 -250Q1069 -240 1084 -231Q1099 -222 1121 -216Q1143 -210 1175 -210Q1226 -210 1266 -225Q1305 -240 1322 -260V-642H1818V-538H1738V0H1600V-538H1460V0H1322V-137Q1311 -127 1270 -114Q1229 -100 1172 -100Q1110 -100 1060 -117Q1009 -134 974 -166Q938 -199 918 -246Q899 -293 899 -353ZM139 -322Q145 -330 151 -350Q157 -370 157 -400Q157 -445 143 -480Q129 -515 112 -538H-10V-642H889V-538H809V0H671V-538H531V0H393V-538H255Q269 -518 283 -476Q297 -434 297 -376Q297 -327 284 -289Q271 -251 249 -224Q227 -198 196 -184Q166 -171 132 -171Q79 -171 44 -202Q10 -232 10 -280Q10 -320 34 -341Q57 -362 87 -362Z"/></svg></div>
+    <div class="wrap">
+      <h1 class="h1-long stmt-art" data-stagger="0.09">
+        <span class="sw sw-a reveal">a</span>
+        <span class="sw sw-story reveal">story</span>
+        <span class="sw sw-worth reveal">worth</span>
+        <span class="sw sw-retell reveal">retelling<svg class="sw-swash" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M6 17C58 5 112 21 168 12s96-9 146 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
+      </h1>
+      <div class="hx-side">
+        <p>Strategy-led marketing, scroll-stopping reels and conversion websites — plus the AI agents, automations and ERP that run the business behind them.</p>
+        <div class="hx-btns">
+          <a class="hb hb-main" href="#contact">Start a project <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+          <a class="hb hb-work" href="/work"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i> See our work</a>
         </div>
       </div>
     </div>
@@ -337,17 +327,23 @@
 <!-- /home:logos -->
   </section>
 
-  <!-- ============ Statement — the name, and what it means ============ -->
-  <section class="statement" data-progress aria-labelledby="stmtTitle">
-    <span class="stmt-ghost" aria-hidden="true">गाथा</span>
-    <div class="wrap stmt-wrap">
-      <p class="stmt-eyebrow reveal">gaa-tha <span class="deva">गाथा</span></p>
-      <h2 class="stmt-art" id="stmtTitle" data-stagger="0.09">
-        <span class="sw sw-a reveal">a</span>
-        <span class="sw sw-story reveal">story</span>
-        <span class="sw sw-worth reveal">worth</span>
-        <span class="sw sw-retell reveal">retelling<svg class="sw-swash" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M6 17C58 5 112 21 168 12s96-9 146 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
-      </h2>
+  <!-- ============ Showreel ============ -->
+  <section class="film-sec" aria-label="gaa-tha showreel">
+    <!-- The showreel grows from the page width to the full screen as you scroll. -->
+    <div class="film">
+      <div class="hero-media reveal">
+        <div class="hero-frame">
+          <video poster="assets/gaatha-film.webp" width="1920" height="1080"
+                 muted loop playsinline preload="none"
+                 aria-label="gaa-tha showreel: our logo animation, then client websites, reels, ads and brands we have worked on">
+            <source src="assets/gaatha-film-720-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' media="(max-width: 960px)">
+            <source src="assets/gaatha-film-720.mp4" type="video/mp4" media="(max-width: 960px)">
+            <source src="assets/gaatha-film-1080-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+            <source src="assets/gaatha-film-1080.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="film-btn" aria-label="Pause the film" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"></path><path class="i-play" d="M8 5v14l11-7z"></path></svg></button>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -37,8 +37,6 @@
         });
     });
 
-    /* The showreel is part of the opening, so it does not wait for a scroll. */
-    if (io) requestAnimationFrame(function () { document.querySelectorAll('.film .reveal').forEach(function (el) { el.classList.add('in'); }); });
     observe(document);
     /* The film rests when it is off screen, stays still for visitors who ask for
        less motion, and always has a pause button. */
@@ -54,7 +52,7 @@
         b.addEventListener('click', function () { held = !v.paused; if (held) v.pause(); else go(); });
         if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
             if (!es[es.length - 1].isIntersecting) v.pause(); else if (!held) go();
-        }).observe(v);
+        }, { rootMargin: '25% 0px' }).observe(v);
     })();
 
     /* Public hook used by the Firebase data layer for injected cards. */
@@ -158,8 +156,6 @@
 
     var ticking = false, shrunk = null, lastY = window.scrollY;
     var qbar = document.querySelector('.qbar'), qend = document.querySelector('.footer-cta'), qform = document.querySelector('.cform');
-    var ghost = document.querySelector('.stmt-ghost');
-    var ghostTop = ghost ? ghost.getBoundingClientRect().top + window.scrollY : 0;
     function onScroll() {
         if (ticking) return;
         ticking = true;
@@ -177,7 +173,6 @@
                 /* Only while the menu bar is tucked away, so there is never a bar at both ends. */
                 qbar.classList.toggle('on', nav.classList.contains('nav-away') && y > window.innerHeight * 0.9 && !end && !inForm);
             }
-            if (ghost && !reduce) ghost.style.transform = 'translate3d(' + (-(y - ghostTop) * 0.06).toFixed(1) + 'px,0,0)';
             lastY = y;
             if (nav && shrink !== shrunk) { shrunk = shrink; nav.classList.toggle('shrink', shrink); }
             var max = document.documentElement.scrollHeight - window.innerHeight;
@@ -335,8 +330,8 @@
     });
     var narrow = window.matchMedia('(max-width: 960px)');
 
-    /* Opening film: --fp runs 0 → 1 while the showreel travels from under the
-       headline to the middle of the screen. */
+    /* Showreel: --fp runs 0 → 1 while it travels from the bottom edge of the
+       screen to the middle. */
     var film = document.querySelector('.film'), frame = film && film.querySelector('.hero-frame'), pinEl = film && film.querySelector('.hero-media');
     var filmFrom = 0, filmTo = 0, filmP = -1;
     /* Work track: on wide screens with a mouse the section pins and the track
@@ -359,9 +354,9 @@
         if (film) {
             filmFrom = film.getBoundingClientRect().top + y;
             filmTo = filmFrom - (parseFloat(getComputedStyle(pinEl).top) || 0);
-            if (getComputedStyle(pinEl).position !== 'sticky') filmTo = Math.min(filmFrom, window.innerHeight * 0.42);
-            var wrap = document.querySelector('.hero-home .hero-row');
-            frame.style.setProperty('--k0', Math.min(1, wrap.clientWidth / pinEl.offsetWidth).toFixed(4));
+            if (getComputedStyle(pinEl).position !== 'sticky') filmTo = filmFrom - window.innerHeight * 0.3;
+            var wrap = document.querySelector('.hx .wrap'), ws = getComputedStyle(wrap);
+            frame.style.setProperty('--k0', Math.min(1, (wrap.clientWidth - 2 * parseFloat(ws.paddingLeft)) / pinEl.offsetWidth).toFixed(4));
             filmP = -1;
         }
     }
@@ -389,7 +384,7 @@
         if (Math.abs(dy) > 0.5) dir = dy > 0 ? -1 : 1;
 
         if (film && y < filmFrom + vh) {
-            var fp = Math.max(0, Math.min(1, y / Math.max(1, filmTo)));
+            var from = filmFrom - vh, fp = Math.max(0, Math.min(1, (y - from) / Math.max(1, filmTo - from)));
             fp = fp * fp * (3 - 2 * fp);
             if (fp !== filmP) { filmP = fp; frame.style.setProperty('--fp', fp.toFixed(4)); }
         }
