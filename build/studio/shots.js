@@ -7,9 +7,9 @@ export default (k) => {
         'x-sizes': () => { stage('rose', [0, 1.5, 9], [0, 1.15, 0]); [[-2.0, 0.66, '100 g'], [-0.55, 0.95, '250 g'], [1.45, 1.3, '500 g']].forEach(([x, z, w], i) => add(at(k.pouch(L('Roasted|mix', w, ['#fbf6ec', '#1f4d3f', '#c4552b'][i], ['#1d1d1f', '#f3ead9', '#fbf6ec'][i]), [0xfbf6ec, 0x1f4d3f, 0xc4552b][i]), x, 0, 0, 0.1 - i * 0.12, 0, 0, z))); },
         /* the laptop that opens as you scroll the homepage: make-open.js calls frame(0…1) */
         'x-open': () => {
-            const tall = k.H > k.W, R = tall ? 21.5 : 12.6, Y = tall ? 1.75 : 1.88; stage('paper', [0, 1.6, R], [0, Y, 0], { fit: 0.1 });
+            const tall = k.H > k.W, R = tall ? 24 : 12.6, Y = tall ? 1.25 : 1.88; stage('paper', [0, 1.6, R], [0, Y, 0], { fit: 0.1 });
             const o = add(at(k.laptop(src('erp'), 0.2), 0, 0, 0, 0, 0, 0, 1.42)), ez = (x) => x * x * (3 - 2 * x), P = (u, a, b) => ez(Math.max(0, Math.min(1, (u - a) / (b - a))));
-            window.frame = (u) => { const op = P(u, 0, 0.72), go = P(u, 0, 1); o.lid.rotation.x = mix(1.5, -0.2, op); o.rotation.y = mix(-0.75, 0, go); window.eye.set(0, mix(4.6, 1.75, go), R * mix(1.12, 1, go)); };
+            window.frame = (u) => { const op = P(u, 0, 0.72), go = P(u, 0, 1); o.lid.rotation.x = mix(1.5, -0.2, op); o.rotation.y = mix(-0.75, 0, go); window.eye.set(0, mix(4.6, tall ? 1.4 : 1.75, go), R * mix(1.12, 1, go)); };
         },
         /* case studies: the client's own designs */
         'c-kitcoz': () => { stage('sand', [0, 1.65, 9.2], [0, 1.35, 0]); post('kitcoz-5', 0, 0.35, 0, 2.05); post('kitcoz-3', -2.22, -0.1, 0.24, 1.85); post('kitcoz-1', 2.22, -0.1, -0.24, 1.85); },

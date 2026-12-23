@@ -269,73 +269,33 @@ function navHtml(active) {
 }
 function footerHtml(ctaHref) {
   const cta = ctaHref || '/#contact';
-  const groupLinks = groups.map((g) => `<li><a href="${groupUrl(g)}">${esc(g.menuName || g.name)}</a></li>`).join('\n          ');
+  const li = (href, t) => `<li><a href="${href}">${t}</a></li>`;
+  const col = (t, rows, c) => `<nav class="footer-col${c || ''}" aria-label="${t}"><h3>${t}</h3><ul>${rows.join('')}</ul></nav>`;
+  const social = ['Instagram', 'LinkedIn', 'Facebook'].map((n, i) => `<a href="${site.sameAs[i]}" target="_blank" rel="noopener">${n}</a>`).join('');
   return `<!-- chrome:footer -->
-<section class="footer-cta">
+<section class="footer-cta" aria-label="Start a project">
   <div class="wrap footer-cta-row">
     <h2 class="display">${esc(site.ctaHeadline)}</h2>
-    <a class="btn btn-primary btn-lg" href="${esc(cta)}">Start a project <span class="arr">&rarr;</span></a>
+    <div class="f-talk">
+      <a class="f-mail" href="mailto:${site.email}">${site.email}</a>
+      <p>${site.phones.map((p, i) => `<a href="tel:${site.phonesTel[i]}">${p}</a>`).join('')}</p>
+      <a class="btn btn-primary btn-lg" href="${esc(cta)}">Start a project <span class="arr">&rarr;</span></a>
+    </div>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="footer-logo" href="/" aria-label="gaa-tha — home">
-          <img src="/assets/logo.webp" alt="gaa-tha — Crafting Tales" width="300" height="105" loading="lazy">
-        </a>
-        <p>Crafting tales that turn brands into movements — strategy, storytelling and AI-driven results. India-rooted, globally minded.</p>
-        <div class="footer-socials">
-          <a href="${site.sameAs[0]}" target="_blank" rel="noopener">Instagram</a>
-          <a href="${site.sameAs[1]}" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="${site.sameAs[2]}" target="_blank" rel="noopener">Facebook</a>
-        </div>
-      </div>
-      <nav class="footer-col" aria-label="Services">
-        <h3>Services</h3>
-        <ul>
-          <li><a href="/services">All services</a></li>
-          ${groupLinks}
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Industries">
-        <h3>Industries</h3>
-        <ul>
-          ${industries.map((x) => `<li><a href="${industryUrl(x)}">${esc(x.menuName)}</a></li>`).join('\n          ')}
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Explore">
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="/work">Work &amp; case studies</a></li>
-          <li><a href="/reels">Reels</a></li>
-          <li><a href="/websites">Websites</a></li>
-          <li><a href="/branding">Designs</a></li>
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/faq">FAQ</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/tallybridge">TallyBridge</a></li>
-        </ul>
-      </nav>
-      <div class="footer-col footer-say">
-        <h3>Say hello</h3>
-        <a class="fsay-line" href="mailto:${site.email}">${site.email}</a>
-        <a class="fsay-line" href="tel:${site.phonesTel[0]}">${site.phones[0]}</a>
-        <a class="fsay-line" href="tel:${site.phonesTel[1]}">${site.phones[1]}</a>
-        <a class="btn btn-primary" href="${esc(cta)}">Start a project <span class="arr">&rarr;</span></a>
-      </div>
+      ${col('Services', groups.map((g) => li(groupUrl(g), practiceName(g))).concat(li('/services', 'All services')), ' f-wide')}
+      ${col('Our work', [li('/work', 'Case studies'), li('/websites', 'Websites'), li('/reels', 'Reels'), li('/branding', 'Designs')])}
+      ${col('Industries', industries.map((x) => li(industryUrl(x), esc(x.menuName))))}
+      ${col('Company', [li('/about', 'About'), li('/blog', 'Blog'), li('/faq', 'FAQ'), li('/tallybridge', 'TallyBridge'), li('/#contact', 'Contact')])}
     </div>
-  </div>
-
-
-  <div class="footer-bottom">
-    <div class="wrap footer-bottom-inner">
-      <span class="fmeta">
-        <span>&copy; <span data-year>${TODAY.slice(0, 4)}</span> gaa-tha. All rights reserved.</span>
-        <span class="fdot">&#9670;</span>
-        <span>Crafting tales since 2024</span>
-      </span>
+    <a class="f-mark" href="/" aria-label="gaa-tha — home" data-progress><i aria-hidden="true"></i></a>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>${TODAY.slice(0, 4)}</span> gaa-tha. Crafting tales since 2024.</span>
+      <span class="f-social">${social}</span>
       <a href="#" class="to-top">Back to top <span aria-hidden="true">&uarr;</span></a>
     </div>
   </div>
@@ -933,9 +893,9 @@ function renderHub() {
   html += pageHero({ crumbs: crumbs([['Home', '/'], ['Services']]), h1: hub.h1, lead: hub.intro }) + `
   <section class="section tight practices">
     <div class="wrap">
-      <nav class="chips reel-nav reveal" aria-label="Practices">${groups.map((g) => `<a class="chip" href="#${g.slug}">${esc(g.menuName || g.name)}</a>`).join('')}<a class="chip" href="#industries">Industries</a></nav>`;
+      <nav class="chips reel-nav reveal" aria-label="Practices">${groups.map((g) => `<a class="chip" href="#${g.slug}">${practiceName(g)}</a>`).join('')}<a class="chip" href="#industries">Industries</a></nav>`;
   groups.forEach((g) => {
-    const f = FEATURES.find((x) => x.slug === g.slug) || {};
+    const f = featureOf(g.slug);
     html += `
       <section class="prac spy" id="${g.slug}" aria-labelledby="p-${g.slug}">
         ${bandCard(f, g, { id: `p-${g.slug}` })}
@@ -1481,29 +1441,45 @@ function homeReels() {
     const left = reels.length - r, take = i === sites.length - 1 ? left : Math.min(left, Math.max(1, Math.round(left / (sites.length - i))));
     for (let k = 0; k < take; k++) { items.push(reelCard(reels[r++])); if (posts.length) items.push(designCard(posts.shift(), '520px')); }
   });
-  return `<section class="hscroll" id="work" aria-labelledby="workTitle"><div class="hs-pin"><div class="wrap hs-head"><div class="section-head"><h2 class="section-title display" id="workTitle">Made here. <em>Out there.</em></h2></div><div class="hs-links"><a class="link-arrow" href="/websites">All websites <span class="arr">&rarr;</span></a><a class="link-arrow" href="/reels">All reels <span class="arr">&rarr;</span></a><a class="link-arrow" href="/branding">All designs <span class="arr">&rarr;</span></a></div></div><div class="hs-view"><div class="hs-track">${items.join('')}<div class="hs-end"><p>There is more where that came from.</p><a href="/reels">Reels <span class="arr">&rarr;</span></a><a href="/websites">Websites <span class="arr">&rarr;</span></a><a href="/branding">Designs <span class="arr">&rarr;</span></a><a href="/work">Case studies <span class="arr">&rarr;</span></a></div></div></div><div class="wrap"><div class="hs-bar" aria-hidden="true"><i></i></div></div></div></section>`;
+  // Three doors: every website, every reel, every design.
+  const door = (href, label, n, img) => `<a class="door" href="${href}"><img src="${img}" alt="" width="120" height="120" loading="lazy" decoding="async"><span><b>${label}</b><small>${n}</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>`;
+  const first = (html) => (html.match(/(?:poster|src)="([^"]+\.(?:webp|jpg|png))"/) || [])[1] || '';
+  const doors = door('/websites', 'All websites', `${ready.length} websites`, `/${esc(stamped(sites[0].poster))}`) + door('/reels', 'All reels', `${all.length} videos`, first(reelCard(reels[0]))) + door('/branding', 'All designs', `${creatives.length} designs`, `/assets/posts/${HOME_DESIGNS[0]}-540.webp`);
+  return `<section class="hscroll" id="work" aria-labelledby="workTitle"><div class="hs-pin"><div class="wrap hs-head"><div class="section-head"><h2 class="section-title display" id="workTitle">Made here. <em>Out there.</em></h2></div><div class="hs-links">${doors}</div></div><div class="hs-view"><div class="hs-track">${items.join('')}<div class="hs-end"><p>There is more where that came from.</p><a href="/work">Case studies <span class="arr">&rarr;</span></a></div></div></div><div class="wrap"><div class="hs-bar" aria-hidden="true"><i></i></div></div></div></section>`;
 }
-// The homepage cards: one per practice, stacking over each other as you scroll.
+// The practices as cards: the service is the heading, `line` the tagline, `points` what we do, each linking to its page.
+// The first one has no stacked card on the homepage: it is the laptop scene in index.html (home:ai-scene).
 // Pictures: build/studio (g-<slug>-wide and -tall), drawn to assets/home.
 const FEATURES = [
-  { slug: 'ai-software-engineering', line: 'Let the busywork <em>run itself.</em>', dark: true },
-  { slug: 'brand-and-creative', line: 'Look like <em>nobody else.</em>' },
-  { slug: 'growth-marketing', line: 'Be seen. <em>Be chosen.</em>', dark: true },
-  { slug: 'ecommerce', line: 'Your store, <em>always open.</em>' },
-  { slug: 'marketplaces', line: 'In stock. <em>In minutes.</em>' },
-  { slug: 'technology', line: 'Websites and apps, <em>beautifully built.</em>' },
-  { slug: 'outsourcing', id: 'outsourcing', line: 'Your team in India, <em>on your hours.</em>', dark: true }
+  { slug: 'ai-software-engineering', line: 'Your whole business. One screen.', dark: true, points: [['AI agents', 'ai-agent-development'], ['AI workflow automation', 'ai-workflow-automation'], ['AI-powered ERP', 'ai-erp-development'], ['Manufacturing ERP', 'manufacturing-erp-automation'], ['Accounting automation', 'accounting-automation'], ['Inventory systems', 'inventory-management-system'], ['WhatsApp & AI chatbots', 'ai-chatbot-development'], ['Custom software', 'custom-software-development']] },
+  { slug: 'brand-and-creative', line: 'Look like nobody else.', points: [['Logo & brand identity', 'branding-agency'], ['Graphic design', 'graphic-design'], ['Reels & short videos', 'reels-short-form-video'], ['AI ads & ad shoots', 'ai-ads-ai-ad-shoots'], ['Cinema & film ads', 'cinema-ads-film-production'], ['Product photography', 'product-photography-ecommerce'], ['Copywriting & content', 'content-writing-copywriting'], ['Catalogues & decks', 'catalogues-presentations']] },
+  { slug: 'growth-marketing', line: 'Be seen. Be chosen.', dark: true, points: [['Meta ads', 'meta-ads-agency'], ['Google ads', 'google-ads-agency'], ['Social media handling', 'social-media-marketing'], ['SEO, AEO & GEO', 'seo-aeo-geo'], ['Local SEO & Google Business', 'local-seo-google-business-profile'], ['Influencer & UGC', 'influencer-ugc-marketing'], ['B2B & export leads', 'b2b-lead-generation'], ['Festive campaigns', 'campaign-planning']] },
+  { slug: 'ecommerce', title: 'D2C Ecommerce & Store Management', line: 'Your store, always open.', points: [['Shopify stores', 'shopify-development'], ['Shopify migration', 'shopify-migration'], ['Shopify Plus & headless', 'shopify-plus-headless-development'], ['Multi-location Shopify', 'multi-location-shopify-local-delivery'], ['Ecommerce websites', 'ecommerce-website-development'], ['Store management', 'shopify-store-management'], ['Conversion (CRO)', 'conversion-rate-optimisation'], ['D2C performance ads', 'd2c-performance-marketing']] },
+  { slug: 'marketplaces', line: 'In stock. In minutes.', points: [['Amazon & Flipkart', 'marketplace-management'], ['Myntra, Nykaa & AJIO', 'marketplace-management'], ['Meesho & JioMart', 'marketplace-management'], ['Listings & marketplace ads', 'marketplace-management'], ['Blinkit & Zepto', 'quick-commerce-agency'], ['Swiggy Instamart', 'quick-commerce-agency'], ['Flipkart Minutes', 'quick-commerce-agency'], ['Quick commerce ads', 'quick-commerce-agency']] },
+  { slug: 'technology', line: 'Beautifully built. Built to sell.', points: [['Business websites', 'website-development'], ['Brand & portfolio sites', 'portfolio-brand-website-design'], ['Web & app design', 'app-design-development'], ['iOS & Android apps', 'mobile-app-development'], ['Ecommerce & sales apps', 'ecommerce-app-development'], ['SaaS products', 'saas-product-development']] },
+  { slug: 'outsourcing', id: 'outsourcing', line: 'Your team in India, on your hours.', dark: true, points: [['Shopify development', 'shopify-development'], ['Store management', 'shopify-store-management'], ['Website development', 'website-development'], ['App development', 'mobile-app-development'], ['ERP & Odoo', 'erp-development'], ['Meta & Google ads', 'meta-ads-agency'], ['Social media', 'social-media-marketing'], ['Reel editing', 'reels-short-form-video']] }
 ];
-// One practice as a wide card: a name, a line, a picture. Used on the homepage and the services page.
+const featureOf = (slug) => FEATURES.find((f) => f.slug === slug) || {};
+const practiceName = (g) => esc(featureOf(g.slug).title || g.menuName || g.name);
+const pointList = (f) => `<ul>${f.points.map(([t, slug]) => {
+  const sv = svcBySlug(slug);
+  if (!sv || !sv.published) throw new Error(`FEATURES in build.js: no published service "${slug}"`);
+  return `<li><a href="${svcUrl(sv)}${f.slug === 'outsourcing' && sv.international ? '#international' : ''}">${esc(t)}</a></li>`;
+}).join('')}</ul>`;
+// One practice as a wide card. Used on the homepage and the services page.
 function bandCard(f, g, o) {
-  const name = esc(g.menuName || g.name), pic = (s) => `/assets/home/${g.slug}-${s}.webp`, tag = o.id ? 'h2' : 'h3';
-  const links = o.links ? `<ul>${groupEntries(g).slice(0, 4).map((s) => `<li><a href="${s.href}">${esc(g.services ? s.name : (s.svc.shortName || s.name))}</a></li>`).join('')}</ul>` : '';
-  return `<article class="scard${f.dark ? ' dark' : ''}"${!o.id && f.id ? ` id="${f.id}"` : ''}${o.i != null ? ` style="--i:${o.i}"` : ''}><picture><source media="(max-width: 760px)" srcset="${pic('tall')}" width="900" height="1180"><img src="${pic('wide')}" alt="" width="1840" height="960" loading="lazy" decoding="async"></picture><div class="sc-copy"><${tag}${o.id ? ` id="${o.id}"` : ''}><span class="sc-name">${name}</span> <span class="sc-line">${f.line || esc(g.tagline)}</span></${tag}>${links}<a class="sc-go" href="${groupUrl(g)}" aria-label="${name}: see every service">Explore</a></div></article>`;
+  const name = practiceName(g), pic = (s) => `/assets/home/${g.slug}-${s}.webp`, tag = o.id ? 'h2' : 'h3';
+  return `<article class="scard${f.dark ? ' dark' : ''}"${!o.id && f.id ? ` id="${f.id}"` : ''}${o.i != null ? ` style="--i:${o.i}"` : ''}><picture><source media="(max-width: 760px)" srcset="${pic('tall')}" width="900" height="1584"><img src="${pic('wide')}" alt="" width="1840" height="960" loading="lazy" decoding="async"></picture><div class="sc-copy"><${tag} class="sc-name"${o.id ? ` id="${o.id}"` : ''}>${name}</${tag}><p class="sc-line">${f.line || esc(g.tagline)}</p>${o.links ? pointList(f) : ''}<a class="sc-go" href="${groupUrl(g)}" aria-label="${name}: see every service">Explore</a></div></article>`;
 }
 function homeServiceGroups() {
-  const list = FEATURES.map((f) => Object.assign({ g: groups.find((g) => g.slug === f.slug) }, f)).filter((f) => f.g);
+  const list = FEATURES.map((f) => ({ f, g: groups.find((g) => g.slug === f.slug) })).filter((x) => x.g);
   if (list.length !== groups.length) throw new Error('FEATURES in build.js must cover every practice in content/groups.json');
-  return `<div class="stack">\n${list.map((f, i) => bandCard(f, f.g, { i, links: true })).join('\n')}\n</div>`;
+  return `<div class="stack full">\n${list.slice(1).map(({ f, g }, i) => bandCard(f, g, { i, links: true })).join('\n')}\n</div>`;
+}
+function homeAiScene() {
+  const f = FEATURES[0], g = groups.find((x) => x.slug === f.slug), name = practiceName(g);
+  return `<div class="wrap scene-copy"><h3 class="section-title" id="sceneTitle">${name}</h3><p class="sc-line">${f.line}</p><a class="sc-go" href="${groupUrl(g)}" aria-label="${name}: see every service">Explore</a></div>
+      <div class="scene-points">${pointList(f)}</div>`;
 }
 // The designs page: one block per client, in the order of content/creatives.json.
 function designsGrid() {
@@ -1598,6 +1574,7 @@ function syncExistingPages() {
     html = syncTitles(html);
     if (file === 'index.html') {
       html = fillMarker(html, 'home:services-groups', homeServiceGroups());
+      html = fillMarker(html, 'home:ai-scene', homeAiScene());
       html = fillMarker(html, 'home:logos', logoWall());
       html = fillMarker(html, 'home:reels', homeReels());
       html = fillMarker(html, 'home:faq-commerce', homeFaqCommerce());
@@ -1674,7 +1651,7 @@ Every service, practice and guide page below also has a clean Markdown copy at t
 - International work: white-label delivery partner for US and UK marketing agencies, and outsourced team for US, UK, Canadian and Australian brands — Shopify development and store management, website and app development, Odoo/ERPNext and custom ERP, Meta and Google ads (white-label PPC), social media management, reel and short-form video editing, and marketing consulting / fractional CMO. Hub: ${SITE_URL}/services/outsourcing
 - Working terms for US/UK clients: works US business hours (UK hours overlap); NDA signed before the brief; unbranded white-label delivery with no contact with an agency's clients; non-solicitation of agency clients; every engagement starts with a paid pilot; custom quotes (no public rate card); payment by international bank wire (SWIFT), PayPal or card via Stripe. International client example: New Rave, a trading-card and hobbies retailer in Canada (${SITE_URL}/work/new-rave).
 - Founders: Abhishek Khuthiya (Co-Founder, strategy and brand psychology) and Getansh Savla (Co-Founder, creative and consumer behaviour).
-- Track record: 100+ campaigns delivered, 1000+ AI-driven content pieces, 50M+ total reach, 15+ client brands, 20+ websites built.
+- Track record: 35+ clients, 200+ campaigns delivered, 100M+ reach achieved, 2500+ AI-driven content pieces delivered, 20+ websites built.
 - Clients include: ${clients.filter((c) => c.logoWall).map((c) => c.name).join(', ')}.
 - Builds with: Shopify, Shopify Plus, Hydrogen, Next.js, React, WordPress, Webflow, Flutter, React Native, Swift, Kotlin, Node.js, Python, Firebase, AWS, Google Cloud, Odoo, ERPNext, n8n, Make, Zapier, WhatsApp Business API, Claude, GPT, Gemini.
 - Languages: English, Hindi, Gujarati.

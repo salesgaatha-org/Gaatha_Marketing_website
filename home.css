@@ -36,13 +36,21 @@ html.intro-free .stmt-art .sw { transition-delay: calc(var(--n, 0) * 90ms); }
 .home .hs-track > .design { aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; }
 .home .design figcaption { display: none; }
 .home .design img { width: 100%; height: 100%; object-fit: cover; }
-.home .hs-pin { --h: min(62vh, 640px); }
+.home .hs-pin { --h: min(60vh, 640px); }
 
 /* ---------- Numbers ---------- */
 .home .stats { background: none; box-shadow: none; border: 0; border-radius: 0; gap: clamp(28px, 4vw, 64px); overflow: visible; }
 .home .stat { background: none; padding: 0; border: 0; }
-.home .stat-num { font-size: clamp(3rem, 6.6vw, 6rem); letter-spacing: -0.06em; line-height: 1; }
+.home .stat-num { font-size: clamp(2.875rem, 5.6vw, 5.25rem); letter-spacing: -0.06em; line-height: 1; }
+/* They follow the opening, so they get the room of an opening. */
+.home .numbers { padding-block: clamp(56px, 7.5vw, 112px) clamp(36px, 4.4vw, 64px); }
+@media (min-width: 961px) { .home .numbers .stats { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
 .home .stat-label { font-size: clamp(0.9375rem, 1.2vw, 1.0625rem); margin-top: 10px; color: var(--muted); }
+
+/* ---------- Our services ---------- */
+.services-head { padding-top: clamp(72px, 9vw, 140px); display: grid; justify-items: center; gap: 16px; text-align: center; }
+.services-head p { margin: 0; font-size: clamp(1.125rem, 1.7vw, 1.5rem); letter-spacing: -0.02em; color: var(--muted); }
+.services-all { display: grid; justify-items: center; padding-top: clamp(36px, 4.6vw, 64px); }
 
 /* ---------- The laptop that opens ---------- */
 /* Without scripts, or with less motion, it is one screen with the open laptop. */
@@ -53,9 +61,31 @@ html.intro-free .stmt-art .sw { transition-delay: calc(var(--n, 0) * 90ms); }
 .scene-pin::after { bottom: 0; background: linear-gradient(0deg, var(--paper), transparent); }
 .scene-art, .scene-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 canvas.scene-art { display: none; }
-.scene-copy { position: relative; z-index: 2; width: 100%; padding-top: clamp(76px, 11vh, 128px); display: grid; justify-items: center; gap: 18px; text-align: center; }
-.home .scene .section-title { font-size: min(var(--big), 7.4vh); line-height: 1; letter-spacing: -0.045em; }
-@media (min-width: 761px) { .scene-copy { padding-top: clamp(48px, 8.2vh, 90px); gap: 12px; } }
+.scene { --soft: rgba(21, 22, 26, 0.56); --btn: var(--ink); --btn-ink: #fff; }
+.scene-copy { position: relative; z-index: 2; width: 100%; padding-top: clamp(68px, 9vh, 110px); display: grid; justify-items: center; text-align: center; }
+.home .scene .section-title { font-size: min(var(--big), 7vh); line-height: 1; letter-spacing: -0.045em; }
+.scene .sc-line { margin-top: 10px; }
+.scene .sc-go { position: relative; margin-top: 16px; padding: 11px 24px; }
+.scene .sc-go::before { display: none; }
+@media (min-width: 761px) { .scene-copy { padding-top: clamp(40px, 6.6vh, 74px); } }
+/* what it covers, on both sides of the laptop; each line arrives as the lid opens */
+.scene-points { position: relative; z-index: 2; width: 100%; }
+.scene-points a { display: inline-block; padding: 7px 0; font-weight: 700; font-size: clamp(1rem, 1.35vw, 1.25rem); letter-spacing: -0.02em; color: var(--ink); transition: color 0.3s; }
+.scene-points a:hover { color: var(--accent-ink); }
+html.scene-on .scene-points li { --o: clamp(0, (var(--open, 1) - var(--at)) * 5, 1); opacity: var(--o); transform: translateY(calc((1 - var(--o)) * 16px)); }
+.scene-points li:nth-child(1), .scene-points li:nth-child(5) { --at: 0.3; } .scene-points li:nth-child(2), .scene-points li:nth-child(6) { --at: 0.42; }
+.scene-points li:nth-child(3), .scene-points li:nth-child(7) { --at: 0.54; } .scene-points li:nth-child(4), .scene-points li:nth-child(8) { --at: 0.66; }
+@media (min-width: 1000px) and (min-aspect-ratio: 4/3) {
+    .scene-points { position: absolute; inset: 0; pointer-events: none; }
+    .scene-points ul { position: absolute; left: 50%; top: 52%; width: min(1360px, 100% - 2 * var(--pad)); transform: translate(-50%, -50%); display: grid; grid: repeat(4, auto) / auto-flow auto; justify-content: space-between; gap: 6px 0; }
+    .scene-points li:nth-child(n + 5) { text-align: right; }
+    .scene-points a { pointer-events: auto; }
+}
+@media (max-width: 999px), (max-aspect-ratio: 4/3) {
+    .scene-points { margin-top: auto; padding: 0 16px 20px; }
+    .scene-points ul { display: grid; grid: repeat(4, auto) / auto-flow auto; justify-content: space-between; width: min(100%, 460px); margin-inline: auto; }
+    .scene-points a { padding: 2px 0; font-size: 1rem; }
+}
 /* Very wide windows: keep the whole laptop, and let the picture's sides melt away. */
 @media (min-aspect-ratio: 16/9) { .scene-art { left: 50%; width: 177.8vh; height: 100%; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); } }
 .scene-flow { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(24px, 4vh, 44px); }
@@ -68,16 +98,25 @@ canvas.scene-art { display: none; }
 .scene .flow-node span { font-family: var(--sans); font-weight: 600; font-stretch: 100%; font-size: clamp(0.8125rem, 1.1vw, 1rem); letter-spacing: -0.005em; color: #A49C8C; }
 .scene .flow-node.lit span, html:not(.scene-on) .scene .flow-node span { color: var(--ink); }
 html:not(.scene-on) .scene .flow-node b { background: var(--gold); }
+html.scene-on .scene .flow { opacity: clamp(0, (var(--open, 1) - 0.55) * 4, 1); }
 html.scene-on .scene { height: 290vh; }
 html.scene-on .scene-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; }
 html.scene-on canvas.scene-art { display: block; }
 html.scene-on picture.scene-art { display: none; }
 
 @media (max-width: 760px) {
-    .scene-copy { padding-top: 86px; gap: 14px; }
+    .scene-copy { padding-top: 78px; }
+    .home .scene .section-title { font-size: clamp(1.625rem, 7.6vw, 2.25rem); }
+    /* the whole laptop, whatever the phone's shape; the picture melts into the page above and below */
+    .scene-art { inset: auto; top: 50%; left: 50%; width: 108%; height: auto; aspect-ratio: 9 / 16; transform: translate(-50%, -50%); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+    .scene-art img { inset: 0; width: 100%; height: 100%; transform: none; }
+    .scene-points { padding: 0 24px 18px; } .scene-points a { font-size: 0.875rem; }
     html.scene-on .scene { height: 250vh; }
-    .scene-flow { padding-bottom: 11vh; }
+    .scene-flow { padding-bottom: 88px; }
     .scene .flow-node span { font-size: 0.75rem; }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+    .scene-flow { display: none; } .scene-points { padding-bottom: 84px; }
 }
 
 /* ---------- Contact ---------- */

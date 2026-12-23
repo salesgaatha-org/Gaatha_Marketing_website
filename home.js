@@ -93,7 +93,7 @@
         function tick() {
             if (!on) return; var r = sec.getBoundingClientRect(), vh = window.innerHeight, p = cl((-r.top + vh * 0.35) / Math.max(1, r.height - vh * 0.75));
             want += (p - want) * 0.18; if (Math.abs(p - want) < 0.0008) want = p; paint(Math.round(io(P(want, 0.04, 0.78)) * (N - 1)));
-            var f = P(want, 0.56, 0.96); flow.style.setProperty('--p', f.toFixed(3)); Array.prototype.forEach.call(nodes, function (n, i) { n.classList.toggle('lit', f > 0 && f >= i / (nodes.length - 1) - 0.02); });
+            sec.style.setProperty('--open', io(P(want, 0.04, 0.78)).toFixed(3)); var f = P(want, 0.56, 0.96); flow.style.setProperty('--p', f.toFixed(3)); Array.prototype.forEach.call(nodes, function (n, i) { n.classList.toggle('lit', f > 0 && f >= i / (nodes.length - 1) - 0.02); });
             at = requestAnimationFrame(tick);
         }
         new IntersectionObserver(function (e) { if (e[0].isIntersecting) load(); }, { rootMargin: '120% 0px' }).observe(sec);
