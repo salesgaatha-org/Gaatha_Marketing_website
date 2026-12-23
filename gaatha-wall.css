@@ -1,0 +1,81 @@
+/* Website pages: a full-screen wall of one site's screens (gaatha-wall.js).
+   Base rules give a plain, readable page. The full-screen version applies only
+   when scripts can run, and .wall-page is removed if WebGL is not available. */
+body[data-page="website"] { background: #101114; color: #F6F1E6; }
+.wall-top { display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(16px, 2.4vw, 34px); }
+.wall-logo img { display: block; width: auto; height: 40px; }
+.wall-back, .wall-more, .wall-visit, .wall-shut, .wall-prev, .wall-next { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 40px; background: rgba(16, 17, 20, 0.78); color: #fff; font: 600 0.9375rem/1 var(--font-body, 'Hanken Grotesk', sans-serif); text-decoration: none; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); transition: background 0.2s, color 0.2s; }
+.wall-back:hover, .wall-more:hover, .wall-visit:hover, .wall-shut:hover, .wall-prev:hover, .wall-next:hover { background: #fff; color: #101114; }
+.wall-back:focus-visible, .wall-acts > *:focus-visible, .wall-view button:focus-visible, .wall-close:focus-visible, .wall-list a:focus-visible, .wall-nextsite:focus-visible, .wall-cta:focus-visible { outline: 3px solid #FFC247; outline-offset: 3px; }
+.wall-visit { background: #FFC247; color: #15161A; box-shadow: none; }
+.wall-stage, .wall-hint, .wall-close, .wall-more { display: none; }
+.wall-name { padding: 30px clamp(16px, 2.4vw, 34px) 10px; }
+.wall-name p { margin: 0 0 8px; font-weight: 600; color: #FFC247; }
+.wall-name h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -0.04em; color: inherit; }
+.wall-acts { padding: 14px clamp(16px, 2.4vw, 34px); display: flex; gap: 10px; }
+.wall-info { margin-top: 24px; background: #FCFAF6; color: #15161A; }
+.wall-info-in { padding: clamp(26px, 3vw, 40px) clamp(20px, 2.4vw, 34px) 60px; }
+.wall-info h2 { font-size: 2.25rem; letter-spacing: -0.035em; line-height: 1.05; margin: 0 0 18px; }
+.wall-info h3 { font-size: 1.125rem; margin: 34px 0 14px; }
+.wall-info p { max-width: 60ch; margin: 0 0 14px; font-size: 1.0625rem; line-height: 1.6; color: #45474E; }
+.wall-svcs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.wall-svcs a { display: block; padding: 10px 16px; border-radius: 30px; background: #F1EADB; color: #15161A; font-weight: 600; font-size: 0.9375rem; text-decoration: none; }
+.wall-svcs a:hover { background: #15161A; color: #fff; }
+.wall-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.wall-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px 16px; align-items: start; }
+.wall-list a { display: block; color: inherit; text-decoration: none; }
+.wall-list img { display: block; width: 100%; height: auto; border-radius: 12px; background: #E9E2D3; box-shadow: 0 0 0 1px rgba(21, 22, 26, 0.09); }
+.wall-list .ph img { width: 62%; }
+.wall-list span { display: block; margin-top: 8px; font-size: 0.9375rem; font-weight: 600; }
+.wall-list a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.wall-nextsite { display: block; margin-top: 40px; padding: 24px 26px; border-radius: 22px; background: #15161A; color: #fff; text-decoration: none; }
+.wall-nextsite span { display: block; color: #FFC247; font-weight: 600; margin-bottom: 6px; }
+.wall-nextsite b { font: 760 1.75rem/1.1 var(--font-head, 'Archivo', sans-serif); letter-spacing: -0.03em; }
+.wall-cta { display: inline-block; margin-top: 24px; font-weight: 700; color: #8A5A0F; }
+
+@media (scripting: enabled) {
+    .wall-page { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; }
+    .wall-page .wall-top { position: fixed; z-index: 6; inset: 0 0 auto; pointer-events: none; }
+    .wall-page .wall-top a { pointer-events: auto; }
+    .wall-page .wall-logo { padding: 10px 14px 8px; margin: -4px 0 0 -8px; border-radius: 16px; background: rgba(16, 17, 20, 0.78); }
+    .wall-page .wall-logo img { height: 34px; }
+    .wall-page .wall-stage { display: block; position: fixed; inset: 0; overflow: hidden; view-transition-name: cover; touch-action: none; }
+    .wall-page .wall-first, .wall-page .wall-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .wall-page .wall-stage canvas { opacity: 0; display: block; }
+    .wall-page .wall-stage canvas.on { opacity: 1; }
+    .wall-page .wall-name, .wall-page .wall-acts, .wall-page .wall-hint, .wall-page .wall-view { position: fixed; z-index: 5; bottom: max(20px, env(safe-area-inset-bottom)); transition: opacity 0.35s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .wall-page .wall-name { left: clamp(14px, 2.4vw, 34px); padding: 12px 20px 14px; border-radius: 20px; background: rgba(16, 17, 20, 0.78); pointer-events: none; }
+    .wall-page .wall-name p { margin: 0 0 4px; font-size: 0.875rem; }
+    .wall-page .wall-name h1 { font-size: 1.75rem; }
+    .wall-page .wall-acts { right: clamp(14px, 2.4vw, 34px); padding: 0; }
+    .wall-page .wall-more { display: inline-flex; }
+    .wall-page .wall-hint { display: block; left: 50%; bottom: 32px; transform: translateX(-50%); margin: 0; padding: 12px 20px; border-radius: 30px; background: rgba(16, 17, 20, 0.78); font-size: 0.9375rem; white-space: nowrap; pointer-events: none; }
+    .wall-hint .by-touch { display: none; }
+    .wall-page .wall-view { left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 40px; background: rgba(16, 17, 20, 0.9); }
+    .wall-page .wall-view[hidden] { display: none; }
+    .wall-view p { margin: 0; padding: 0 12px; min-width: 250px; text-align: center; font-weight: 600; line-height: 1.25; }
+    .wall-view span { display: block; font-size: 0.8125rem; font-weight: 500; color: #C9C3B6; }
+    .wall-view .wall-prev, .wall-view .wall-next { width: 44px; padding: 0; font-size: 1.125rem; }
+    .wall-page.is-open .wall-name, .wall-page.is-open .wall-acts, .wall-page.is-open .wall-hint, .wall-page.is-moved .wall-hint { opacity: 0; pointer-events: none; }
+    .wall-page.is-open .wall-acts { visibility: hidden; }
+    .wall-page .wall-info { position: fixed; z-index: 8; inset: 12px 12px 12px auto; width: min(470px, calc(100vw - 24px)); margin: 0; border-radius: 26px; overflow-y: auto; overscroll-behavior: contain; transform: translateX(calc(100% + 24px)); visibility: hidden; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.6s; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+    .wall-page.is-info .wall-info { transform: none; visibility: visible; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s; }
+    .wall-page .wall-close { display: grid; place-items: center; position: sticky; top: 16px; float: right; z-index: 2; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; border-radius: 50%; background: #15161A; color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+    .wall-page .wall-list { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+    .wall-page .wall-list img, .wall-page .wall-list .ph img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+    .wall-page .wall-list span { font-size: 0.875rem; }
+}
+@media (scripting: enabled) and (max-width: 1080px) { .wall-page .wall-hint { bottom: 104px; } }
+@media (scripting: enabled) and (max-width: 720px) {
+    .wall-page .wall-name { bottom: 78px; padding: 10px 16px 12px; }
+    .wall-page .wall-name h1 { font-size: 1.375rem; }
+    .wall-page .wall-acts { left: 14px; right: 14px; }
+    .wall-page .wall-acts > * { flex: 1; padding: 0 12px; }
+    .wall-page .wall-hint { top: 86px; bottom: auto; font-size: 0.875rem; }
+    .wall-page .wall-view { left: 14px; right: 14px; transform: none; justify-content: space-between; }
+    .wall-view p { min-width: 0; padding: 0 4px; font-size: 0.9375rem; }
+    .wall-view .wall-shut { padding: 0 14px; }
+    .wall-page .wall-info { inset: auto 8px 8px; width: auto; max-height: 88dvh; transform: translateY(calc(100% + 20px)); }
+}
+@media (hover: none) { .wall-hint .by-touch { display: inline; } .wall-hint .by-mouse { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wall-page .wall-info, .wall-page .wall-name, .wall-page .wall-acts, .wall-page .wall-hint { transition: none !important; } }

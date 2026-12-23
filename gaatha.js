@@ -476,7 +476,7 @@
     document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href]');
         if (!a || a.target === '_blank' || a.origin !== location.origin || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        var img = a.querySelector('.has-img, .card-media, .bp-cover, .prac-img, img');
+        var img = (a.querySelector('.proj-view') || a.querySelector('.has-img, .card-media, .bp-cover, .prac-img, img'));
         if (!img || a.closest('.nav, .site-footer')) return;
         document.querySelectorAll(HERO).forEach(function (h) { h.style.viewTransitionName = 'none'; });
         if (picked) picked.style.viewTransitionName = '';

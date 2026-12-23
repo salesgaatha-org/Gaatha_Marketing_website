@@ -454,7 +454,7 @@ function head(o) {
 <meta name="description" content="${esc(o.description)}">
 <meta name="author" content="gaa-tha">
 <meta name="robots" content="${o.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="${o.themeColor || '#FFFFFF'}">
 <link rel="canonical" href="${url}">
 ${o.markdown ? `<link rel="alternate" type="text/markdown" href="${abs(o.markdown)}" title="Markdown version for AI assistants">\n` : ''}
 ${ICON_LINKS}
@@ -464,15 +464,15 @@ ${socialMeta({ type: o.ogType, title: o.title, description: o.description, url, 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-head-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/gaatha.css">
-${jsonld(graph)}
+${o.headExtra || ''}${jsonld(graph)}
 </head>
-<body data-page="${esc(o.page || '')}">
+<body${o.bodyClass ? ` class="${o.bodyClass}"` : ''} data-page="${esc(o.page || '')}">
 <a class="skip-link" href="#main">Skip to content</a>
-
+${o.bare ? '' : `
 ${navHtml(o.active)}
 
 <div class="site">
-<main id="main">`;
+<main id="main">`}`;
 }
 function tail(o) {
   // o: { ctaHref, scripts }
@@ -598,11 +598,19 @@ function serviceReels(s) {
   </section>`;
 }
 const readySites = () => videos.websites.filter((w) => !w.broken && w.poster);
+// content/website-screens.json: the captured screens behind each /websites/<name> page.
+const siteScreens = fs.existsSync(path.join(CONTENT, 'website-screens.json')) ? readJSON(path.join(CONTENT, 'website-screens.json')) : {};
+const siteUrl = (w) => (siteScreens[fileStem(w.src)] ? `/websites/${fileStem(w.src)}` : '');
+const siteHost = (w) => (w.link || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
+const screenSrc = (key, x) => `/assets/websites/screens/${key}/${x.file}.webp`;
+// A film can be re-recorded under the same name, so its address carries a fingerprint of the file.
+const stamped = (rel) => { try { return `${rel}?v=${require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8)}`; } catch (e) { return rel; } };
 function siteCard(w, eager) {
   const n = videoNotes[fileStem(w.src)] || {};
   const name = w.title || w.company;
-  const host = (w.link || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
-  const inner = `<div class="proj-shot"><div class="browser-bar"><i></i><i></i><i></i><span>${esc(host)}</span></div><div class="proj-view"><img src="/${esc(w.poster)}" alt="${esc(name)} website homepage" width="960" height="600"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"><video data-src="/${esc(w.preview)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div><div class="proj-meta"><div><h3>${esc(name)}</h3>${n.description ? `<p>${esc(n.description)}</p>` : ''}</div>${n.tag ? `<span class="tag">${esc(n.tag)}</span>` : ''}</div>`;
+  const host = siteHost(w), page = siteUrl(w);
+  const inner = `<div class="proj-shot"><div class="browser-bar"><i></i><i></i><i></i><span>${esc(host)}</span></div><div class="proj-view"><img src="/${esc(stamped(w.poster))}" alt="${esc(name)} website homepage" width="960" height="600"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"><video data-src="/${esc(stamped(w.preview))}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div><div class="proj-meta"><div><h3>${esc(name)}</h3>${n.description ? `<p>${esc(n.description)}</p>` : ''}</div>${n.tag ? `<span class="tag">${esc(n.tag)}</span>` : ''}</div>`;
+  if (page) return `<a class="proj" data-id="${esc(w.id)}" href="${page}">${inner}</a>`;
   return w.link ? `<a class="proj" data-id="${esc(w.id)}" href="${esc(w.link)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="proj" data-id="${esc(w.id)}">${inner}</div>`;
 }
 function serviceSites(s) {
@@ -621,6 +629,50 @@ function serviceSites(s) {
 }
 
 const ctaFor = (slug) => `/?service=${encodeURIComponent(slug)}#contact`;
+
+/* ------------------------------------------------------- website pages */
+// One page per client website: a full-screen wall of its screens to drag around.
+// Without scripts or WebGL the same markup reads as an ordinary page of pictures.
+function renderSite(w, next) {
+  const key = fileStem(w.src), d = siteScreens[key], n = videoNotes[key] || {};
+  const name = w.title || w.company, url = siteUrl(w), host = siteHost(w);
+  const used = (d.services || []).map(svcBySlug).filter((x) => x && x.published);
+  const cs = d.case && publishedCases().find((c) => c.slug === d.case);
+  const first = screenSrc(key, d.screens[0]);
+  const title = `${name} website design: ${n.tag || 'Website'} | gaa-tha`, description = clip(`${d.about[0]} See ${d.screens.length} screens from ${host}.`);
+  const schema = [
+    { '@type': 'CreativeWork', '@id': abs(url), name: `${name} website`, headline: `${name} website`, description: d.about.join(' '), url: abs(url), mainEntityOfPage: abs(url), genre: 'Website design', creator: { '@id': `${SITE_URL}/#organization` }, about: { '@type': 'WebSite', name, url: w.link || undefined }, image: d.screens.map((x) => ({ '@type': 'ImageObject', contentUrl: abs(screenSrc(key, x)), name: `${name}: ${x.title}`, width: x.phone ? 640 : 1440, height: x.phone ? 1385 : 900 })) },
+    crumbSchema([['Home', '/'], ['Websites', '/websites'], [name, url]])
+  ];
+  let html = head({ title, description, canonical: url, ogType: 'article', ogImage: first, ogAlt: `${name} website homepage`, schema, page: 'website', bare: true, bodyClass: 'wall-page', themeColor: '#101114', headExtra: `<link rel="stylesheet" href="/gaatha-wall.css">\n<link rel="preload" as="image" type="image/webp" href="${first}" fetchpriority="high">\n` });
+  html += `
+<header class="wall-top"><a class="wall-logo" href="/" aria-label="gaa-tha home"><img src="/assets/logo.webp" alt="gaa-tha" width="300" height="105"></a><a class="wall-back" href="/websites">All websites</a></header>
+<main id="main" class="wall">
+  <div class="wall-stage"><img class="wall-first" src="${first}" alt="" width="1440" height="900" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
+  <div class="wall-name"><p>${esc(n.tag || 'Website')}</p><h1>${esc(name)}</h1></div>
+  <p class="wall-hint" aria-hidden="true"><span class="by-mouse">Drag to look around. Click a screen to open it.</span><span class="by-touch">Drag to look around. Tap a screen to open it.</span></p>
+  <div class="wall-view" hidden><button type="button" class="wall-prev" aria-label="Previous screen">&larr;</button><p role="status"><b></b><span></span></p><button type="button" class="wall-next" aria-label="Next screen">&rarr;</button><button type="button" class="wall-shut">Close</button></div>
+  <div class="wall-acts"><button type="button" class="wall-more" aria-expanded="false" aria-controls="about">About this website</button>${w.link ? `<a class="wall-visit" href="${esc(w.link)}" target="_blank" rel="noopener">Visit site <span aria-hidden="true">&#8599;</span></a>` : ''}</div>
+  <section class="wall-info" id="about" aria-label="About the ${esc(name)} website">
+    <div class="wall-info-in">
+      <button type="button" class="wall-close" aria-label="Close">&times;</button>
+      <h2>${esc(name)}</h2>
+      ${d.about.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
+      ${used.length ? `<h3>What we did</h3>\n      <ul class="wall-svcs">${used.map((x) => `<li><a href="${svcUrl(x)}">${esc(x.shortName || x.name)}</a></li>`).join('')}</ul>` : ''}
+      <div class="wall-links">${w.link ? `<a class="btn btn-primary" href="${esc(w.link)}" target="_blank" rel="noopener">Visit ${esc(host)}</a>` : ''}${cs ? `<a class="btn btn-ghost" href="${caseUrl(cs)}">Read the case study</a>` : ''}</div>
+      <h3>Every screen</h3>
+      <ul class="wall-list">${d.screens.map((x, i) => `<li${x.phone ? ' class="ph"' : ''}><a href="${screenSrc(key, x)}" data-i="${i}"><img src="${screenSrc(key, x)}" alt="${esc(name)} website: ${esc(x.title)}" width="${x.phone ? 640 : 1440}" height="${x.phone ? 1385 : 900}" loading="lazy" decoding="async"><span>${esc(x.title)}</span></a></li>`).join('')}</ul>
+      ${next ? `<a class="wall-nextsite" href="${siteUrl(next)}"><span>Next website</span><b>${esc(next.title || next.company)}</b></a>` : ''}
+      <a class="wall-cta" href="${ctaFor('website-development')}">Start your website <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+</main>
+<script defer src="/gaatha-wall.js"></script>
+</body>
+</html>
+`;
+  write(`websites/${key}.html`, html);
+}
 
 /* --------------------------------------------------------- service page */
 // "For US & UK agencies and brands" block on services offered internationally.
@@ -1600,6 +1652,7 @@ function sitemap() {
   publishedCases().forEach((c) => add(caseUrl(c), c.updated || TODAY));
   add('/reels', readyReels().map((r) => r.uploaded).sort().pop() || gitDate('reels.html'), readyReels().map(video).join(''));
   add('/websites', gitDate('websites.html'), readySites().map((w) => image('/' + w.poster)).join(''));
+  readySites().filter(siteUrl).forEach((w) => { const k = fileStem(w.src); add(siteUrl(w), gitDate('content/website-screens.json'), siteScreens[k].screens.map((x) => image(screenSrc(k, x))).join('')); });
   ['blog', 'faq', 'branding', 'about', 'tallybridge'].forEach((n) => add('/' + n, gitDate(n + '.html')));
   posts.forEach((p) => add(p.url, gitDate(p.key + '.html'), image((p.image || {}).src)));
   blogPosts.filter((b) => b.published).forEach((b) => add(`/blog/${b.slug}`, b.dateModified || b.datePublished, image((resolveImage(blogCoverRef(b)) || {}).src)));
@@ -1667,6 +1720,7 @@ ${caseLines}
 - [Services](${SITE_URL}/services): every service, grouped by practice
 - [Work](${SITE_URL}/work): reels and websites portfolios, then 360° retainer case studies with filters
 - [Reels](${SITE_URL}/reels) · [Websites](${SITE_URL}/websites) · [Branding](${SITE_URL}/branding)
+${readySites().filter(siteUrl).map((w) => `- [${w.title || w.company} website](${abs(siteUrl(w))}): ${siteScreens[fileStem(w.src)].about[0]}`).join('\n')}
 - [About](${SITE_URL}/about): founders, story, manifesto
 - [TallyBridge](${SITE_URL}/tallybridge): AI-based product from gaa-tha for operating Tally, launching soon
 - [FAQ](${SITE_URL}/faq): answered questions on marketing, branding, AI ads, SEO/AEO/GEO, ecommerce, marketplaces, quick commerce, websites, Shopify, apps, AI agents, automation, ERP and case studies
@@ -1798,6 +1852,8 @@ function check() {
   industries.forEach(renderIndustry);
   services.filter((s) => s.published).forEach(renderService);
   const pub = publishedCases();
+  const shown = readySites().filter(siteUrl);
+  shown.forEach((w, i) => renderSite(w, shown.length > 1 ? shown[(i + 1) % shown.length] : null));
   pub.forEach((c, i) => renderCase(c, pub[(i + 1) % pub.length] && pub.length > 1 ? pub[(i + 1) % pub.length] : null));
   blogPosts.filter((b) => b.published).forEach(renderBlogPost);
   render404();
