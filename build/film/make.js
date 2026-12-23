@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), os = r
 const { spawn } = require('child_process');
 const { chromium } = require('playwright');
 const HERE = __dirname, ASSETS = path.join(HERE, '../../assets'), TMP = path.join(os.tmpdir(), 'gaatha-film');
-const FPS = 30, SUB = 4, SHUTTER = 0.55, WORKERS = Math.min(4, os.cpus().length);
+const FPS = 30, POSTER = 4.7, WORKERS = Math.min(4, os.cpus().length);
 const run = (cmd, args) => new Promise((ok, no) => spawn(cmd, args, { stdio: 'inherit' }).on('exit', (c) => c ? no(new Error(cmd + ' failed')) : ok()));
 const ff = (...a) => run('ffmpeg', ['-v', 'error', '-y', ...a]);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
@@ -34,14 +34,14 @@ async function main() {
     });
     await new Promise((r) => srv.listen(0, r));
     const open = async () => {
-        const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+        const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
         p.on('pageerror', (e) => { throw e; });
         await p.addInitScript((g) => { window.GFX = g; }, graphics());
-        await p.goto(`http://localhost:${srv.address().port}/film.html`); await p.evaluate(() => ready);
+        await p.goto(`http://localhost:${srv.address().port}/film.html`); await p.waitForFunction(() => window.ok, null, { timeout: 120000 });
         const cdp = await p.context().newCDPSession(p);
         return { b, p, shot: async (t, file) => {
             await p.evaluate((x) => seek(x), t);
-            const s = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 94, optimizeForSpeed: true });
+            const s = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 96, optimizeForSpeed: true });
             fs.writeFileSync(file, Buffer.from(s.data, 'base64'));
         } };
     };
@@ -51,13 +51,12 @@ async function main() {
     const out = path.join(TMP, 'frames'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
     await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
         const o = await open(), n = Math.round(await o.p.evaluate(() => DUR) * FPS);
-        for (let k = w; k < n; k += WORKERS) for (let j = 0; j < SUB; j++) await o.shot((k + 0.001 + j / SUB * SHUTTER) / FPS, path.join(out, String(k * SUB + j).padStart(5, '0') + '.jpg'));
+        for (let k = w; k < n; k += WORKERS) await o.shot((k + 0.5) / FPS, path.join(out, String(k).padStart(5, '0') + '.jpg'));
         await o.b.close();
     }));
     srv.close();
-    /* Four pictures per frame are averaged into one: real motion blur. */
     const master = path.join(TMP, 'master.mp4');
-    await ff('-framerate', String(FPS * SUB), '-i', path.join(out, '%05d.jpg'), '-vf', `tmix=frames=${SUB},select='eq(mod(n\\,${SUB})\\,${SUB - 1})',setpts=N/${FPS}/TB`, '-r', String(FPS), '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-pix_fmt', 'yuv420p', master);
+    await ff('-framerate', String(FPS), '-i', path.join(out, '%05d.jpg'), '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-pix_fmt', 'yuv420p', master);
     /* AV1 for browsers that play it, H.264 for the rest. */
     const enc = (name, vf, codec) => ff('-i', master, ...(vf ? ['-vf', vf] : []), '-an', ...codec, '-g', '90', '-movflags', '+faststart', path.join(ASSETS, name));
     const x264 = (crf, max) => ['-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-maxrate', max + 'k', '-bufsize', max * 2 + 'k', '-pix_fmt', 'yuv420p'];
@@ -65,6 +64,6 @@ async function main() {
     const small = 'scale=1280:-2:flags=lanczos';
     await Promise.all([enc('gaatha-film-1080.mp4', '', x264(28, 2400)), enc('gaatha-film-720.mp4', small, x264(29, 1100))]);
     await Promise.all([enc('gaatha-film-1080-av1.mp4', '', av1(54)), enc('gaatha-film-720-av1.mp4', small, av1(53))]);
-    await ff('-i', master, '-frames:v', '1', '-vf', 'scale=1280:-2', '-quality', '80', path.join(ASSETS, 'gaatha-film.webp'));
+    await ff('-ss', String(POSTER), '-i', master, '-frames:v', '1', '-vf', 'scale=1280:-2', '-quality', '80', path.join(ASSETS, 'gaatha-film.webp'));
 }
 main().catch((e) => { console.error(e); process.exit(1); });
