@@ -293,7 +293,7 @@ function footerHtml(ctaHref) {
       ${col('Services', groups.map((g) => li(groupUrl(g), practiceName(g))).concat(li('/services', 'All services')), ' f-wide')}
       ${col('Our work', [li('/work', 'Case studies'), li('/websites', 'Websites'), li('/reels', 'Reels'), li('/branding', 'Designs')])}
       ${col('Industries', industries.map((x) => li(industryUrl(x), esc(x.menuName))))}
-      ${col('Company', [li('/about', 'About'), li('/blog', 'Blog'), li('/faq', 'FAQ'), li('/tallybridge', 'TallyBridge'), li('/#contact', 'Contact'), li('/privacy', 'Privacy')])}
+      ${col('Company', [li('/about', 'About'), li('/blog', 'Blog'), li('/faq', 'FAQ'), li('https://pontai.gaa-tha.com/', 'Pont AI'), li('/#contact', 'Contact'), li('/privacy', 'Privacy')])}
     </div>
     <a class="f-mark" href="/" aria-label="gaa-tha — home" data-progress><i aria-hidden="true"></i></a>
     <div class="footer-bottom">
