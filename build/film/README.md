@@ -11,6 +11,7 @@ true there, and each scene says how it sits in the tall frame. The reel shows on
 - `logos/` — client logos. `reels.json` — which reels are used (`name@8.4` starts 8.4 seconds in). No Aathrr reels: the client's reels stay out of the film.
 - Reel only: `hook.js` (the first seconds; `B` is one beat) and `music.py` (the music, made from scratch, 128 beats a
   minute). `ON` in `film.js` says which beat each scene lands on; move a scene and the music has to move with it.
+  `designs.js` is the wall of static designs (from `assets/posts`). `sites/many-*.webp` is the page behind "and many more."
 - `film.js` — the running order: how long each scene lasts and how one hands over to the next.
 - The websites on the laptop are the list at the top of `devices.js`; each one adds 1.8 seconds.
 - `opening.js` (the logo), `devices.js` (laptop, phones), `work.js` (cards, book,

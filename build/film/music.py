@@ -4,14 +4,15 @@
 128 beats a minute; the beats here are the beats film.js cuts on (ON) and hook.js, devices.js, work.js and ending.js use."""
 import sys, wave
 import numpy as np
-SR, B, BEATS = 48000, 60 / 128, 92
+SR, B, BEATS = 48000, 60 / 128, 108
 N = int(BEATS * B * SR) + 480
 rng = np.random.default_rng(7)
 bus = {k: np.zeros((N + SR * 4, 2)) for k in ('drums', 'bass', 'music', 'fx', 'send')}
 tt = lambda d: np.arange(int(d * SR)) / SR
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+OFF = 0  # sections further down count their own beats; this moves them to where they belong
 def put(b, beat, x, g=1.0, pan=0.0, send=0.0, late=0.0):
-    i = int((beat * B + late) * SR)
+    i = int(((beat + OFF) * B + late) * SR)
     if i < 0: x, i = x[-i:], 0
     x = x if x.ndim == 2 else x[:, None] * np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)]) * 1.414
     x = x[:len(bus[b]) - i] * g; bus[b][i:i + len(x)] += x
@@ -74,7 +75,7 @@ def riser(b0, b1, g=1.0):
     d = (b1 - b0) * B; put('fx', b0, sweep(d, 300, 9000, 0.985, 0.8), 0.42 * g, send=0.2); t = tt(d); p = np.cumsum(146.8 * 2 ** (t / d * 2)) / SR; put('fx', b0, fade(filt(2 * (p % 1) - 1, 300, 3200) * (t / d) ** 2.2, 0.01, 0.01), 0.13 * g, send=0.4)
 K, CL, NA, NA2, KE, HC, HO = kick(), clap(), na(), na(330, .8), ke(), hat(0.035), hat(0.13)
 kicks = []
-def k_(b, g=1.0): put('drums', b, K, 0.6 * g); kicks.append((b, g))
+def k_(b, g=1.0): put('drums', b, K, 0.6 * g); kicks.append((b + OFF, g))
 def hit(b, g=1.0): put('fx', b, boom(), 0.42 * g); put('fx', b, crash(), 1.5 * g, send=0.3)
 # ------------------------------------------------------------------ the notes: D minor, resting on D major at the end
 D2, Bb1, F2, C2 = 38, 34, 41, 36
@@ -125,7 +126,12 @@ for n, c in enumerate(('Dm', 'Dm', 'Bb', 'F', 'C', 'Dm', 'Bb')):
     if n > 1: tabla(b, .24)
     if n > 3: riff(b, c, .2, 12)
     if n: whoosh(b, .85); put('fx', b, crash(1.2), .32, send=.2); put('music', b, bell(CH[c][1][3] + 12, 1.4), .16, .3, .4)
-for i, b in enumerate(np.arange(42, 44, .25)): put('drums', b, NA if i % 2 else NA2, .3 + i * .03, .3, .2); put('drums', b, KE, .3)
+# ------------------------------------------------------------------ 44 · more of them, twice as fast, and many more
+for b, c in ((44, 'F'), (48, 'Dm')): groove(b); low(b, c); chord(b, c, 4, 2500, .19); tabla(b, .3); riff(b, c, .5); riff(b, c, .26, 12)
+for b in (44, 46, 48, 50): whoosh(b, .95, .5); put('fx', b, crash(1.2), .4, send=.2); put('drums', b, CL, .5, 0, .3); put('music', b, bell(CH['F' if b < 48 else 'Dm'][1][3] + 12, 1.4), .2, .3, .4)
+hit(50, .6)
+for i, b in enumerate(np.arange(50, 52, .25)): put('drums', b, NA if i % 2 else NA2, .3 + i * .03, .3, .2); put('drums', b, KE, .3)
+OFF = 8
 # ------------------------------------------------------------------ 44 · the phone turns, then there are forty-five of them
 whoosh(44, 1.0); chord(44, 'C', 2, 1000, .2); chord(46, 'C', 2, 2200, .2); put('bass', 44, bass(C2, 3.4 * B), .42); tabla(44, .34, 0); riff(44, 'C', .5, 0, 3.6); riser(44.8, 47.9, .9)
 hit(48, .95)
@@ -133,6 +139,14 @@ for n, c in enumerate(('Dm', 'Bb', 'F', 'C')):
     b = 48 + 4 * n; groove(b); low(b, c); chord(b, c, 4, 2100, .19); tabla(b, .28); riff(b, c, .5); riff(b, c, .24, 12)
 for b, g in ((54, .9), (57.4, .8), (60.3, .8)): whoosh(b, g); put('fx', b, crash(1.2), .3, send=.2)
 for b in (63, 63.25, 63.5, 63.75): put('drums', b, NA, .45, .3, .2); put('drums', b, ge(1.4), .45)
+OFF = 0
+# ------------------------------------------------------------------ 72 · the designs: one on every beat, then the wall
+for b, c in ((72, 'F'), (76, 'C')): groove(b); low(b, c); chord(b, c, 4, 2600, .2); tabla(b, .3); riff(b, c, .5); riff(b, c, .28, 12)
+hit(72, .5)
+for b, m in ((72, 77), (73, 81), (74, 84), (75, 89)): put('drums', b, CL, .6, 0, .3); put('drums', b, ge(1.4), .5); put('music', b, santoor(m, 1.4), .55, 0, .4); put('fx', b, crash(.8), .4, send=.15); whoosh(b, .55, .32)
+whoosh(76, 1.1, .5); hit(76, .85)
+for b in (79, 79.25, 79.5, 79.75): put('drums', b, NA, .45, .3, .2); put('drums', b, ge(1.4), .45)
+OFF = 16
 # ------------------------------------------------------------------ 64 · the book: the band steps back, the tabla talks
 whoosh(64, .8); hit(64, .5)
 for b, c, n in ((64, 'Dm', 4), (68, 'Bb', 4), (72, 'C', 2)):
@@ -151,6 +165,7 @@ for i, m in enumerate((62, 69, 74, 76, 81, 86)): put('music', 82.4 + i * .27, sa
 hit(84, .7); chord(84, 'D', 7, 2300, .27, .06); put('bass', 84, bass(D2, 5.6 * B), .5); put('music', 84, bell(86), .42, 0, .6)
 for b, m in ((86, 78), (86.5, 81), (87, 86)): k_(b, .85); put('drums', b, CL, .45, 0, .4); put('drums', b, NA, .45, .2, .3); put('music', b, santoor(m, 2.6), .6, 0, .5); put('music', b, santoor(m - 12, 2.6), .4, 0, .4)
 put('music', 87, bell(90, 2.4), .3, .2, .6); riser(89.3, 91.98, 1.0)   # and round again
+OFF = 0
 # ------------------------------------------------------------------ the desk
 duck = np.ones(N + SR * 4)
 for b, g in kicks:

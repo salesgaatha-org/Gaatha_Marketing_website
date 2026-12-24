@@ -32,7 +32,7 @@ async function main() {
     if (process.argv.includes('--encode')) return encode();
     await reelFrames();
     const srv = http.createServer((q, r) => {
-        const u = decodeURIComponent(q.url.split('?')[0]), f = path.join(u.startsWith('/reels/') ? TMP : HERE, u);
+        const u = decodeURIComponent(q.url.split('?')[0]), f = path.join(u.startsWith('/reels/') ? TMP : u.startsWith('/posts/') ? ASSETS : HERE, u);
         if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
         r.writeHead(200, { 'content-type': TYPES[path.extname(f).toLowerCase()] || '' }); fs.createReadStream(f).pipe(r);
     });

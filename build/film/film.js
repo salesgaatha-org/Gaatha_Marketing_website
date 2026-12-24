@@ -3,6 +3,7 @@ import { s0, s1, OPEN, part } from './opening.js';
 import { B, s0 as hook, still } from './hook.js';
 import { s4, s5 } from './devices.js';
 import { s6, s7, s8 } from './work.js';
+const { s10 } = V ? await import('./designs.js') : {};
 import { s9 } from './ending.js';
 const FPS = 30, SH = 0.55 / FPS;
 const px = (v, p) => { v.c.up.copy(v.up); v.c.lookAt(v.look); v.c.updateMatrixWorld(); v.c.updateProjectionMatrix(); return toPx(p, v.c); };
@@ -17,6 +18,8 @@ const SEQ = [
     { s: s5, len: 5.6, fast: [[0, 1.4, 28], [1.7, 3.3, 28], [5, 5.6, 24]], d: 0.6, cut(p) { const e = E.o(p); return { rect: [0, mix(H, 0, e), W, H], rad: mix(70, 0, E.i(p)), back: mix(1, 0.9, e), dim: 0.5 * e }; } },
     /* the card in the middle grows to fill the frame */
     { s: s6, len: 5.65, fast: [[0, 1.4, 24], [1.5, 2.7, 28], [2.9, 4.2, 30], [5, 5.65, 24]], d: 0.65, cut(p, t) { const e = E.io5(p); s6.f(t); const h = s6.v.HT / 2, w = h * 9 / 16, [x0, y0] = px(s6.v, new T.Vector3(-w, h, 0)), [x1, y1] = px(s6.v, new T.Vector3(w, -h, 0)); return { rect: [mix(x0, 0, e), mix(y0, 0, e), mix(x1 - x0, W, e), mix(y1 - y0, H, e)], rad: mix(56, 0, E.i(e)), fade: E.s(P(p, 0, 0.3)) }; } },
+    /* the designs, in the reel only; the book pushes them aside */
+    ...(V ? [{ s: s10, fast: [[0, 2.9, 24], [4, 5, 22]], d: 0.6, cut(p) { const e = E.o(p); return { rect: [mix(W, 0, e), 0, W, H], rad: mix(70, 0, E.i(p)), back: mix(1, 0.9, e), dim: 0.5 * e }; } }] : []),
     /* the last page becomes the next room */
     { s: s7, len: 6.15, fast: [], d: 0.55, cut(p, t) { const e = E.io5(p); s7.f(t); const b = s7.v.bk, a = [[0.2, 1.72], [2.15, -1.7]].map(([x, y]) => px(s7.v, b.localToWorld(new T.Vector3(x, y, 0.05)))); return { rect: [mix(a[0][0], 0, e), mix(a[0][1], 0, e), mix(a[1][0] - a[0][0], W, e), mix(a[1][1] - a[0][1], H, e)], rad: mix(26, 0, E.i(e)), fade: E.s(P(p, 0, 0.3)) }; } },
     /* the picture closes to a line, and the line is light */
@@ -26,7 +29,7 @@ const SEQ = [
     { s: V ? still : s0, len: 0.65 }];
 if (V) {
     /* The reel is cut to music.py. Each scene: the beat its cut lands on, and how much faster it runs to fit its beats. */
-    const ON = [[0], [13 - 2.3 / B, 1], [13, 1], [44, 1.067], [54, 1.067], [64, 1.195], [74, 1.138], [80, 1], [92]], lead = [0, 0, 0.15, 0.3, 0.3, 0.3, 0.3, 0.3, 0.65];
+    const ON = [[0], [13 - 2.3 / B, 1], [13, 1], [52, 1.067], [62, 1.067], [72, 1], [80, 1.195], [90, 1.138], [96, 1], [108]], lead = [0, 0, 0.15, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.65];
     SEQ.forEach((q, i) => { q.a = ON[i][0] * B - lead[i]; q.rate = ON[i][1] || 1; if (i) SEQ[i - 1].b = q.a + SEQ[i - 1].d; q.b = q.a + 0.65; });
 } else SEQ.forEach((q, i) => { const p = SEQ[i - 1]; q.a = p ? p.b - p.d : 0; q.b = q.a + q.len; });
 const loc = (q, t) => (t - q.a) * (q.rate || 1);

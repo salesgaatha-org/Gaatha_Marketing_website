@@ -11,7 +11,12 @@ const LAPS = [
     ['primewires', 'Prime Wires', 'Manufacturing website', '#221C6E', [0xf4f4fb, 0xd6d7ec], [0, 0.76, 0.86, 1.48]],
     ['colortek', 'Colortek', 'Coatings website', '#D9371F', [0xfdf3ec, 0xf4d9c8], [0, 0.555, 1.18, 1.805]],
     ['manovruti', 'Manovruti', 'Construction website', '#2A2723', [0xf5efe8, 0xdccdbd], [0, 0.625, 1.25, 1.875]],
-    ...(V ? [['newrave', 'New Rave', 'Trading card shop', '#5A27D8', [0xf4f0ff, 0xd9cffb], [0, 0.57, 0.82, 1.24]]] : [])];
+    ...(V ? [['newrave', 'New Rave', 'Trading card shop', '#5A27D8', [0xf4f0ff, 0xd9cffb], [0, 0.57, 0.82, 1.24]],
+        /* from here on they come twice as fast, and the last one is a page made of pages */
+        ['nitsoverseas', 'Nits Overseas', 'Study-abroad website', '#0F4C7A', [0xeff6fb, 0xc9dfee], [0, 0.6, 0.6, 0.6]],
+        ['gipacktech', 'GI PackTech', 'Packaging exporter', '#E2520F', [0xfdf4ed, 0xf6d9c4], [0, 0.6, 0.6, 0.6]],
+        ['spectrapack', 'Spectra Pack', 'Packaging website', '#B3202A', [0xfbf3ef, 0xeccfc8], [0, 0.64, 0.64, 0.64]],
+        ['many', 'and many more.', ' ', '#15161A', [0xffefc9, 0xf6c25c], [0, 0.42, 0.95, 1.3]]] : [])], QUICK = 7;
 export const steps = (y, t, d) => { let q = y[0]; for (let i = 1; i < y.length; i++) q = mix(q, y[i], E.io5(P(t, (i - 1) * d, (i - 1) * d + d * 0.86))); return q; };
 const s4 = (() => {
     const v = shot(27), { s, c } = v; s.environment = LIGHT; s.environmentIntensity = 0.95; const bd = backdrop(s, ...LAPS[0][4], 0.5, 0.45);
@@ -19,17 +24,17 @@ const s4 = (() => {
     const fl = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ opacity: 0.2 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; s.add(fl); const sh = shade(0.32); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.003; sh.size(3.5, 2.4, 1); s.add(sh);
     /* the tall frame has room for the same site on a phone, standing in front */
     const ph = V && phone(M[0], 1), PS = 1.42, ps = V && shade(0.4), MA = (PW - 0.066) / (PH - 0.066); if (V) { ph.scale.setScalar(PS); ph.traverse((m) => { m.castShadow = m.isMesh; }); s.add(ph); ps.rotation.x = -Math.PI / 2; ps.position.y = 0.004; s.add(ps); }
-    const nm = LAPS.map((l, k0) => { const g = txt(l[1], { size: 1.6, fill: l[3], ls: -0.05 }), k = txt((V ? `${k0 + 1} of ${LAPS.length}  ·  ` : '') + l[2], { font: 'Han', weight: 600, size: V ? 0.25 : 0.2, fill: l[3], ls: -0.01 }), q = Math.min(1, (V ? 4.15 : 6.1) / g.w); g.scale.setScalar(q); g.top = 1.6 * 0.72 * q; g.position.z = k.position.z = -2.2; s.add(g, k); return [g, k]; });
-    const N = LAPS.length, /* in the reel every turn lands on the first beat of a bar */ AT = LAPS.map((l, k) => !k ? 0.75 : V ? (3 + 4 * k) * B + 0.11 : 2.7 + (k - 1) * 1.8), len = V ? 31 * B + 0.45 : AT[N - 1] + 2.1, mk = mark(v, 'रूप', 'Form');
+    const nm = LAPS.map((l) => { const g = txt(l[1], { size: 1.6, fill: l[3], ls: -0.05 }), k = txt(l[2], { font: 'Han', weight: 600, size: V ? 0.25 : 0.2, fill: l[3], ls: -0.01 }), q = Math.min(1, (V ? 4.15 : 6.1) / g.w); g.scale.setScalar(q); g.top = 1.6 * 0.72 * q; g.position.z = k.position.z = -2.2; s.add(g, k); return [g, k]; });
+    const N = LAPS.length, /* in the reel every turn lands on the first beat of a bar */ AT = LAPS.map((l, k) => !k ? 0.75 : V ? (k < QUICK ? 3 + 4 * k : 31 + 2 * (k - QUICK)) * B + 0.11 : 2.7 + (k - 1) * 1.8), len = V ? 39 * B + 0.45 : AT[N - 1] + 2.1, mk = mark(v, 'रूप', 'Form');
     return { v, len, turns: AT.slice(1), f(t, i = 0) {
         const an = i * 2.4; sun.position.set(-3 + Math.cos(an) * 0.6, 7 + Math.sin(an) * 0.6, 3.4);
-        let cur = 0; AT.forEach((a, k) => { if (k && t > a) cur = k; }); const y = steps(LAPS[cur][5], t - AT[cur] - (cur ? 0.35 : 0.75), 0.52), sw = AT.slice(1).map((a) => P(t, a - 0.42, a + 0.5)), turn = sw.reduce((n, p) => n + E.io5(p), 0), hop = sw.reduce((n, p) => n + 0.12 * Math.sin(Math.PI * E.io(p)), 0);
+        let cur = 0; AT.forEach((a, k) => { if (k && t > a) cur = k; }); const y = steps(LAPS[cur][5], t - AT[cur] - (cur >= QUICK ? 0.2 : cur ? 0.35 : 0.75), cur >= QUICK ? 0.42 : 0.52), sw = AT.slice(1).map((a, k) => k + 1 >= QUICK ? P(t, a - 0.3, a + 0.34) : P(t, a - 0.42, a + 0.5)), turn = sw.reduce((n, p) => n + E.io5(p), 0), hop = sw.reduce((n, p) => n + 0.12 * Math.sin(Math.PI * E.io(p)), 0);
         lp.mat.uniforms.map.value = L[cur].tex; lp.mat.src = L[cur]; lp.mat.scroll(3.1 / 1.94, y);
         const nx = Math.min(N - 1, AT.findIndex((a) => t < a + 0.4) < 0 ? N - 1 : AT.findIndex((a) => t < a + 0.4)), pv = Math.max(0, nx - 1); bd.lerp(LAPS[pv][4], LAPS[nx][4], E.s(P(t, AT[nx] - 0.3, AT[nx] + 0.4)));
         /* the lid opens, then the whole machine turns once for every new site */
         const op = E.io(P(t, 0.12, 1.35)), sway = 0.07 * Math.sin(t * 0.9); lp.lid.rotation.x = mix(1.558, -0.22, op); lp.mat.uniforms.dim.value = mix(0, 1, E.s(P(t, 0.55, 1.15))); lp.rotation.y = mix(-0.5, 0, E.io(P(t, 0, 1.7))) - TAU * turn + sway; lp.position.y = hop; sh.material.opacity = 0.34 - hop; sh.rotation.z = lp.rotation.y;
         if (V) { lp.position.x = sh.position.x = -0.24 * E.io(P(t, 0.4, 1.7)); const inn = E.o(P(t, 0.75, 1.75)); ph.visible = ps.visible = inn > 0.001; ph.mat.uniforms.map.value = M[cur].tex; ph.mat.src = M[cur]; ph.mat.scroll(MA, y * 1.5); ph.position.set(1.24 + (1 - inn) * 2.6, PH / 2 * PS + 0.02 + hop * 1.3, 2.05); ph.rotation.set(-0.05, -0.2 - (1 - inn) * 1.6 + TAU * turn - sway, 0); ps.size(PW * PS * 1.05, 0.3, 1.1); ps.position.set(ph.position.x, 0.004, 2.0); ps.material.opacity = 0.42 * inn - hop; }
-        nm.forEach((g, k) => { const a = AT[k] + (k ? 0.08 : 0.35), b = AT[k + 1] ? AT[k + 1] - 0.4 : 99, p = E.o(P(t, a, a + 0.8)), q = E.i(P(t, b, b + 0.4)); g.forEach((m, j) => { m.soft(Math.max(1 - p, q), p * (1 - q)); m.position.y = (V ? (j ? 3.9 + g[0].top : 3.5) : j ? 3.6 : 2.42) - (1 - p) * 0.55 + q * 0.4; }); });
+        nm.forEach((g, k) => { const a = AT[k] + (k ? 0.08 : 0.35), nq = k + 1 >= QUICK ? 0.24 : 0.4, b = AT[k + 1] ? AT[k + 1] - nq : 99, p = E.o(P(t, k >= QUICK ? a - 0.1 : a, a + (k >= QUICK ? 0.3 : 0.8))), q = E.i(P(t, b, b + nq)); g.forEach((m, j) => { m.soft(Math.max(1 - p, q), p * (1 - q)); m.position.y = (V ? (j ? 3.9 + g[0].top : 3.5) : j ? 3.6 : 2.42) - (1 - p) * 0.55 + q * 0.4; }); });
         const go = kf(t, V ? [[0, [-3.4, 2.2, 9]], [1.7, [0, 4.3, 17.2]], [len, [0, 4.1, 16.2]]] : [[0, [-2.7, 1.15, 5.6]], [1.7, [0, 1.95, 8.9]], [len, [0, 1.85, 8.2]]]); c.position.set(go[0] + (V ? 0.45 : 0.6) * Math.sin((t - 1.7) * 0.85) * E.s(P(t, 1.7, 3)), go[1], go[2]); v.look.set(...kf(t, V ? [[0, [0, 0.6, 0]], [1.7, [0, 2.3, 0]]] : [[0, [0, 0.45, 0]], [1.7, [0, 1.5, 0]], [len, [0, 1.48, 0]]])); v.lens = kf(t, [[0, 0.07], [1.7, 0.035]]); v.focus = new T.Vector3(0, 0.9, V ? 0.9 : 0.4); mk(t, 1.1, len - 0.75); } };
 })();
 
