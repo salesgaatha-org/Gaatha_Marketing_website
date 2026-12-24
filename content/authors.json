@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "abhishek-khuthiya",
+    "name": "Abhishek Khuthiya",
+    "role": "Co-Founder",
+    "title": "The Strategist",
+    "image": "/assets/abhishek.webp",
+    "short": "Co-founder of gaa-tha. A business analyst turned brand storyteller who leads marketing strategy.",
+    "lead": "Co-founder of gaa-tha, and the one who asks what the business needs before anyone opens a design file.",
+    "bio": [
+      "Abhishek is a business analyst turned brand storyteller. At gaa-tha, Abhishek drives the marketing strategy: who a brand is for, what it should stand for, and which channel deserves the next rupee.",
+      "With a background in international business and an obsession with brand psychology, Abhishek makes sure every campaign is built on insight before it is built on design. That same analyst's habit runs through our automation and ERP work, where the first job is always to map how a business really runs.",
+      "Abhishek founded gaa-tha with Getansh Savla in 2024. Together they lead a team that has worked with 35+ clients and delivered 200+ campaigns."
+    ],
+    "topics": [
+      "Marketing strategy",
+      "Brand psychology",
+      "International business",
+      "Marketplaces and quick commerce",
+      "AI automation and ERP",
+      "Outsourcing and white-label work"
+    ],
+    "writesIntro": "Guides on strategy, commerce, software and working across borders.",
+    "default": true
+  },
+  {
+    "slug": "getansh-savla",
+    "name": "Getansh Savla",
+    "role": "Co-Founder",
+    "title": "The Creative Mind",
+    "image": "/assets/getansh.webp",
+    "short": "Co-founder of gaa-tha. A finance expert who moved to storytelling and leads creative work.",
+    "lead": "Co-founder of gaa-tha, and the one who traded spreadsheets for storytelling without forgetting the numbers.",
+    "bio": [
+      "Getansh is a finance expert who moved into storytelling, and crafts some of gaa-tha's most memorable campaigns: the idea, the hook, and the way a piece of content feels in the first few seconds.",
+      "With expertise in marketing and consumer behaviour, Getansh makes sure every piece of content connects, engages and converts. The finance background shows in the other half of the work, which is asking what a campaign costs, what it returns and when to stop paying for it.",
+      "Getansh founded gaa-tha with Abhishek Khuthiya in 2024. Together they lead a team that has delivered 2500+ AI-driven content pieces and campaigns with a combined reach of 100M+."
+    ],
+    "topics": [
+      "Creative direction",
+      "Consumer behaviour",
+      "Branding and design",
+      "Reels and AI ads",
+      "Campaign budgets and returns"
+    ],
+    "writesIntro": "Guides on creative work, buyer behaviour and the money behind both.",
+    "writes": [
+      "blog-what-is-graphic-design",
+      "blog-ai-ads-and-ai-ad-shoots-guide",
+      "blog-instagram-reels-strategy",
+      "blog-branding-vs-marketing",
+      "ai-product-photography-for-marketplaces",
+      "cinema-ads-for-local-brands-do-they-work",
+      "festive-campaign-planning-on-a-2-lakh-budget",
+      "when-a-plus-content-pays",
+      "outsource-reel-video-editing-guide",
+      "portfolio-and-brand-website-guide",
+      "shopify-speed-and-conversion-checklist",
+      "cod-vs-prepaid",
+      "roas-vs-mer-vs-contribution-margin",
+      "accounting-automation-guide",
+      "business-process-automation-cost-and-roi",
+      "pack-size-and-pricing-for-10-minute-delivery",
+      "quick-commerce-ads-explained"
+    ]
+  }
+]

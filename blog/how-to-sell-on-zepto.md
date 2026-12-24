@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/how-to-sell-on-zepto
 - Category: Commerce
-- Published: 2026-09-25
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-09-25 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -53,6 +53,11 @@ Commercial terms differ by category and include margins, promotional contributio
 ### Should I launch on Zepto or Blinkit first?
 
 Choose the platform that is stronger in the cities where you already have demand and whose category team is actively listing your product type. Many brands launch on one, prove fill rate and velocity, then add the other.
+
+## Sources
+
+- [Zepto for brands](https://brands.zepto.co.in/), Zepto
+- [Food licence and registration portal (FoSCoS)](https://foscos.fssai.gov.in/), FSSAI
 
 ## Related gaa-tha services
 

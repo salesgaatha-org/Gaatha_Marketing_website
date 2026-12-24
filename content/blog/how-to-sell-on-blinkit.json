@@ -56,14 +56,28 @@
       "a": "Yes. Food and beverage products require a valid FSSAI licence and compliant labelling, and the platform will ask for the licence number during onboarding."
     }
   ],
-  "relatedServices": ["quick-commerce-agency"],
+  "relatedServices": [
+    "quick-commerce-agency"
+  ],
   "relatedCase": "charliee",
   "author": "gaa-tha",
   "readMinutes": 5,
   "cover": "cov-a",
-  "image": {"src":"/assets/blog/how-to-sell-on-blinkit.webp","width":1600,"height":893,"srcset":"/assets/blog/how-to-sell-on-blinkit-800.webp 800w, /assets/blog/how-to-sell-on-blinkit.webp 1600w"},
+  "image": {
+    "src": "/assets/blog/how-to-sell-on-blinkit.webp",
+    "width": 1600,
+    "height": 893,
+    "srcset": "/assets/blog/how-to-sell-on-blinkit-800.webp 800w, /assets/blog/how-to-sell-on-blinkit.webp 1600w"
+  },
   "ogImage": "/assets/og/blog/how-to-sell-on-blinkit.jpg",
   "mark": "Bl",
   "datePublished": "2026-09-25",
-  "dateModified": "2026-09-25"
+  "dateModified": "2026-12-24",
+  "sources": [
+    {
+      "title": "Food licence and registration portal (FoSCoS)",
+      "publisher": "FSSAI",
+      "url": "https://foscos.fssai.gov.in/"
+    }
+  ]
 }

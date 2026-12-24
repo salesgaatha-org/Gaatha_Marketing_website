@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/getting-approved-on-myntra-nykaa-fashion-ajio
 - Category: Commerce
-- Published: 2026-09-25
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-09-25 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -51,6 +51,10 @@ A registered trademark, or a pending application with supporting authorisation, 
 ### Should I apply to all three at once?
 
 You can, but it is often better to secure one approval, learn the catalogue and operating requirements, and then apply to the next with a stronger, proven submission.
+
+## Sources
+
+- [Partner with Myntra](https://partners.myntrainfo.com/), Myntra
 
 ## Related gaa-tha services
 

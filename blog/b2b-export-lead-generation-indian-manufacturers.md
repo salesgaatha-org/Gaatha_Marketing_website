@@ -5,7 +5,7 @@
 - Page: https://gaa-tha.com/blog/b2b-export-lead-generation-indian-manufacturers
 - Category: B2B & Manufacturing
 - Published: 2026-09-25
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 

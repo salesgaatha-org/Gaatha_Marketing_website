@@ -11,7 +11,9 @@
     function opening() {
         var box = document.querySelector('.intro'), word = document.querySelector('.hx-word svg');
         if (!root.classList.contains('intro-on')) return;
-        if (!box || !word) { root.classList.remove('intro-on'); return; }
+        /* On a slow phone or a slow line the page comes first: no waiting for an opening. */
+        var line = navigator.connection || {};
+        if (!box || !word || performance.now() > 2000 || line.saveData || /2g|3g/.test(line.effectiveType || '')) { root.classList.remove('intro-on'); return; }
         box.style.animation = 'none';
         var NS = 'http://www.w3.org/2000/svg', el = function (n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
         var vw = 0, vh = 0, home, start, svg = el('svg', { width: '100%', height: '100%' }), defs = el('defs', {}, svg);
@@ -61,7 +63,7 @@
         function hurry() { fast = 3.2; if (t < 1.2) t = 1.2; }
         ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (e) { window.addEventListener(e, hurry, { passive: true }); });
         window.addEventListener('resize', size);
-        function step(now) { if (over) return; var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; t += dt * fast; if (window.scrollY > 2) size(); draw(t); if (t > 1.95) free(); if (t >= END) return finish(); requestAnimationFrame(step); }
+        function step(now) { if (over) return; var dt = last ? Math.min(0.25, (now - last) / 1000) : 0; last = now; t += dt * fast; if (window.scrollY > 2) size(); draw(t); if (t > 1.95) free(); if (t >= END) return finish(); requestAnimationFrame(step); }
         requestAnimationFrame(step); setTimeout(finish, 6000);
         /* a hidden tab gets no frames: do not leave it waiting */
         document.addEventListener('visibilitychange', function () { if (document.hidden) finish(); });

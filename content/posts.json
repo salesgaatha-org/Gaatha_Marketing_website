@@ -16,7 +16,19 @@
       "width": 1600,
       "height": 893,
       "alt": "Illustration: What is marketing? The complete plain-English guide"
-    }
+    },
+    "sources": [
+      {
+        "title": "The definition of marketing",
+        "publisher": "American Marketing Association",
+        "url": "https://www.ama.org/the-definition-of-marketing-what-is-marketing/"
+      },
+      {
+        "title": "2026 CMO Spend Survey",
+        "publisher": "Gartner",
+        "url": "https://www.gartner.com/en/newsroom/press-releases/2026-05-11-gartner-2026-cmo-spend-survey-finds-cmos-allocate-15-point-3-percent-of-marketing-budgets-to-ai-but-only-30-percent-are-ready-to-scale-ai-capabilities"
+      }
+    ]
   },
   {
     "key": "blog-how-to-do-better-marketing",
@@ -130,7 +142,24 @@
       "width": 1600,
       "height": 893,
       "alt": "Illustration: SEO vs AEO vs GEO: how to rank on Google, ChatGPT, Claude & Gemini"
-    }
+    },
+    "sources": [
+      {
+        "title": "Google's guide to generative AI features in Search",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+      },
+      {
+        "title": "Creating helpful, reliable, people-first content",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      },
+      {
+        "title": "SEO Starter Guide",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      }
+    ]
   },
   {
     "key": "blog-instagram-reels-strategy",
@@ -142,14 +171,21 @@
     "cover": "cov-d",
     "mark": "R",
     "date": "2026-06-05",
-    "excerpt": "Hooks, retention curves, posting cadence and the 3-second rule — the system behind 1000+ reels and 50M+ reach.",
+    "excerpt": "Hooks, retention curves, posting cadence and the 3-second rule — the system behind 200+ campaigns and 100M+ reach.",
     "image": {
       "src": "/assets/blog/blog-instagram-reels-strategy.webp",
       "srcset": "/assets/blog/blog-instagram-reels-strategy-800.webp 800w, /assets/blog/blog-instagram-reels-strategy.webp 1600w",
       "width": 1600,
       "height": 893,
       "alt": "Illustration: Instagram Reels strategy that actually converts (2026)"
-    }
+    },
+    "sources": [
+      {
+        "title": "Add text overlays to your video ad",
+        "publisher": "Meta Business Help",
+        "url": "https://www.facebook.com/business/help/922396998136442"
+      }
+    ]
   },
   {
     "key": "blog-branding-vs-marketing",

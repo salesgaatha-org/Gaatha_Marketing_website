@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/selling-on-amazon-flipkart-myntra-brand-playbook
 - Category: Commerce
-- Published: 2026-09-25
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-09-25 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -141,6 +141,12 @@ Longer than a general marketplace, because Myntra reviews brand eligibility and 
 ### Should I run marketplace ads from day one?
 
 Run a small brand-keyword and discovery campaign early to gather search-term data, but hold larger budgets until the listing converts on its own. Ads scale a listing that works; they rarely fix one that does not.
+
+## Sources
+
+- [Amazon.in selling fees and pricing](https://sell.amazon.in/fees-and-pricing), Amazon
+- [Partner with Myntra](https://partners.myntrainfo.com/), Myntra
+- [Food licence and registration portal (FoSCoS)](https://foscos.fssai.gov.in/), FSSAI
 
 ## Related gaa-tha services
 

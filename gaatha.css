@@ -2355,3 +2355,27 @@ main > .wrap > .ph { border: 0; border-radius: clamp(24px, 3vw, 40px); }
 }
 @media (prefers-reduced-motion: reduce) { .footer-cta-row, .f-mark i { transform: none; opacity: 1; } .f-mark { --q: 1; } }
 @media (scripting: none) { .f-mark { --q: 1; } }
+
+/* ---------- People, country pages, sources ---------- */
+.profile { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.profile-img { border-radius: 30px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--tile); }
+.profile-img img { width: 100%; height: 100%; object-fit: cover; }
+.profile-body p { font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.65; color: var(--ink-2); max-width: 58ch; margin: 0 0 18px; }
+.profile-body .person-title { color: var(--ink); font-weight: 650; }
+.profile-body h2 { font-size: 1.375rem; margin: 34px 0 16px; }
+.profile-body .hero-actions { margin-top: 34px; justify-content: flex-start; }
+.profile-body .chip:hover { border-color: var(--line-2); color: var(--muted); }
+.shot { display: block; border-radius: 22px; overflow: hidden; background: var(--white); box-shadow: 0 24px 50px -40px rgba(60, 40, 10, 0.5); }
+.shot img { display: block; width: 100%; height: auto; }
+.proof-note { margin-top: 28px; } .about-team { margin-top: clamp(36px, 5vw, 64px); } .about-ways { margin-top: 24px; }
+.sources li { overflow-wrap: anywhere; } .prose .sources-note { font-size: 0.9375rem; color: var(--muted); }
+.prose .author-box img { margin: 0; }
+.article-meta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+.article-meta a:hover { text-decoration-color: currentColor; }
+@media (max-width: 760px) { .profile { grid-template-columns: 1fr; } .profile-img { aspect-ratio: 1; } .profile-img img { object-position: center 20%; } }
+.more-guides { margin: clamp(36px, 5vw, 60px) 0 18px; font-size: 1.375rem; }
+.guide-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 48px; }
+.guide-list li { break-inside: avoid; } .guide-list a { display: block; padding: 10px 0; line-height: 1.4; font-weight: 550; color: var(--ink); }
+.guide-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .guide-list { columns: 1; } .rail-m > .shot { flex: 0 0 82%; min-width: 82%; } }
+[data-page="country"] .card-media p { display: block; -webkit-line-clamp: none; overflow: visible; }

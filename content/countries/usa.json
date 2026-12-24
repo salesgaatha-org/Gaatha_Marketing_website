@@ -1,0 +1,163 @@
+{
+  "slug": "outsourcing-usa",
+  "order": 1,
+  "country": "United States",
+  "short": "US",
+  "menuName": "Outsourcing for the US",
+  "h1": "Outsource marketing and development from the US to India",
+  "lead": "Shopify, websites, ads, reels and ERP from an India-based team that works your day.",
+  "meta": {
+    "title": "Outsource from the US to India: Agency Partner | gaa-tha",
+    "description": "An India-based team for US agencies and brands: Shopify, websites, apps, ads, reels and ERP. US business hours, NDA first, paid pilot, white-label delivery."
+  },
+  "image": "shopify-development",
+  "intro": "gaa-tha is an India-based marketing and development team for US agencies and brands. We work US business hours, sign an NDA before the brief and start with a paid pilot. Agencies can use us unbranded behind their own name, and brands can hire us directly for Shopify, websites, apps, paid ads, video editing and Odoo work.",
+  "hoursTitle": "What your working day looks like with us",
+  "hoursLead": "India is 9.5 hours ahead of New York in summer and 10.5 in winter. We shift our day to meet yours.",
+  "hours": [
+    [
+      "Eastern Time",
+      "9 am in New York is 6:30 pm in India in summer, 7:30 pm in winter"
+    ],
+    [
+      "Central Time",
+      "9 am in Chicago is 7:30 pm in India in summer, 8:30 pm in winter"
+    ],
+    [
+      "Pacific Time",
+      "9 am in Los Angeles is 9:30 pm in India in summer, 10:30 pm in winter"
+    ],
+    [
+      "What that means",
+      "Stand-ups, Slack replies, reviews and launches happen while you are at your desk"
+    ]
+  ],
+  "problemsTitle": "Why US teams come to us",
+  "problems": [
+    {
+      "title": "Work is sold faster than you can hire",
+      "text": "An agency wins a Shopify build and three ad accounts in the same month. We add developers, media buyers and editors under your name, and you scale them down when the month is over."
+    },
+    {
+      "title": "Freelancers go quiet at the wrong time",
+      "text": "One person can fall ill, get busy or disappear. With a team, someone else already knows the project, and your work sits in your GitHub, your ad accounts and your drive."
+    },
+    {
+      "title": "The time zone turned one question into two days",
+      "text": "Most offshore frustration is waiting. Working US business hours means a question at 11 am gets an answer at 11:05, not tomorrow."
+    },
+    {
+      "title": "You cannot risk the client relationship",
+      "text": "We agree in writing not to contact or accept work from your clients. Reports, files and messages carry your brand, never ours."
+    }
+  ],
+  "servicesTitle": "What US teams hand over",
+  "services": [
+    {
+      "slug": "shopify-development",
+      "why": "Themes and custom sections built from your Figma file in your GitHub, ready before Black Friday rather than during it."
+    },
+    {
+      "slug": "shopify-plus-headless-development",
+      "why": "Checkout extensions, Functions, B2B catalogs and Hydrogen for stores that have outgrown a standard theme."
+    },
+    {
+      "slug": "google-ads-agency",
+      "why": "White-label Google Ads through your manager account: Search, Shopping and Performance Max, reported in your template."
+    },
+    {
+      "slug": "meta-ads-agency",
+      "why": "Campaign structure, creative testing and Conversions API tracking on the ad accounts you or your client already own."
+    },
+    {
+      "slug": "reels-short-form-video",
+      "why": "Reels, TikToks and Shorts cut from your footage in weekly batches, with captions in US English."
+    },
+    {
+      "slug": "erp-development",
+      "why": "Odoo and ERPNext modules, integrations and support for US distributors, manufacturers and partners."
+    }
+  ],
+  "proof": {
+    "case": "new-rave",
+    "site": "newrave",
+    "why": "New Rave is a trading-card and hobby shop in Oshawa, Ontario. It keeps the same clock as New York, sells in English and ships across a whole country, so the work is very close to what a US retailer needs. We run its strategy, Canada-wide campaigns, Instagram content, product data and website from India, on an ongoing retainer."
+  },
+  "proofNote": "New Rave is a Canadian business, and we do not have a US case study to publish yet. That is one reason every engagement starts with a small paid pilot.",
+  "rulesTitle": "US details we plan for",
+  "rules": [
+    {
+      "title": "Accessible websites",
+      "text": "The US Department of Justice says the ADA applies to the websites of businesses open to the public. We build with keyboard access, contrast, labels and alt text from the start.",
+      "url": "https://www.ada.gov/resources/web-guidance/",
+      "source": "ADA.gov web guidance"
+    },
+    {
+      "title": "Privacy requests",
+      "text": "Brands covered by the California Consumer Privacy Act need clear notices and a way to opt out. We set up the pages and the tracking to match what your lawyer decides.",
+      "url": "https://oag.ca.gov/privacy/ccpa",
+      "source": "California Attorney General"
+    },
+    {
+      "title": "Commercial email",
+      "text": "CAN-SPAM covers business email too: honest subject lines, a postal address and a working opt-out. Outreach we set up includes all three.",
+      "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "source": "FTC guide"
+    }
+  ],
+  "plan": [
+    {
+      "title": "Intro call",
+      "text": "A call in your time zone about the work, your clients or product, and what good looks like."
+    },
+    {
+      "title": "NDA and brief",
+      "text": "Your NDA or ours, then a real brief. You get a written scope, a team and a timeline."
+    },
+    {
+      "title": "Paid pilot",
+      "text": "One fixed-scope piece: a Shopify section, a week of edits, one ad account audit."
+    },
+    {
+      "title": "Monthly capacity",
+      "text": "A retainer or a dedicated team working inside your Slack, GitHub and ad accounts."
+    },
+    {
+      "title": "Monthly review",
+      "text": "Quality, turnaround and pipeline, so capacity goes up or down with your work."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you work US business hours?",
+      "a": "Yes. Our team shifts its day to US business hours, so calls, Slack replies, reviews and launches happen while you are working. Tell us your time zone on the first call and we will agree the overlap in writing."
+    },
+    {
+      "q": "Can a US agency sell your work under its own name?",
+      "a": "Yes. Agency work is unbranded by default. Deliverables, reports and documents carry your brand, we work inside your tools, and we agree in writing not to contact or accept work from your clients."
+    },
+    {
+      "q": "How do US clients pay?",
+      "a": "By international bank wire (SWIFT), PayPal or card through Stripe. Ad spend, software licences and platform subscriptions stay on your own accounts, so you always own them."
+    },
+    {
+      "q": "Do you have clients in the US?",
+      "a": "Our public international client is New Rave in Ontario, Canada, on Eastern Time. We do not have a US case study to publish yet. The paid pilot exists so you can judge us on your own work instead."
+    },
+    {
+      "q": "What should a first project be?",
+      "a": "Something small, real and easy to judge. Good first pilots are a Shopify section from a finished design, a batch of short videos from existing footage, or an audit and rebuild of one ad campaign."
+    },
+    {
+      "q": "Who owns the code, files and accounts?",
+      "a": "You do. Code goes into your repository, designs into your workspace and campaigns into your ad accounts from day one, so nothing has to be handed over at the end."
+    }
+  ],
+  "reading": [
+    "how-to-outsource-digital-marketing-to-india",
+    "outsource-shopify-development-to-india",
+    "white-label-ppc-meta-ads-guide"
+  ],
+  "published": "2026-12-24",
+  "updated": "2026-12-24"
+}

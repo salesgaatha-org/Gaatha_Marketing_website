@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/shopify-vs-woocommerce-in-india
 - Category: Commerce
-- Published: 2026-09-25
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-09-25 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -55,6 +55,11 @@ Yes. Products, customers and orders can be migrated, and URLs redirected. It is 
 ### Which platform is better for SEO?
 
 Both can rank well when built properly. WooCommerce offers more control over technical details; Shopify covers the essentials by default. Content, structure and speed decide results more than the platform.
+
+## Sources
+
+- [Shopify pricing in India](https://www.shopify.com/in/pricing), Shopify
+- [WooCommerce documentation](https://woocommerce.com/documentation/woocommerce/), WooCommerce
 
 ## Related gaa-tha services
 

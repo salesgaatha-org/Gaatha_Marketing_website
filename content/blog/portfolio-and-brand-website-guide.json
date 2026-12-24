@@ -88,6 +88,18 @@
   "ogImage": "/assets/og/blog/portfolio-and-brand-website-guide.jpg",
   "mark": "Pf",
   "datePublished": "2026-10-22",
-  "dateModified": "2026-10-22",
-  "metaTitle": "Portfolio & Brand Website Checklist (2026)"
+  "dateModified": "2026-12-24",
+  "metaTitle": "Portfolio & Brand Website Checklist (2026)",
+  "sources": [
+    {
+      "title": "Understanding Core Web Vitals and Google Search results",
+      "publisher": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/appearance/core-web-vitals"
+    },
+    {
+      "title": "Web Vitals",
+      "publisher": "web.dev",
+      "url": "https://web.dev/articles/vitals"
+    }
+  ]
 }

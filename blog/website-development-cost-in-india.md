@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/website-development-cost-in-india
 - Category: Websites & Apps
-- Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-10-22 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -217,6 +217,11 @@ A landing page takes about a week, a corporate or brand website two to five week
 ### Is it cheaper to hire an Indian web development company from Canada or abroad?
 
 Usually yes on rates, but compare the full scope, seniority of the team and working-hour overlap rather than the hourly figure. Insist on the same contract essentials as at home: written scope, milestone payments, and code and accounts in your name.
+
+## Sources
+
+- [GST FAQ for IT and IT-enabled services](https://gstcouncil.gov.in/sites/default/files/2024-02/sectoral-faq-it-ite.pdf), GST Council
+- [Understanding Core Web Vitals and Google Search results](https://developers.google.com/search/docs/appearance/core-web-vitals), Google Search Central
 
 ## Related gaa-tha services
 

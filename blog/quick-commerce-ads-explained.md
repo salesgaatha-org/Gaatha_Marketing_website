@@ -5,7 +5,7 @@
 - Page: https://gaa-tha.com/blog/quick-commerce-ads-explained
 - Category: Commerce
 - Published: 2026-09-25
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Author: Getansh Savla, Co-Founder of gaa-tha (https://gaa-tha.com/team/getansh-savla)
 
 ## Key takeaways
 

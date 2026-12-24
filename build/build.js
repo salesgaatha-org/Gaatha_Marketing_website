@@ -70,6 +70,9 @@ const site = readJSON(path.join(CONTENT, 'site.json'));
 const groups = readJSON(path.join(CONTENT, 'groups.json')).sort((a, b) => a.order - b.order);
 const hub = readJSON(path.join(CONTENT, 'services-hub.json'));
 const posts = readJSON(path.join(CONTENT, 'posts.json'));
+const authors = readJSON(path.join(CONTENT, 'authors.json'));
+const countries = readDir(path.join(CONTENT, 'countries')).sort((a, b) => a.order - b.order);
+const countryUrl = (x) => `/services/${x.slug}`;
 const faqCommerce = readJSON(path.join(CONTENT, 'faqs-commerce.json'));
 let services = readDir(path.join(CONTENT, 'services'));
 let cases = readDir(path.join(CONTENT, 'case-studies'));
@@ -290,7 +293,7 @@ function footerHtml(ctaHref) {
       ${col('Services', groups.map((g) => li(groupUrl(g), practiceName(g))).concat(li('/services', 'All services')), ' f-wide')}
       ${col('Our work', [li('/work', 'Case studies'), li('/websites', 'Websites'), li('/reels', 'Reels'), li('/branding', 'Designs')])}
       ${col('Industries', industries.map((x) => li(industryUrl(x), esc(x.menuName))))}
-      ${col('Company', [li('/about', 'About'), li('/blog', 'Blog'), li('/faq', 'FAQ'), li('/tallybridge', 'TallyBridge'), li('/#contact', 'Contact')])}
+      ${col('Company', [li('/about', 'About'), li('/blog', 'Blog'), li('/faq', 'FAQ'), li('https://pontai.gaa-tha.com/', 'Pont AI'), li('/#contact', 'Contact'), li('/privacy', 'Privacy')])}
     </div>
     <a class="f-mark" href="/" aria-label="gaa-tha — home" data-progress><i aria-hidden="true"></i></a>
     <div class="footer-bottom">
@@ -326,7 +329,7 @@ function orgSchema() {
     address: { '@type': 'PostalAddress', addressRegion: site.address.region, addressCountry: site.address.country },
     areaServed: ['India', 'United States', 'United Kingdom', 'Canada', 'Australia'].map((name) => ({ '@type': 'Country', name })).concat(['Worldwide']),
     knowsAbout: site.knowsAbout,
-    founder: site.founders.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.jobTitle })),
+    founder: authors.map((a) => ({ '@type': 'Person', '@id': personId(a), name: a.name, jobTitle: a.role, url: abs(authorUrl(a)) })),
     contactPoint: { '@type': 'ContactPoint', telephone: site.phonesTel[0], email: site.email, contactType: 'sales', areaServed: ['IN', 'US', 'GB', 'CA', 'AU'], availableLanguage: ['English', 'Hindi', 'Gujarati'] },
     sameAs: site.sameAs,
     makesOffer: groups.map((g) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: g.name, url: abs(groupUrl(g)) } }))
@@ -399,6 +402,43 @@ function socialMeta(o) {
 // Trim to a word boundary for meta descriptions.
 const clip = (t, n = 155) => { t = String(t || '').trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return c.slice(0, c.lastIndexOf(' ')).replace(/[\s,;:—–-]+$/, '') + '…'; };
 
+/* --------------------------------------------------------------- people */
+// Every article carries the name of the founder whose subject it is (content/authors.json).
+const authorUrl = (a) => `/team/${a.slug}`;
+const personId = (a) => `${SITE_URL}${authorUrl(a)}#person`;
+const authorOf = (key) => authors.find((a) => (a.writes || []).includes(key)) || authors.find((a) => a.default) || authors[0];
+const personSchema = (a) => ({ '@type': 'Person', '@id': personId(a), name: a.name, jobTitle: a.role, description: a.short, url: abs(authorUrl(a)), image: abs(a.image), worksFor: { '@id': `${SITE_URL}/#organization` }, knowsAbout: a.topics });
+const byline = (a) => `<span>By <a href="${authorUrl(a)}" rel="author">${esc(a.name)}</a></span>`;
+const authorBox = (a) => `<div class="author-box"><img src="${a.image}" alt="" width="720" height="900" loading="lazy" decoding="async"><div><b>${esc(a.name)}</b><p>${esc(a.short)} <a href="${authorUrl(a)}">More from ${esc(a.name.split(' ')[0])}</a></p></div></div>`;
+const sourcesHtml = (list) => ((list || []).length ? `<h2>Sources</h2>\n<ul class="sources">${list.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>, ${esc(s.publisher)}</li>`).join('')}</ul>\n<p class="sources-note">Checked in December 2026. Rules and prices change, so confirm on the source before you decide.</p>` : '');
+// Three guides to read next: the nearest in subject, shared out so that no guide is left unlinked.
+let relatedMap = null;
+function relatedPosts(key) {
+  if (!relatedMap) {
+    const all = posts.concat(blogPosts.filter((b) => b.published).map(postFromBlog));
+    const info = {}; all.forEach((p) => { const b = blogPosts.find((y) => y.slug === p.key); info[p.key] = { cat: p.category, svc: new Set((b && b.relatedServices) || []), words: new Set(`${p.title} ${p.key.replace(/-/g, ' ')}`.toLowerCase().match(/[a-z]{5,}/g) || []) }; });
+    const count = {}; all.forEach((p) => { count[p.key] = 0; });
+    const near = (a, b) => (info[a].cat === info[b].cat ? 2 : 0) + [...info[a].svc].filter((s) => info[b].svc.has(s)).length * 1.5 + [...info[a].words].filter((w) => info[b].words.has(w)).length;
+    relatedMap = {}; all.forEach((p) => { relatedMap[p.key] = []; });
+    for (let round = 0; round < 3; round++) all.forEach((p) => {
+      const best = all.filter((q) => q.key !== p.key && !relatedMap[p.key].includes(q.key)).map((q) => [near(p.key, q.key) - count[q.key] * 1.6, q.key]).sort((a, b) => b[0] - a[0] || a[1].localeCompare(b[1]))[0];
+      if (best) { relatedMap[p.key].push(best[1]); count[best[1]]++; }
+    });
+  }
+  return (relatedMap[key] || []).map(postByKey).filter(Boolean);
+}
+const relatedGuides = (key) => {
+  const list = relatedPosts(key);
+  return list.length ? `
+  <section class="section" aria-label="Related guides">
+    <div class="wrap">
+      ${sectionHead('Read next')}
+      <div class="blog-grid rail-m" data-stagger="0.05">${list.map(postCard).join('')}</div>
+    </div>
+  </section>` : '';
+};
+const TRACK = '<script defer src="/gaatha-track.js"></script>';
+
 /* --------------------------------------------------------------- pieces */
 function head(o) {
   // o: { title, description, canonical, ogType, ogImage, schema:[...], noindex, published, modified }
@@ -412,7 +452,7 @@ function head(o) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.description)}">
-<meta name="author" content="gaa-tha">
+<meta name="author" content="${esc(o.author || 'gaa-tha')}">
 <meta name="robots" content="${o.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
 <meta name="theme-color" content="${o.themeColor || '#FFFFFF'}">
 <link rel="canonical" href="${url}">
@@ -443,6 +483,7 @@ ${footerHtml(o.ctaHref)}
 
 <script defer src="/gaatha.js"></script>
 <script defer src="/gaatha-cms.js"></script>
+${TRACK}
 ${o.scripts || ''}
 </body>
 </html>
@@ -652,14 +693,18 @@ function renderSite(w, next) {
       ${d.about.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
       ${used.length ? `<h3>What we did</h3>\n      <ul class="wall-svcs">${used.map((x) => `<li><a href="${svcUrl(x)}">${esc(x.shortName || x.name)}</a></li>`).join('')}</ul>` : ''}
       <div class="wall-links">${w.link ? `<a class="btn btn-primary" href="${esc(w.link)}" target="_blank" rel="noopener">Visit ${esc(host)}</a>` : ''}${cs ? `<a class="btn btn-ghost" href="${caseUrl(cs)}">Read the case study</a>` : ''}</div>
+      ${(d.sections || []).map((x) => `<h3>${esc(x.h)}</h3>\n      <p>${esc(x.p)}</p>`).join('\n      ')}
+      ${(d.faq || []).length ? `<h3>Quick answers</h3>\n      ${d.faq.map((f) => `<p><strong>${esc(f.q)}</strong><br>${esc(f.a)}</p>`).join('\n      ')}` : ''}
       <h3>Every screen</h3>
       <ul class="wall-list">${d.screens.map((x, i) => `<li${x.phone ? ' class="ph"' : ''}><a href="${screenSrc(key, x)}" data-i="${i}"><img src="${screenSrc(key, x)}" alt="${esc(name)} website: ${esc(x.title)}" width="${x.phone ? 640 : 1440}" height="${x.phone ? 1385 : 900}" loading="lazy" decoding="async"><span>${esc(x.title)}</span></a></li>`).join('')}</ul>
       ${next ? `<a class="wall-nextsite" href="${siteUrl(next)}"><span>Next website</span><b>${esc(next.title || next.company)}</b></a>` : ''}
+      <p class="wall-more-sites">More websites: ${readySites().filter((o) => siteUrl(o) && o !== w && o !== next).map((o) => `<a href="${siteUrl(o)}">${esc(o.title || o.company)}</a>`).join(', ')}</p>
       <a class="wall-cta" href="${ctaFor('website-development')}">Start your website <span aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
 </main>
 <script defer src="/gaatha-wall.js"></script>
+${TRACK}
 </body>
 </html>
 `;
@@ -691,7 +736,7 @@ function intlSection(s) {
             <a class="btn btn-primary btn-lg" href="/?service=${encodeURIComponent(s.slug)}#contact">Book an intro call <span class="arr">&rarr;</span></a>
             <a class="link-arrow" href="${esc(mail)}">Email a brief <span class="arr">&rarr;</span></a>
           </div>
-          <p class="intl-links"><a href="/services/outsourcing">All outsourcing &amp; white-label services</a>${guide ? ` · <a href="${guide.url}">Guide: ${esc(guide.title)}</a>` : ''}</p>
+          <p class="intl-links">Working from ${countries.map((x) => `<a href="${countryUrl(x)}">the ${esc(x.short)}</a>`).join(' or ')}? · <a href="/services/outsourcing">All outsourcing &amp; white-label services</a>${guide ? ` · <a href="${guide.url}">Guide: ${esc(guide.title)}</a>` : ''}</p>
         </div>
       </div>
     </div>
@@ -833,7 +878,7 @@ function renderGroup(g) {
 
   <section class="section">
     <div class="wrap">
-      ${sectionHead(g.highlights ? 'What you can hand over' : 'What we do')}
+      ${g.ownNav ? `<div class="head-row">${sectionHead('What you can hand over')}${countries.map((x) => `<a class="link-arrow" href="${countryUrl(x)}">For ${esc(x.short)} teams <span class="arr">&rarr;</span></a>`).join('')}</div>` : sectionHead(g.highlights ? 'What you can hand over' : 'What we do')}
       <div class="grid grid-3 stack-m" data-stagger="0.05">${list.map((s) => serviceTile(s.svc || svcBySlug(s.slug) || {}, { href: s.href, name: s.name, text: s.promise })).join('')}</div>
     </div>
   </section>
@@ -1060,6 +1105,138 @@ ${mdFaq(x.faq)}
 ${mdFoot()}`);
 }
 
+/* ------------------------------------------------------- country pages */
+// content/countries/*.json: what working with gaa-tha looks like from the US and from the UK.
+function renderCountry(x) {
+  const url = countryUrl(x), hub = groups.find((g) => g.ownNav);
+  const list = x.services.map((y) => ({ svc: svcBySlug(y.slug), why: y.why })).filter((y) => y.svc && y.svc.published);
+  const cs = publishedCases().find((c) => c.slug === x.proof.case);
+  const reading = (x.reading || []).map(postByKey).filter(Boolean);
+  const other = countries.filter((o) => o.slug !== x.slug);
+  const heroImg = resolveImage(((svcBySlug(x.image) || {}).images || {}).hero);
+  const shots = ['homepage', 'pick-what-you-collect', 'pre-orders'].map((k) => (siteScreens[x.proof.site].screens.find((s) => s.file === k))).filter(Boolean);
+  const schema = [
+    { '@type': 'WebPage', '@id': abs(url), url: abs(url), name: x.meta.title, description: x.meta.description, isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': abs(url) + '#service' }, datePublished: x.published, dateModified: x.updated, inLanguage: 'en' },
+    { '@type': 'Service', '@id': abs(url) + '#service', name: x.h1, serviceType: 'Outsourced marketing and development', description: x.intro, url: abs(url), provider: { '@id': `${SITE_URL}/#organization` }, areaServed: { '@type': 'Country', name: x.country }, hasOfferCatalog: { '@type': 'OfferCatalog', name: `Services for ${x.short} teams`, itemListElement: list.map((y) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: y.svc.name, url: abs(svcUrl(y.svc)) } })) } },
+    crumbSchema([['Home', '/'], ['Services', '/services'], [hub.name, groupUrl(hub)], [x.country, url]]),
+    faqSchema(x.faq)
+  ];
+  let html = head({ title: x.meta.title, description: x.meta.description, canonical: url, schema, active: 'Outsourcing', page: 'country', markdown: url + '.md' });
+  html += pageHero({
+    crumbs: crumbs([['Home', '/'], [hub.name, groupUrl(hub)], [x.country]]), h1: x.h1, lead: x.lead,
+    actions: '<a class="btn btn-primary btn-lg" href="/?type=agency#contact">Book an intro call</a><a class="btn btn-ghost btn-lg" href="#proof">See New Rave</a>',
+    pic: heroImg ? coverSlot(heroImg.src, '') : ''
+  }) + say(x.intro) + `
+
+  <section class="section">
+    <div class="wrap">
+      ${sectionHead(x.hoursTitle, x.hoursLead)}
+      <dl class="glance reveal">${x.hours.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    </div>
+  </section>
+
+  <section class="section surface">
+    <div class="wrap">
+      ${sectionHead(x.problemsTitle)}
+      <div class="grid grid-2" data-stagger="0.05">${x.problems.map((p) => `<div class="card reveal"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row">${sectionHead(x.servicesTitle)}<a class="link-arrow" href="${groupUrl(hub)}">All outsourcing services <span class="arr">&rarr;</span></a></div>
+      <div class="grid grid-3 stack-m" data-stagger="0.05">${list.map((y) => serviceTile(y.svc, { text: y.why })).join('')}</div>
+    </div>
+  </section>
+
+  <section class="section surface" id="proof">
+    <div class="wrap">
+      ${sectionHead('Proof: New Rave, Canada', x.proof.why)}
+      <div class="grid grid-3 rail-m" data-stagger="0.06">${shots.map((s) => `<a class="shot reveal" href="/websites/${x.proof.site}"><img src="${screenSrc(x.proof.site, s)}" alt="New Rave website: ${esc(s.title)}" width="1440" height="900" loading="lazy" decoding="async"></a>`).join('')}</div>
+      <div class="prose proof-note"><p>${esc(x.proofNote)}</p><p>${cs ? `<a href="${caseUrl(cs)}">Read the New Rave case study</a>, or ` : ''}<a href="/websites/${x.proof.site}">look around the website</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      ${sectionHead('How it starts')}
+      ${stepsGrid(x.plan, 5)}
+    </div>
+  </section>
+
+  <section class="section surface">
+    <div class="wrap">
+      ${sectionHead(x.rulesTitle, 'We build with these in mind. For legal or tax advice, please ask your own adviser.')}
+      <div class="grid grid-3" data-stagger="0.05">${x.rules.map((p) => `<div class="card reveal"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><p><a class="link-arrow" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)} <span class="arr" aria-hidden="true">&#8599;</span></a></p></div>`).join('')}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      ${sectionHead(`Questions from ${x.short} teams`)}
+      ${faqList(x.faq, true)}
+    </div>
+  </section>
+${reading.length ? `
+  <section class="section surface">
+    <div class="wrap">
+      <div class="head-row">${sectionHead('Guides worth ten minutes')}${other.map((o) => `<a class="link-arrow" href="${countryUrl(o)}">Based in the ${esc(o.short)}? <span class="arr">&rarr;</span></a>`).join('')}</div>
+      <div class="blog-grid rail-m" data-stagger="0.05">${reading.map(postCard).join('')}</div>
+    </div>
+  </section>` : ''}
+`;
+  html += tail({ ctaHref: '/?type=agency#contact' });
+  write(`services/${x.slug}.html`, html);
+  write(`services/${x.slug}.md`, `# ${x.h1}\n\n> ${x.intro}\n\n- Page: ${abs(url)}\n- Provider: gaa-tha (${SITE_URL})\n- Last updated: ${x.updated}\n\n## ${x.hoursTitle}\n\n${x.hoursLead}\n\n${x.hours.map(([k, v]) => `- **${k}:** ${v}`).join('\n')}\n\n## ${x.problemsTitle}\n\n${x.problems.map((p) => `- **${p.title}.** ${p.text}`).join('\n')}\n\n## ${x.servicesTitle}\n\n${list.map((y) => `- [${y.svc.name}](${abs(svcUrl(y.svc))}): ${y.why}`).join('\n')}\n\n## Proof: New Rave, Canada\n\n${x.proof.why}\n\n${x.proofNote}\n\n## How it starts\n\n${x.plan.map((st, i) => `${i + 1}. **${st.title}.** ${st.text}`).join('\n')}\n\n## ${x.rulesTitle}\n\n${x.rules.map((p) => `- **${p.title}.** ${p.text} ([${p.source}](${p.url}))`).join('\n')}\n\n## Frequently asked questions\n\n${mdFaq(x.faq)}\n\n${mdFoot()}`);
+}
+
+/* -------------------------------------------------------- author pages */
+function renderAuthor(a) {
+  const url = authorUrl(a), first = a.name.split(' ')[0];
+  const mine = posts.concat(blogPosts.filter((b) => b.published).sort((p, q) => (q.datePublished || '').localeCompare(p.datePublished || '') || p.slug.localeCompare(q.slug)).map(postFromBlog)).filter((p) => authorOf(p.key) === a);
+  const other = authors.filter((o) => o !== a);
+  const title = `${a.name}, ${a.role} of gaa-tha`, description = clip(`${a.short} Read ${first}'s ${mine.length} guides on ${a.topics.slice(0, 3).join(', ').replace(/\b(Marketing|Brand|International|Creative|Consumer|Branding)\b/g, (w) => w.toLowerCase())}.`);
+  const schema = [
+    { '@type': 'ProfilePage', '@id': abs(url), url: abs(url), name: title, isPartOf: { '@id': `${SITE_URL}/#website` }, mainEntity: personSchema(a) },
+    crumbSchema([['Home', '/'], ['About', '/about'], [a.name, url]])
+  ];
+  let html = head({ title, description, canonical: url, ogType: 'profile', ogImage: '/assets/og-default.jpg', schema, active: 'About', page: 'author', author: a.name });
+  html += pageHero({ crumbs: crumbs([['Home', '/'], ['About', '/about'], [a.name]]), h1: a.name, lead: a.lead }) + `
+  <section class="section tight">
+    <div class="wrap">
+      <div class="profile">
+        <div class="profile-img reveal"><img src="${a.image}" alt="${esc(a.name)}, ${esc(a.role)} of gaa-tha" width="720" height="900" fetchpriority="high" decoding="async"></div>
+        <div class="profile-body">
+          <p class="person-title">${esc(a.role)}, ${esc(a.title)}</p>
+          ${a.bio.map((p) => `<p>${esc(p)}</p>`).join('\n          ')}
+          <h2>Writes about</h2>
+          <div class="chips">${a.topics.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+          <div class="hero-actions"><a class="btn btn-primary btn-lg" href="/#contact">Talk to us</a><a class="btn btn-ghost btn-lg" href="${site.sameAs[1]}" target="_blank" rel="noopener">gaa-tha on LinkedIn</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface">
+    <div class="wrap">
+      ${sectionHead(`Guides by ${first}`, a.writesIntro)}
+      <div class="blog-grid" data-stagger="0.05">${mine.slice(0, 9).map(postCard).join('')}</div>${mine.length > 9 ? `
+      <h3 class="more-guides">More guides</h3>
+      <ul class="guide-list">${mine.slice(9).map((p) => `<li><a href="${p.url}">${esc(p.title)}</a></li>`).join('')}</ul>` : ''}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      ${sectionHead('The other half')}
+      ${other.map(authorBox).join('')}
+    </div>
+  </section>
+`;
+  html += tail({});
+  write(`team/${a.slug}.html`, html);
+}
+
 function renderCase(c, next) {
   const url = caseUrl(c);
   const client = clientBySlug(c.client) || { name: c.client, slug: c.client };
@@ -1166,11 +1343,11 @@ function renderBlogPost(b) {
   const rc = b.relatedCase ? cases.find((c) => c.slug === b.relatedCase && c.published) : null;
   const cover = resolveImage(blogCoverRef(b));
   const schema = [
-    { '@type': 'BlogPosting', '@id': abs(url), headline: b.title, description: b.excerpt, url: abs(url), mainEntityOfPage: abs(url), image: cover ? absUrl(cover.src) : site.logo, datePublished: b.datePublished, dateModified: b.dateModified || b.datePublished, inLanguage: 'en', articleSection: b.category, author: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'gaa-tha' }, publisher: { '@id': `${SITE_URL}/#organization` }, isPartOf: { '@id': `${SITE_URL}/blog#blog` } },
+    { '@type': 'BlogPosting', '@id': abs(url), headline: b.title, description: b.excerpt, url: abs(url), mainEntityOfPage: abs(url), image: cover ? absUrl(cover.src) : site.logo, datePublished: b.datePublished, dateModified: b.dateModified || b.datePublished, inLanguage: 'en', articleSection: b.category, author: personSchema(authorOf(b.slug)), citation: (b.sources || []).map((s) => s.url), publisher: { '@id': `${SITE_URL}/#organization` }, isPartOf: { '@id': `${SITE_URL}/blog#blog` } },
     crumbSchema([['Home', '/'], ['Blog', '/blog'], [b.title, url]]),
     faqSchema(b.faq || [])
   ];
-  let html = head({ title: b.metaTitle || (b.title.length <= 50 ? `${b.title} | gaa-tha` : b.title), description: b.excerpt, canonical: url, ogType: 'article', ogImage: b.ogImage || (cover && cover.src), schema, active: 'Blog', page: 'post', published: b.datePublished, modified: b.dateModified, markdown: url + '.md' });
+  let html = head({ title: b.metaTitle || (b.title.length <= 50 ? `${b.title} | gaa-tha` : b.title), description: b.excerpt, canonical: url, ogType: 'article', ogImage: b.ogImage || (cover && cover.src), schema, active: 'Blog', page: 'post', author: authorOf(b.slug).name, published: b.datePublished, modified: b.dateModified, markdown: url + '.md' });
   html = html.replace('<main id="main">', '');
   html += `
 <header class="article-hero">
@@ -1178,7 +1355,7 @@ function renderBlogPost(b) {
     ${crumbs([['Home', '/'], ['Blog', '/blog'], [b.category]])}
     <h1 class="${h1Class(b.title, 'reveal')}">${headline(b.title)}</h1>
     <div class="article-meta reveal">
-      <span>By gaa-tha</span><span class="dot">&middot;</span>
+      ${byline(authorOf(b.slug))}<span class="dot">&middot;</span>
       <time datetime="${b.datePublished}">${fmtDate(b.datePublished)}</time><span class="dot">&middot;</span>
       ${b.dateModified && b.dateModified !== b.datePublished ? `<span>Updated <time datetime="${b.dateModified}">${fmtDate(b.dateModified)}</time></span><span class="dot">&middot;</span>` : ''}
       <span>${b.readMinutes || 8} min read</span><span class="dot">&middot;</span>
@@ -1195,7 +1372,8 @@ function renderBlogPost(b) {
 ${b.takeaways && b.takeaways.length ? `<div class="takeaways"><h2>Key takeaways</h2><ul>${b.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
 ${(b.sections || []).map((s) => `<h2>${esc(s.h2)}</h2>\n${s.html}`).join('\n')}
 ${b.faq && b.faq.length ? `<hr><h2>Frequently asked questions</h2>${faqList(b.faq)}` : ''}
-      <div class="author-box"><span class="ab-mark">g</span><div><b>Written by the gaa-tha team</b><p>Founded in 2024 by Abhishek Khuthiya and Getansh Savla. <a href="/about">About the studio</a> · <a href="${site.sameAs[1]}" rel="noopener" target="_blank">LinkedIn</a></p></div></div>
+${sourcesHtml(b.sources)}
+      ${authorBox(authorOf(b.slug))}
       <div class="article-cta">
         <h2>Want this done for you?</h2>
         <p>gaa-tha builds the strategy, the creative and the commerce operations — for brands across India and beyond.</p>
@@ -1209,7 +1387,7 @@ ${related.length || rc ? `
       ${sectionHead('Related services and work')}
       <div class="grid grid-4" data-stagger="0.06">${related.map((s) => serviceTile(s)).join('')}${rc ? caseCard(rc) : ''}</div>
     </div>
-  </section>` : ''}
+  </section>` : ''}${relatedGuides(b.slug)}
 `;
   html += tail({});
   write(`blog/${b.slug}.html`, html);
@@ -1338,10 +1516,10 @@ function blogMd(b) {
 - Page: ${abs(`/blog/${b.slug}`)}
 - Category: ${b.category}
 - Published: ${b.datePublished}${b.dateModified && b.dateModified !== b.datePublished ? ` · Updated: ${b.dateModified}` : ''}
-- Author: gaa-tha (${SITE_URL}/about)
+- Author: ${authorOf(b.slug).name}, ${authorOf(b.slug).role} of gaa-tha (${abs(authorUrl(authorOf(b.slug)))})
 ${b.takeaways && b.takeaways.length ? `\n## Key takeaways\n\n${b.takeaways.map((t) => `- ${t}`).join('\n')}\n` : ''}
 ${(b.sections || []).map((s) => `## ${s.h2}\n\n${htmlToMd(s.html)}`).join('\n\n')}
-${b.faq && b.faq.length ? `\n## Frequently asked questions\n\n${mdFaq(b.faq)}\n` : ''}${related.length ? `\n## Related gaa-tha services\n\n${related.map((r) => `- [${r.name}](${abs(svcUrl(r))}): ${r.promise}`).join('\n')}\n` : ''}
+${b.faq && b.faq.length ? `\n## Frequently asked questions\n\n${mdFaq(b.faq)}\n` : ''}${(b.sources || []).length ? `\n## Sources\n\n${b.sources.map((s) => `- [${s.title}](${s.url}), ${s.publisher}`).join('\n')}\n` : ''}${related.length ? `\n## Related gaa-tha services\n\n${related.map((r) => `- [${r.name}](${abs(svcUrl(r))}): ${r.promise}`).join('\n')}\n` : ''}
 ${mdFoot()}`;
 }
 
@@ -1556,6 +1734,12 @@ function syncSocial(html) {
 // The nine original guides are hand-written pages: give them their cover as
 // the lead picture, share image and schema image.
 function syncLegacyPost(html, p) {
+  const a = authorOf(p.key);
+  html = html.replace(/<meta name="author" content="[^"]*">/, `<meta name="author" content="${esc(a.name)}">`);
+  html = html.replace(/<span>By (?:gaa-tha|<a [^>]*>[^<]*<\/a>)<\/span>/, byline(a));
+  html = html.replace(/("author":\s*)\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}/, (m, k) => k + JSON.stringify(personSchema(a)));
+  html = html.replace(/(?:<!-- post:sources -->[\s\S]*?<!-- \/post:sources -->\s*)?<div class="author-box">[\s\S]*?<\/p><\/div><\/div>/, () => `<!-- post:sources -->${sourcesHtml(p.sources)}<!-- /post:sources -->\n      ${authorBox(a)}`);
+  html = html.replace(/<!-- post:related -->[\s\S]*?<!-- \/post:related -->\s*/, '').replace(/<section class="section" aria-label="Related articles">[\s\S]*?<\/section>\s*/, '').replace(/\s*<\/main>/, () => `\n<!-- post:related -->${relatedGuides(p.key)}\n<!-- /post:related -->\n</main>`);
   if (!p.image) return html;
   const img = `<!-- post:cover --><div class="ph r-16x9 has-img"><img src="${p.image.src}" srcset="${p.image.srcset}" sizes="(max-width: 960px) 100vw, 1100px" alt="${esc(p.image.alt || p.title)}" width="${p.image.width}" height="${p.image.height}" fetchpriority="high" decoding="async"></div><!-- /post:cover -->`;
   html = /<!-- post:cover -->/.test(html) ? html.replace(/<!-- post:cover -->[\s\S]*?<!-- \/post:cover -->/, () => img) : html.replace(/(<main id="main">\s*<div class="wrap">\s*)(<article class="prose")/, (m, a, b) => `${a}${img}\n    ${b} style="margin-top:36px"`);
@@ -1572,6 +1756,7 @@ function syncExistingPages() {
     html = syncChrome(file, html);
     html = syncSocial(html);
     html = syncTitles(html);
+    if (!html.includes(TRACK)) html = html.replace(/<\/body>/, () => `${TRACK}\n</body>`);
     if (file === 'index.html') {
       // a new render of the film must not be hidden behind the old one in someone's cache
       html = html.replace(/(assets\/gaatha-film[\w-]*\.(?:mp4|webp))(?:\?v=\w+)?/g, (m, f) => stamped(f));
@@ -1581,6 +1766,10 @@ function syncExistingPages() {
       html = fillMarker(html, 'home:reels', homeReels());
       html = fillMarker(html, 'home:faq-commerce', homeFaqCommerce());
       html = fillMarker(html, 'home:service-options', groups.filter((g) => byGroup(g).length).map((g) => `<optgroup label="${esc(g.name)}">${byGroup(g).map((s) => `<option value="${esc(s.slug)}">${esc(s.name)}</option>`).join('')}</optgroup>`).join(''));
+    }
+    if (file === 'about.html') {
+      html = fillMarker(html, 'about:practices', `<div class="grid grid-3 rail-m" data-stagger="0.05">${groups.filter((g) => !g.ownNav).map(practiceTile).join('')}</div>`);
+      html = fillMarker(html, 'about:schema', jsonld({ '@context': 'https://schema.org', '@graph': [orgSchema(), { '@type': 'AboutPage', '@id': `${SITE_URL}/about`, url: `${SITE_URL}/about`, name: 'About gaa-tha', mainEntity: { '@id': `${SITE_URL}/#organization` } }].concat(authors.map(personSchema)) }));
     }
     if (file === 'faq.html') {
       html = fillMarker(html, 'faq:commerce', faqPageCommerce());
@@ -1600,7 +1789,10 @@ function syncExistingPages() {
       html = fillMarker(html, 'designs:chips', `<div class="chips reveal">${creatives.map((c) => c.client).filter((c, i, a) => a.indexOf(c) === i).map((s) => `<a class="chip" href="#${s}">${esc((clientBySlug(s) || {}).name || s)}</a>`).join('')}</div>`);
       html = fillMarker(html, 'designs:grid', designsGrid());
     }
-    if (file === 'blog.html') html = fillMarker(html, 'blog:posts', blogGeneratedCards());
+    if (file === 'blog.html') {
+      html = fillMarker(html, 'blog:posts', blogGeneratedCards());
+      html = html.replace(/("url": "https:\/\/gaa-tha\.com\/(blog-[a-z0-9-]+)"[\s\S]*?"author": )\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}/g, (m, k, key) => k + JSON.stringify({ '@type': 'Person', '@id': personId(authorOf(key)), name: authorOf(key).name, url: abs(authorUrl(authorOf(key))) }));
+    }
     // Hand-placed post cards get the same illustrated covers as the blog list.
     html = html.replace(/(<a class="bpost[^"]*" href="([^"]+)"[^>]*>\s*)<div class="bp-cover (?:cov-\w|has-img)">[\s\S]*?<\/div>/g, (m, open, href) => { const p = posts.concat(blogPosts.map(postFromBlog)).find((x) => x.url === href); return p && p.image ? open + bpCover(p) : m; });
     html = syncFaqSchema(html);
@@ -1622,12 +1814,14 @@ function sitemap() {
   groups.forEach((g) => add(groupUrl(g), newest(groupEntries(g).map((e) => e.svc))));
   services.filter((s) => s.published).forEach((s) => add(svcUrl(s), s.updated || TODAY, image((resolveImage(s.images && s.images.hero) || resolveImage(s.images && s.images.card) || {}).src)));
   industries.forEach((x) => add(industryUrl(x), x.updated || TODAY));
+  countries.forEach((x) => add(countryUrl(x), x.updated));
   add('/work', gitDate('work.html'));
   publishedCases().forEach((c) => add(caseUrl(c), c.updated || TODAY));
   add('/reels', readyReels().map((r) => r.uploaded).sort().pop() || gitDate('reels.html'), readyReels().map(video).join(''));
   add('/websites', gitDate('websites.html'), readySites().map((w) => image('/' + w.poster)).join(''));
   readySites().filter(siteUrl).forEach((w) => { const k = fileStem(w.src); add(siteUrl(w), gitDate('content/website-screens.json'), siteScreens[k].screens.map((x) => image(screenSrc(k, x))).join('')); });
-  ['blog', 'faq', 'branding', 'about', 'tallybridge'].forEach((n) => add('/' + n, gitDate(n + '.html')));
+  ['blog', 'faq', 'branding', 'about', 'tallybridge', 'privacy'].forEach((n) => add('/' + n, gitDate(n + '.html')));
+  authors.forEach((a) => add(authorUrl(a), gitDate('content/authors.json'), image(a.image)));
   posts.forEach((p) => add(p.url, gitDate(p.key + '.html'), image((p.image || {}).src)));
   blogPosts.filter((b) => b.published).forEach((b) => add(`/blog/${b.slug}`, b.dateModified || b.datePublished, image((resolveImage(blogCoverRef(b)) || {}).src)));
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${rows.map((r) => `  <url>\n    <loc>${r.loc}</loc>\n    <lastmod>${r.lastmod}</lastmod>${r.extra}\n  </url>`).join('\n')}\n</urlset>\n`);
@@ -1650,9 +1844,9 @@ Every service, practice and guide page below also has a clean Markdown copy at t
 ## Facts
 
 - Founded: 2024, Gujarat, India. Serves clients across India and internationally (including Canada).
-- International work: white-label delivery partner for US and UK marketing agencies, and outsourced team for US, UK, Canadian and Australian brands — Shopify development and store management, website and app development, Odoo/ERPNext and custom ERP, Meta and Google ads (white-label PPC), social media management, reel and short-form video editing, and marketing consulting / fractional CMO. Hub: ${SITE_URL}/services/outsourcing
+- International work: white-label delivery partner for US and UK marketing agencies, and outsourced team for US, UK, Canadian and Australian brands — Shopify development and store management, website and app development, Odoo/ERPNext and custom ERP, Meta and Google ads (white-label PPC), social media management, reel and short-form video editing, and marketing consulting / fractional CMO. Hub: ${SITE_URL}/services/outsourcing. For US teams: ${SITE_URL}/services/outsourcing-usa. For UK teams: ${SITE_URL}/services/outsourcing-uk
 - Working terms for US/UK clients: works US business hours (UK hours overlap); NDA signed before the brief; unbranded white-label delivery with no contact with an agency's clients; non-solicitation of agency clients; every engagement starts with a paid pilot; custom quotes (no public rate card); payment by international bank wire (SWIFT), PayPal or card via Stripe. International client example: New Rave, a trading-card and hobbies retailer in Canada (${SITE_URL}/work/new-rave).
-- Founders: Abhishek Khuthiya (Co-Founder, strategy and brand psychology) and Getansh Savla (Co-Founder, creative and consumer behaviour).
+- Founders: Abhishek Khuthiya (Co-Founder, strategy and brand psychology; ${SITE_URL}/team/abhishek-khuthiya) and Getansh Savla (Co-Founder, creative and consumer behaviour; ${SITE_URL}/team/getansh-savla). They write the guides on the blog.
 - Track record: 35+ clients, 200+ campaigns delivered, 100M+ reach achieved, 2500+ AI-driven content pieces delivered, 20+ websites built.
 - Clients include: ${clients.filter((c) => c.logoWall).map((c) => c.name).join(', ')}.
 - Builds with: Shopify, Shopify Plus, Hydrogen, Next.js, React, WordPress, Webflow, Flutter, React Native, Swift, Kotlin, Node.js, Python, Firebase, AWS, Google Cloud, Odoo, ERPNext, n8n, Make, Zapier, WhatsApp Business API, Claude, GPT, Gemini.
@@ -1695,7 +1889,10 @@ ${caseLines}
 - [Work](${SITE_URL}/work): reels and websites portfolios, then 360° retainer case studies with filters
 - [Reels](${SITE_URL}/reels) · [Websites](${SITE_URL}/websites) · [Designs](${SITE_URL}/branding)
 ${readySites().filter(siteUrl).map((w) => `- [${w.title || w.company} website](${abs(siteUrl(w))}): ${siteScreens[fileStem(w.src)].about[0]}`).join('\n')}
-- [About](${SITE_URL}/about): founders, story, manifesto
+- [About](${SITE_URL}/about): founders, team, how we work, manifesto
+${authors.map((x) => `- [${x.name}](${abs(authorUrl(x))}): ${x.short}`).join('\n')}
+${countries.map((x) => `- [${x.h1}](${abs(countryUrl(x))}): ${x.lead}`).join('\n')}
+- [Privacy](${SITE_URL}/privacy): what the website collects
 - [TallyBridge](${SITE_URL}/tallybridge): AI-based product from gaa-tha for operating Tally, launching soon
 - [FAQ](${SITE_URL}/faq): answered questions on marketing, branding, AI ads, SEO/AEO/GEO, ecommerce, marketplaces, quick commerce, websites, Shopify, apps, AI agents, automation, ERP and case studies
 - [Blog](${SITE_URL}/blog): guides on marketing, strategy, design, AI ads, search, commerce, Shopify, websites, apps, SaaS, AI agents and ERP
@@ -1819,11 +2016,13 @@ function check() {
     process.exit(warnings.some((w) => /missing|not found|duplicate|should be/.test(w)) ? 1 : 0);
   }
   // Clean generated dirs so unpublished pages disappear.
-  ['services', 'work', 'blog', 'industries'].forEach((d) => { const p = path.join(ROOT, d); if (fs.existsSync(p)) fs.rmSync(p, { recursive: true, force: true }); });
+  ['services', 'work', 'blog', 'industries', 'team'].forEach((d) => { const p = path.join(ROOT, d); if (fs.existsSync(p)) fs.rmSync(p, { recursive: true, force: true }); });
 
   renderHub();
   groups.forEach(renderGroup);
   industries.forEach(renderIndustry);
+  countries.forEach(renderCountry);
+  authors.forEach(renderAuthor);
   services.filter((s) => s.published).forEach(renderService);
   const pub = publishedCases();
   const shown = readySites().filter(siteUrl);

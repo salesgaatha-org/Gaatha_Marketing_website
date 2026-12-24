@@ -32,7 +32,7 @@ async function main() {
     if (process.argv.includes('--encode')) return encode();
     await reelFrames();
     const srv = http.createServer((q, r) => {
-        const u = decodeURIComponent(q.url.split('?')[0]), f = path.join(u.startsWith('/reels/') ? TMP : HERE, u);
+        const u = decodeURIComponent(q.url.split('?')[0]), f = path.join(u.startsWith('/reels/') ? TMP : u.startsWith('/posts/') ? ASSETS : HERE, u);
         if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
         r.writeHead(200, { 'content-type': TYPES[path.extname(f).toLowerCase()] || '' }); fs.createReadStream(f).pipe(r);
     });
@@ -67,8 +67,8 @@ async function main() {
 const MASTER = path.join(TMP, REEL ? 'master-reel.mp4' : 'master.mp4');
 async function encode() {
     const master = MASTER;
-    /* Instagram compresses again, so it gets plenty to work with, and a silent sound track that every app accepts */
-    if (REEL) return ff('-i', master, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-crf', '17', '-maxrate', '14000k', '-bufsize', '28000k', '-pix_fmt', 'yuv420p', '-g', '60', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', REEL);
+    /* Instagram compresses again, so it gets plenty to work with. The music is made by music.py, on the beats the scenes are cut to. */
+    if (REEL) { const wav = path.join(TMP, 'music.wav'); await run('python3', [path.join(HERE, 'music.py'), wav]); return ff('-i', master, '-i', wav, '-map', '0:v', '-map', '1:a', '-shortest', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-crf', '17', '-maxrate', '14000k', '-bufsize', '28000k', '-pix_fmt', 'yuv420p', '-g', '60', '-af', 'lowpass=17000,volume=1.4dB,aresample=192000,alimiter=limit=0.76:attack=2:release=40:level=false,volume=-0.6dB', '-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', REEL); }
     /* AV1 for browsers that play it, H.264 for the rest. Ten bits and a little grain keep the soft backdrops free of bands. */
     const enc = (name, vf, codec) => ff('-i', master, ...(vf ? ['-vf', vf] : []), '-an', ...codec, '-g', '90', '-movflags', '+faststart', path.join(ASSETS, name));
     const x264 = (crf, max) => ['-c:v', 'libx264', '-preset', 'slow', '-aq-mode', '3', '-crf', String(crf), '-maxrate', max + 'k', '-bufsize', max * 2 + 'k', '-pix_fmt', 'yuv420p'];

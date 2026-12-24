@@ -199,6 +199,7 @@
             });
 
             push('contactMessages', payload).then(function () {
+                document.dispatchEvent(new CustomEvent('gaatha:lead', { detail: { service: data.service } }));
                 form.reset();
                 if (btn) { btn.disabled = false; }
                 if (btn) btn.innerHTML = defaultLabel;

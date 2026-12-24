@@ -96,6 +96,23 @@
   "ogImage": "/assets/og/blog/custom-website-vs-wordpress-vs-shopify-vs-webflow.jpg",
   "mark": "Vs",
   "datePublished": "2026-10-22",
-  "dateModified": "2026-10-22",
-  "metaTitle": "Custom Website vs WordPress vs Shopify vs Webflow"
+  "dateModified": "2026-12-24",
+  "metaTitle": "Custom Website vs WordPress vs Shopify vs Webflow",
+  "sources": [
+    {
+      "title": "WordPress documentation",
+      "publisher": "WordPress.org",
+      "url": "https://wordpress.org/documentation/"
+    },
+    {
+      "title": "Shopify pricing in India",
+      "publisher": "Shopify",
+      "url": "https://www.shopify.com/in/pricing"
+    },
+    {
+      "title": "Understanding Core Web Vitals and Google Search results",
+      "publisher": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/appearance/core-web-vitals"
+    }
+  ]
 }

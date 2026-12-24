@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/accounting-automation-guide
 - Category: AI & Software
-- Published: 2026-12-21
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-12-21 · Updated: 2026-12-24
+- Author: Getansh Savla, Co-Founder of gaa-tha (https://gaa-tha.com/team/getansh-savla)
 
 ## Key takeaways
 
@@ -64,7 +64,7 @@ GST automation means that invoice data is entered once and flows without retypin
 
 The main flows:
 
-- **E-invoicing.** Businesses above the turnover threshold (₹5 crore aggregate turnover at the time of writing) must report B2B invoices to the Invoice Registration Portal and print the returned IRN and QR code on the invoice. TallyPrime and most ERPs can do this from within the invoice screen; the automation task is to make sure customer GSTINs, HSN codes and place of supply are correct at the source so that invoices are not rejected.
+- **E-invoicing.** Businesses above the turnover threshold ([₹5 crore aggregate turnover](https://gstcouncil.gov.in/node/4365) since August 2023) must report B2B invoices to the Invoice Registration Portal and print the returned IRN and QR code on the invoice. TallyPrime and most ERPs can do this from within the invoice screen; the automation task is to make sure customer GSTINs, HSN codes and place of supply are correct at the source so that invoices are not rejected.
 
 - **E-way bills.** Where goods movement needs an e-way bill, the details come from the same invoice plus transporter and vehicle information, which can be collected from dispatch staff on a simple form.
 
@@ -177,6 +177,10 @@ Purchase invoice entry and payment reminders are the usual starting points. Invo
 ### Do I need to move from Tally to an ERP to automate accounting?
 
 No. Most accounting automations work around Tally. Consider an ERP when the problem is operational, such as production planning, multi-location stock or approvals across departments, and even then many firms keep Tally for books while the ERP runs operations.
+
+## Sources
+
+- [Notification 10/2023-Central Tax: e-invoicing above ₹5 crore turnover](https://gstcouncil.gov.in/node/4365), GST Council
 
 ## Related gaa-tha services
 

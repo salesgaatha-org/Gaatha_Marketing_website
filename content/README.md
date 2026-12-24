@@ -130,3 +130,12 @@ the field is hidden on the page rather than rendered.
 - No invented numbers, quotes, logos or client claims.
 - Metrics stay `TODO-DATA` until the team fills them from real reports.
 - Third-party platform names are text, never logos.
+
+## People, countries, sources and visitor numbers
+
+- `authors.json`: the two founders. `writes` lists the guides Getansh signs; everything else is signed by the entry with `"default": true`. Each person gets a page at `/team/<slug>`.
+- `countries/*.json`: the US and UK pages (`/services/outsourcing-usa`, `/services/outsourcing-uk`). Say plainly where a client is: New Rave is in Canada.
+- `sources` on a guide (`blog/*.json`, `posts.json`): `title`, `publisher`, `url`. Any figure that is not our own needs one, or it does not go in.
+- `website-screens.json`: `sections` and `faq` are the longer text on each client website page.
+- "Read next" on every guide is chosen by the build, which makes sure each guide is linked from at least three others.
+- `/gaatha-track.js` is Google Analytics (the ID is the first line). It records page views, `generate_lead` (form sent), `contact` (phone, email, WhatsApp taps) and `ai_visit` (which AI assistant sent the visitor). It never sends what is typed in the form, and sets no analytics cookies in the UK, EEA or Switzerland. If this changes, update `/privacy`.

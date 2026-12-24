@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/custom-erp-vs-odoo-vs-erpnext-vs-tally
 - Category: AI & Software
-- Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-10-22 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -60,7 +60,7 @@ Three common patterns:
 
 3. **ERP for everything,** once the team and the CA are confident in the ERP’s GST output, with Tally kept read-only for history.
 
-E-invoicing applies above a turnover threshold (₹5 crore aggregate turnover at the time of writing), so whichever system issues invoices must generate the IRN correctly.
+E-invoicing applies above a turnover threshold ([₹5 crore aggregate turnover](https://gstcouncil.gov.in/node/4365) since August 2023), so whichever system issues invoices must generate the IRN correctly.
 
 ## What is the difference between Odoo Community and Odoo Enterprise?
 
@@ -198,6 +198,12 @@ Usually not at first. Shopify, an order and inventory management tool and Tally 
 ### Can Odoo and ERPNext generate GST e-invoices and e-way bills?
 
 Yes. ERPNext does it through the open-source India Compliance app, and Odoo through its India localisation, with some features depending on edition and version. Test IRN generation and e-way bills in a sandbox before go-live.
+
+## Sources
+
+- [Notification 10/2023-Central Tax: e-invoicing above ₹5 crore turnover](https://gstcouncil.gov.in/node/4365), GST Council
+- [Odoo documentation](https://www.odoo.com/documentation/), Odoo
+- [TallyHelp](https://help.tallysolutions.com/), Tally Solutions
 
 ## Related gaa-tha services
 

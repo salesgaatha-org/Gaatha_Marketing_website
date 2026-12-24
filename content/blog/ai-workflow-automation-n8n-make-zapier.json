@@ -96,6 +96,18 @@
   "ogImage": "/assets/og/blog/ai-workflow-automation-n8n-make-zapier.jpg",
   "mark": "Wf",
   "datePublished": "2026-10-22",
-  "dateModified": "2026-10-22",
-  "metaTitle": "n8n vs Make vs Zapier vs Custom Code: AI Automation"
+  "dateModified": "2026-12-24",
+  "metaTitle": "n8n vs Make vs Zapier vs Custom Code: AI Automation",
+  "sources": [
+    {
+      "title": "n8n documentation",
+      "publisher": "n8n",
+      "url": "https://docs.n8n.io/"
+    },
+    {
+      "title": "Zapier pricing",
+      "publisher": "Zapier",
+      "url": "https://zapier.com/pricing"
+    }
+  ]
 }

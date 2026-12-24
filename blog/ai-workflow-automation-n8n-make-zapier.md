@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/ai-workflow-automation-n8n-make-zapier
 - Category: AI & Software
-- Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-10-22 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -179,6 +179,11 @@ A simple SaaS-to-SaaS flow can be live in a few days. Flows that involve Tally, 
 ### Is AI workflow automation the same as RPA?
 
 No. RPA (robotic process automation) imitates a person clicking through screens, which breaks when a screen changes, while API-based workflow automation exchanges data directly between systems. AI adds judgement to either, but API-based flows are more reliable wherever an API exists.
+
+## Sources
+
+- [n8n documentation](https://docs.n8n.io/), n8n
+- [Zapier pricing](https://zapier.com/pricing), Zapier
 
 ## Related gaa-tha services
 

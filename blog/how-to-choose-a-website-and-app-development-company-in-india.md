@@ -5,7 +5,7 @@
 - Page: https://gaa-tha.com/blog/how-to-choose-a-website-and-app-development-company-in-india
 - Category: Websites & Apps
 - Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 

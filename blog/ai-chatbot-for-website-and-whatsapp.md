@@ -5,7 +5,7 @@
 - Page: https://gaa-tha.com/blog/ai-chatbot-for-website-and-whatsapp
 - Category: AI & Software
 - Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 

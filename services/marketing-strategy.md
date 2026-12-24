@@ -100,7 +100,7 @@ Strategy is the choices — audience, promise, channels, success metric. A plan 
 
 ### How much should a business spend on marketing?
 
-A common working range is 5–10% of revenue for established businesses and 15–20% for brands in a launch or growth phase, but the better question is what a customer is worth to you. We calculate customer lifetime value and a target cost per acquisition in the strategy phase, and the budget follows those two numbers.
+There is no single right percentage. For reference, Gartner's 2026 survey of about 400 marketing leaders, mostly at large companies in North America, the UK and Europe, found budgets averaging 7.8% of company revenue. Small and new brands often need a different number, so the better question is what a customer is worth to you. We calculate customer lifetime value and a target cost per acquisition in the strategy phase, and the budget follows those two numbers.
 
 ### Can you also execute the strategy?
 
