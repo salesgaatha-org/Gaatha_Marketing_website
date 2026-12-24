@@ -1573,6 +1573,8 @@ function syncExistingPages() {
     html = syncSocial(html);
     html = syncTitles(html);
     if (file === 'index.html') {
+      // a new render of the film must not be hidden behind the old one in someone's cache
+      html = html.replace(/(assets\/gaatha-film[\w-]*\.(?:mp4|webp))(?:\?v=\w+)?/g, (m, f) => stamped(f));
       html = fillMarker(html, 'home:services-groups', homeServiceGroups());
       html = fillMarker(html, 'home:ai-scene', homeAiScene());
       html = fillMarker(html, 'home:logos', logoWall());
