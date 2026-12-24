@@ -1,5 +1,6 @@
 /* 6 · the work, on cards.  7 · the book.  8 · the clients. */
 import { T, V, TAU, W, H, cl, P, mix, E, kf, C, DARK, LIGHT, gold, std, flat, rr, slab, card, wire, archPts, shapeOf, tex, txt, img, reel, site, pic, pcard, screen, shade, backdrop, shot, mark, hud, jobs } from './kit.js';
+import { B } from './hook.js';
 import { steps } from './devices.js';
 const GFX = window.GFX || [];
 /* ['s', site] · ['r', reel, start] · ['g', slot, reel shown while the slot is empty] */
@@ -37,7 +38,7 @@ const s7 = (() => {
     const board = (x) => { const g = new T.Group(), m = new T.Mesh(slab(BW + 0.12, BH + 0.16, 0.07, 0.07, 0.02), cl0); m.castShadow = m.receiveShadow = true; m.position.x = x * (BW + 0.12) / 2; g.add(m); bk.add(g); g.m = m; return g; };
     const rb = board(1); rb.position.z = -0.08; const cov = board(1), art = new T.Group(); art.position.set((BW + 0.12) / 2, 0.02, 0.004); cov.add(art); const ws = [1, 0.8, 0.6].map((k) => { const w = wire(archPts(0.78 * k, 1.08 * k, 1.12).map(([x, y]) => [x, y - 0.05 - (1 - k) * 0.02]), 0.011, gd); art.add(w); return w; }); const ttl = txt('कथा', { font: 'Dev', size: 0.52, fill: '#C67F10', ls: 0 }); ttl.position.set(0, -0.12, 0.012); art.add(ttl); ttl.soft(0, 1);
     const blk = (x) => { const m = new T.Mesh(new T.BoxGeometry(BW - 0.02, BH - 0.01, 1), std(0xf1e8d6, 0.8)); m.receiveShadow = true; m.position.x = x * BW / 2; bk.add(m); return m; }, bl = blk(-1), br = blk(1);
-    const F = [0.75, 1.85, 2.6, 3.25, 3.85, 4.4], FD = [1.15, 0.95, 0.88, 0.84, 0.8, 0.8], mk = mark(v, 'कथा', 'Story', '#EFE7D8'); let flips = []; v.bk = bk;
+    const FD = [1.15, 0.95, 0.88, 0.84, 0.8, 0.8], F = V ? /* the beats the pages turn on */ [2, 3.5, 5, 6, 7, 8].map((b, i) => (b * B + 0.3) * 1.195 - FD[i] / 2) : [0.75, 1.85, 2.6, 3.25, 3.85, 4.4], mk = mark(v, 'कथा', 'Story', '#EFE7D8'); let flips = []; v.bk = bk;
     const pr = (i, t) => E.io(P(t, F[i], F[i] + FD[i]));
     return { v, media(t) { pg.forEach((p, n) => { p.on = 0; }); for (let i = 0; i < 6; i++) { const q = pr(i, t); if (i < 6 && q < 1 && i) pg[i * 2 - 1].on = i < 1 || pr(i - 1, t) > 0 ? 1 : 0; if (q > 0 && (i == 5 || pr(i + 1, t) < 1)) pg[i * 2].on = 1; } if (pr(5, t) > 0) pg[11].on = 1; if (pr(0, t) > 0) pg[1].on = pg[1].on; pg.forEach((p) => { if (p.on) play(p.m, p.src, t + p.n * 0.33); }); }, after(t) { pg.forEach((p) => { if (p.on) p.draw(Math.max(0, t - F[Math.min(5, Math.floor(p.n / 2))] - 0.4) * 0.55); }); }, f(t, k = 0) {
         const an = k * 2.4; sun.position.set(-3.2 + Math.cos(an) * 0.45, 4.4 + Math.sin(an) * 0.45, 7.5); const op = pr(0, t); let done = 0; for (let i = 0; i < 6; i++) done += pr(i, t) / 6; const TH = 0.2, zr = -0.08 + TH * (1 - done * 0.5), zl = -0.08 + TH * done * 0.5 + 0.01;

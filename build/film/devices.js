@@ -1,5 +1,6 @@
 /* 4 · the laptop.  5 · the phones. */
 import { T, V, TAU, P, mix, E, kf, DARK, LIGHT, tex, txt, reel, site, shade, backdrop, shot, mark } from './kit.js';
+import { B } from './hook.js';
 import { PW, PH, laptop, phone } from './models.js';
 
 /* capture, name, what it is, colour of the name, backdrop, where the page stops while it scrolls (in screen widths) */
@@ -18,8 +19,8 @@ const s4 = (() => {
     const fl = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ opacity: 0.2 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; s.add(fl); const sh = shade(0.32); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.003; sh.size(3.5, 2.4, 1); s.add(sh);
     /* the tall frame has room for the same site on a phone, standing in front */
     const ph = V && phone(M[0], 1), PS = 1.42, ps = V && shade(0.4), MA = (PW - 0.066) / (PH - 0.066); if (V) { ph.scale.setScalar(PS); ph.traverse((m) => { m.castShadow = m.isMesh; }); s.add(ph); ps.rotation.x = -Math.PI / 2; ps.position.y = 0.004; s.add(ps); }
-    const nm = LAPS.map((l) => { const g = txt(l[1], { size: 1.6, fill: l[3], ls: -0.05 }), k = txt(l[2], { font: 'Han', weight: 600, size: V ? 0.25 : 0.2, fill: l[3], ls: -0.01 }), q = Math.min(1, (V ? 4.15 : 6.1) / g.w); g.scale.setScalar(q); g.top = 1.6 * 0.72 * q; g.position.z = k.position.z = -2.2; s.add(g, k); return [g, k]; });
-    const N = LAPS.length, AT = LAPS.map((l, k) => k ? 2.7 + (k - 1) * 1.8 : 0.75), len = AT[N - 1] + 2.1, mk = mark(v, 'रूप', 'Form');
+    const nm = LAPS.map((l, k0) => { const g = txt(l[1], { size: 1.6, fill: l[3], ls: -0.05 }), k = txt((V ? `${k0 + 1} of ${LAPS.length}  ·  ` : '') + l[2], { font: 'Han', weight: 600, size: V ? 0.25 : 0.2, fill: l[3], ls: -0.01 }), q = Math.min(1, (V ? 4.15 : 6.1) / g.w); g.scale.setScalar(q); g.top = 1.6 * 0.72 * q; g.position.z = k.position.z = -2.2; s.add(g, k); return [g, k]; });
+    const N = LAPS.length, /* in the reel every turn lands on the first beat of a bar */ AT = LAPS.map((l, k) => !k ? 0.75 : V ? (3 + 4 * k) * B + 0.11 : 2.7 + (k - 1) * 1.8), len = V ? 31 * B + 0.45 : AT[N - 1] + 2.1, mk = mark(v, 'रूप', 'Form');
     return { v, len, turns: AT.slice(1), f(t, i = 0) {
         const an = i * 2.4; sun.position.set(-3 + Math.cos(an) * 0.6, 7 + Math.sin(an) * 0.6, 3.4);
         let cur = 0; AT.forEach((a, k) => { if (k && t > a) cur = k; }); const y = steps(LAPS[cur][5], t - AT[cur] - (cur ? 0.35 : 0.75), 0.52), sw = AT.slice(1).map((a) => P(t, a - 0.42, a + 0.5)), turn = sw.reduce((n, p) => n + E.io5(p), 0), hop = sw.reduce((n, p) => n + 0.12 * Math.sin(Math.PI * E.io(p)), 0);

@@ -1,5 +1,6 @@
 import { T, V, W, H, P, E, mix, R, pend, jobs, expose, finish, toPx } from './kit.js';
 import { s0, s1, OPEN, part } from './opening.js';
+import { B, s0 as hook, still } from './hook.js';
 import { s4, s5 } from './devices.js';
 import { s6, s7, s8 } from './work.js';
 import { s9 } from './ending.js';
@@ -9,6 +10,7 @@ const opens = (y) => (p) => { const [a, b] = part(p, y()); return { rect: [0, a,
 /* The running order. len: how long a scene lasts. cut: how it hands over to the next one (d seconds, the two overlap).
    fast: [from, to, pictures to average] where things move fast or the lens is wide open. */
 const SEQ = [
+    ...(V ? [{ s: hook, fast: [[0, 4, 16]], d: 0.15, cut: (p) => ({ rect: [0, 0, W, H], rad: 0, fade: p }) }] : []),
     { s: s1, len: OPEN[1], fast: [[1.9, 3.1, 22]], d: OPEN[1] - OPEN[0], cut(p, t) { s1.f(t); return opens(() => s1.v.line())(p); } },
     /* a phone-shaped window grows out of the middle */
     { s: s4, len: s4.len, fast: [[0, 0.9, 22], ...s4.turns.map((t) => [t - 0.42, t + 0.55, 32])], d: 0.6, cut(p) { const e = E.io5(p), w = mix(30, W, e), h = mix(63, H, E.io5(P(p, 0, 0.92))); return { rect: [(W - w) / 2, (H - h) / 2 + (1 - e) * 60, w, h], rad: mix(60, 0, E.i(p)), fade: E.s(P(p, 0, 0.12)) }; } },
@@ -21,15 +23,20 @@ const SEQ = [
     { s: s8, len: 3.85, fast: [[3.2, 3.85, 24]], d: 0.65, cut(p) { const e = E.io5(p), h = mix(H, 3, e); return { rect: [0, (H - h) / 2, W, h], rad: 0, fade: 1 - E.s(P(p, 0.86, 1)), swap: 1 }; } },
     /* and the line opens on the room the film starts in */
     { s: s9, len: s9.len, fast: [[0, 2.7, 24], [s9.len - 1.3, s9.len, 20]], d: 0.65, cut(p, t) { s9.f(t); return opens(() => px(s9.v, new T.Vector3(0, 0, -0.03))[1])(p); } },
-    { s: s0, len: 0.65 }];
-SEQ.forEach((q, i) => { const p = SEQ[i - 1]; q.a = p ? p.b - p.d : 0; q.b = q.a + q.len; });
+    { s: V ? still : s0, len: 0.65 }];
+if (V) {
+    /* The reel is cut to music.py. Each scene: the beat its cut lands on, and how much faster it runs to fit its beats. */
+    const ON = [[0], [13 - 2.3 / B, 1], [13, 1], [44, 1.067], [54, 1.067], [64, 1.195], [74, 1.138], [80, 1], [92]], lead = [0, 0, 0.15, 0.3, 0.3, 0.3, 0.3, 0.3, 0.65];
+    SEQ.forEach((q, i) => { q.a = ON[i][0] * B - lead[i]; q.rate = ON[i][1] || 1; if (i) SEQ[i - 1].b = q.a + SEQ[i - 1].d; q.b = q.a + 0.65; });
+} else SEQ.forEach((q, i) => { const p = SEQ[i - 1]; q.a = p ? p.b - p.d : 0; q.b = q.a + q.len; });
+const loc = (q, t) => (t - q.a) * (q.rate || 1);
 window.DUR = Math.round(SEQ[SEQ.length - 1].b * FPS) / FPS; window.PLAN = SEQ.map((q) => [q.a, q.b]);
 const need = (q, t) => (q.fast || []).reduce((n, [a, b, k]) => t >= a && t < b ? Math.max(n, k) : n, 14);
 window.seek = async (t, n) => {
-    const on = SEQ.filter((q) => t >= q.a && t < q.b); if (!on.length) on.push(SEQ[SEQ.length - 1]); n = n || Math.max(...on.map((q) => need(q, t - q.a))); pend.length = 0;
-    for (const q of on) q.s.media && q.s.media(t - q.a); if (pend.length) await Promise.all(pend); for (const q of on) q.s.after && q.s.after(t - q.a);
-    const [A, B] = on; expose(A.s, t - A.a, n, 0, SH); const o = { seed: Math.round(t * 30) };
-    if (B) { expose(B.s, t - B.a, n, 1, SH); Object.assign(o, A.cut(P(t, B.a, A.b), t - A.a)); }
+    const on = SEQ.filter((q) => t >= q.a && t < q.b); if (!on.length) on.push(SEQ[SEQ.length - 1]); n = n || Math.max(...on.map((q) => need(q, loc(q, t)))); pend.length = 0;
+    for (const q of on) q.s.media && q.s.media(loc(q, t)); if (pend.length) await Promise.all(pend); for (const q of on) q.s.after && q.s.after(loc(q, t));
+    const [A, Z] = on; expose(A.s, loc(A, t), n, 0, SH); const o = { seed: Math.round(t * 30) };
+    if (Z) { expose(Z.s, loc(Z, t), n, 1, SH); Object.assign(o, A.cut(P(t, Z.a, A.b), loc(A, t))); }
     finish(o); const b = new Uint8Array(4); R.getContext().readPixels(0, 0, 1, 1, 6408, 5121, b);
 };
 await Promise.all(jobs); window.ok = 1;
