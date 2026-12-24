@@ -2,7 +2,8 @@
 import * as T from 'three';
 import { SVGLoader } from 'three';
 export { T };
-export const [W, H] = window.SIZE || [1920, 1080], TAU = Math.PI * 2;
+/* V: the frame is taller than it is wide (the Instagram reel) */
+export const [W, H] = window.SIZE || [1920, 1080], V = H > W, TAU = Math.PI * 2;
 export const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), P = (t, a, b) => cl((t - a) / (b - a)), mix = (a, b, p) => a + (b - a) * p;
 export const E = {
     l: (x) => x, s: (x) => x * x * (3 - 2 * x), io: (x) => x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2, io5: (x) => x < 0.5 ? 16 * x ** 5 : 1 - (-2 * x + 2) ** 5 / 2,
@@ -52,13 +53,6 @@ export function wire(pts, r = 0.02, mat = gold(), closed = false) { if (closed &
     const c = new T.CatmullRomCurve3(pts.map((p) => new T.Vector3(p[0], p[1], p[2] || 0)), closed, 'catmullrom', pts.length < 20 && closed ? 0.5 : 0.2), n = Math.max(72, pts.length * 3), g = new T.TubeGeometry(c, n, r, 10, closed), m = new T.Mesh(g, mat), full = g.index.count;
     m.draw = (p) => { g.setDrawRange(0, Math.floor(full * cl(p) / 60) * 60); m.visible = p > 0.002; }; return m;
 }
-export const GATHA = 'M929 -356Q983 -362 1021 -374Q1059 -386 1082 -404Q1106 -421 1116 -442Q1127 -463 1127 -487Q1127 -513 1116 -528Q1105 -543 1082 -544Q1061 -545 1050 -530Q1038 -514 1038 -492Q1038 -474 1044 -460Q1051 -447 1060 -436L961 -399Q947 -413 933 -438Q919 -464 919 -503Q919 -536 932 -563Q946 -590 969 -610Q992 -629 1022 -640Q1053 -650 1088 -650Q1130 -650 1163 -636Q1196 -623 1219 -600Q1242 -577 1254 -545Q1267 -513 1267 -477Q1267 -437 1252 -402Q1236 -367 1208 -340Q1180 -313 1140 -294Q1101 -276 1052 -270Q1054 -261 1062 -250Q1069 -240 1084 -231Q1099 -222 1121 -216Q1143 -210 1175 -210Q1226 -210 1266 -225Q1305 -240 1322 -260V-642H1818V-538H1738V0H1600V-538H1460V0H1322V-137Q1311 -127 1270 -114Q1229 -100 1172 -100Q1110 -100 1060 -117Q1009 -134 974 -166Q938 -199 918 -246Q899 -293 899 -353ZM139 -322Q145 -330 151 -350Q157 -370 157 -400Q157 -445 143 -480Q129 -515 112 -538H-10V-642H889V-538H809V0H671V-538H531V0H393V-538H255Q269 -518 283 -476Q297 -434 297 -376Q297 -327 284 -289Q271 -251 249 -224Q227 -198 196 -184Q166 -171 132 -171Q79 -171 44 -202Q10 -232 10 -280Q10 -320 34 -341Q57 -362 87 -362Z';
-/* गाथा in relief, w wide, centred, top line at y = 0 */
-export function gatha(w, depth, mat) {
-    const g = new T.Group(), k = w / 1828; new SVGLoader().parse(`<svg><path d="${GATHA}"/></svg>`).paths.forEach((p) => p.toShapes().forEach((s) => {
-        const e = new T.ExtrudeGeometry(s, { depth: depth / k, bevelThickness: 9, bevelSize: 6, bevelOffset: -6, bevelSegments: 5, curveSegments: 14 }); e.translate(-904, 642, 0); e.scale(k, -k, k); { /* the drawing is upside down, so turn the faces back out */ const p2 = e.attributes.position, n2 = e.attributes.normal, u2 = e.attributes.uv; for (let i = 0; i < p2.count; i += 3) for (const at of [p2, n2, u2]) for (let c = 0; c < at.itemSize; c++) { const q = at.array, a = (i + 1) * at.itemSize + c, b = (i + 2) * at.itemSize + c, v = q[a]; q[a] = q[b]; q[b] = v; } } e.computeVertexNormals(); const m = new T.Mesh(e, mat); m.castShadow = true; g.add(m); })); return g;
-}
-
 /* a drawing (SVG path data, y down) cut from metal: w wide for a drawing vw wide, origin at ox, oy */
 export function relief(d, vw, ox, oy, w, depth, mat, bevel = 9) {
     const g = new T.Group(), k = w / vw; new SVGLoader().parse(`<svg><path fill-rule="evenodd" d="${d}"/></svg>`).paths.forEach((p) => p.toShapes().forEach((s) => {
@@ -138,10 +132,11 @@ export function finish(o = {}) { const v = FIN.uniforms; v.on.value = o.rect ? 1
 /* where a point lands on the screen, in pixels */
 export const toPx = (v, c) => { const q = v.clone().project(c); return [(q.x * 0.5 + 0.5) * W, (0.5 - q.y * 0.5) * H]; };
 
-/* a chapter mark, laid over the lens: the Sanskrit word in gold, its meaning beside it */
-export function hud(v) { if (!v.hud) { v.hud = new T.Scene(); v.hudc = new T.OrthographicCamera(-9.6, 9.6, 5.4, -5.4, -1, 1); } return v.hud; }
+/* a chapter mark, laid over the lens: the Sanskrit word in gold, its meaning beside it.
+   In the tall frame it sits in the middle at the top, clear of Instagram's own buttons. */
+export function hud(v) { if (!v.hud) { v.hud = new T.Scene(); v.hudc = new T.OrthographicCamera(-W / 200, W / 200, H / 200, -H / 200, -1, 1); } return v.hud; }
 export function mark(v, word, en, color = '#15161A') { const g = new T.Group(), a = txt(word, { font: 'Dev', size: 0.62, fill: '#DE9417', ls: 0, align: 'left' }), b = txt(en, { font: 'Han', weight: 600, size: 0.27, fill: color, ls: -0.01, align: 'left' }); b.position.set(a.w + 0.2, -0.02, 0); g.add(a, b); hud(v).add(g);
-    return (t, i, o) => { const q = E.o(P(t, i, i + 0.8)), q2 = E.o(P(t, i + 0.12, i + 0.95)), z = 1 - E.s(P(t, o - 0.35, o)); g.position.set(-8.75, -4.5 - (1 - q) * 0.3, 0); a.soft(1 - q, q * z); b.soft(1 - q2, q2 * z); }; }
+    return (t, i, o) => { const q = E.o(P(t, i, i + 0.8)), q2 = E.o(P(t, i + 0.12, i + 0.95)), z = 1 - E.s(P(t, o - 0.35, o)); g.position.set(V ? -(a.w + 0.2 + b.w) / 2 : -8.75, (V ? 7.05 : -4.5) - (1 - q) * 0.3, 0); a.soft(1 - q, q * z); b.soft(1 - q2, q2 * z); }; }
 /* a picture card of any size with round corners, drawn at any width and height */
 export function pcard(src) { const m = new T.ShaderMaterial({ transparent: true, premultipliedAlpha: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, vertexShader: 'varying vec2 u,q;uniform vec4 box;uniform vec2 size;void main(){u=box.xy+uv*box.zw;q=(uv-.5)*size;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u,q;uniform sampler2D map;uniform vec2 size;uniform float r,dim,o;void main(){vec2 d=abs(q)-size*.5+r;float f=length(max(d,0.))+min(max(d.x,d.y),0.)-r;if(f>0.)discard;vec3 c=texture2D(map,u).rgb;gl_FragColor=vec4(c*dim*o,o);}', uniforms: { map: { value: src.tex }, box: { value: new T.Vector4(0, 0, 1, 1) }, size: { value: new T.Vector2(1, 1) }, r: { value: 0.3 }, dim: { value: 1 }, o: { value: 1 } } });
     const g = new T.Group(), f = new T.Mesh(new T.PlaneGeometry(1, 1), m), sh = shade(0.3); sh.position.set(0, -0.14, -0.06); f.renderOrder = 1; g.add(sh, f); g.sh = sh; g.u = m.uniforms;

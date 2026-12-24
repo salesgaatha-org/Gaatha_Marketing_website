@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /* Renders the homepage film to assets/gaatha-film-{1080,720}.mp4, their AV1 twins and the .webp.
      node build/film/make.js            final render (needs Playwright and ffmpeg)
+     node build/film/make.js --reel out.mp4     the tall version for Instagram, 1080 x 1920; goes with any of the options below
      node build/film/make.js --only 0-9.8,34-40   draw these seconds again and keep the other frames of the last render
      node build/film/make.js --encode           only the web files again, from the last render
-     node build/film/make.js --still 12.5 out.jpg   one frame, to check a change */
+     node build/film/make.js --still 12.5,20 out.jpg   single frames, to check a change (out-12.5.jpg, out-20.jpg) */
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
 const { spawn } = require('child_process');
 const { chromium } = require('playwright');
 const HERE = __dirname, ASSETS = path.join(HERE, '../../assets'), TMP = path.join(os.tmpdir(), 'gaatha-film');
-const FPS = 30, POSTER = 2.45, WORKERS = Math.min(4, os.cpus().length);
+const REEL = process.argv.includes('--reel') && process.argv[process.argv.indexOf('--reel') + 1], SIZE = REEL ? [1080, 1920] : [1920, 1080], FPS = 30, POSTER = 1.9, WORKERS = Math.min(4, os.cpus().length);
 const run = (cmd, args) => new Promise((ok, no) => spawn(cmd, args, { stdio: 'inherit' }).on('exit', (c) => c ? no(new Error(cmd + ' failed')) : ok()));
 const ff = (...a) => run('ffmpeg', ['-v', 'error', '-y', ...a]);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
@@ -20,7 +21,7 @@ async function reelFrames() {
             const dir = path.join(TMP, 'reels', k), done = path.join(dir, '255.jpg');
             if (fs.existsSync(done)) continue;
             fs.mkdirSync(dir, { recursive: true });
-            await ff('-i', path.join(ASSETS, 'reels', map[k] + '.mp4'), '-t', '8.5', '-vf', `fps=30,scale='min(iw,${k === '30' ? 1280 : 720})':-2`, '-q:v', '3', path.join(dir, '%03d.jpg'));
+            const [file, from = '0'] = map[k].split('@'); await ff('-ss', from, '-i', path.join(ASSETS, 'reels', file + '.mp4'), '-t', '8.5', '-vf', `fps=30,scale='min(iw,${k === '30' ? 1280 : 720})':-2`, '-q:v', '3', path.join(dir, '%03d.jpg'));
         }
     }));
 }
@@ -37,9 +38,9 @@ async function main() {
     });
     await new Promise((r) => srv.listen(0, r));
     const open = async () => {
-        const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+        const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: SIZE[0], height: SIZE[1] } });
         p.on('pageerror', (e) => { throw e; });
-        await p.addInitScript((g) => { window.GFX = g; }, graphics());
+        await p.addInitScript(([g, s]) => { window.GFX = g; window.SIZE = s; }, [graphics(), SIZE]);
         await p.goto(`http://localhost:${srv.address().port}/film.html`); await p.waitForFunction(() => window.ok, null, { timeout: 120000 });
         const cdp = await p.context().newCDPSession(p);
         return { b, p, shot: async (t, file) => {
@@ -49,9 +50,9 @@ async function main() {
         } };
     };
     const i = process.argv.indexOf('--still');
-    if (i > 0) { const w = await open(); await w.shot(+process.argv[i + 1], process.argv[i + 2]); await w.b.close(); return srv.close(); }
+    if (i > 0) { const T = process.argv[i + 1].split(','), out = process.argv[i + 2]; await Promise.all(Array.from({ length: Math.min(WORKERS, T.length) }, async () => { const w = await open(); for (let t; (t = T.shift());) await w.shot(+t, out.replace(/(\.\w+)$/, `-${t}$1`)); console.log('film', await w.p.evaluate(() => [DUR, ...PLAN.map((a) => a[0].toFixed(2))].join(' '))); await w.b.close(); })); return srv.close(); }
 
-    const out = path.join(TMP, 'frames'), k0 = process.argv.indexOf('--only'), parts = k0 > 0 ? process.argv[k0 + 1].split(',').map((s) => s.split('-').map(Number)) : null;
+    const out = path.join(TMP, REEL ? 'frames-reel' : 'frames'), k0 = process.argv.indexOf('--only'), parts = k0 > 0 ? process.argv[k0 + 1].split(',').map((s) => s.split('-').map(Number)) : null;
     if (!parts) fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
     await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
         const o = await open(), n = Math.round(await o.p.evaluate(() => DUR) * FPS), want = (k) => !parts || parts.some(([a, b]) => k >= a * FPS && k < b * FPS);
@@ -59,12 +60,15 @@ async function main() {
         await o.b.close();
     }));
     srv.close();
-    const master = path.join(TMP, 'master.mp4');
+    const master = MASTER;
     await ff('-framerate', String(FPS), '-i', path.join(out, '%05d.jpg'), '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-pix_fmt', 'yuv420p', master);
     await encode();
 }
+const MASTER = path.join(TMP, REEL ? 'master-reel.mp4' : 'master.mp4');
 async function encode() {
-    const master = path.join(TMP, 'master.mp4');
+    const master = MASTER;
+    /* Instagram compresses again, so it gets plenty to work with, and a silent sound track that every app accepts */
+    if (REEL) return ff('-i', master, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-crf', '17', '-maxrate', '14000k', '-bufsize', '28000k', '-pix_fmt', 'yuv420p', '-g', '60', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', REEL);
     /* AV1 for browsers that play it, H.264 for the rest. Ten bits and a little grain keep the soft backdrops free of bands. */
     const enc = (name, vf, codec) => ff('-i', master, ...(vf ? ['-vf', vf] : []), '-an', ...codec, '-g', '90', '-movflags', '+faststart', path.join(ASSETS, name));
     const x264 = (crf, max) => ['-c:v', 'libx264', '-preset', 'slow', '-aq-mode', '3', '-crf', String(crf), '-maxrate', max + 'k', '-bufsize', max * 2 + 'k', '-pix_fmt', 'yuv420p'];
