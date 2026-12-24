@@ -139,3 +139,4 @@ the field is hidden on the page rather than rendered.
 - `website-screens.json`: `sections` and `faq` are the longer text on each client website page.
 - "Read next" on every guide is chosen by the build, which makes sure each guide is linked from at least three others.
 - `/gaatha-track.js` is Google Analytics (the ID is the first line). It records page views, `generate_lead` (form sent), `contact` (phone, email, WhatsApp taps) and `ai_visit` (which AI assistant sent the visitor). It never sends what is typed in the form, and sets no analytics cookies in the UK, EEA or Switzerland. If this changes, update `/privacy`.
+- Style and script links get a `?v=` mark from the build. Cloudflare keeps `.css` and `.js` for four hours, so without it a returning visitor sees a new page in an old stylesheet.
