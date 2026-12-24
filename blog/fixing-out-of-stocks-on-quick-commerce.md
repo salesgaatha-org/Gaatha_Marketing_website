@@ -5,7 +5,7 @@
 - Page: https://gaa-tha.com/blog/fixing-out-of-stocks-on-quick-commerce
 - Category: Commerce
 - Published: 2026-09-25
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 

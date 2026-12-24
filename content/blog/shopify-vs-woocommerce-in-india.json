@@ -67,6 +67,18 @@
   "ogImage": "/assets/og/blog/shopify-vs-woocommerce-in-india.jpg",
   "mark": "Sh",
   "datePublished": "2026-09-25",
-  "dateModified": "2026-09-25",
-  "metaTitle": "Shopify vs WooCommerce in India: Which to Build On?"
+  "dateModified": "2026-12-24",
+  "metaTitle": "Shopify vs WooCommerce in India: Which to Build On?",
+  "sources": [
+    {
+      "title": "Shopify pricing in India",
+      "publisher": "Shopify",
+      "url": "https://www.shopify.com/in/pricing"
+    },
+    {
+      "title": "WooCommerce documentation",
+      "publisher": "WooCommerce",
+      "url": "https://woocommerce.com/documentation/woocommerce/"
+    }
+  ]
 }

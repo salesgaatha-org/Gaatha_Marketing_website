@@ -5,7 +5,7 @@
 - Page: https://gaa-tha.com/blog/inventory-management-system-guide
 - Category: AI & Software
 - Published: 2026-12-21
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 

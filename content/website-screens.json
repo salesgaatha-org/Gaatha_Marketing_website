@@ -87,6 +87,34 @@
         "title": "Product page on phone",
         "phone": true
       }
+    ],
+    "sections": [
+      {
+        "h": "Who shops here",
+        "p": "Charliee is a large regional snack brand with more than 200 products across namkeen, chikki, khakhra, chips, sweets and bakery. Some visitors know exactly which pack they want. Many just want something good with chai, and the store has to serve both."
+      },
+      {
+        "h": "How the store is organised",
+        "p": "The menu follows the kinds of snack people already ask for. Beside it, shoppers can browse by mood or by price, including a shelf for everything at ₹60 and under. Gift hampers and corporate gifting have their own pages, because someone buying fifty boxes needs different answers from someone buying one."
+      },
+      {
+        "h": "What sits behind it",
+        "p": "We started with an audit of the user experience and a homepage prototype, then built the store with a product-content workbook covering the whole range. Product cards were rebuilt so the colour of the pack leads. A batch-number tool lets customers check the details of the pack in their hand."
+      },
+      {
+        "h": "After launch",
+        "p": "We look after the store every month: product uploads, price updates across whole categories, banners, festive set-ups and fixes. The same team runs Charliee's Amazon, Flipkart and quick-commerce listings, so product information stays the same everywhere."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which platform is the Charliee website built on?",
+        "a": "Shopify, with custom sections designed and developed by gaa-tha."
+      },
+      {
+        "q": "Does gaa-tha still manage it?",
+        "a": "Yes. The store is part of an ongoing retainer that also covers marketplaces, quick commerce and brand campaigns."
+      }
     ]
   },
   "japaate": {
@@ -176,6 +204,34 @@
         "title": "Retailer app on phone",
         "phone": true
       }
+    ],
+    "sections": [
+      {
+        "h": "Who it has to convince",
+        "p": "Japaate is a sales force automation and distributor management platform for consumer goods companies. A sales head wants reports, a distributor wants clean stock, a salesman wants fewer taps and a retailer wants an easy reorder. One homepage has to make sense to all four."
+      },
+      {
+        "h": "How the site is organised",
+        "p": "Each product has a page of its own: the salesman app, the retailer app, the admin panel and the distributor management system, with the AI assistant explained separately. A second set of pages speaks to industries, from FMCG and dairy to pharma, beverages, cosmetics and agriculture, so a visitor sees their own trade in the examples."
+      },
+      {
+        "h": "How the story is told",
+        "p": "The homepage begins with the problem, field sales that still run on WhatsApp, Excel and notebooks, before it shows a single screen of the software. Then it moves through what the system does, the languages and integrations it supports, and what going live in 14 days looks like. The next step is always the same, a booked demo."
+      },
+      {
+        "h": "Built to be found",
+        "p": "A blog, a glossary and a set of answered questions explain the terms buyers search for, such as secondary sales and beat plans, in plain words."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What kind of website is this?",
+        "a": "A product website for a software company, with separate pages for each app, each industry and each common question."
+      },
+      {
+        "q": "What did gaa-tha do on it?",
+        "a": "Website design and development, including how the product screens and the story are presented."
+      }
     ]
   },
   "manovruti": {
@@ -243,6 +299,34 @@
         "file": "project-management-on-phone",
         "title": "Project management on phone",
         "phone": true
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the company does",
+        "p": "Manovruti takes industrial construction projects in and around Silvassa from bare land to a certified building. Its promise is three words, plan, execute, deliver, and the website is built to prove that one company really does cover all three."
+      },
+      {
+        "h": "Seven stages, seven pages",
+        "p": "Land liaisoning and feasibility, architecture and planning, government approvals, structural engineering, project execution, project management, and testing, handover and certification. On the homepage the stages move sideways as you scroll, like walking down a site. Each one then has its own page and its own colour, so a visitor who only needs approvals can go straight there."
+      },
+      {
+        "h": "What helps a buyer decide",
+        "p": "Factory owners planning a building have practical worries: which land to buy, which permission comes first, what a project management consultant actually does. The insights section answers those in plain language, with a checklist for industrial land and a guide to NA permission. The portfolio and a credentials document sit one click away."
+      },
+      {
+        "h": "Why it feels calm",
+        "p": "Construction websites often shout with machinery and slogans. This one uses space, large type and slow movement, because choosing who builds a factory is a slow and serious decision."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is this a portfolio website or a company website?",
+        "a": "Both. The portfolio is one section, next to seven service pages, guides and company information."
+      },
+      {
+        "q": "What did gaa-tha do on it?",
+        "a": "Portfolio and brand website design, and the development of the site."
       }
     ]
   },
@@ -330,6 +414,34 @@
         "title": "Glass coatings on phone",
         "phone": true
       }
+    ],
+    "sections": [
+      {
+        "h": "What the company does",
+        "p": "Colortek has made specialty coatings since 2000 for glass, plastic, metal, ceramics and 3D surfaces. Its buyers run production lines, so they arrive with a surface and a problem, not a product name."
+      },
+      {
+        "h": "How the site is organised",
+        "p": "Coatings are grouped by the surface they go on, then by the finish they give. The gallery works the other way round: look at real finishes, find the one you need, then see which coating makes it. Industry pages, answered questions and a blog written from the plant fill in the detail, and enquiry routes sit close to every product."
+      },
+      {
+        "h": "What we fixed first",
+        "p": "The old site worked against 25 years of technical work. Company figures contradicted each other, page descriptions were broken, content was repeated and the site was slow. We audited all of it before designing anything, then agreed one correct set of company facts and used it everywhere."
+      },
+      {
+        "h": "After launch",
+        "p": "The website is one part of a longer partnership that includes branding briefs, the Colortek Veris direction for the advanced range, search visibility and social channels. We publish updates and manage the site on an ongoing basis."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was this a redesign or a new website?",
+        "a": "A new website, designed and built from scratch after an audit of the old one."
+      },
+      {
+        "q": "Can buyers ask for samples through the site?",
+        "a": "Colortek offers custom samples, and the enquiry routes on the site are there for exactly that kind of request."
+      }
     ]
   },
   "kitcoz": {
@@ -416,6 +528,34 @@
         "title": "Face care on phone",
         "phone": true
       }
+    ],
+    "sections": [
+      {
+        "h": "The idea behind the store",
+        "p": "Kitcoz is a skincare brand from Elvey Essentials. Most people do not shop for skincare by product name. They shop because of an itchy scalp, dull skin or a tan that will not fade, so the store starts from the concern and works back to the product."
+      },
+      {
+        "h": "How the store is organised",
+        "p": "Concern filters sit on every collection. Kits group products that belong together, and the combo selector shows the right kit for each concern and what it saves against buying separately. Hair, face, body and sun care each have their own shelf, and ratings sit on every product card."
+      },
+      {
+        "h": "What sits behind it",
+        "p": "The products were already on Amazon, so the first job was moving that catalogue into Shopify cleanly. We then built the custom sections, connected GoKwik checkout with cash on delivery, and set up Meta Pixel and Conversions API tracking so advertising decisions could use real purchase data."
+      },
+      {
+        "h": "The look",
+        "p": "A teal colour system and a pairing of a serif with a clean sans typeface came from the brand identity we created first. The same voice runs through the store, the ads and the Instagram content."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which platform is the Kitcoz website built on?",
+        "a": "Shopify, with custom sections for concern filters, combo kits, pincode checks and the cart."
+      },
+      {
+        "q": "Did gaa-tha also create the brand?",
+        "a": "Yes. We created the brand identity, then the store, the tracking and the ad creative."
+      }
     ]
   },
   "newrave": {
@@ -497,6 +637,34 @@
         "file": "lego-on-phone",
         "title": "LEGO on phone",
         "phone": true
+      }
+    ],
+    "sections": [
+      {
+        "h": "Who shops here",
+        "p": "New Rave sells trading cards, collectibles and LEGO from a shop in Oshawa, Ontario, and to collectors across Canada. Its customers know the category very well. They look for a set by name, and they know the day it is released."
+      },
+      {
+        "h": "How the store is organised",
+        "p": "The first choice is the game: Pokémon, Yu-Gi-Oh!, Magic, Flesh and Blood, or LEGO. After that come the shelves collectors check every week, which are pre-orders, new arrivals and price drops. Sealed products and singles are kept apart, because people look for them differently."
+      },
+      {
+        "h": "Rules that matter in this hobby",
+        "p": "Pre-orders, graded cards and single cards each raise questions an ordinary shop never gets. We wrote the storefront policies for shipping, in-store pickup, pre-orders, singles, fraud prevention and grading, so the answer is on the page before anyone has to ask. Guides for collectors explain grading and storage."
+      },
+      {
+        "h": "Run from India, for Canada",
+        "p": "New sets arrive constantly, so product data is collected and prepared to go online quickly and accurately. The website is one part of an ongoing retainer that also covers strategy, Canada-wide campaigns and Instagram."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Where is New Rave based?",
+        "a": "In Oshawa, Ontario, Canada. It sells from a physical shop and online across the country."
+      },
+      {
+        "q": "Does gaa-tha manage the store?",
+        "a": "Yes. We manage newrave.ca, including its product data and storefront policies."
       }
     ]
   },
@@ -582,6 +750,34 @@
         "title": "Coaching on phone",
         "phone": true
       }
+    ],
+    "sections": [
+      {
+        "h": "Who visits",
+        "p": "NITS Overseas is a study-abroad consultancy and test-preparation institute in Vapi. Its visitors are students and, very often, their parents. One is thinking about campus life, the other about fees, safety and paperwork, and both are on the same phone."
+      },
+      {
+        "h": "How the site is organised",
+        "p": "There are three ways in. Pick a country: Canada, the USA, the UK, Australia, New Zealand, Europe or the Middle East. Pick a goal, such as MBBS abroad. Or pick an exam. Coaching has a clear home of its own, with IELTS, TOEFL, PTE, GRE, GMAT, SAT and language classes in German, Spanish and spoken English."
+      },
+      {
+        "h": "What each page has to answer",
+        "p": "A destination page explains what studying there involves before it asks for a phone number. The services pages cover the steps families worry about most: choosing a university, preparing the application and finding scholarships. The blog handles the smaller questions that come up along the way."
+      },
+      {
+        "h": "Made for a phone first",
+        "p": "The phone version was designed as carefully as the desktop one. Destinations and coaching each open as a simple list, and the way to speak to a counsellor is never far away."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What kind of website is this?",
+        "a": "A services website for an education consultancy, organised by country, course and exam."
+      },
+      {
+        "q": "What did gaa-tha do on it?",
+        "a": "Website design and development, including the structure of the destination and coaching pages."
+      }
     ]
   },
   "primewires": {
@@ -665,6 +861,34 @@
         "file": "calculator-on-phone",
         "title": "Calculator on phone",
         "phone": true
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the company does",
+        "p": "Prime Wires has made steel wire, stitching wire and wire products since 1998, from a plant in Vasai. It supplies box makers, bookbinders and printers, among other industries, in India, Europe, Africa and Asia. Its buyers care about gauge, coil weight, how the wire runs on their machine and what each stitch costs."
+      },
+      {
+        "h": "Tools instead of adjectives",
+        "p": "Every wire maker says its quality is good. This site lets the buyer check something instead. A calculator works out the cost of each pin from the wire and its price. A compatibility finder matches a stitching machine to the wire that suits it. Both answer a question that usually takes a phone call."
+      },
+      {
+        "h": "How the site is organised",
+        "p": "Three product families, steel wires, stitching wires and wire products, each have a page with specifications. A page on how the wire is made shows the process and the quality checks. The knowledge centre collects guides on choosing and using wire, written for the person who runs the machine."
+      },
+      {
+        "h": "Built to be found",
+        "p": "Guides and tools give search engines and AI assistants something exact to quote, which a plain catalogue page rarely does."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Who are the tools on the site for?",
+        "a": "Printers, box makers and binders who want to compare wire on cost and machine fit before they ask for a quote."
+      },
+      {
+        "q": "What did gaa-tha do on it?",
+        "a": "Website design and development, with search visibility planned into the structure and the guides."
       }
     ]
   },
@@ -756,6 +980,34 @@
         "title": "Industries on phone",
         "phone": true
       }
+    ],
+    "sections": [
+      {
+        "h": "What the company does",
+        "p": "GI PackTech has made and exported protective packaging since 2006: drum liners, jumbo bags, container liners, machine covers, pallet covers and more. The range runs to eight product families and 43 products, and most buyers are outside the company's home market."
+      },
+      {
+        "h": "Four ways to find a product",
+        "p": "By product, by industry, by material, or by the job you do. The last one is unusual. A plant manager, a quality manager, a safety officer and a purchase manager look at the same liner and ask four different questions, so each has a page that answers theirs. Drum liners can also be chosen by size, from 6 to 100 inches."
+      },
+      {
+        "h": "How the story starts",
+        "p": "The homepage does not begin with the company. It begins with what bad packaging costs: a rejected batch, a warranty claim, a lost customer. Only then does it introduce the products that prevent it. A guide to materials and a glossary help buyers who know the problem but not the name of the film."
+      },
+      {
+        "h": "Pictures and enquiries",
+        "p": "Many of the product pictures were made with AI in one consistent style, so 43 products look like one range. A specification form collects sizes, materials and quantities, which means the sales team starts from a real request."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Who manages the website?",
+        "a": "gaa-tha designed, built and manages it, alongside GI PackTech's international lead-generation campaigns."
+      },
+      {
+        "q": "How are product enquiries handled?",
+        "a": "Through a specification form that asks for the product, size, material and quantity needed."
+      }
     ]
   },
   "spectrapack": {
@@ -826,6 +1078,34 @@
         "file": "the-plant-on-phone",
         "title": "The plant on phone",
         "phone": true
+      }
+    ],
+    "sections": [
+      {
+        "h": "What the company does",
+        "p": "Spectra Pack prints and converts flexible packaging in Umbergaon: printed rolls, laminates and pouches, with gravure printing in up to nine colours. Its customers are food, beverage, stationery, electrical, pharma and agarbatti brands, and the site states its minimum clearly: first orders start at 5,000 pouches."
+      },
+      {
+        "h": "How the site is organised",
+        "p": "A buyer can start from what they pack, from the format they want or from a feature they need. Formats are explained with pictures, from a simple three-side seal to stand-up, zipper and spout pouches, because a buyer may know the shape and not its name."
+      },
+      {
+        "h": "The plant as proof",
+        "p": "Printing, lamination, slitting and pouching happen in one plant, and the site shows that as four steps under one roof. The infrastructure page gives the machines their own space, because the same team answers for the shade, the seal and the delivery date."
+      },
+      {
+        "h": "Guides from the shop floor",
+        "p": "The blog answers the questions a sales team hears every day: which laminate suits which product, why there is a minimum order, and how to prepare artwork so that the print matches the screen. They are written plainly, so a brand owner can act on them."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Who is this website for?",
+        "a": "Brands that need printed rolls or pouches, including those ordering for the first time."
+      },
+      {
+        "q": "What did gaa-tha do on it?",
+        "a": "Website design and development, with search visibility built into the industry, format and guide pages."
       }
     ]
   }

@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/offshore-odoo-erp-development-guide
 - Category: Outsourcing
-- Published: 2026-11-03
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-11-03 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -170,6 +170,10 @@ Custom modules have to be ported to the new version and tested, even when Odoo h
 ### Is our business data safe with an offshore ERP partner?
 
 It can be, with the right controls: an NDA, named accounts with two-factor authentication, least-privilege access, anonymized data in test environments where possible, and hosting and backups in your company's name. Ask your counsel about data processing agreements if you handle personal data of UK or EU residents.
+
+## Sources
+
+- [Odoo documentation](https://www.odoo.com/documentation/), Odoo
 
 ## Related gaa-tha services
 

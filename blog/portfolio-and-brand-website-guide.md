@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/portfolio-and-brand-website-guide
 - Category: Websites & Apps
-- Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-10-22 · Updated: 2026-12-24
+- Author: Getansh Savla, Co-Founder of gaa-tha (https://gaa-tha.com/team/getansh-savla)
 
 ## Key takeaways
 
@@ -184,6 +184,11 @@ A clear positioning line, the product or service with honest details, the founde
 ### Can I show client work that is under an NDA?
 
 Only with the client’s written permission. Without it, anonymise the client, describe the problem and your process in general terms, and show work that reveals nothing confidential.
+
+## Sources
+
+- [Understanding Core Web Vitals and Google Search results](https://developers.google.com/search/docs/appearance/core-web-vitals), Google Search Central
+- [Web Vitals](https://web.dev/articles/vitals), web.dev
 
 ## Related gaa-tha services
 

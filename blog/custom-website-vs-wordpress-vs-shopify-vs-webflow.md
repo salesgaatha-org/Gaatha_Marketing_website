@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/custom-website-vs-wordpress-vs-shopify-vs-webflow
 - Category: Websites & Apps
-- Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-10-22 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -206,6 +206,12 @@ A static custom-coded site is usually cheapest to run, because hosting can cost 
 ### Can I switch platforms later without losing my Google rankings?
 
 Yes, if every old URL is redirected to its new equivalent with a 301, content moves intact, and structured data and tracking are rebuilt before launch. Expect a short dip while search engines reprocess the site; a lasting drop almost always means missed redirects.
+
+## Sources
+
+- [WordPress documentation](https://wordpress.org/documentation/), WordPress.org
+- [Shopify pricing in India](https://www.shopify.com/in/pricing), Shopify
+- [Understanding Core Web Vitals and Google Search results](https://developers.google.com/search/docs/appearance/core-web-vitals), Google Search Central
 
 ## Related gaa-tha services
 

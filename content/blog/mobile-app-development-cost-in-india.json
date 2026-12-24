@@ -5,7 +5,7 @@
   "category": "Websites & Apps",
   "title": "Mobile app development cost in India (2026): Flutter vs native",
   "excerpt": "Indicative 2026 Indian ranges for building an app, what drives the number, yearly running costs, and Flutter vs React Native vs native Swift and Kotlin.",
-  "intro": "In 2026 a mobile app built in India typically costs ₹3–8 lakh for a simple app, ₹8–25 lakh for a mid-complexity app with accounts, payments and an admin panel, and ₹25 lakh to ₹1 crore or more for a marketplace or multi-app platform. These are indicative market ranges, not quotes. Features, integrations, backend, design depth and platforms drive the number, and running costs add roughly 15–25% of the build cost every year.",
+  "intro": "In 2026 a mobile app built in India typically costs ₹3–8 lakh for a simple app, ₹8–25 lakh for a mid-complexity app with accounts, payments and an admin panel, and ₹25 lakh to ₹1 crore or more for a marketplace or multi-app platform. These are indicative market ranges, not quotes. Features, integrations, backend, design depth and platforms drive the number, and as our planning rule, running costs add 15–25% of the build cost every year.",
   "takeaways": [
     "Indicative 2026 Indian market ranges: simple apps ₹3–8 lakh, mid-complexity ₹8–25 lakh, complex and marketplace apps ₹25 lakh and up; scope drives the total far more than hourly rate.",
     "The backend, admin panel and integrations often cost as much as the screens customers see, so a quote that ignores them is not a real quote.",
@@ -28,11 +28,11 @@
     },
     {
       "h2": "Flutter vs React Native vs native: which should you choose?",
-      "html": "<p>For most business apps in 2026, Flutter or React Native is the right choice because one codebase serves both iOS and Android, often for 30–40% less build effort than two separate native apps; native Swift and Kotlin is worth it when the app depends on heavy device features, top-end performance or platform-specific experiences.</p>\n<div class=\"tbl-wrap\"><table><thead><tr><th>Factor</th><th>Flutter</th><th>React Native</th><th>Native (Swift / Kotlin)</th></tr></thead><tbody>\n<tr><td>Language</td><td>Dart</td><td>JavaScript or TypeScript</td><td>Swift (SwiftUI) for iOS, Kotlin (Jetpack Compose) for Android</td></tr>\n<tr><td>Backed by</td><td>Google</td><td>Meta, with Expo as the common framework</td><td>Apple and Google</td></tr>\n<tr><td>Codebases</td><td>One</td><td>One</td><td>Two</td></tr>\n<tr><td>UI approach</td><td>Draws its own UI, so it looks identical on every device</td><td>Renders real native components</td><td>Fully native look and behaviour</td></tr>\n<tr><td>Performance</td><td>Very good for most apps</td><td>Very good, improved by the New Architecture</td><td>Best, especially for graphics, AR and heavy media</td></tr>\n<tr><td>Device features</td><td>Plugins; custom native code when needed</td><td>Libraries; custom native modules when needed</td><td>Immediate access to every new OS feature</td></tr>\n<tr><td>Sharing with web</td><td>Possible, less common</td><td>Strong when the web app is React or Next.js</td><td>None</td></tr>\n<tr><td>Hiring in India</td><td>Large and growing talent pool</td><td>Large pool, overlaps with web React developers</td><td>Two specialist skill sets to hire and retain</td></tr>\n<tr><td>Relative build cost</td><td>Lower</td><td>Lower</td><td>Highest</td></tr>\n<tr><td>Best for</td><td>Brand-led UI, consistent design, ecommerce and booking apps</td><td>Teams already on React, apps sharing logic with a web product</td><td>Banking-grade security, AR, camera or Bluetooth-heavy, wearables</td></tr>\n</tbody></table></div>\n<p>Simple decision rules: if your web product is React or Next.js and the same team will own both, choose React Native. If design consistency and a polished custom UI matter most, Flutter is usually the faster route. If the app lives on hardware features, or you are building for Apple Watch or deep platform integrations, go native. Kotlin Multiplatform, which shares business logic while keeping native UI, is a maturing middle path worth considering for teams with Android experience. Our <a href=\"/services/mobile-app-development\">mobile app development</a> team works across all three and will tell you which fits rather than defaulting to one.</p>"
+      "html": "<p>For most business apps in 2026, Flutter or React Native is the right choice because one codebase serves both iOS and Android, usually for clearly less work than building two separate native apps; native Swift and Kotlin is worth it when the app depends on heavy device features, top-end performance or platform-specific experiences.</p>\n<div class=\"tbl-wrap\"><table><thead><tr><th>Factor</th><th>Flutter</th><th>React Native</th><th>Native (Swift / Kotlin)</th></tr></thead><tbody>\n<tr><td>Language</td><td>Dart</td><td>JavaScript or TypeScript</td><td>Swift (SwiftUI) for iOS, Kotlin (Jetpack Compose) for Android</td></tr>\n<tr><td>Backed by</td><td>Google</td><td>Meta, with Expo as the common framework</td><td>Apple and Google</td></tr>\n<tr><td>Codebases</td><td>One</td><td>One</td><td>Two</td></tr>\n<tr><td>UI approach</td><td>Draws its own UI, so it looks identical on every device</td><td>Renders real native components</td><td>Fully native look and behaviour</td></tr>\n<tr><td>Performance</td><td>Very good for most apps</td><td>Very good, improved by the New Architecture</td><td>Best, especially for graphics, AR and heavy media</td></tr>\n<tr><td>Device features</td><td>Plugins; custom native code when needed</td><td>Libraries; custom native modules when needed</td><td>Immediate access to every new OS feature</td></tr>\n<tr><td>Sharing with web</td><td>Possible, less common</td><td>Strong when the web app is React or Next.js</td><td>None</td></tr>\n<tr><td>Hiring in India</td><td>Large and growing talent pool</td><td>Large pool, overlaps with web React developers</td><td>Two specialist skill sets to hire and retain</td></tr>\n<tr><td>Relative build cost</td><td>Lower</td><td>Lower</td><td>Highest</td></tr>\n<tr><td>Best for</td><td>Brand-led UI, consistent design, ecommerce and booking apps</td><td>Teams already on React, apps sharing logic with a web product</td><td>Banking-grade security, AR, camera or Bluetooth-heavy, wearables</td></tr>\n</tbody></table></div>\n<p>Simple decision rules: if your web product is React or Next.js and the same team will own both, choose React Native. If design consistency and a polished custom UI matter most, Flutter is usually the faster route. If the app lives on hardware features, or you are building for Apple Watch or deep platform integrations, go native. Kotlin Multiplatform, which shares business logic while keeping native UI, is a maturing middle path worth considering for teams with Android experience. Our <a href=\"/services/mobile-app-development\">mobile app development</a> team works across all three and will tell you which fits rather than defaulting to one.</p>"
     },
     {
       "h2": "What are the recurring costs after the app launches?",
-      "html": "<p>An app keeps costing money after launch: expect roughly 15–25% of the original build cost each year for maintenance, plus usage-based hosting, store and API fees.</p>\n<div class=\"tbl-wrap\"><table><thead><tr><th>Cost</th><th>How it is charged</th><th>Notes</th></tr></thead><tbody>\n<tr><td>Apple Developer Program</td><td>US$99 a year, billed in local currency</td><td>Needed to publish on the App Store; open it in your company’s name</td></tr>\n<tr><td>Google Play Console</td><td>One-time US$25 registration</td><td>Organisation accounts need a D-U-N-S number and verification</td></tr>\n<tr><td>Store commission</td><td>Typically 15–30% on digital goods and subscriptions</td><td>Physical products and real-world services (ecommerce, food, travel) generally sit outside in-app purchase rules; policies are changing by region, so check current terms</td></tr>\n<tr><td>Hosting and backend</td><td>Monthly, scales with users and data</td><td>Firebase, Supabase, AWS or Google Cloud; small apps can start at a few thousand rupees a month</td></tr>\n<tr><td>Third-party APIs</td><td>Per use</td><td>SMS OTP, WhatsApp Business API per-message charges, maps beyond free usage, email, AI model tokens</td></tr>\n<tr><td>Payment gateway</td><td>Per transaction</td><td>Razorpay, PayU, Cashfree and others; check current pricing by payment method</td></tr>\n<tr><td>Maintenance retainer</td><td>Monthly or yearly</td><td>Bug fixes, dependency upgrades, security patches, crash monitoring and small changes</td></tr>\n</tbody></table></div>\n<p>The maintenance line is not optional. Apple and Google release new OS versions every year, Google Play requires apps to target a recent Android API level to keep receiving updates, and payment and login SDKs deprecate old versions. An app that is not maintained for 18 months usually needs a costly catch-up project. A good maintenance plan includes crash monitoring with Firebase Crashlytics or Sentry, monthly dependency updates and a small budget for improvements users ask for.</p>"
+      "html": "<p>An app keeps costing money after launch: expect roughly 15–25% of the original build cost each year for maintenance, plus usage-based hosting, store and API fees.</p>\n<div class=\"tbl-wrap\"><table><thead><tr><th>Cost</th><th>How it is charged</th><th>Notes</th></tr></thead><tbody>\n<tr><td>Apple Developer Program</td><td><a href=\"https://developer.apple.com/programs/whats-included/\" rel=\"noopener\" target=\"_blank\">US$99 a year</a>, billed in local currency</td><td>Needed to publish on the App Store; open it in your company’s name</td></tr>\n<tr><td>Google Play Console</td><td>One-time US$25 registration</td><td>Organisation accounts need a D-U-N-S number and verification</td></tr>\n<tr><td>Store commission</td><td>Digital goods and subscriptions only: Apple takes 30%, or <a href=\"https://developer.apple.com/app-store/small-business-program/\" rel=\"noopener\" target=\"_blank\">15% for small businesses</a>. <a href=\"https://support.google.com/googleplay/android-developer/answer/112622\" rel=\"noopener\" target=\"_blank\">Google Play’s rate</a> depends on the country and your yearly sales</td><td>Physical products and real-world services (ecommerce, food, travel) generally sit outside in-app purchase rules; policies are changing by region, so check current terms</td></tr>\n<tr><td>Hosting and backend</td><td>Monthly, scales with users and data</td><td>Firebase, Supabase, AWS or Google Cloud; small apps can start at a few thousand rupees a month</td></tr>\n<tr><td>Third-party APIs</td><td>Per use</td><td>SMS OTP, WhatsApp Business API per-message charges, maps beyond free usage, email, AI model tokens</td></tr>\n<tr><td>Payment gateway</td><td>Per transaction</td><td>Razorpay, PayU, Cashfree and others; check current pricing by payment method</td></tr>\n<tr><td>Maintenance retainer</td><td>Monthly or yearly</td><td>Bug fixes, dependency upgrades, security patches, crash monitoring and small changes</td></tr>\n</tbody></table></div>\n<p>The maintenance line is not optional. Apple and Google release new OS versions every year, Google Play requires apps to target a recent Android API level to keep receiving updates, and payment and login SDKs deprecate old versions. An app that is not maintained for 18 months usually needs a costly catch-up project. A good maintenance plan includes crash monitoring with Firebase Crashlytics or Sentry, monthly dependency updates and a small budget for improvements users ask for.</p>"
     },
     {
       "h2": "Why should you build an MVP first?",
@@ -74,7 +74,7 @@
     },
     {
       "q": "Do Apple and Google take a cut of sales made in my app?",
-      "a": "For physical products and real-world services, generally no; you use your own payment gateway such as Razorpay. Digital goods and subscriptions usually go through the store’s billing with a commission of typically 15–30%, and these rules are changing in several regions, so check the current policy."
+      "a": "For physical products and real-world services, generally no; you use your own payment gateway such as Razorpay. Digital goods and subscriptions usually go through the store’s billing with a commission. Apple’s standard rate is 30%, or 15% in its small business programme. Google Play’s rate depends on the country and your yearly sales, so check the current policy."
     }
   ],
   "relatedServices": [
@@ -95,6 +95,38 @@
   "ogImage": "/assets/og/blog/mobile-app-development-cost-in-india.jpg",
   "mark": "App",
   "datePublished": "2026-10-22",
-  "dateModified": "2026-10-22",
-  "metaTitle": "Mobile App Development Cost in India (2026 Guide)"
+  "dateModified": "2026-12-24",
+  "metaTitle": "Mobile App Development Cost in India (2026 Guide)",
+  "sources": [
+    {
+      "title": "Get started with Play Console: US$25 registration fee",
+      "publisher": "Google Play",
+      "url": "https://support.google.com/googleplay/android-developer/answer/6112435"
+    },
+    {
+      "title": "Service fees",
+      "publisher": "Google Play",
+      "url": "https://support.google.com/googleplay/android-developer/answer/112622"
+    },
+    {
+      "title": "Apple Developer Program membership",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/programs/whats-included/"
+    },
+    {
+      "title": "App Store Small Business Program",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/app-store/small-business-program/"
+    },
+    {
+      "title": "Flutter FAQ",
+      "publisher": "Flutter",
+      "url": "https://docs.flutter.dev/resources/faq"
+    },
+    {
+      "title": "Introduction to React Native",
+      "publisher": "React Native",
+      "url": "https://reactnative.dev/docs/getting-started"
+    }
+  ]
 }

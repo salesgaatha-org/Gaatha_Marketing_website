@@ -46,7 +46,7 @@
     },
     {
       "q": "How much does a Shopify mobile app cost?",
-      "a": "Shopify app builders charge a monthly subscription that rises with plan and features, so check current pricing. A custom Flutter or React Native app on the Shopify Storefront API typically costs ₹8–25 lakh to build in India as an indicative 2026 range, plus 15–25% a year to maintain."
+      "a": "Shopify app builders charge a monthly subscription that rises with plan and features, so check current pricing. A custom Flutter or React Native app on the Shopify Storefront API typically costs ₹8–25 lakh to build in India as an indicative 2026 range, plus 15–25% of that a year to maintain, as a planning rule."
     },
     {
       "q": "Will a mobile app increase my ecommerce sales?",
@@ -83,6 +83,23 @@
   "ogImage": "/assets/og/blog/does-your-ecommerce-brand-need-an-app.jpg",
   "mark": "Ap",
   "datePublished": "2026-10-22",
-  "dateModified": "2026-10-22",
-  "metaTitle": "Does Your Ecommerce Brand Need an App? PWA vs Native"
+  "dateModified": "2026-12-24",
+  "metaTitle": "Does Your Ecommerce Brand Need an App? PWA vs Native",
+  "sources": [
+    {
+      "title": "Get started with Play Console: US$25 registration fee",
+      "publisher": "Google Play",
+      "url": "https://support.google.com/googleplay/android-developer/answer/6112435"
+    },
+    {
+      "title": "Apple Developer Program membership",
+      "publisher": "Apple",
+      "url": "https://developer.apple.com/programs/whats-included/"
+    },
+    {
+      "title": "Service fees",
+      "publisher": "Google Play",
+      "url": "https://support.google.com/googleplay/android-developer/answer/112622"
+    }
+  ]
 }

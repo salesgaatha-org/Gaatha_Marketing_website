@@ -95,9 +95,26 @@
   "author": "gaa-tha",
   "readMinutes": 11,
   "cover": "cov-b",
-  "image": {"src":"/assets/blog/website-development-cost-in-india.webp","width":1600,"height":893,"srcset":"/assets/blog/website-development-cost-in-india-800.webp 800w, /assets/blog/website-development-cost-in-india.webp 1600w"},
+  "image": {
+    "src": "/assets/blog/website-development-cost-in-india.webp",
+    "width": 1600,
+    "height": 893,
+    "srcset": "/assets/blog/website-development-cost-in-india-800.webp 800w, /assets/blog/website-development-cost-in-india.webp 1600w"
+  },
   "ogImage": "/assets/og/blog/website-development-cost-in-india.jpg",
   "mark": "₹",
   "datePublished": "2026-10-22",
-  "dateModified": "2026-10-22"
+  "dateModified": "2026-12-24",
+  "sources": [
+    {
+      "title": "GST FAQ for IT and IT-enabled services",
+      "publisher": "GST Council",
+      "url": "https://gstcouncil.gov.in/sites/default/files/2024-02/sectoral-faq-it-ite.pdf"
+    },
+    {
+      "title": "Understanding Core Web Vitals and Google Search results",
+      "publisher": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/appearance/core-web-vitals"
+    }
+  ]
 }

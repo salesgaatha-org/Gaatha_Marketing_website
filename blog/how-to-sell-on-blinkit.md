@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/how-to-sell-on-blinkit
 - Category: Commerce
-- Published: 2026-09-25
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-09-25 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -61,6 +61,10 @@ Fast-moving, compact, impulse-friendly products in snacks, beverages, personal c
 ### Do I need FSSAI to sell food on Blinkit?
 
 Yes. Food and beverage products require a valid FSSAI licence and compliant labelling, and the platform will ask for the licence number during onboarding.
+
+## Sources
+
+- [Food licence and registration portal (FoSCoS)](https://foscos.fssai.gov.in/), FSSAI
 
 ## Related gaa-tha services
 

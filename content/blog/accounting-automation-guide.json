@@ -28,7 +28,7 @@
     },
     {
       "h2": "How do GST and e-invoice data flows get automated?",
-      "html": "<p>GST automation means that invoice data is entered once and flows without retyping to the e-invoice system, the e-way bill, the sales and purchase registers and the return working papers. The filing remains a reviewed act; the preparation becomes automatic.</p>\n<p>The main flows:</p>\n<ul>\n<li><strong>E-invoicing.</strong> Businesses above the turnover threshold (₹5 crore aggregate turnover at the time of writing) must report B2B invoices to the Invoice Registration Portal and print the returned IRN and QR code on the invoice. TallyPrime and most ERPs can do this from within the invoice screen; the automation task is to make sure customer GSTINs, HSN codes and place of supply are correct at the source so that invoices are not rejected.</li>\n<li><strong>E-way bills.</strong> Where goods movement needs an e-way bill, the details come from the same invoice plus transporter and vehicle information, which can be collected from dispatch staff on a simple form.</li>\n<li><strong>Purchase reconciliation.</strong> Input tax credit depends on suppliers reporting their invoices. A monthly comparison of your purchase register with GSTR-2B, matching by GSTIN, invoice number and amount, produces a list of missing and mismatched bills.</li>\n<li><strong>Supplier follow-up.</strong> That list can trigger a polite message to each supplier whose invoice has not appeared, with the invoice details attached.</li>\n<li><strong>Return working papers.</strong> Sales and purchase summaries for GSTR-1 and GSTR-3B are compiled from the books into the format the CA prefers, with exceptions highlighted.</li>\n</ul>\n<p>GST rules, thresholds and portal formats change, so treat any automation here as something that needs an owner and periodic review with your CA. Thresholds and procedures in this article are stated as they stood at the time of writing; confirm the current position before relying on them.</p>"
+      "html": "<p>GST automation means that invoice data is entered once and flows without retyping to the e-invoice system, the e-way bill, the sales and purchase registers and the return working papers. The filing remains a reviewed act; the preparation becomes automatic.</p>\n<p>The main flows:</p>\n<ul>\n<li><strong>E-invoicing.</strong> Businesses above the turnover threshold (<a href=\"https://gstcouncil.gov.in/node/4365\" rel=\"noopener\" target=\"_blank\">₹5 crore aggregate turnover</a> since August 2023) must report B2B invoices to the Invoice Registration Portal and print the returned IRN and QR code on the invoice. TallyPrime and most ERPs can do this from within the invoice screen; the automation task is to make sure customer GSTINs, HSN codes and place of supply are correct at the source so that invoices are not rejected.</li>\n<li><strong>E-way bills.</strong> Where goods movement needs an e-way bill, the details come from the same invoice plus transporter and vehicle information, which can be collected from dispatch staff on a simple form.</li>\n<li><strong>Purchase reconciliation.</strong> Input tax credit depends on suppliers reporting their invoices. A monthly comparison of your purchase register with GSTR-2B, matching by GSTIN, invoice number and amount, produces a list of missing and mismatched bills.</li>\n<li><strong>Supplier follow-up.</strong> That list can trigger a polite message to each supplier whose invoice has not appeared, with the invoice details attached.</li>\n<li><strong>Return working papers.</strong> Sales and purchase summaries for GSTR-1 and GSTR-3B are compiled from the books into the format the CA prefers, with exceptions highlighted.</li>\n</ul>\n<p>GST rules, thresholds and portal formats change, so treat any automation here as something that needs an owner and periodic review with your CA. Thresholds and procedures in this article are stated as they stood at the time of writing; confirm the current position before relying on them.</p>"
     },
     {
       "h2": "How do you automate bank reconciliation and receivables follow-up?",
@@ -96,6 +96,13 @@
   "ogImage": "/assets/og/blog/accounting-automation-guide.jpg",
   "mark": "₹",
   "datePublished": "2026-12-21",
-  "dateModified": "2026-12-21",
-  "metaTitle": "Accounting Automation in India: Tally, GST & AI Guide"
+  "dateModified": "2026-12-24",
+  "metaTitle": "Accounting Automation in India: Tally, GST & AI Guide",
+  "sources": [
+    {
+      "title": "Notification 10/2023-Central Tax: e-invoicing above ₹5 crore turnover",
+      "publisher": "GST Council",
+      "url": "https://gstcouncil.gov.in/node/4365"
+    }
+  ]
 }

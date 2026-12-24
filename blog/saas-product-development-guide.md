@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/saas-product-development-guide
 - Category: Websites & Apps
-- Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-10-22 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -88,7 +88,7 @@ SaaS billing needs recurring payments, invoices, plan changes and failed-payment
 | Merchant of record (Paddle, Lemon Squeezy and similar) | Selling to consumers and small businesses in many countries | The provider is the legal seller and handles VAT and sales tax worldwide, for a higher fee |
 | Chargebee or similar billing layer | Complex plans across several gateways | Sits on top of gateways; worth it once pricing gets complicated |
 
-**India specifics.** GST on SaaS sold to Indian customers is currently 18%; business customers need a GST invoice with their GSTIN to claim input tax credit. Exports of SaaS to overseas customers can be zero-rated under a Letter of Undertaking (LUT) when conditions such as receiving payment in convertible foreign exchange are met. Under RBI’s e-mandate rules, recurring card and UPI AutoPay debits need a registered mandate and pre-debit notification, and debits above a set limit (₹15,000 for most categories at the time of writing) need the customer to authenticate each payment, so plan for annual-plan collection by invoice or bank transfer. **Selling abroad** brings local taxes: VAT in the UK and EU, GST/HST registration for digital services to consumers in Canada above a threshold, and US state sales tax in some states. Confirm your setup with a chartered accountant; the rules change and depend on your entity.
+**India specifics.** GST on SaaS sold to Indian customers is [currently 18%](https://gstcouncil.gov.in/sites/default/files/2024-02/sectoral-faq-it-ite.pdf); business customers need a GST invoice with their GSTIN to claim input tax credit. Exports of SaaS to overseas customers can be zero-rated under a Letter of Undertaking (LUT) when conditions such as receiving payment in convertible foreign exchange are met. Under RBI’s e-mandate rules, recurring card and UPI AutoPay debits need a registered mandate and pre-debit notification, and debits above a set limit ([₹15,000 for most categories](https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13374)) need the customer to authenticate each payment, so plan for annual-plan collection by invoice or bank transfer. **Selling abroad** brings local taxes: VAT in the UK and EU, GST/HST registration for digital services to consumers in Canada above a threshold, and US state sales tax in some states. Confirm your setup with a chartered accountant; the rules change and depend on your entity.
 
 Whatever you choose, build proration, trials, dunning emails for failed payments, downloadable invoices and a self-serve billing page from launch.
 
@@ -108,7 +108,7 @@ AI earns its place when it drafts, extracts, classifies, summarises or answers q
 
 A SaaS product handling personal data in India must comply with the Digital Personal Data Protection (DPDP) Act, 2023, and products with users in the EU or UK must also meet GDPR; the engineering basics behind both are the same.
 
-- **DPDP Act:** clear notice and consent for personal data, use only for the stated purpose, honour access, correction and erasure requests, apply reasonable security safeguards, and notify the Data Protection Board and affected users of breaches. The DPDP Rules were notified in November 2025 with obligations phasing in over roughly 18 months, and penalties can reach ₹250 crore, so build for them now. As a B2B SaaS you will often be a data processor for your customers, so offer a data processing agreement.
+- **DPDP Act:** clear notice and consent for personal data, use only for the stated purpose, honour access, correction and erasure requests, apply reasonable security safeguards, and notify the Data Protection Board and affected users of breaches. The DPDP Rules were [notified in November 2025](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655) with obligations phasing in over 18 months, and penalties under the Act [can reach ₹250 crore](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf), so build for them now. As a B2B SaaS you will often be a data processor for your customers, so offer a data processing agreement.
 
 - **CERT-In directions:** certain cyber incidents must be reported to CERT-In within six hours, and logs retained for 180 days.
 
@@ -191,6 +191,13 @@ Yes, if you process personal data of people in India, and also if you offer good
 ### Should I build my SaaS with no-code first?
 
 No-code is a good way to test demand and run a concierge MVP cheaply. Move to custom code once paying customers need multi-tenancy, fine-grained permissions, integrations and security guarantees you control.
+
+## Sources
+
+- [GST FAQ for IT and IT-enabled services](https://gstcouncil.gov.in/sites/default/files/2024-02/sectoral-faq-it-ite.pdf), GST Council
+- [Digital Payments: E-mandate Framework, 2026](https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13374), Reserve Bank of India
+- [Digital Personal Data Protection Rules, 2025](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655), Press Information Bureau
+- [Digital Personal Data Protection Act, 2023](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf), Ministry of Electronics and IT
 
 ## Related gaa-tha services
 

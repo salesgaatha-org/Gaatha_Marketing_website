@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/quick-commerce-for-brands-in-india-guide
 - Category: Commerce
-- Published: 2026-09-25
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-09-25 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -152,6 +152,11 @@ Usually several weeks from application to first order, depending on category app
 ### How do you measure success on quick commerce?
 
 Track availability or fill rate per dark store, units and revenue per SKU per city, contribution margin after platform costs, ad return on spend, and ratings. Availability is the leading indicator; everything else follows it.
+
+## Sources
+
+- [Food licence and registration portal (FoSCoS)](https://foscos.fssai.gov.in/), FSSAI
+- [Zepto for brands](https://brands.zepto.co.in/), Zepto
 
 ## Related gaa-tha services
 

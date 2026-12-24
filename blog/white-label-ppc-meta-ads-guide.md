@@ -5,7 +5,7 @@
 - Page: https://gaa-tha.com/blog/white-label-ppc-meta-ads-guide
 - Category: Outsourcing
 - Published: 2026-11-03
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 

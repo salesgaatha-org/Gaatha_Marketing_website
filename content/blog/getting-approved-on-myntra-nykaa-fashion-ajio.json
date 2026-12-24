@@ -48,14 +48,29 @@
       "a": "You can, but it is often better to secure one approval, learn the catalogue and operating requirements, and then apply to the next with a stronger, proven submission."
     }
   ],
-  "relatedServices": ["marketplace-management", "product-photography-ecommerce"],
+  "relatedServices": [
+    "marketplace-management",
+    "product-photography-ecommerce"
+  ],
   "relatedCase": "kitcoz",
   "author": "gaa-tha",
   "readMinutes": 4,
   "cover": "cov-a",
-  "image": {"src":"/assets/blog/getting-approved-on-myntra-nykaa-fashion-ajio.webp","width":1600,"height":893,"srcset":"/assets/blog/getting-approved-on-myntra-nykaa-fashion-ajio-800.webp 800w, /assets/blog/getting-approved-on-myntra-nykaa-fashion-ajio.webp 1600w"},
+  "image": {
+    "src": "/assets/blog/getting-approved-on-myntra-nykaa-fashion-ajio.webp",
+    "width": 1600,
+    "height": 893,
+    "srcset": "/assets/blog/getting-approved-on-myntra-nykaa-fashion-ajio-800.webp 800w, /assets/blog/getting-approved-on-myntra-nykaa-fashion-ajio.webp 1600w"
+  },
   "ogImage": "/assets/og/blog/getting-approved-on-myntra-nykaa-fashion-ajio.jpg",
   "mark": "My",
   "datePublished": "2026-09-25",
-  "dateModified": "2026-09-25"
+  "dateModified": "2026-12-24",
+  "sources": [
+    {
+      "title": "Partner with Myntra",
+      "publisher": "Myntra",
+      "url": "https://partners.myntrainfo.com/"
+    }
+  ]
 }

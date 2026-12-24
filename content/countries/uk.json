@@ -1,0 +1,163 @@
+{
+  "slug": "outsourcing-uk",
+  "order": 2,
+  "country": "United Kingdom",
+  "short": "UK",
+  "menuName": "Outsourcing for the UK",
+  "h1": "An India-based agency partner for UK agencies and brands",
+  "lead": "Design, development, ads and content from a team that shares your morning and your afternoon.",
+  "meta": {
+    "title": "Outsource from the UK to India: Agency Partner | gaa-tha",
+    "description": "White-label design, web, Shopify, ads and content for UK agencies and brands. Same-day overlap with the UK, NDA first, UK English and a paid pilot to start."
+  },
+  "image": "website-development",
+  "intro": "gaa-tha is an India-based team for UK agencies and brands that need help with websites, Shopify, paid ads, social content and Odoo work. Our afternoon is your morning, so most requests are answered the day you send them. We sign an NDA before the brief, write in UK English and begin with one paid pilot.",
+  "hoursTitle": "A shared working day, not a night shift",
+  "hoursLead": "India is 4.5 hours ahead of the UK in summer and 5.5 in winter, so our days overlap on their own.",
+  "hours": [
+    [
+      "British Summer Time",
+      "9 am in London is 1:30 pm in India"
+    ],
+    [
+      "Greenwich Mean Time",
+      "9 am in London is 2:30 pm in India"
+    ],
+    [
+      "Morning brief",
+      "Work sent at 9 am can come back for review the same afternoon"
+    ],
+    [
+      "Before you arrive",
+      "Our morning is finished by the time you open your laptop, so overnight tasks are ready to check"
+    ]
+  ],
+  "problemsTitle": "Where UK teams get stuck",
+  "problems": [
+    {
+      "title": "A small studio with a big retainer",
+      "text": "A five-person agency wins an account that needs a developer, a media buyer and an editor. We fill those seats for that client only, so you say yes without hiring three people."
+    },
+    {
+      "title": "Websites that never quite get finished",
+      "text": "Launch dates slip when one developer covers every project. We take whole builds or single templates in WordPress, Webflow, Shopify or Next.js, from your designs or ours."
+    },
+    {
+      "title": "Copy that sounds imported",
+      "text": "Colour, organisation, enquiry, trousers. Copy and captions are written in UK English and checked against your tone of voice before you see them."
+    },
+    {
+      "title": "Selling into Europe and beyond",
+      "text": "For Shopify brands we set up Markets with the right currencies, languages and domains, so one store can serve Britain, Ireland and the EU without copies of itself."
+    }
+  ],
+  "servicesTitle": "What we do for UK teams",
+  "services": [
+    {
+      "slug": "website-development",
+      "why": "White-label or direct builds in WordPress, Webflow, Shopify and Next.js, with staging links you can show your client."
+    },
+    {
+      "slug": "shopify-store-management",
+      "why": "Monthly care for a live store: product uploads, sale set-ups for Boxing Day and beyond, app audits and fixes."
+    },
+    {
+      "slug": "social-media-marketing",
+      "why": "Calendars, design and captions in UK English, approved by you a month ahead."
+    },
+    {
+      "slug": "graphic-design",
+      "why": "Campaign sets, ads and sales material in your brand, delivered in batches rather than one file at a time."
+    },
+    {
+      "slug": "meta-ads-agency",
+      "why": "Campaigns, creative tests and tracking that respects the visitor's cookie choice, reported in your branding."
+    },
+    {
+      "slug": "marketing-strategy",
+      "why": "Channel and budget planning and a monthly review, for brands that need a marketing lead part-time."
+    }
+  ],
+  "proof": {
+    "case": "new-rave",
+    "site": "newrave",
+    "why": "New Rave shows how we run a retail brand from another continent. The shop is in Oshawa, Canada, and we handle its strategy, campaigns, Instagram content, product data and website, including the storefront policies for shipping, in-store pickup, pre-orders and grading. A UK retailer would need the same list, in a kinder time zone for both of us."
+  },
+  "proofNote": "New Rave is a Canadian business. We do not have a UK case study to publish yet, and we would rather tell you that than dress it up.",
+  "rulesTitle": "UK details we plan for",
+  "rules": [
+    {
+      "title": "Cookies need a real choice",
+      "text": "Under PECR, analytics and advertising cookies need consent, and carrying on browsing does not count. We set up tracking so tags wait for a yes.",
+      "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/",
+      "source": "ICO guidance on cookies"
+    },
+    {
+      "title": "Prices with VAT included",
+      "text": "Prices shown to shoppers normally need to include VAT. We set up Shopify tax display and check that ads, landing pages and checkout all show the same number.",
+      "url": "https://www.asa.org.uk/advice-online/compulsory-costs-and-charges-vat.html",
+      "source": "ASA and CAP advice on VAT"
+    },
+    {
+      "title": "Standard VAT rate",
+      "text": "The standard rate is 20%, with reduced and zero rates for some goods. Your accountant decides the rate; we make sure the store applies it.",
+      "url": "https://www.gov.uk/vat-rates",
+      "source": "GOV.UK VAT rates"
+    }
+  ],
+  "plan": [
+    {
+      "title": "Intro call",
+      "text": "Thirty minutes in UK hours about the work, the client and the deadline that worries you."
+    },
+    {
+      "title": "NDA and scope",
+      "text": "We sign first, then read the brief and reply with a written scope, team and dates."
+    },
+    {
+      "title": "Paid pilot",
+      "text": "One landing page, one month of social design or one campaign, with a fixed scope."
+    },
+    {
+      "title": "Retainer or project",
+      "text": "Keep us for a set number of days a month, or call on us for each build."
+    },
+    {
+      "title": "Monthly review",
+      "text": "What went well, what was slow and what is coming next, on one call."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much of the UK working day do you overlap with?",
+      "a": "Most of it. India is 4.5 hours ahead in summer and 5.5 in winter, so 9 am in London is early or mid afternoon for us. Our team also works later hours for international clients, so afternoon calls in the UK are normal."
+    },
+    {
+      "q": "Will our clients know we use an outside team?",
+      "a": "Not from us. White-label work is unbranded, we do not contact your clients, and non-solicitation is written into the agreement. Whether you tell them is your choice."
+    },
+    {
+      "q": "Do you write in UK English?",
+      "a": "Yes. Tell us your house style, or share a few pages you like, and copy and captions follow it. You approve everything before it is published."
+    },
+    {
+      "q": "Do you have UK case studies?",
+      "a": "Not yet. Our published international work is New Rave in Canada, and most of our other clients are in India. That is why every UK engagement starts with a small paid pilot that you can judge for yourself."
+    },
+    {
+      "q": "How do UK clients pay?",
+      "a": "By international bank transfer (SWIFT), PayPal or card through Stripe. You pay ad platforms, hosting and software providers directly, so the accounts stay in your name."
+    },
+    {
+      "q": "Can you work with our existing developers or designers?",
+      "a": "Yes. We often take one part of a project, such as theme development from another designer's Figma file, and work in your tools and to your review process."
+    }
+  ],
+  "reading": [
+    "how-to-choose-an-outsourcing-partner-in-india",
+    "white-label-agency-services-explained",
+    "white-label-agreements-nda-non-solicitation"
+  ],
+  "published": "2026-12-24",
+  "updated": "2026-12-24"
+}

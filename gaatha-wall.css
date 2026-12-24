@@ -81,3 +81,5 @@ body[data-page="website"]::before { display: none; } /* no paper grain on the da
 }
 @media (hover: none) { .wall-hint .by-touch { display: inline; } .wall-hint .by-mouse { display: none; } }
 @media (prefers-reduced-motion: reduce) { .wall-page .wall-info, .wall-page .wall-name, .wall-page .wall-acts, .wall-page .wall-hint { transition: none !important; } }
+.wall-info .wall-more-sites { margin-top: 22px; font-size: 0.9375rem; }
+.wall-more-sites a { color: inherit; }

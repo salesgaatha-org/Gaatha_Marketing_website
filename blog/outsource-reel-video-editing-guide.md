@@ -5,7 +5,7 @@
 - Page: https://gaa-tha.com/blog/outsource-reel-video-editing-guide
 - Category: Outsourcing
 - Published: 2026-11-03
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Author: Getansh Savla, Co-Founder of gaa-tha (https://gaa-tha.com/team/getansh-savla)
 
 ## Key takeaways
 

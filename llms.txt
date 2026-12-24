@@ -9,9 +9,9 @@ Every service, practice and guide page below also has a clean Markdown copy at t
 ## Facts
 
 - Founded: 2024, Gujarat, India. Serves clients across India and internationally (including Canada).
-- International work: white-label delivery partner for US and UK marketing agencies, and outsourced team for US, UK, Canadian and Australian brands — Shopify development and store management, website and app development, Odoo/ERPNext and custom ERP, Meta and Google ads (white-label PPC), social media management, reel and short-form video editing, and marketing consulting / fractional CMO. Hub: https://gaa-tha.com/services/outsourcing
+- International work: white-label delivery partner for US and UK marketing agencies, and outsourced team for US, UK, Canadian and Australian brands — Shopify development and store management, website and app development, Odoo/ERPNext and custom ERP, Meta and Google ads (white-label PPC), social media management, reel and short-form video editing, and marketing consulting / fractional CMO. Hub: https://gaa-tha.com/services/outsourcing. For US teams: https://gaa-tha.com/services/outsourcing-usa. For UK teams: https://gaa-tha.com/services/outsourcing-uk
 - Working terms for US/UK clients: works US business hours (UK hours overlap); NDA signed before the brief; unbranded white-label delivery with no contact with an agency's clients; non-solicitation of agency clients; every engagement starts with a paid pilot; custom quotes (no public rate card); payment by international bank wire (SWIFT), PayPal or card via Stripe. International client example: New Rave, a trading-card and hobbies retailer in Canada (https://gaa-tha.com/work/new-rave).
-- Founders: Abhishek Khuthiya (Co-Founder, strategy and brand psychology) and Getansh Savla (Co-Founder, creative and consumer behaviour).
+- Founders: Abhishek Khuthiya (Co-Founder, strategy and brand psychology; https://gaa-tha.com/team/abhishek-khuthiya) and Getansh Savla (Co-Founder, creative and consumer behaviour; https://gaa-tha.com/team/getansh-savla). They write the guides on the blog.
 - Track record: 35+ clients, 200+ campaigns delivered, 100M+ reach achieved, 2500+ AI-driven content pieces delivered, 20+ websites built.
 - Clients include: Charliee, CDS Stores, Nirav Machines India, Madhuram, Sipss & Bitess, Saurashtra Farsan, Rentastic Homes, NITS Overseas, Navami, Aathrr, Shailesh Construction, Ghanshyam Snacks, GSPS Chartered Accountants, New Rave, Kitcoz, HPMG Group.
 - Builds with: Shopify, Shopify Plus, Hydrogen, Next.js, React, WordPress, Webflow, Flutter, React Native, Swift, Kotlin, Node.js, Python, Firebase, AWS, Google Cloud, Odoo, ERPNext, n8n, Make, Zapier, WhatsApp Business API, Claude, GPT, Gemini.
@@ -199,7 +199,12 @@ Hub: https://gaa-tha.com/work
 - [GI Pack Tech website](https://gaa-tha.com/websites/gipacktech): GI PackTech's website, built and managed by gaa-tha for buyers around the world. It leads with what packaging protects, then lets each buyer find a product, an industry or a material.
 - [New Rave website](https://gaa-tha.com/websites/newrave): The online store of New Rave, a trading-card and hobby shop in Oshawa, Canada, which gaa-tha manages. Collectors shop by game, by set or by what is about to release.
 - [Spectra Pack website](https://gaa-tha.com/websites/spectrapack): A website for Spectra Pack, which prints rolls and pouches in Umbergaon. Buyers can search by what they pack, by format or by feature.
-- [About](https://gaa-tha.com/about): founders, story, manifesto
+- [About](https://gaa-tha.com/about): founders, team, how we work, manifesto
+- [Abhishek Khuthiya](https://gaa-tha.com/team/abhishek-khuthiya): Co-founder of gaa-tha. A business analyst turned brand storyteller who leads marketing strategy.
+- [Getansh Savla](https://gaa-tha.com/team/getansh-savla): Co-founder of gaa-tha. A finance expert who moved to storytelling and leads creative work.
+- [Outsource marketing and development from the US to India](https://gaa-tha.com/services/outsourcing-usa): Shopify, websites, ads, reels and ERP from an India-based team that works your day.
+- [An India-based agency partner for UK agencies and brands](https://gaa-tha.com/services/outsourcing-uk): Design, development, ads and content from a team that shares your morning and your afternoon.
+- [Privacy](https://gaa-tha.com/privacy): what the website collects
 - [TallyBridge](https://gaa-tha.com/tallybridge): AI-based product from gaa-tha for operating Tally, launching soon
 - [FAQ](https://gaa-tha.com/faq): answered questions on marketing, branding, AI ads, SEO/AEO/GEO, ecommerce, marketplaces, quick commerce, websites, Shopify, apps, AI agents, automation, ERP and case studies
 - [Blog](https://gaa-tha.com/blog): guides on marketing, strategy, design, AI ads, search, commerce, Shopify, websites, apps, SaaS, AI agents and ERP
@@ -221,7 +226,7 @@ Hub: https://gaa-tha.com/work
 ### AI & Creative
 
 - [AI ads & AI ad shoots: the complete 2026 guide for brands](https://gaa-tha.com/blog-ai-ads-and-ai-ad-shoots-guide): What AI ads really are, what an AI ad shoot costs versus a traditional one, and how to keep the output premium — not robotic.
-- [Instagram Reels strategy that actually converts (2026)](https://gaa-tha.com/blog-instagram-reels-strategy): Hooks, retention curves, posting cadence and the 3-second rule — the system behind 1000+ reels and 50M+ reach.
+- [Instagram Reels strategy that actually converts (2026)](https://gaa-tha.com/blog-instagram-reels-strategy): Hooks, retention curves, posting cadence and the 3-second rule — the system behind 200+ campaigns and 100M+ reach.
 
 ### Search & AI
 

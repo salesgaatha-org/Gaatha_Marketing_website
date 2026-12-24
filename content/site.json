@@ -108,22 +108,22 @@
   ],
   "stats": [
     {
-      "value": "15",
+      "value": "35",
       "suffix": "+",
-      "label": "Client brands"
+      "label": "Clients"
     },
     {
-      "value": "100",
+      "value": "200",
       "suffix": "+",
       "label": "Campaigns delivered"
     },
     {
-      "value": "50",
+      "value": "100",
       "suffix": "M+",
       "label": "Total reach"
     },
     {
-      "value": "1000",
+      "value": "2500",
       "suffix": "+",
       "label": "AI-driven content pieces"
     }

@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/does-your-ecommerce-brand-need-an-app
 - Category: Websites & Apps
-- Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-10-22 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -114,7 +114,7 @@ For most ecommerce brands, yes, at least at first. A PWA is installable, fast an
 
 ### How much does a Shopify mobile app cost?
 
-Shopify app builders charge a monthly subscription that rises with plan and features, so check current pricing. A custom Flutter or React Native app on the Shopify Storefront API typically costs ₹8–25 lakh to build in India as an indicative 2026 range, plus 15–25% a year to maintain.
+Shopify app builders charge a monthly subscription that rises with plan and features, so check current pricing. A custom Flutter or React Native app on the Shopify Storefront API typically costs ₹8–25 lakh to build in India as an indicative 2026 range, plus 15–25% of that a year to maintain, as a planning rule.
 
 ### Will a mobile app increase my ecommerce sales?
 
@@ -131,6 +131,12 @@ Often yes, but confirm with the provider first. Shopify’s Checkout Kit brings 
 ### How do I get customers to download my brand’s app?
 
 Ask existing customers at the moments they care about: order confirmation, delivery updates and loyalty rewards. Offer something app-only that is genuinely useful, such as early access or faster reordering, rather than buying installs from strangers.
+
+## Sources
+
+- [Get started with Play Console: US$25 registration fee](https://support.google.com/googleplay/android-developer/answer/6112435), Google Play
+- [Apple Developer Program membership](https://developer.apple.com/programs/whats-included/), Apple
+- [Service fees](https://support.google.com/googleplay/android-developer/answer/112622), Google Play
 
 ## Related gaa-tha services
 

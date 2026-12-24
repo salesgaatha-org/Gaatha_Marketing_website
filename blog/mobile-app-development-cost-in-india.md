@@ -1,11 +1,11 @@
 # Mobile app development cost in India (2026): Flutter vs native
 
-> In 2026 a mobile app built in India typically costs ₹3–8 lakh for a simple app, ₹8–25 lakh for a mid-complexity app with accounts, payments and an admin panel, and ₹25 lakh to ₹1 crore or more for a marketplace or multi-app platform. These are indicative market ranges, not quotes. Features, integrations, backend, design depth and platforms drive the number, and running costs add roughly 15–25% of the build cost every year.
+> In 2026 a mobile app built in India typically costs ₹3–8 lakh for a simple app, ₹8–25 lakh for a mid-complexity app with accounts, payments and an admin panel, and ₹25 lakh to ₹1 crore or more for a marketplace or multi-app platform. These are indicative market ranges, not quotes. Features, integrations, backend, design depth and platforms drive the number, and as our planning rule, running costs add 15–25% of the build cost every year.
 
 - Page: https://gaa-tha.com/blog/mobile-app-development-cost-in-india
 - Category: Websites & Apps
-- Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-10-22 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -77,7 +77,7 @@ iOS plus Android plus a web app plus tablet layouts multiplies testing. Offline 
 
 ## Flutter vs React Native vs native: which should you choose?
 
-For most business apps in 2026, Flutter or React Native is the right choice because one codebase serves both iOS and Android, often for 30–40% less build effort than two separate native apps; native Swift and Kotlin is worth it when the app depends on heavy device features, top-end performance or platform-specific experiences.
+For most business apps in 2026, Flutter or React Native is the right choice because one codebase serves both iOS and Android, usually for clearly less work than building two separate native apps; native Swift and Kotlin is worth it when the app depends on heavy device features, top-end performance or platform-specific experiences.
 
 | Factor | Flutter | React Native | Native (Swift / Kotlin) |
 |---|---|---|---|
@@ -100,9 +100,9 @@ An app keeps costing money after launch: expect roughly 15–25% of the original
 
 | Cost | How it is charged | Notes |
 |---|---|---|
-| Apple Developer Program | US$99 a year, billed in local currency | Needed to publish on the App Store; open it in your company’s name |
+| Apple Developer Program | [US$99 a year](https://developer.apple.com/programs/whats-included/), billed in local currency | Needed to publish on the App Store; open it in your company’s name |
 | Google Play Console | One-time US$25 registration | Organisation accounts need a D-U-N-S number and verification |
-| Store commission | Typically 15–30% on digital goods and subscriptions | Physical products and real-world services (ecommerce, food, travel) generally sit outside in-app purchase rules; policies are changing by region, so check current terms |
+| Store commission | Digital goods and subscriptions only: Apple takes 30%, or [15% for small businesses](https://developer.apple.com/app-store/small-business-program/). [Google Play’s rate](https://support.google.com/googleplay/android-developer/answer/112622) depends on the country and your yearly sales | Physical products and real-world services (ecommerce, food, travel) generally sit outside in-app purchase rules; policies are changing by region, so check current terms |
 | Hosting and backend | Monthly, scales with users and data | Firebase, Supabase, AWS or Google Cloud; small apps can start at a few thousand rupees a month |
 | Third-party APIs | Per use | SMS OTP, WhatsApp Business API per-message charges, maps beyond free usage, email, AI model tokens |
 | Payment gateway | Per transaction | Razorpay, PayU, Cashfree and others; check current pricing by payment method |
@@ -197,7 +197,16 @@ You should. Insist that the code repository, cloud accounts, Apple and Google de
 
 ### Do Apple and Google take a cut of sales made in my app?
 
-For physical products and real-world services, generally no; you use your own payment gateway such as Razorpay. Digital goods and subscriptions usually go through the store’s billing with a commission of typically 15–30%, and these rules are changing in several regions, so check the current policy.
+For physical products and real-world services, generally no; you use your own payment gateway such as Razorpay. Digital goods and subscriptions usually go through the store’s billing with a commission. Apple’s standard rate is 30%, or 15% in its small business programme. Google Play’s rate depends on the country and your yearly sales, so check the current policy.
+
+## Sources
+
+- [Get started with Play Console: US$25 registration fee](https://support.google.com/googleplay/android-developer/answer/6112435), Google Play
+- [Service fees](https://support.google.com/googleplay/android-developer/answer/112622), Google Play
+- [Apple Developer Program membership](https://developer.apple.com/programs/whats-included/), Apple
+- [App Store Small Business Program](https://developer.apple.com/app-store/small-business-program/), Apple
+- [Flutter FAQ](https://docs.flutter.dev/resources/faq), Flutter
+- [Introduction to React Native](https://reactnative.dev/docs/getting-started), React Native
 
 ## Related gaa-tha services
 

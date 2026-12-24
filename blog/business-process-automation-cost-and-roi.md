@@ -5,7 +5,7 @@
 - Page: https://gaa-tha.com/blog/business-process-automation-cost-and-roi
 - Category: AI & Software
 - Published: 2026-12-21
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Author: Getansh Savla, Co-Founder of gaa-tha (https://gaa-tha.com/team/getansh-savla)
 
 ## Key takeaways
 

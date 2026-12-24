@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/shopify-speed-and-conversion-checklist
 - Category: Commerce
-- Published: 2026-09-25
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-09-25 · Updated: 2026-12-24
+- Author: Getansh Savla, Co-Founder of gaa-tha (https://gaa-tha.com/team/getansh-savla)
 
 ## Key takeaways
 
@@ -61,6 +61,11 @@ It removes a common doubt before add-to-cart by confirming delivery availability
 ### Should I use a one-click checkout provider?
 
 For many Indian D2C stores, providers such as GoKwik or Shopflo shorten checkout and add COD verification. Test against the standard checkout and compare completion rates.
+
+## Sources
+
+- [Web Vitals](https://web.dev/articles/vitals), web.dev
+- [Understanding Core Web Vitals and Google Search results](https://developers.google.com/search/docs/appearance/core-web-vitals), Google Search Central
 
 ## Related gaa-tha services
 

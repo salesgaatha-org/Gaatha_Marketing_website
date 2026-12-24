@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/how-to-sell-on-swiggy-instamart
 - Category: Commerce
-- Published: 2026-09-25
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-09-25 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -53,6 +53,10 @@ Commercial terms vary by category and can include margins, promotional contribut
 ### Can I be on Instamart, Blinkit and Zepto at the same time?
 
 Yes. Most brands eventually list on all three, but it is easier to launch on one, establish availability and velocity, then add the others with the learnings.
+
+## Sources
+
+- [Food licence and registration portal (FoSCoS)](https://foscos.fssai.gov.in/), FSSAI
 
 ## Related gaa-tha services
 

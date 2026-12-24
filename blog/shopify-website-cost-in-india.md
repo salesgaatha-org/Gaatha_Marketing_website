@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/shopify-website-cost-in-india
 - Category: Shopify
-- Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-10-22 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -200,6 +200,12 @@ A customised theme typically takes four to eight weeks with content ready, a cus
 ### Does gaa-tha publish a Shopify price list?
 
 No. Every gaa-tha Shopify quote is scoped from a written brief, because catalogue size, integrations and content change the number. The ranges in this guide are indicative market ranges to help you budget.
+
+## Sources
+
+- [Shopify pricing in India](https://www.shopify.com/in/pricing), Shopify
+- [Shopify Theme Store](https://themes.shopify.com/), Shopify
+- [Shopify App Store](https://apps.shopify.com/), Shopify
 
 ## Related gaa-tha services
 

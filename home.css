@@ -11,7 +11,14 @@ html.intro-on:not(.intro-run) body { overflow: hidden; }
 html.intro-run .hx-word { visibility: hidden; }
 html.intro-on .hx-word svg, html.intro-on .hx-word::before, html.intro-on .hx-word::after,
 html.intro-done .hx-word svg, html.intro-done .hx-word::before, html.intro-done .hx-word::after { animation: none; }
-html.intro-on:not(.intro-free) .stmt-art .sw.reveal { opacity: 0; transform: translateY(0.4em) rotate(var(--rot, 0deg)); transition: none; }
+/* The headline and the line beside it are painted with the first frame: they move in, they are never hidden. */
+.hx .stmt-art .sw.reveal { opacity: 1; filter: none; }
+.hx .hx-side { animation-name: hxRise; }
+@keyframes hxRise { from { transform: translateY(26px); } to { transform: none; } }
+/* While the arches open the words wait, then fade up into place. */
+html.intro-run:not(.intro-free) .hx .stmt-art .sw.reveal { opacity: 0; }
+html.intro-run .hx .hx-side, html.intro-done .hx .hx-side { animation-name: hxUp; }
+html.intro-on:not(.intro-free) .stmt-art .sw.reveal { transform: translateY(0.4em) rotate(var(--rot, 0deg)); transition: none; }
 html.intro-on:not(.intro-free) .sw-swash path { stroke-dashoffset: 660; transition: none; }
 html.intro-on:not(.intro-free) .hx-side { animation-play-state: paused; }
 html.intro-on:not(.intro-free) .nav { transform: translateY(-110%); transition: none; }

@@ -90,6 +90,13 @@
   "ogImage": "/assets/og/blog/offshore-odoo-erp-development-guide.jpg",
   "mark": "ERP",
   "datePublished": "2026-11-03",
-  "dateModified": "2026-11-03",
-  "metaTitle": "Outsourcing Odoo & ERP Development to India: Guide"
+  "dateModified": "2026-12-24",
+  "metaTitle": "Outsourcing Odoo & ERP Development to India: Guide",
+  "sources": [
+    {
+      "title": "Odoo documentation",
+      "publisher": "Odoo",
+      "url": "https://www.odoo.com/documentation/"
+    }
+  ]
 }

@@ -4,8 +4,8 @@
 
 - Page: https://gaa-tha.com/blog/why-shopify-is-best-for-ecommerce
 - Category: Shopify
-- Published: 2026-10-22
-- Author: gaa-tha (https://gaa-tha.com/about)
+- Published: 2026-10-22 · Updated: 2026-12-24
+- Author: Abhishek Khuthiya, Co-Founder of gaa-tha (https://gaa-tha.com/team/abhishek-khuthiya)
 
 ## Key takeaways
 
@@ -183,6 +183,11 @@ Shopify supports B2B with company accounts, catalogues, quantity rules and payme
 ### What is Shopify Hydrogen?
 
 Hydrogen is Shopify’s React-based framework for building custom headless storefronts, usually hosted on Shopify’s Oxygen platform, with Shopify still running products, cart and checkout. It suits brands that need a highly custom front end; most stores do not need it.
+
+## Sources
+
+- [Shopify pricing in India](https://www.shopify.com/in/pricing), Shopify
+- [Shopify App Store](https://apps.shopify.com/), Shopify
 
 ## Related gaa-tha services
 

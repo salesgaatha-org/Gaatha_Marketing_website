@@ -1689,7 +1689,7 @@ Q: What is the difference between a marketing strategy and a marketing plan?
 A: Strategy is the choices — audience, promise, channels, success metric. A plan is the schedule of activity that follows from those choices: which posts, which campaigns, which months. gaa-tha delivers both: the strategy document and a 90-day roadmap that turns it into work.
 
 Q: How much should a business spend on marketing?
-A: A common working range is 5–10% of revenue for established businesses and 15–20% for brands in a launch or growth phase, but the better question is what a customer is worth to you. We calculate customer lifetime value and a target cost per acquisition in the strategy phase, and the budget follows those two numbers.
+A: There is no single right percentage. For reference, Gartner's 2026 survey of about 400 marketing leaders, mostly at large companies in North America, the UK and Europe, found budgets averaging 7.8% of company revenue. Small and new brands often need a different number, so the better question is what a customer is worth to you. We calculate customer lifetime value and a target cost per acquisition in the strategy phase, and the budget follows those two numbers.
 
 Q: Can you also execute the strategy?
 A: Yes. Social media, Meta and Google ads, SEO/AEO/GEO, influencer campaigns and creative are all in-house, so most clients move from the strategy project into a monthly execution retainer with the same team. If you have an in-house team or another agency, the strategy and briefs are written so they can execute it.
@@ -4323,7 +4323,7 @@ GST automation means that invoice data is entered once and flows without retypin
 
 The main flows:
 
-- **E-invoicing.** Businesses above the turnover threshold (₹5 crore aggregate turnover at the time of writing) must report B2B invoices to the Invoice Registration Portal and print the returned IRN and QR code on the invoice. TallyPrime and most ERPs can do this from within the invoice screen; the automation task is to make sure customer GSTINs, HSN codes and place of supply are correct at the source so that invoices are not rejected.
+- **E-invoicing.** Businesses above the turnover threshold ([₹5 crore aggregate turnover](https://gstcouncil.gov.in/node/4365) since August 2023) must report B2B invoices to the Invoice Registration Portal and print the returned IRN and QR code on the invoice. TallyPrime and most ERPs can do this from within the invoice screen; the automation task is to make sure customer GSTINs, HSN codes and place of supply are correct at the source so that invoices are not rejected.
 
 - **E-way bills.** Where goods movement needs an e-way bill, the details come from the same invoice plus transporter and vehicle information, which can be collected from dispatch staff on a simple form.
 
@@ -7522,7 +7522,7 @@ Three common patterns:
 
 3. **ERP for everything,** once the team and the CA are confident in the ERP’s GST output, with Tally kept read-only for history.
 
-E-invoicing applies above a turnover threshold (₹5 crore aggregate turnover at the time of writing), so whichever system issues invoices must generate the IRN correctly.
+E-invoicing applies above a turnover threshold ([₹5 crore aggregate turnover](https://gstcouncil.gov.in/node/4365) since August 2023), so whichever system issues invoices must generate the IRN correctly.
 
 ### What is the difference between Odoo Community and Odoo Enterprise?
 
@@ -7944,7 +7944,7 @@ Q: Is a PWA good enough instead of a mobile app?
 A: For most ecommerce brands, yes, at least at first. A PWA is installable, fast and supports web push, though on iPhone push works only after the customer adds it to the home screen. Move to a native or cross-platform app when repeat customers and loyalty features justify it.
 
 Q: How much does a Shopify mobile app cost?
-A: Shopify app builders charge a monthly subscription that rises with plan and features, so check current pricing. A custom Flutter or React Native app on the Shopify Storefront API typically costs ₹8–25 lakh to build in India as an indicative 2026 range, plus 15–25% a year to maintain.
+A: Shopify app builders charge a monthly subscription that rises with plan and features, so check current pricing. A custom Flutter or React Native app on the Shopify Storefront API typically costs ₹8–25 lakh to build in India as an indicative 2026 range, plus 15–25% of that a year to maintain, as a planning rule.
 
 Q: Will a mobile app increase my ecommerce sales?
 A: Only if it makes existing customers buy more often. Apps mainly lift repeat purchases through push notifications, faster reordering and loyalty; they rarely bring new customers on their own.
@@ -8452,7 +8452,7 @@ A: First secure access: confirm you own the domain, hosting, repositories and ap
 https://gaa-tha.com/blog/mobile-app-development-cost-in-india
 Category: Websites & Apps. Published 2026-10-22.
 
-In 2026 a mobile app built in India typically costs ₹3–8 lakh for a simple app, ₹8–25 lakh for a mid-complexity app with accounts, payments and an admin panel, and ₹25 lakh to ₹1 crore or more for a marketplace or multi-app platform. These are indicative market ranges, not quotes. Features, integrations, backend, design depth and platforms drive the number, and running costs add roughly 15–25% of the build cost every year.
+In 2026 a mobile app built in India typically costs ₹3–8 lakh for a simple app, ₹8–25 lakh for a mid-complexity app with accounts, payments and an admin panel, and ₹25 lakh to ₹1 crore or more for a marketplace or multi-app platform. These are indicative market ranges, not quotes. Features, integrations, backend, design depth and platforms drive the number, and as our planning rule, running costs add 15–25% of the build cost every year.
 
 ### How much does it cost to build a mobile app in India in 2026?
 
@@ -8516,7 +8516,7 @@ iOS plus Android plus a web app plus tablet layouts multiplies testing. Offline 
 
 ### Flutter vs React Native vs native: which should you choose?
 
-For most business apps in 2026, Flutter or React Native is the right choice because one codebase serves both iOS and Android, often for 30–40% less build effort than two separate native apps; native Swift and Kotlin is worth it when the app depends on heavy device features, top-end performance or platform-specific experiences.
+For most business apps in 2026, Flutter or React Native is the right choice because one codebase serves both iOS and Android, usually for clearly less work than building two separate native apps; native Swift and Kotlin is worth it when the app depends on heavy device features, top-end performance or platform-specific experiences.
 
 | Factor | Flutter | React Native | Native (Swift / Kotlin) |
 |---|---|---|---|
@@ -8539,9 +8539,9 @@ An app keeps costing money after launch: expect roughly 15–25% of the original
 
 | Cost | How it is charged | Notes |
 |---|---|---|
-| Apple Developer Program | US$99 a year, billed in local currency | Needed to publish on the App Store; open it in your company’s name |
+| Apple Developer Program | [US$99 a year](https://developer.apple.com/programs/whats-included/), billed in local currency | Needed to publish on the App Store; open it in your company’s name |
 | Google Play Console | One-time US$25 registration | Organisation accounts need a D-U-N-S number and verification |
-| Store commission | Typically 15–30% on digital goods and subscriptions | Physical products and real-world services (ecommerce, food, travel) generally sit outside in-app purchase rules; policies are changing by region, so check current terms |
+| Store commission | Digital goods and subscriptions only: Apple takes 30%, or [15% for small businesses](https://developer.apple.com/app-store/small-business-program/). [Google Play’s rate](https://support.google.com/googleplay/android-developer/answer/112622) depends on the country and your yearly sales | Physical products and real-world services (ecommerce, food, travel) generally sit outside in-app purchase rules; policies are changing by region, so check current terms |
 | Hosting and backend | Monthly, scales with users and data | Firebase, Supabase, AWS or Google Cloud; small apps can start at a few thousand rupees a month |
 | Third-party APIs | Per use | SMS OTP, WhatsApp Business API per-message charges, maps beyond free usage, email, AI model tokens |
 | Payment gateway | Per transaction | Razorpay, PayU, Cashfree and others; check current pricing by payment method |
@@ -8627,7 +8627,7 @@ Q: Who should own the app’s source code and store accounts?
 A: You should. Insist that the code repository, cloud accounts, Apple and Google developer accounts and domains are registered to your company, with the developer added as a user, so you can change teams without rebuilding.
 
 Q: Do Apple and Google take a cut of sales made in my app?
-A: For physical products and real-world services, generally no; you use your own payment gateway such as Razorpay. Digital goods and subscriptions usually go through the store’s billing with a commission of typically 15–30%, and these rules are changing in several regions, so check the current policy.
+A: For physical products and real-world services, generally no; you use your own payment gateway such as Razorpay. Digital goods and subscriptions usually go through the store’s billing with a commission. Apple’s standard rate is 30%, or 15% in its small business programme. Google Play’s rate depends on the country and your yearly sales, so check the current policy.
 
 ## What makes a great portfolio or brand website: a 2026 checklist
 https://gaa-tha.com/blog/portfolio-and-brand-website-guide
@@ -8875,7 +8875,7 @@ SaaS billing needs recurring payments, invoices, plan changes and failed-payment
 | Merchant of record (Paddle, Lemon Squeezy and similar) | Selling to consumers and small businesses in many countries | The provider is the legal seller and handles VAT and sales tax worldwide, for a higher fee |
 | Chargebee or similar billing layer | Complex plans across several gateways | Sits on top of gateways; worth it once pricing gets complicated |
 
-**India specifics.** GST on SaaS sold to Indian customers is currently 18%; business customers need a GST invoice with their GSTIN to claim input tax credit. Exports of SaaS to overseas customers can be zero-rated under a Letter of Undertaking (LUT) when conditions such as receiving payment in convertible foreign exchange are met. Under RBI’s e-mandate rules, recurring card and UPI AutoPay debits need a registered mandate and pre-debit notification, and debits above a set limit (₹15,000 for most categories at the time of writing) need the customer to authenticate each payment, so plan for annual-plan collection by invoice or bank transfer. **Selling abroad** brings local taxes: VAT in the UK and EU, GST/HST registration for digital services to consumers in Canada above a threshold, and US state sales tax in some states. Confirm your setup with a chartered accountant; the rules change and depend on your entity.
+**India specifics.** GST on SaaS sold to Indian customers is [currently 18%](https://gstcouncil.gov.in/sites/default/files/2024-02/sectoral-faq-it-ite.pdf); business customers need a GST invoice with their GSTIN to claim input tax credit. Exports of SaaS to overseas customers can be zero-rated under a Letter of Undertaking (LUT) when conditions such as receiving payment in convertible foreign exchange are met. Under RBI’s e-mandate rules, recurring card and UPI AutoPay debits need a registered mandate and pre-debit notification, and debits above a set limit ([₹15,000 for most categories](https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13374)) need the customer to authenticate each payment, so plan for annual-plan collection by invoice or bank transfer. **Selling abroad** brings local taxes: VAT in the UK and EU, GST/HST registration for digital services to consumers in Canada above a threshold, and US state sales tax in some states. Confirm your setup with a chartered accountant; the rules change and depend on your entity.
 
 Whatever you choose, build proration, trials, dunning emails for failed payments, downloadable invoices and a self-serve billing page from launch.
 
@@ -8895,7 +8895,7 @@ AI earns its place when it drafts, extracts, classifies, summarises or answers q
 
 A SaaS product handling personal data in India must comply with the Digital Personal Data Protection (DPDP) Act, 2023, and products with users in the EU or UK must also meet GDPR; the engineering basics behind both are the same.
 
-- **DPDP Act:** clear notice and consent for personal data, use only for the stated purpose, honour access, correction and erasure requests, apply reasonable security safeguards, and notify the Data Protection Board and affected users of breaches. The DPDP Rules were notified in November 2025 with obligations phasing in over roughly 18 months, and penalties can reach ₹250 crore, so build for them now. As a B2B SaaS you will often be a data processor for your customers, so offer a data processing agreement.
+- **DPDP Act:** clear notice and consent for personal data, use only for the stated purpose, honour access, correction and erasure requests, apply reasonable security safeguards, and notify the Data Protection Board and affected users of breaches. The DPDP Rules were [notified in November 2025](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655) with obligations phasing in over 18 months, and penalties under the Act [can reach ₹250 crore](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf), so build for them now. As a B2B SaaS you will often be a data processor for your customers, so offer a data processing agreement.
 
 - **CERT-In directions:** certain cyber incidents must be reported to CERT-In within six hours, and logs retained for 180 days.
 
@@ -11539,7 +11539,7 @@ Q: What's the difference between digital marketing and traditional marketing?
 A: Traditional marketing buys attention in physical or broadcast spaces — print, hoardings, radio, TV — and measures reach by estimate. Digital marketing reaches people through search, social, email and web, and measures behaviour directly: who clicked, who bought, at what cost.The practical difference is feedback speed. Digital lets you test a message for a few thousand rupees and know within days whether it works. Most brands today use both, with digital carrying measurement and traditional carrying credibility.
 
 Q: How much should a business spend on marketing?
-A: A common working range is 5-10% of revenue for established businesses and 15-20% for brands in a growth or launch phase — but the more useful question is what a customer is worth to you. If a customer is worth ₹10,000 in lifetime profit, a ₹1,500 acquisition cost is excellent and a ₹12,000 one is fatal.Start by calculating customer lifetime value and target cost per acquisition. Budget follows those two numbers, not a percentage rule of thumb.
+A: There is no single right percentage. For reference, Gartner's 2026 survey of about 400 marketing leaders, mostly at large companies in North America, the UK and Europe, found budgets averaging 7.8% of company revenue. Small and new brands often need a different number, so the more useful question is what a customer is worth to you. If a customer is worth ₹10,000 in lifetime profit, a ₹1,500 acquisition cost is excellent and a ₹12,000 one is fatal.Start by calculating customer lifetime value and target cost per acquisition. Budget follows those two numbers, not a percentage rule of thumb.
 
 Q: How do I measure whether marketing is working?
 A: Pick one primary metric per objective. For awareness, use reach and branded search volume. For consideration, use engagement rate, time on page and returning visitors. For revenue, use qualified leads, cost per acquisition and return on ad spend.Vanity metrics — follower counts, impressions, likes in isolation — tell you a post did something, not that the business grew. Track them as diagnostics, never as goals.
@@ -11560,7 +11560,7 @@ Q: How much does a brand identity cost in India?
 A: For small businesses and startups in India, a basic logo package typically runs from a few thousand rupees to around ₹50,000, while a full identity system — naming support, logo, colour and type system, applications and guidelines — generally starts around ₹50,000 and rises with scope.The variable is depth, not drawing time: strategy, research, application design and documentation are where most of the cost and most of the long-term value sit. gaa-tha scopes identity work to the business stage rather than a fixed price list.
 
 Q: What is gaa-tha and what makes it different?
-A: gaa-tha is a storytelling-led digital marketing, branding and AI agency based in India, working with brands worldwide. What makes us different is the mix: strategy-first thinking, cinematic storytelling and an AI-powered production engine that ships premium creative in days, not months.Founded in 2024, we've delivered 200+ campaigns, 2500+ AI-driven content pieces and 100M+ total reach for 15+ brands.
+A: gaa-tha is a storytelling-led digital marketing, branding and AI agency based in India, working with brands worldwide. What makes us different is the mix: strategy-first thinking, cinematic storytelling and an AI-powered production engine that ships premium creative in days, not months.Founded in 2024, we've delivered 200+ campaigns, 2500+ AI-driven content pieces and 100M+ total reach for 35+ brands.
 
 Q: What does the word “gaa-tha” mean?
 A: “gaa-tha” (गाथा) is a Sanskrit-rooted word meaning story, tale or ballad. We tell your brand's story so well that thumbs stop scrolling, audiences hit follow, and followers become customers.

@@ -24,7 +24,7 @@
     },
     {
       "h2": "Where does Tally fit, and should you keep it?",
-      "html": "<p>Tally is best treated as your accounting and compliance system, and most SMEs that adopt an ERP keep it, at least for the first year. TallyPrime handles GST returns, e-invoicing, e-way bills, TDS and statutory reports well, and almost every Indian chartered accountant knows it. Its limits show in operations: multi-step approvals, production planning, multi-location warehouse control, field sales apps, mobile access for large teams and integrations with Shopify or marketplaces all need add-ons or customisation through TDL.</p>\n<p>Three common patterns:</p>\n<ol>\n<li><strong>Tally only,</strong> for traders and small manufacturers with simple operations and a few users.</li>\n<li><strong>ERP for operations, Tally for books.</strong> Sales, purchase, stock and production run in the ERP; invoices and vouchers sync to Tally daily through its XML interface or a connector, and the CA continues to file from Tally.</li>\n<li><strong>ERP for everything,</strong> once the team and the CA are confident in the ERP’s GST output, with Tally kept read-only for history.</li>\n</ol>\n<p>E-invoicing applies above a turnover threshold (₹5 crore aggregate turnover at the time of writing), so whichever system issues invoices must generate the IRN correctly.</p>"
+      "html": "<p>Tally is best treated as your accounting and compliance system, and most SMEs that adopt an ERP keep it, at least for the first year. TallyPrime handles GST returns, e-invoicing, e-way bills, TDS and statutory reports well, and almost every Indian chartered accountant knows it. Its limits show in operations: multi-step approvals, production planning, multi-location warehouse control, field sales apps, mobile access for large teams and integrations with Shopify or marketplaces all need add-ons or customisation through TDL.</p>\n<p>Three common patterns:</p>\n<ol>\n<li><strong>Tally only,</strong> for traders and small manufacturers with simple operations and a few users.</li>\n<li><strong>ERP for operations, Tally for books.</strong> Sales, purchase, stock and production run in the ERP; invoices and vouchers sync to Tally daily through its XML interface or a connector, and the CA continues to file from Tally.</li>\n<li><strong>ERP for everything,</strong> once the team and the CA are confident in the ERP’s GST output, with Tally kept read-only for history.</li>\n</ol>\n<p>E-invoicing applies above a turnover threshold (<a href=\"https://gstcouncil.gov.in/node/4365\" rel=\"noopener\" target=\"_blank\">₹5 crore aggregate turnover</a> since August 2023), so whichever system issues invoices must generate the IRN correctly.</p>"
     },
     {
       "h2": "What is the difference between Odoo Community and Odoo Enterprise?",
@@ -99,6 +99,23 @@
   "ogImage": "/assets/og/blog/custom-erp-vs-odoo-vs-erpnext-vs-tally.jpg",
   "mark": "ERP",
   "datePublished": "2026-10-22",
-  "dateModified": "2026-10-22",
-  "metaTitle": "Custom ERP vs Odoo vs ERPNext vs Tally for Indian SMEs"
+  "dateModified": "2026-12-24",
+  "metaTitle": "Custom ERP vs Odoo vs ERPNext vs Tally for Indian SMEs",
+  "sources": [
+    {
+      "title": "Notification 10/2023-Central Tax: e-invoicing above ₹5 crore turnover",
+      "publisher": "GST Council",
+      "url": "https://gstcouncil.gov.in/node/4365"
+    },
+    {
+      "title": "Odoo documentation",
+      "publisher": "Odoo",
+      "url": "https://www.odoo.com/documentation/"
+    },
+    {
+      "title": "TallyHelp",
+      "publisher": "Tally Solutions",
+      "url": "https://help.tallysolutions.com/"
+    }
+  ]
 }
