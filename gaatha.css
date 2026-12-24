@@ -2379,3 +2379,4 @@ main > .wrap > .ph { border: 0; border-radius: clamp(24px, 3vw, 40px); }
 .guide-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) { .guide-list { columns: 1; } .rail-m > .shot { flex: 0 0 82%; min-width: 82%; } }
 [data-page="country"] .card-media p { display: block; -webkit-line-clamp: none; overflow: visible; }
+@media (min-width: 900px) { [data-page="author"] .blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

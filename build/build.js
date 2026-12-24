@@ -35,8 +35,14 @@ const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const isFilled = (v) => v != null && String(v).trim() !== '' && !/^TODO-/i.test(String(v).trim());
+// Style and script links carry a mark of the file's content, so a new page never meets an old
+// stylesheet kept by a browser or by Cloudflare (which holds .css and .js for four hours).
+const codeMarks = {};
+const codeMark = (f) => codeMarks[f] || (codeMarks[f] = require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8));
+const freshCode = (html) => html.replace(/((?:href|src)=")(\/?)((?:gaatha[\w-]*|home)\.(?:css|js))(?:\?v=\w+)?"/g, (m, a, slash, f) => (fs.existsSync(path.join(ROOT, f)) ? `${a}${slash}${f}?v=${codeMark(f)}"` : m));
 const write = (rel, html) => {
   if (CHECK_ONLY) return;
+  if (/\.html$/.test(rel)) html = freshCode(html);
   const p = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, html);
@@ -1550,7 +1556,7 @@ function render404() {
 }
 
 /* ------------------------------------------------ sync existing pages */
-const PUBLIC_PAGES = () => fs.readdirSync(ROOT).filter((f) => /^[a-z0-9-]+\.html$/.test(f) && f !== '404.html' && /rel="stylesheet" href="\/?gaatha\.css"/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')) && !/name="robots" content="noindex, nofollow/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+const PUBLIC_PAGES = () => fs.readdirSync(ROOT).filter((f) => /^[a-z0-9-]+\.html$/.test(f) && f !== '404.html' && /rel="stylesheet" href="\/?gaatha\.css(?:\?v=\w+)?"/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')) && !/name="robots" content="noindex, nofollow/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
 const pageNames = () => PUBLIC_PAGES().map((f) => f.replace(/\.html$/, ''));
 function cleanUrl(name) { return name === 'index' ? '/' : '/' + name; }
 function fixLinks(html) {
@@ -1756,7 +1762,7 @@ function syncExistingPages() {
     html = syncChrome(file, html);
     html = syncSocial(html);
     html = syncTitles(html);
-    if (!html.includes(TRACK)) html = html.replace(/<\/body>/, () => `${TRACK}\n</body>`);
+    if (!html.includes('gaatha-track.js')) html = html.replace(/<\/body>/, () => `${TRACK}\n</body>`);
     if (file === 'index.html') {
       // a new render of the film must not be hidden behind the old one in someone's cache
       html = html.replace(/(assets\/gaatha-film[\w-]*\.(?:mp4|webp))(?:\?v=\w+)?/g, (m, f) => stamped(f));
@@ -1796,6 +1802,7 @@ function syncExistingPages() {
     // Hand-placed post cards get the same illustrated covers as the blog list.
     html = html.replace(/(<a class="bpost[^"]*" href="([^"]+)"[^>]*>\s*)<div class="bp-cover (?:cov-\w|has-img)">[\s\S]*?<\/div>/g, (m, open, href) => { const p = posts.concat(blogPosts.map(postFromBlog)).find((x) => x.url === href); return p && p.image ? open + bpCover(p) : m; });
     html = syncFaqSchema(html);
+    html = freshCode(html);
     if (html !== before && !CHECK_ONLY) { fs.writeFileSync(p, html); written.push(file + ' (synced)'); }
   });
 }
