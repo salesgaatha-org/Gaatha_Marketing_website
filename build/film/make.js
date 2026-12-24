@@ -68,7 +68,7 @@ const MASTER = path.join(TMP, REEL ? 'master-reel.mp4' : 'master.mp4');
 async function encode() {
     const master = MASTER;
     /* Instagram compresses again, so it gets plenty to work with. The music is made by music.py, on the beats the scenes are cut to. */
-    if (REEL) { const wav = path.join(TMP, 'music.wav'); await run('python3', [path.join(HERE, 'music.py'), wav]); return ff('-i', master, '-i', wav, '-map', '0:v', '-map', '1:a', '-shortest', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-crf', '17', '-maxrate', '14000k', '-bufsize', '28000k', '-pix_fmt', 'yuv420p', '-g', '60', '-af', 'volume=1.4dB,alimiter=limit=0.82:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', REEL); }
+    if (REEL) { const wav = path.join(TMP, 'music.wav'); await run('python3', [path.join(HERE, 'music.py'), wav]); return ff('-i', master, '-i', wav, '-map', '0:v', '-map', '1:a', '-shortest', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-crf', '17', '-maxrate', '14000k', '-bufsize', '28000k', '-pix_fmt', 'yuv420p', '-g', '60', '-af', 'volume=1.4dB,aresample=192000,alimiter=limit=0.76:attack=2:release=40:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', REEL); }
     /* AV1 for browsers that play it, H.264 for the rest. Ten bits and a little grain keep the soft backdrops free of bands. */
     const enc = (name, vf, codec) => ff('-i', master, ...(vf ? ['-vf', vf] : []), '-an', ...codec, '-g', '90', '-movflags', '+faststart', path.join(ASSETS, name));
     const x264 = (crf, max) => ['-c:v', 'libx264', '-preset', 'slow', '-aq-mode', '3', '-crf', String(crf), '-maxrate', max + 'k', '-bufsize', max * 2 + 'k', '-pix_fmt', 'yuv420p'];
