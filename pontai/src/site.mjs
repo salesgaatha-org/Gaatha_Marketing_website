@@ -473,7 +473,7 @@ const monthly = plans[0].perMonth;
 export const pricing = {
   h2: 'Pay by the month. Save by the year.',
   sub: 'Every plan has everything PONT AI does today. Stay longer and each month costs less. Take the full year and we customise it for your business.',
-  per: 'per month',
+  per: 'per month + GST',
   plans: plans.map((p) => ({ ...p, saving: p.months > 1 ? `You save ${inr((monthly - p.perMonth) * p.months)}` : '' })),
   includedTitle: 'What you get',
   included: [
@@ -491,7 +491,7 @@ export const pricing = {
   customBody: 'PONT AI shaped around how your business works. We agree on what to build with you first.',
   customPlus: 'Everything in the other plans, too',
   choose: 'Choose',
-  note: 'You also need a Claude account. It is yours, and it is not part of these prices.',
+  note: 'GST is extra on all prices and totals. You also need your own Claude account, which is not part of these prices.',
 };
 
 /* ------------------------------------------------------------------ 5.11 FAQ */
@@ -511,7 +511,7 @@ export const faq = {
     ['Can my team use it?', 'Yes, with roles: Super Admin, Admin, User and Viewer. Viewers can look but can\'t post, and admins see everyone\'s activity.'],
     ['Which Claude plan do I need?', 'PONT AI connects to Claude as a custom connector, which works on every Claude plan. We\'ll help you pick the right one in the demo.'],
     ['Which Tally versions are supported?', 'PONT AI works with TallyPrime. Tell us your version and we\'ll confirm before setup.'],
-    ['How much does PONT AI cost?', `${pricing.plans[0].price} per month if you pay monthly, ${pricing.plans[1].price} per month for 3 months, ${pricing.plans[2].price} per month for 6 months, or ${pricing.plans[3].price} per month for 1 year. Every plan has all the features. The 1 year plan is paid upfront for the full year and includes full customisation.`],
+    ['How much does PONT AI cost?', `${pricing.plans[0].price} per month if you pay monthly, ${pricing.plans[1].price} per month for 3 months, ${pricing.plans[2].price} per month for 6 months, or ${pricing.plans[3].price} per month for 1 year. GST is extra. Every plan has all the features. The 1 year plan is paid upfront for the full year and includes full customisation.`],
     // CLAIM: setup time, see CLAIMS.md item 5.
     ['How long does setup take?', 'About 4 to 5 hours, done with our team, in one working day.'],
     ['Does Tally slow down while PONT AI works?', 'Tally pauses briefly while it answers a request, usually a second or two, and a few seconds for very long vouchers.'],

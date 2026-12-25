@@ -747,7 +747,7 @@ function jsonLd() {
       '@type': 'SoftwareApplication', '@id': m.url + '#app', name: m.appName, url: m.url, description: m.description,
       applicationCategory: m.appCategory, operatingSystem: m.operatingSystem, image: m.ogImage, publisher: { '@id': ORG['@id'] },
       offers: S.pricing.plans.map((p) => ({ '@type': 'Offer', name: `PONT AI, ${p.name}`, url: m.url + '#pricing', price: p.total, priceCurrency: 'INR',
-        priceSpecification: { '@type': 'UnitPriceSpecification', price: p.perMonth, priceCurrency: 'INR', unitText: 'month', billingIncrement: 1, referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } } })),
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: p.perMonth, priceCurrency: 'INR', valueAddedTaxIncluded: false, unitText: 'month', billingIncrement: 1, referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } } })),
     },
     ORG, WEBSITE,
     { '@type': 'FAQPage', '@id': m.url + '#faq', mainEntity: S.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
