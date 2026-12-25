@@ -16,12 +16,18 @@ node pontai/build.mjs
 That writes `index.html`, `404.html`, `blogs/`, `faqs/`, `sitemap.xml`,
 `llms.txt` and `llms-full.txt` in this folder (commit them). The build has no
 dependencies (Node 18 or newer). It also refuses copy that breaks the house
-rules: it flags em and en dashes, "TallyBridge", pricing words, banned claims
+rules: it flags em and en dashes, "TallyBridge", the word "free", prices in blog posts, banned claims
 ("bank-grade", "100% secure" and so on), anything other than exactly one `h1`,
 and any internal link that points at a page or anchor that doesn't exist.
 
 Inline markup in the copy: `[[words]]` gives the teal marker highlight and
 `{{words}}` the red emphasis (problem section only).
+
+## Change a price
+
+Prices live in one place: `plans` in `src/site.mjs`. Change `perMonth` there and
+rebuild. The cards, totals, savings, FAQ answer, search data and `llms.txt` all
+follow.
 
 ## Write a blog post
 

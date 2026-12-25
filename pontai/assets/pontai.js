@@ -131,6 +131,8 @@
   /* ---------------------------------------------------------- demo form */
   const form = $('[data-demo-form]');
   if (form) {
+    // A plan's button fills in the plan before the page moves to the form.
+    $$('[data-plan]').forEach((a) => a.addEventListener('click', () => { form.elements.plan.value = a.dataset.plan; }));
     const phoneOk = (v) => {
       let n = v.replace(/[\s\-().]/g, '').replace(/^\+/, '');
       if (/^91\d{10}$/.test(n)) n = n.slice(2);
@@ -156,7 +158,7 @@
       });
       if (firstBad) { firstBad.focus(); return; }
       const f = form.elements;
-      const body = `${form.dataset.intro}\n\nName: ${f.name.value.trim()}\nCompany: ${f.company.value.trim()}\nPhone: ${f.phone.value.trim()}\nI am a: ${f.role.value}\n`;
+      const body = `${form.dataset.intro}\n\nName: ${f.name.value.trim()}\nCompany: ${f.company.value.trim()}\nPhone: ${f.phone.value.trim()}\nI am a: ${f.role.value}\nPlan: ${f.plan.value}\n`;
       location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(body)}`;
     });
     form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') setErr(e.target, ''); });

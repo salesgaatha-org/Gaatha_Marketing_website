@@ -430,6 +430,30 @@ function setup() {
 </section>`;
 }
 
+function pricingSec() {
+  const p = S.pricing;
+  const li = (t) => `<li>${icon('check')}<span>${esc(t)}</span></li>`;
+  return `<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2 class="h2 split">${split(p.h2)}</h2>
+      <p class="sub r">${esc(p.sub)}</p>
+    </div>
+    <div class="plans">${p.plans.map((x) => `<article class="plan r3${x.custom ? ' plan-custom' : ''}">
+      <h3 class="plan-name">${esc(x.name)}</h3>
+      <p class="plan-price"><b class="num">${esc(x.price)}</b> <span>${esc(p.per)}</span></p>
+      <p class="plan-term">${esc(x.term)}</p>
+      <p class="plan-save">${esc(x.saving)}</p>
+      <a class="btn ${x.custom ? 'btn-primary' : 'btn-ghost'}" href="#demo-form" data-plan="${esc(x.name)}"><span>${esc(p.choose)} ${esc(x.months === 1 ? x.name.toLowerCase() : x.name)}</span></a>
+      ${x.custom ? `<div class="plan-extra"><p class="plan-extra-t">${icon('settings')}<span>${esc(p.customTitle)}</span></p><p>${esc(p.customBody)}</p></div>` : ''}
+      <p class="plan-k">${esc(x.custom ? p.customPlus : p.includedTitle)}</p>
+      <ul>${p.included.map(li).join('')}</ul>
+    </article>`).join('')}</div>
+    <p class="plan-note r">${icon('info')}<span>${esc(p.note)}</span></p>
+  </div>
+</section>`;
+}
+
 function faqSec() {
   const f = S.faq;
   return `<section class="faq" id="faq">
@@ -456,13 +480,14 @@ function cta() {
           <li><a href="mailto:${S.contact.email}">${icon('mail')}<span>${esc(S.contact.email)}</span></a></li>
           ${S.contact.phones.map((p) => `<li><a href="${p.href}">${icon('phone')}<span>${nb(p.label)}</span></a></li>`).join('')}
         </ul>
-        <form class="demo-form r" novalidate data-demo-form data-to="${S.contact.email}" data-subject="${esc(f.subject)}" data-intro="${esc(f.bodyIntro)}">
+        <form class="demo-form r" id="demo-form" novalidate data-demo-form data-to="${S.contact.email}" data-subject="${esc(f.subject)}" data-intro="${esc(f.bodyIntro)}">
           <p class="form-title">${esc(f.title)}</p>
           <div class="fgrid">
             <div class="field"><label for="df-name">${esc(f.name)}</label><input id="df-name" name="name" type="text" autocomplete="name" required aria-describedby="df-name-err"><span class="ferr" id="df-name-err" data-msg="${esc(f.requiredError)}"></span></div>
             <div class="field"><label for="df-company">${esc(f.company)}</label><input id="df-company" name="company" type="text" autocomplete="organization" required aria-describedby="df-company-err"><span class="ferr" id="df-company-err" data-msg="${esc(f.requiredError)}"></span></div>
             <div class="field"><label for="df-phone">${esc(f.phone)}</label><input id="df-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="df-phone-hint df-phone-err"><span class="fhint" id="df-phone-hint">${esc(f.phoneHint)}</span><span class="ferr" id="df-phone-err" data-msg="${esc(f.phoneError)}" data-req="${esc(f.requiredError)}"></span></div>
             <div class="field"><label for="df-role">${esc(f.role)}</label><select id="df-role" name="role">${f.roles.map((r) => `<option>${esc(r)}</option>`).join('')}</select></div>
+            <div class="field field-wide"><label for="df-plan">${esc(f.plan)}</label><select id="df-plan" name="plan">${[f.planUnsure, ...S.pricing.plans.map((p) => p.name)].map((r) => `<option>${esc(r)}</option>`).join('')}</select></div>
           </div>
           <button class="btn btn-ghost-dark" type="submit">${icon('send')}<span>${esc(f.submit)}</span></button>
           <p class="form-note">${esc(f.note)}</p>
@@ -721,6 +746,8 @@ function jsonLd() {
     {
       '@type': 'SoftwareApplication', '@id': m.url + '#app', name: m.appName, url: m.url, description: m.description,
       applicationCategory: m.appCategory, operatingSystem: m.operatingSystem, image: m.ogImage, publisher: { '@id': ORG['@id'] },
+      offers: S.pricing.plans.map((p) => ({ '@type': 'Offer', name: `PONT AI, ${p.name}`, url: m.url + '#pricing', price: p.total, priceCurrency: 'INR',
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: p.perMonth, priceCurrency: 'INR', unitText: 'month', billingIncrement: 1, referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } } })),
     },
     ORG, WEBSITE,
     { '@type': 'FAQPage', '@id': m.url + '#faq', mainEntity: S.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -813,6 +840,7 @@ ${who()}
 ${security()}
 ${proof()}
 ${setup()}
+${pricingSec()}
 ${faqSec()}
 ${cta()}
 </main>
@@ -1091,6 +1119,7 @@ function llms() {
     ...S.checks.more.map((c) => `${c.title} ${c.body}`),
     `Security: ${S.security.sub} ${S.security.tiles.map((t) => t.title).join(' ')}`,
     `Setup: ${S.setup.sub} Needs: ${S.setup.need.map((n) => n.text).join('; ')}.`,
+    `Price: ${landingAnswer('How much does PONT AI cost?')} ${S.pricing.note}`,
     `Not yet supported: ${landingAnswer('What can\'t it do yet?')}`,
   ];
   return `# PONT AI
@@ -1105,7 +1134,7 @@ ${facts.map((f) => `- ${f}`).join('\n')}
 
 ## Pages
 
-- [PONT AI home](${m.url}): what PONT AI does, how it works, checks, security, setup.
+- [PONT AI home](${m.url}): what PONT AI does, how it works, checks, security, setup, prices.
 - [FAQs](${FP.url}): ${FP.description}
 - [Blog](${BP.url}): ${BP.description}
 
@@ -1141,7 +1170,7 @@ function lint(html, name) {
   const problems = [];
   if (/[\u2013\u2014]/.test(html)) problems.push('em or en dash found');
   if (/tallybridge/i.test(html)) problems.push('"TallyBridge" found');
-  if (/(₹|Rs\.?)\s?\d+(\.\d+)?\s?\/\s?(mo|month|year)|pricing|free trial|\bfree\b/i.test(text)) problems.push('pricing language found');
+  if (/free trial|\bfree\b/i.test(text)) problems.push('"free" found');
   if (/bank-grade|military-grade|100% secure|zero impact|maker-checker|approval workflow/i.test(text)) problems.push('banned claim found');
   if (name.endsWith('.html') && (html.match(/<h1[\s>]/g) || []).length !== 1) problems.push('page must have exactly one h1');
   if (problems.length) { console.error(`${name}: ${problems.join('; ')}`); process.exitCode = 1; }
@@ -1186,6 +1215,8 @@ const out = {
 const blogDir = path.join(ROOT, 'blogs');
 if (fs.existsSync(blogDir)) for (const d of fs.readdirSync(blogDir, { withFileTypes: true })) if (d.isDirectory() && !POSTS.some((p) => p.slug === d.name)) fs.rmSync(path.join(blogDir, d.name), { recursive: true });
 for (const [f, txt] of Object.entries(out)) lint(txt, f);
+// Prices live in src/site.mjs only, so a post can never show an old one.
+for (const p of POSTS) if (/pricing|per month|\/\s?(mo|month|year)\b/i.test(p.body + p.summary)) { console.error(`blogs/${p.slug}: price wording found`); process.exitCode = 1; }
 checkLinks(out);
 for (const [f, txt] of Object.entries(out)) {
   fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true });

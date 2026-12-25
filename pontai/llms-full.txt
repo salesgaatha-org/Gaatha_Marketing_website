@@ -20,11 +20,12 @@ PONT AI is a product of gaa-tha (Gaatha Global Marketing Private Limited, Gujara
 - Past entries are never touched. PONT AI never edits, cancels or deletes existing vouchers. Changes to old entries stay in your hands, in Tally.
 - Security: PONT AI was designed around one rule: Tally's data stays on your own computer. Everything else is built to protect that. Data stays on your machine. No open ports. Hosted on AWS in Mumbai. Independently penetration tested. Every client walled off. Encrypted secrets. Tamper-proof history. Secure sign-in.
 - Setup: Our team sets everything up with you, in about 4 to 5 hours. Needs: TallyPrime running on Windows; An internet connection on the Tally computer; A Claude account (custom connectors work on every Claude plan); Tell us your Tally version and we'll confirm it before setup..
+- Price: ₹11,500 per month if you pay monthly, ₹10,000 per month for 3 months, ₹9,000 per month for 6 months, or ₹7,500 per month for 1 year. Every plan has all the features. The 1 year plan is paid upfront for the full year and includes full customisation. You also need a Claude account. It is yours, and it is not part of these prices.
 - Not yet supported: Purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing. Voice notes and PDF bills are coming soon.
 
 ## Pages
 
-- [PONT AI home](https://pontai.gaa-tha.com/): what PONT AI does, how it works, checks, security, setup.
+- [PONT AI home](https://pontai.gaa-tha.com/): what PONT AI does, how it works, checks, security, setup, prices.
 - [FAQs](https://pontai.gaa-tha.com/faqs/): Answers about automating Tally with AI: posting entries from plain words and bill photos, GST, Claude and ChatGPT, data safety, teams, setup and limits.
 - [Blog](https://pontai.gaa-tha.com/blogs/): Practical guides for Indian businesses, CAs and accountants: automate Tally entries, billing and GST, and use Claude for accounting, safely.
 
@@ -352,6 +353,12 @@ Link: https://pontai.gaa-tha.com/faqs/#q-client-limits
 TallyPrime running on Windows, an internet connection on the Tally computer and a Claude account. Tell us your Tally version and we'll confirm it before setup.
 
 Link: https://pontai.gaa-tha.com/faqs/#q-requirements
+
+### How much does PONT AI cost?
+
+₹11,500 per month if you pay monthly, ₹10,000 per month for 3 months, ₹9,000 per month for 6 months, or ₹7,500 per month for 1 year. Every plan has all the features. The 1 year plan is paid upfront for the full year and includes full customisation.
+
+Link: https://pontai.gaa-tha.com/faqs/#q-price
 
 ### How long does setup take?
 

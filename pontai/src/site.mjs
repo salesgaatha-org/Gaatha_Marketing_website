@@ -8,7 +8,7 @@
  *   [[words]]  teal marker highlight (sweeps in on scroll)
  *   {{words}}  warn red emphasis (problem section only)
  *
- * House rules (from the brief): no pricing, no em dashes, Indian number
+ * House rules (from the brief): prices only in `pricing` below, no em dashes, Indian number
  * formatting, invented names only (see DEMO_NAMES), no real screenshots.
  * Claims the team must recheck before launch are tagged CLAIM and listed in
  * pontai/CLAIMS.md.
@@ -86,6 +86,7 @@ export const nav = [
   { label: 'Features', href: '#features' },
   { label: 'Who it\'s for', href: '#who' },
   { label: 'Security', href: '#security' },
+  { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Blogs', href: '/blogs/' },
 ];
@@ -95,6 +96,7 @@ export const navContent = [
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'Features', href: '/#features' },
   { label: 'Security', href: '/#security' },
+  { label: 'Pricing', href: '/#pricing' },
   { label: 'Blogs', href: '/blogs/' },
   { label: 'FAQs', href: '/faqs/' },
 ];
@@ -452,6 +454,46 @@ export const setup = {
   ],
 };
 
+/* ----------------------------------------------------------------- Pricing */
+/* Change a price here only. Totals and savings on the page, the FAQ answer, the
+   search data and llms.txt are all worked out from `perMonth` and `months`. */
+const inr = (n) => '₹' + n.toLocaleString('en-IN');
+const plans = [
+  { id: 'monthly', name: 'Monthly', months: 1, perMonth: 11500, term: 'Pay month by month.' },
+  { id: 'three', name: '3 months', months: 3, perMonth: 10000 },
+  { id: 'six', name: '6 months', months: 6, perMonth: 9000 },
+  { id: 'year', name: '1 year', months: 12, perMonth: 7500, custom: true },
+].map((p) => ({
+  ...p,
+  price: inr(p.perMonth),
+  total: p.perMonth * p.months,
+  term: p.term || `${inr(p.perMonth * p.months)} for ${p.custom ? 'the full year, paid upfront' : p.name}.`,
+}));
+const monthly = plans[0].perMonth;
+export const pricing = {
+  h2: 'Pay by the month. Save by the year.',
+  sub: 'Every plan has everything PONT AI does today. Stay longer and each month costs less. Take the full year and we customise it for your business.',
+  per: 'per month',
+  plans: plans.map((p) => ({ ...p, saving: p.months > 1 ? `You save ${inr((monthly - p.perMonth) * p.months)}` : '' })),
+  includedTitle: 'What you get',
+  included: [
+    'Receipts, payments, contra and journal entries',
+    'Sales invoices with GST, credit notes and orders',
+    'Purchase bills from a photo, and debit notes',
+    'Excel and CSV sheets posted for you',
+    'Balances, ledgers, ageing and GST summary, as PDF or Excel',
+    'Every entry checked before and verified after',
+    'Many companies, always kept apart',
+    'Team roles and a full activity history',
+    'Set up with our team in one working day',
+  ],
+  customTitle: 'Full customisation',
+  customBody: 'PONT AI shaped around how your business works. We agree on what to build with you first.',
+  customPlus: 'Everything in the other plans, too',
+  choose: 'Choose',
+  note: 'You also need a Claude account. It is yours, and it is not part of these prices.',
+};
+
 /* ------------------------------------------------------------------ 5.11 FAQ */
 export const faq = {
   h2: 'Questions, answered.', // TODO(content): the brief gives no FAQ heading; confirm.
@@ -469,6 +511,7 @@ export const faq = {
     ['Can my team use it?', 'Yes, with roles: Super Admin, Admin, User and Viewer. Viewers can look but can\'t post, and admins see everyone\'s activity.'],
     ['Which Claude plan do I need?', 'PONT AI connects to Claude as a custom connector, which works on every Claude plan. We\'ll help you pick the right one in the demo.'],
     ['Which Tally versions are supported?', 'PONT AI works with TallyPrime. Tell us your version and we\'ll confirm before setup.'],
+    ['How much does PONT AI cost?', `${pricing.plans[0].price} per month if you pay monthly, ${pricing.plans[1].price} per month for 3 months, ${pricing.plans[2].price} per month for 6 months, or ${pricing.plans[3].price} per month for 1 year. Every plan has all the features. The 1 year plan is paid upfront for the full year and includes full customisation.`],
     // CLAIM: setup time, see CLAIMS.md item 5.
     ['How long does setup take?', 'About 4 to 5 hours, done with our team, in one working day.'],
     ['Does Tally slow down while PONT AI works?', 'Tally pauses briefly while it answers a request, usually a second or two, and a few seconds for very long vouchers.'],
@@ -504,6 +547,8 @@ export const cta = {
     requiredError: 'Please fill in this field.',
     role: 'I am a',
     roles: ['Business owner', 'Multi-company owner', 'CA', 'Accounting firm', 'Bookkeeping firm'],
+    plan: 'Plan',
+    planUnsure: 'Not sure yet',
     submit: 'Email my demo request',
     note: 'This opens your email app with the details filled in. Nothing is stored on this page.',
     subject: 'PONT AI demo request',
@@ -524,6 +569,7 @@ export const footer = {
     { label: 'Features', href: '#features' },
     { label: 'Who it\'s for', href: '#who' },
     { label: 'Security', href: '#security' },
+    { label: 'Pricing', href: '#pricing' },
     { label: 'Book a demo', href: '#demo' },
   ],
   learnTitle: 'Learn',

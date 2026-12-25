@@ -2,7 +2,7 @@
  * PONT AI FAQ page (pontai.gaa-tha.com/faqs/): every question and answer.
  *
  * Same house rules as src/site.mjs: only facts that site.mjs already states,
- * no pricing, no em dashes, invented example names only. Questions marked
+ * prices only through the landing page's answer, no em dashes, invented example names only. Questions marked
  * `landing` reuse the landing page's answer word for word, so the two never
  * drift apart. Each question gets a stable anchor (#q-...) built from `id`,
  * so links to a single answer keep working: change the wording, keep the id.
@@ -116,6 +116,7 @@ export const faqGroups = [
     id: 'setup', icon: 'settings', title: 'Setup and requirements',
     items: [
       { id: 'requirements', q: 'What do I need to use PONT AI?', a: 'TallyPrime running on Windows, an internet connection on the Tally computer and a Claude account. Tell us your Tally version and we\'ll confirm it before setup.' },
+      { id: 'price', q: 'How much does PONT AI cost?', a: landing('How much does PONT AI cost?') },
       { id: 'setup-time', q: 'How long does setup take?', a: landing('How long does setup take?') },
       { id: 'setup-steps', q: 'What happens during setup?', a: 'Our team does it with you: we create your PONT AI account, install PONT AI on your Tally computer or server along with the desktop app, then add PONT AI to Claude and check that it can reach Tally.' },
       { id: 'versions', q: 'Which Tally versions are supported?', a: landing('Which Tally versions are supported?') },
