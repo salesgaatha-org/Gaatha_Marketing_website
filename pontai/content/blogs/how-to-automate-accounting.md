@@ -96,7 +96,7 @@ Judgement, review and filing. PONT AI posts checked entries, but it does not dec
 
 What changes is the review. When entries go in the day they happen and reports are a question away, your accountant can look over the books every week instead of untangling them at year end.
 
-PONT AI is honest about its limits. Today it does not post purchase invoices without a purchase order, stock journals, batch-wise items, RCM, TDS or TCS, and it does not create stock items, change prices or file GST returns. Voice notes are coming soon.
+PONT AI is honest about its limits. RCM, TCS and changing item prices are not supported, and filing GST returns stays with you or your CA. Voice notes are coming soon.
 
 ## How do you get started with PONT AI?
 

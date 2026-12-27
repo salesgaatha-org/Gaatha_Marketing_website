@@ -16,7 +16,7 @@ faq:
 - q: Is AI safe for accounting?
   a: With PONT AI, yes for routine Tally entries. The AI understands your request, while names, tax and totals come from your own masters, and every entry is read back from Tally after posting.
 - q: Can AI do bookkeeping?
-  a: With PONT AI, Claude can post receipts, payments, contra and journal entries, sales invoices, credit notes, orders and purchase invoices against a purchase order into TallyPrime, each checked and verified. Reconciliation, tax filing and sign-off stay with you and your accountant.
+  a: With PONT AI, Claude can post receipts, payments, contra and journal entries, sales invoices, credit notes, orders and purchase invoices into TallyPrime, each checked and verified. Tax filing and sign-off stay with you and your accountant.
 - q: What stops AI from making mistakes in my books?
   a: PONT AI's checks. Names must match Tally exactly, tax and totals are recalculated from your masters, debits must equal credits, duplicates are blocked and every entry is read back and compared line by line after saving.
 - q: Does PONT AI store my Tally data in the cloud?
@@ -32,11 +32,11 @@ This guide walks through each safeguard PONT AI gives you, where your data goes 
 
 ## Can AI do bookkeeping safely in Tally?
 
-With PONT AI, AI can do routine bookkeeping in Tally safely, because every entry is checked against your books before it is posted and verified after. Receipts, payments, contra and journal entries, sales invoices, credit notes, orders and purchase invoices against a purchase order are all covered.
+With PONT AI, AI can do routine bookkeeping in Tally safely, because every entry is checked against your books before it is posted and verified after. Receipts, payments, contra and journal entries, sales invoices, credit notes, orders and purchase invoices are all covered.
 
 What makes it safe is not the AI being clever. It is how PONT AI is designed: Claude interprets your words, and your books are the source of truth. A chat assistant by itself can't reach or post into your Tally books. PONT AI is what connects Claude to TallyPrime, with its checks in between.
 
-Some things stay with people: judgement calls on how to treat a transaction, corrections to past entries, reconciliation, tax filing and final sign-off.
+Some things stay with people: judgement calls on how to treat a transaction, corrections to past entries, tax filing and final sign-off.
 
 ## What mistakes does PONT AI guard against?
 
@@ -98,7 +98,7 @@ If you handle several companies, name the company once per chat, for example "co
 
 With PONT AI, AI is the interpreter and your books are the source of truth. Names, tax and totals come from your masters, debits equal credits, every entry is read back, duplicates and wrong companies are refused and past vouchers are never touched. Your Tally data stays on your own machine, and judgement and sign-off stay with people.
 
-PONT AI is also honest about what it can't do yet: purchase invoices without a purchase order, stock journals, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing. If you want to see how it would handle your kind of entries, read [how to automate Tally](/blogs/how-to-automate-tally/) or the [FAQs](/faqs/).
+PONT AI is also honest about what it doesn't do: RCM, TCS, changing item prices and filing GST returns. If you want to see how it would handle your kind of entries, read [how to automate Tally](/blogs/how-to-automate-tally/) or the [FAQs](/faqs/).
 
 Book a demo to watch PONT AI check, post and read back entries on sample books, live. Setup is done with our team in one working day, in about 4 to 5 hours.
 

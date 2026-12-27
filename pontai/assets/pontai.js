@@ -100,7 +100,7 @@
   });
 
   /* ---------------------------------------------------------- faq */
-  $$('.fx-g').forEach((g) => g.addEventListener('toggle', () => refreshSoon()));
+  $$('.cmp, .cmp-g').forEach((g) => g.addEventListener('toggle', () => refreshSoon()));
   $$('.acc-btn').forEach((b) => b.addEventListener('click', () => {
     const open = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', String(open));

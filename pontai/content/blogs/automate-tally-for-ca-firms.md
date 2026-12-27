@@ -10,7 +10,7 @@ takeaways:
 - A request with no company, a name that doesn't match or a company that isn't open is refused.
 - Each entry is checked against that client's own masters and read back from Tally after posting.
 - Roles and a tamper-proof activity history show who entered what, for which client.
-- TDS, RCM and GST return filing stay with the firm.
+- RCM, TCS and filing returns stay with the firm.
 related: how-to-automate-accounting, excel-to-tally, is-ai-safe-for-accounting
 faq:
 - q: Can one person post entries for many clients in Tally using AI?
@@ -18,13 +18,13 @@ faq:
 - q: How does PONT AI stop entries going into the wrong client's company?
   a: A request with no company named, a company name that does not exactly match, or a company that is not open in Tally is refused, and nothing is posted. Every reply starts with the company name.
 - q: Can I control what my staff can do?
-  a: Yes. Staff get one of four roles: Super Admin, Admin, User or Viewer. Viewers can look but never post, admins see everyone's activity and staff see their own. Limiting each staff member to chosen clients is coming soon.
+  a: Yes. Staff get one of four roles: Super Admin, Admin, User or Viewer. Viewers can look but never post, admins see everyone's activity and staff see their own. From the 3 month plan, each staff member can be limited to chosen clients.
 - q: Does it work if our client companies are on a Tally server used over Remote Desktop?
   a: Yes. PONT AI works with Tally on a server and Remote Desktop. Staff should disconnect their Remote Desktop session rather than sign out, so Tally keeps running.
 - q: Can it handle service clients with no stock?
   a: Yes. PONT AI works for service businesses, for example a sales invoice for professional fees with GST and no stock items.
 - q: Does PONT AI handle TDS or file GST returns for clients?
-  a: No. TDS, TCS, RCM and GST return filing are not supported, so that work stays with the firm. PONT AI can give you registers and a GST summary per client to support it.
+  a: It prepares, you file. From the 3 month plan, PONT AI matches TDS and puts the data in order for the return. It also gives you registers and a GST summary per client. TCS and RCM are not supported, and filing stays with the firm.
 ---
 CA and accounting firms can automate client entries in Tally with PONT AI. You name the client company once in a Claude chat, then type entries in plain words or attach bills and Excel sheets. PONT AI checks each one against that client's own books, posts it into TallyPrime and reads it back, and it refuses any request where the client is unclear, so nothing lands in the wrong books.
 
@@ -88,7 +88,7 @@ PONT AI gives your firm roles and a full history of who entered what.
 - **Four roles.** Super Admin, Admin, User and Viewer. Viewers can look but never post, which suits someone who only needs balances and reports.
 - **Activity you can review.** Admins see everyone's activity and staff see their own. Every request and entry is recorded in a tamper-proof history on your machine: who asked, when, what was posted and the result.
 - **Staff in one place.** Add, disable and reset staff in the PONT AI desktop app.
-- **Coming soon.** Limiting each staff member to chosen clients.
+- **Client limits.** From the 3 month plan, each staff member can be limited to chosen clients.
 
 A senior can review a junior's day from the activity history and the client's registers, without asking around.
 
@@ -109,7 +109,7 @@ pontai: Shah Consulting Services: Done. Sales invoice no. 58 posted. Mehta Trade
 
 ## What still needs the firm's own judgement?
 
-Classification, compliance and advice stay with the firm. PONT AI does not handle TDS, TCS or RCM, does not file GST returns, and does not yet post purchase invoices without a purchase order, stock journals or batch-wise items. It does not create stock items or change prices. Voice notes are coming soon.
+Classification, compliance and advice stay with the firm. PONT AI does not handle TCS or RCM, change item prices or file GST returns. Voice notes are coming soon.
 
 What changes is where your team's hours go: less time switching companies and keying bills, more time reviewing books and advising clients. Setup is done with the PONT AI team in one working day, about 4 to 5 hours. You need TallyPrime on Windows with the client companies open, internet on the Tally computer and a Claude account. Book a demo and we will show PONT AI working across sample client companies. See also [who PONT AI is for](/#who) and [how to automate accounting](/blogs/how-to-automate-accounting/).
 

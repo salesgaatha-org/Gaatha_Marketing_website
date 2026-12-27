@@ -56,7 +56,7 @@ you: payment 40000 to patel pharma distributors from city bank
 pontai: ABC International Pvt Ltd. Nothing posted yet. Two ledgers match "city bank": City Bank Ltd Current A/c and City Bank Ltd OD A/c. Which one should I use?
 :::
 
-PONT AI posts receipts, payments, contra and journal entries, sales invoices with GST worked out, credit notes, sales and purchase orders, purchase invoices against a purchase order, debit notes and new customers and suppliers with GSTIN and state. The full list is in the [features section](/#features).
+PONT AI posts receipts, payments, contra and journal entries, sales invoices with GST worked out, credit notes, sales and purchase orders, purchase invoices with or without a purchase order, debit notes and new customers and suppliers with GSTIN and state. The full list is in the [features section](/#features).
 
 ## What happens when you snap a bill?
 
@@ -102,7 +102,7 @@ Your Tally data stays on your computer, and nothing on your network is opened to
 
 PONT AI suits business owners, owners with several companies, CAs with many clients, and accounting and bookkeeping firms with teams, as long as the books are in TallyPrime. If you use ChatGPT for other work, nothing here asks you to change that. For your Tally entries and answers from your books, PONT AI in Claude is the way.
 
-It can't do everything yet. Purchase invoices without a purchase order, stock journals, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing are not supported. Voice notes are coming soon.
+It can't do everything yet. RCM, TCS and changing item prices are not supported, and filing GST returns stays with you or your CA. Voice notes are coming soon.
 
 :::note
 You need TallyPrime running on Windows with your company open, an internet connection on the Tally computer and a Claude account.

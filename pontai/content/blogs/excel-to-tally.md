@@ -22,7 +22,7 @@ faq:
 - q: Will an Excel import through PONT AI create new ledgers in Tally?
   a: Not by guessing. If a name in the sheet doesn't match Tally exactly, nothing is posted and you get the closest matches to choose from.
 - q: Can PONT AI import a sheet of purchase bills?
-  a: Purchase invoices are posted against a purchase order, with the supplier's invoice number and date. Purchase invoices without a purchase order are not supported yet.
+  a: Yes. Purchase invoices are posted with the supplier's invoice number and date, against a purchase order or without one.
 ---
 The simplest way to import Excel data into Tally without mistakes is PONT AI: attach the Excel or CSV sheet in Claude, and PONT AI checks every row against your books, posts it into TallyPrime and reads it back. You can also use the PONT AI desktop app's checked import. Either way, names are matched exactly, GST is worked out from your own masters and the same bill is never posted twice.
 
@@ -108,7 +108,7 @@ You can also ask for a party's ledger for the month, the GST summary for the per
 
 ## What can't PONT AI import from Excel yet?
 
-PONT AI posts purchase invoices only against a purchase order, with the supplier's invoice number and date, so a sheet of purchase bills without orders is not supported yet. It does not post stock journals, batch-wise items, RCM, TDS or TCS entries, and it does not create stock items or change prices.
+PONT AI posts purchase invoices with the supplier's invoice number and date, against a purchase order or without one. It does not post RCM or TCS entries, and it does not change item prices.
 
 For billing sheets in particular, see [how to automate billing in Tally](/blogs/how-to-automate-billing/), and for the wider picture, [how to automate Tally](/blogs/how-to-automate-tally/).
 

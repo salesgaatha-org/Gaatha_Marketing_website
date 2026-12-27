@@ -20,7 +20,7 @@ faq:
 - q: Does PONT AI work with ChatGPT?
   a: No. PONT AI works with Claude, the AI assistant made by Anthropic, in Claude on the web, desktop or phone app.
 - q: Which entries can PONT AI post into Tally today?
-  a: Receipts, payments, contra and journal entries, sales invoices with GST, credit notes, sales and purchase orders, purchase invoices against a purchase order, debit notes and new parties. Purchase invoices without a purchase order, stock journals, RCM, TDS and TCS are not supported yet.
+  a: Receipts, payments, contra and journal entries, sales invoices with GST, credit notes, sales and purchase orders, purchase invoices with or without a purchase order, debit notes and new parties. RCM and TCS are not supported.
 - q: What do I need to automate Tally with PONT AI?
   a: TallyPrime running on Windows with your company open, an internet connection on the Tally computer and a Claude account. Our team sets PONT AI up with you in one working day, in about 4 to 5 hours.
 - q: Will PONT AI change my old entries in Tally?
@@ -78,7 +78,7 @@ PONT AI covers the entries most businesses key in every day, from a typed senten
 | Sales invoices | Items, with GST worked out automatically |
 | Credit notes | Sales returns, with items |
 | Sales orders and purchase orders | With items and quantities |
-| Purchase invoices | Against a purchase order, with the supplier's invoice number and date |
+| Purchase invoices | With or without a purchase order, with the supplier's invoice number and date |
 | Debit notes | Purchase returns, against a purchase invoice |
 | New customers and suppliers | With GSTIN, registration type and state |
 
@@ -124,7 +124,7 @@ More on the [who it's for section](/#who).
 
 ## What can't PONT AI automate in Tally yet?
 
-PONT AI is honest about its limits. Today it does not post purchase invoices without a purchase order, stock journals, batch-wise items, RCM, TDS or TCS entries. It does not create stock items or change prices, and it does not file GST returns.
+PONT AI is honest about its limits. It does not post RCM or TCS entries, change item prices or file GST returns.
 
 :::note
 Voice notes are coming soon. Until then, type the entry or send a photo of the bill.

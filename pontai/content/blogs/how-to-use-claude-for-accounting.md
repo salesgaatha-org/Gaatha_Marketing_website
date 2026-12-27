@@ -58,7 +58,7 @@ Claude with PONT AI posts the everyday entries you would otherwise key in by han
 - Sales invoices with items, with GST worked out automatically
 - Credit notes (sales returns) with items
 - Sales orders and purchase orders
-- Purchase invoices against a purchase order, with the supplier's invoice number and date
+- Purchase invoices, with or without a purchase order, with the supplier's invoice number and date
 - Debit notes (purchase returns) against a purchase invoice
 - New customers and suppliers, with GSTIN, registration type and state
 - Long vouchers, up to 1,000 item lines in one voucher
@@ -126,7 +126,7 @@ PONT AI suits anyone whose books are in TallyPrime: business owners with one com
 
 Some honest limits:
 
-- **Not supported yet:** purchase invoices without a purchase order, stock journals, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing.
+- **Not supported:** RCM, TCS, changing item prices and filing GST returns.
 - **Coming soon, not available today:** voice notes.
 - **Tally must be running** with your company open. It pauses for a second or two while it answers a request.
 

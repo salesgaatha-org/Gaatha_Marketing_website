@@ -31,10 +31,9 @@ follow.
 
 ## Change what a plan includes
 
-`src/plans.mjs` holds the full feature table and `pricing.cards` in `src/site.mjs`
-the short lists on the cards. When a feature goes live, change its word to `live`
-in `plans.mjs` and move its line to "Ready today" on the card. Keep the clock on
-anything that does not work yet: people pay for these plans upfront.
+`src/plans.mjs` holds the table behind "Compare plans" and `pricing.cards` in
+`src/site.mjs` the lists on the cards. The word after each feature is the first
+plan that has it. Only list features that work: people pay for plans upfront.
 
 ## Write a blog post
 
