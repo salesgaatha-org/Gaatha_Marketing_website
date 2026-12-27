@@ -124,6 +124,15 @@
     }
 
     /* ---- Contact form ------------------------------------------------------ */
+    /* A mobile number we can call or WhatsApp, or '' if it is not one. Without a
+       country code it must be an Indian mobile: 10 digits, starting 6 to 9. */
+    function cleanPhone(v) {
+        var n = String(v).replace(/[\s\-().]/g, '').replace(/^00/, '+');
+        if (/^(?:\+?91|0)?[6-9]\d{9}$/.test(n)) n = '+91' + n.slice(-10);
+        if (!/^\+[1-9]\d{7,14}$/.test(n) || (/^\+91/.test(n) && !/^\+91[6-9]\d{9}$/.test(n))) return '';
+        return /(\d)\1{7,}/.test(n) ? '' : n;
+    }
+
     function wireContactForm() {
         var form = document.querySelector('form.cform');
         if (!form) return;
@@ -159,10 +168,16 @@
             var el = form.querySelector('[name="' + name + '"]'), box = el && el.closest('.field');
             if (!box) return;
             var note = box.querySelector('.field-err');
-            if (!msg) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); if (note) note.remove(); return; }
+            var hint = box.querySelector('.field-hint'), hintId = hint ? hint.id : '';
+            if (!msg) {
+                el.removeAttribute('aria-invalid');
+                if (hintId) el.setAttribute('aria-describedby', hintId); else el.removeAttribute('aria-describedby');
+                if (note) note.remove();
+                return;
+            }
             if (!note) { note = document.createElement('p'); note.className = 'field-err'; note.id = el.id + '-err'; box.appendChild(note); }
             note.textContent = msg;
-            el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', note.id);
+            el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', (hintId + ' ' + note.id).trim());
         }
         form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid')) mark(e.target.name, ''); });
 
@@ -174,6 +189,7 @@
             };
             var data = {
                 name: get('name'),
+                phone: cleanPhone(get('phone')),
                 email: get('email'),
                 company: get('company'),
                 budget: get('budget'),
@@ -185,6 +201,7 @@
 
             var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
             mark('name', data.name ? '' : 'Please add your name.');
+            mark('phone', data.phone ? '' : get('phone') ? 'Please check the number. Outside India, start with your country code, like +1.' : 'Please add your mobile number, so we can call you.');
             mark('email', emailOk ? '' : 'Please add a valid email, so we can reply.');
             mark('message', data.message ? '' : 'Tell us a line or two about the project.');
             var bad = form.querySelector('[aria-invalid]');
@@ -213,7 +230,7 @@
                 // Fallback: open the user's mail client so the lead is never lost.
                 var subject = encodeURIComponent('New project enquiry — ' + (data.company || data.name));
                 var body = encodeURIComponent(
-                    'Name: ' + data.name + '\nEmail: ' + data.email +
+                    'Name: ' + data.name + '\nMobile: ' + data.phone + '\nEmail: ' + data.email +
                     '\nCompany: ' + data.company + '\nBudget: ' + data.budget +
                     '\nService: ' + data.service +
                     '\n\n' + data.message

@@ -138,7 +138,7 @@
       let n = v.replace(/[\s\-().]/g, '').replace(/^\+/, '');
       if (/^91\d{10}$/.test(n)) n = n.slice(2);
       else if (/^0\d{10}$/.test(n)) n = n.slice(1);
-      return /^[1-9]\d{9}$/.test(n); // 10 digits: mobile (6 to 9) or landline with STD code
+      return /^[6-9]\d{9}$/.test(n); // Indian mobile: 10 digits, starting 6 to 9
     };
     const setErr = (input, msg) => {
       const err = d.getElementById(input.id + '-err');

@@ -477,9 +477,14 @@ html.intro-on .intro{display:block;position:fixed;inset:0;z-index:9999;backgroun
               <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
             </div>
             <div class="field">
-              <label for="cf-email">Email</label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+              <label for="cf-phone">Mobile number</label>
+              <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" aria-describedby="cf-phone-hint" required>
+              <p class="field-hint" id="cf-phone-hint">Outside India? Start with your country code, like +1.</p>
             </div>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
           </div>
           <div class="field">
             <label for="cf-service">I need help with</label>

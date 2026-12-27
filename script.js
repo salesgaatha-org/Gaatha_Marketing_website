@@ -238,12 +238,17 @@ if (contactForm) {
         // Get form values
         const name = document.getElementById('name').value.trim();
         const email = document.getElementById('email').value.trim();
+        // Same rule as cleanPhone() in gaatha-data.js: Indian mobile, or any number with its country code.
+        let phone = document.getElementById('phone').value.replace(/[\s\-().]/g, '').replace(/^00/, '+');
+        if (/^(?:\+?91|0)?[6-9]\d{9}$/.test(phone)) phone = '+91' + phone.slice(-10);
+        const phoneOk = /^\+[1-9]\d{7,14}$/.test(phone) && (!phone.startsWith('+91') || /^\+91[6-9]\d{9}$/.test(phone)) && !/(\d)\1{7,}/.test(phone);
         const company = document.getElementById('company').value.trim();
         const budget = document.getElementById('budget').value.trim();
         const message = document.getElementById('message').value.trim();
 
         // Validate email and budget (> 0)
         const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
         const budgetInput = document.getElementById('budget');
         const companyInput = document.getElementById('company');
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -252,12 +257,17 @@ if (contactForm) {
 
         // Reset borders
         if (emailInput) emailInput.style.borderColor = 'rgba(139, 111, 71, 0.2)';
+        if (phoneInput) phoneInput.style.borderColor = 'rgba(139, 111, 71, 0.2)';
         if (budgetInput) budgetInput.style.borderColor = 'rgba(139, 111, 71, 0.2)';
         if (companyInput) companyInput.style.borderColor = 'rgba(139, 111, 71, 0.2)';
 
         if (!emailPattern.test(email)) {
             hasError = true;
             if (emailInput) emailInput.style.borderColor = '#ff6b6b';
+        }
+        if (!phoneOk) {
+            hasError = true;
+            if (phoneInput) phoneInput.style.borderColor = '#ff6b6b';
         }
         if (!isFinite(budgetNumber) || budgetNumber <= 0) {
             hasError = true;
@@ -271,7 +281,7 @@ if (contactForm) {
         }
 
         if (hasError) {
-            alert('Please provide a valid email, budget > 0, and no email in company.');
+            alert('Please provide a valid mobile number (with country code if outside India), a valid email, budget > 0, and no email in company.');
             return;
         }
         
@@ -286,6 +296,7 @@ if (contactForm) {
             if (window.database) {
                 const contactData = {
                     name: name,
+                    phone: phone,
                     email: email,
                     company: company || '',
                     budget: budget || '',
