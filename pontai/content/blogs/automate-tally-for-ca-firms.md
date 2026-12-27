@@ -18,7 +18,7 @@ faq:
 - q: How does PONT AI stop entries going into the wrong client's company?
   a: A request with no company named, a company name that does not exactly match, or a company that is not open in Tally is refused, and nothing is posted. Every reply starts with the company name.
 - q: Can I control what my staff can do?
-  a: Yes. Staff get one of four roles: Super Admin, Admin, User or Viewer. Viewers can look but never post, admins see everyone's activity and staff see their own. From the 3 month plan, each staff member can be limited to chosen clients.
+  a: Yes. There are two roles, Admin and Team member. Team members make entries but don't see balances or reports, and Admins see everyone's activity. From the 3 month plan, each staff member can be limited to chosen clients.
 - q: Does it work if our client companies are on a Tally server used over Remote Desktop?
   a: Yes. PONT AI works with Tally on a server and Remote Desktop. Staff should disconnect their Remote Desktop session rather than sign out, so Tally keeps running.
 - q: Can it handle service clients with no stock?
@@ -79,14 +79,14 @@ To keep refusals to a minimum, give client companies clearly different names in 
 
 The same checks run for every client. Tax and totals are recalculated from that client's own masters, rates are compared with the item's price in Tally, and debits must equal credits before anything posts. After saving, every entry is read back from Tally and compared line by line, and any difference is reported plainly, never quietly "fixed".
 
-The same request, document or supplier invoice is never posted twice, which matters when bills arrive from a client more than once. A bill made out to a GSTIN that isn't the client's own is refused. Past vouchers are never edited, cancelled or deleted, so corrections stay with your team, in Tally. Read more on our [checks](/#checks), or in [is it safe to let AI post entries in Tally](/blogs/is-ai-safe-for-accounting/).
+The same request, document or supplier invoice is never posted twice, which matters when bills arrive from a client more than once. A bill made out to a GSTIN that isn't the client's own is refused. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted. Read more on our [checks](/#checks), or in [is it safe to let AI post entries in Tally](/blogs/is-ai-safe-for-accounting/).
 
 ## How does PONT AI help a team of accountants?
 
 PONT AI gives your firm roles and a full history of who entered what.
 
-- **Four roles.** Super Admin, Admin, User and Viewer. Viewers can look but never post, which suits someone who only needs balances and reports.
-- **Activity you can review.** Admins see everyone's activity and staff see their own. Every request and entry is recorded in a tamper-proof history on your machine: who asked, when, what was posted and the result.
+- **Two roles.** Admin and Team member. Team members make entries but don't see balances or reports, so staff see only what they need. From the 3 month plan you can also create custom roles.
+- **Activity you can review.** Admins see everyone's activity. Every request and entry is recorded in a tamper-proof history on your machine: who asked, when, what was posted and the result.
 - **Staff in one place.** Add, disable and reset staff in the PONT AI desktop app.
 - **Client limits.** From the 3 month plan, each staff member can be limited to chosen clients.
 

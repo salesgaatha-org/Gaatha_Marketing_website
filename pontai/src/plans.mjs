@@ -135,10 +135,11 @@ export const featureGroups = [
     ['Payment gateway settlements', 'three'],
   ] },
   { title: 'Access and control', items: [
-    ['Team roles', 'monthly'],
+    ['Admin and Team member roles', 'monthly'],
     ['Rules held in two places', 'monthly'],
     ['Activity history', 'monthly'],
     ['No delete or cancel', 'monthly'],
+    ['Same-day correction', 'monthly'],
     ['Authenticator code for settings', 'monthly'],
     ['No Tally data stored in the cloud', 'monthly'],
     ['Approval before posting', 'three'],

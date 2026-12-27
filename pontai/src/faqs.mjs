@@ -95,7 +95,7 @@ export const faqGroups = [
       { id: 'data-safe', q: 'Is my Tally data safe?', a: landing('Is my Tally data safe?') },
       { id: 'where-hosted', q: 'Where is the PONT AI cloud hosted?', a: 'On Amazon Web Services in Mumbai, India, protected by an AWS web application firewall. It stores no Tally data.' },
       { id: 'open-ports', q: 'Do I need to open a port on my network?', a: 'No. Nothing on your network is opened to the internet, and Tally stays on your own network.' },
-      { id: 'edit-delete', q: 'Can it edit or delete old entries?', a: landing('Can it edit or delete old entries?') },
+      { id: 'edit-delete', q: 'Can it edit or delete entries?', a: landing('Can it edit or delete entries?') },
       { id: 'activity-log', q: 'Can I see who entered what?', a: 'Yes. Every request and entry is recorded on your machine in a tamper-proof, hash-linked log: who asked, when, what was posted and the result.' },
       { id: 'connection-drops', q: 'What happens if the internet drops in the middle of an entry?', a: 'The same request is never posted twice, even if the connection drops. Every entry carries a unique reference.' },
       { id: 'sign-in', q: 'How do I sign in? Does it ask for my password?', a: 'You connect Claude with your PONT AI account. No tool ever asks for a password, and all traffic runs over HTTPS.' },

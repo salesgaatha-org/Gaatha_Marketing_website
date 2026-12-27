@@ -97,9 +97,9 @@ PONT AI's other safeguards for billing:
 
 - **No duplicates.** The same request, document or supplier invoice is never posted twice.
 - **Wrong-GSTIN guard.** A bill made out to a GSTIN that isn't yours is refused.
-- **Past entries are never touched.** PONT AI never edits, cancels or deletes existing vouchers.
+- **Same-day corrections only.** An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 - **It asks when unclear.** If a ledger name could mean more than one account, it asks before posting.
-- **Roles.** Super Admin, Admin, User and Viewer. Viewers can look but never post.
+- **Roles.** Admin and Team member. Team members make entries but don't see balances or reports.
 - **Your data stays on your computer.** Nothing on your network is opened to the internet.
 
 What Claude sees is your request, the files you attach and the answers PONT AI sends back, under your own Claude account and Anthropic's terms. See the [checks](/#checks) and [security](/#security) sections, or read [is it safe to let AI post entries in Tally](/blogs/is-ai-safe-for-accounting/).

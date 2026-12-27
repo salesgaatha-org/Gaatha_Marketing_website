@@ -111,7 +111,7 @@ PONT AI blocks duplicates at three levels:
 2. **The same document**, such as a bill photo you attach a second time, is never posted twice.
 3. **The same supplier invoice** is never entered twice.
 
-One more rule protects your history: PONT AI never edits, cancels or deletes existing vouchers. If an old invoice needs correcting, you make that change yourself in Tally. For every safeguard, see [is it safe to let AI post entries in Tally](/blogs/is-ai-safe-for-accounting/) or the [checks section](/#checks).
+One more rule protects your history. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. An older invoice is corrected only by you, in Tally, and PONT AI never cancels or deletes a voucher. For every safeguard, see [is it safe to let AI post entries in Tally](/blogs/is-ai-safe-for-accounting/) or the [checks section](/#checks).
 
 ## What can't PONT AI's billing automation do yet?
 

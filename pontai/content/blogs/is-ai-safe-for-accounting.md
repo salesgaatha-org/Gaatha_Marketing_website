@@ -4,13 +4,13 @@ description: Is AI safe for accounting in Tally? See how PONT AI checks each ent
 category: AI for accounting
 keywords: is ai safe for accounting, ai accounting mistakes, can ai do bookkeeping, ai tally data security, ai in tally safety, pont ai security
 date: 2026-12-14
-summary: Yes, with PONT AI. Claude only understands your request, while ledger names, tax and totals come from your own Tally masters. Every entry is read back from Tally after posting, duplicates are blocked, past entries are never touched and your Tally data stays on your own computer.
+summary: Yes, with PONT AI. Claude only understands your request, while ledger names, tax and totals come from your own Tally masters. Every entry is read back from Tally after posting, duplicates are blocked, older entries are never touched and your Tally data stays on your own computer.
 takeaways:
 - With PONT AI, names, tax and totals come from your own Tally masters, not from the AI.
 - Every entry is read back from Tally after saving and compared line by line.
 - Duplicates, the wrong company and bills made out to another GSTIN are refused.
 - Your Tally data stays on your computer, and nothing on your network is opened to the internet.
-- Past entries are never edited, cancelled or deleted.
+- Only same-day entries can be corrected, with an Admin's permission. Nothing is ever cancelled or deleted.
 related: how-to-use-claude-for-accounting, chatgpt-for-accounting, how-to-automate-tally
 faq:
 - q: Is AI safe for accounting?
@@ -22,11 +22,11 @@ faq:
 - q: Does PONT AI store my Tally data in the cloud?
   a: No. Your Tally data stays on your own computer or server, and the PONT AI cloud, hosted on AWS in Mumbai, stores none of it.
 - q: Can AI change or delete my old entries in Tally?
-  a: PONT AI never edits, cancels or deletes existing vouchers, by design. Any change to an old entry stays in your hands, in Tally.
+  a: No. Only an entry made the same day can be corrected, once an Admin allows it, and you see it before and after first. Older entries are changed only by you, in Tally, and PONT AI never cancels or deletes a voucher.
 - q: Does PONT AI ask me before it posts?
   a: It posts a checked entry straight away and shows you exactly what was entered. It stops to ask only when something is unclear, such as which of two bank ledgers you meant.
 ---
-Yes, it is safe to let AI post entries in Tally when you use PONT AI. Claude's job is only to understand what you asked. PONT AI takes ledger names, tax and totals from your own Tally masters, reads every entry back after posting, blocks duplicates and never touches past entries. Your Tally data stays on your own computer.
+Yes, it is safe to let AI post entries in Tally when you use PONT AI. Claude's job is only to understand what you asked. PONT AI takes ledger names, tax and totals from your own Tally masters, reads every entry back after posting, blocks duplicates and never touches older entries. Your Tally data stays on your own computer.
 
 This guide walks through each safeguard PONT AI gives you, where your data goes and what Claude sees.
 
@@ -52,7 +52,7 @@ PONT AI guards against the slips that creep into any busy accounts team: misread
 | The wrong company | A request with no company, a non-matching name or a company not open in Tally is refused |
 | A bill not addressed to you | A bill made out to a GSTIN that isn't yours is refused |
 | A difference after saving | Every entry is read back from Tally and compared line by line; differences are reported plainly, never quietly "fixed" |
-| Changes to old entries | Existing vouchers are never edited, cancelled or deleted |
+| Changes to old entries | Only same-day entries can be corrected, with an Admin's permission. Nothing is cancelled or deleted |
 
 When something is unclear, PONT AI asks before it posts. Otherwise it posts the checked entry straight away and shows you exactly what was entered. Here is how a refusal and a question look, with invented names:
 
@@ -74,7 +74,7 @@ With PONT AI, your Tally data stays on your own computer or server. All the chec
 - **Hosted on AWS in Mumbai.** The PONT AI cloud runs on Amazon Web Services in India, behind an AWS web application firewall.
 - **Every client kept apart.** Each company's records are walled off from every other company's.
 - **Tamper-proof history.** Every request and entry is recorded on your machine: who asked, when, what was posted and the result.
-- **Past entries never edited.** Corrections to old vouchers stay in your hands, in Tally.
+- **Same-day corrections only.** An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 See the [security section](/#security) for more.
 
@@ -90,13 +90,13 @@ For a full walk-through of posting and asking questions, read [how to use Claude
 
 ## Who can post, and who can only look?
 
-PONT AI gives your team roles, so the right people post and everyone else can only look. The roles are Super Admin, Admin, User and Viewer. Viewers can look but never post. Admins see everyone's activity, and staff see their own.
+PONT AI gives your team roles, so each person sees only what they need. There are two, Admin and Team member. Team members make entries but don't see balances or reports. Admins see everyone's activity.
 
 If you handle several companies, name the company once per chat, for example "continue in Mehta Traders". Every request in that chat goes there, and every reply starts with the company name. Each request is locked to the company you name, and the same party name in two companies is always kept apart.
 
 ## So, is AI safe for your books?
 
-With PONT AI, AI is the interpreter and your books are the source of truth. Names, tax and totals come from your masters, debits equal credits, every entry is read back, duplicates and wrong companies are refused and past vouchers are never touched. Your Tally data stays on your own machine, and judgement and sign-off stay with people.
+With PONT AI, AI is the interpreter and your books are the source of truth. Names, tax and totals come from your masters, debits equal credits, every entry is read back, duplicates and wrong companies are refused and older vouchers are never touched. Your Tally data stays on your own machine, and judgement and sign-off stay with people.
 
 PONT AI is also honest about what it doesn't do: RCM, TCS, changing item prices and filing GST returns. If you want to see how it would handle your kind of entries, read [how to automate Tally](/blogs/how-to-automate-tally/) or the [FAQs](/faqs/).
 

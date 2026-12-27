@@ -17,11 +17,11 @@ PONT AI is a product of gaa-tha (Gaatha Global Marketing Private Limited, Gujara
 - Read-back after saving. Every entry is read back from Tally and compared line by line. If anything differs, you are told plainly. It is never quietly "fixed".
 - No duplicates. The same request is never posted twice, even if the connection drops. The same document or the same supplier invoice is never entered twice.
 - Wrong-GSTIN guard. A bill made out to a GSTIN that isn't yours is refused.
-- Past entries are never touched. PONT AI never edits, cancels or deletes existing vouchers. Changes to old entries stay in your hands, in Tally.
+- Same-day corrections only. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 - Security: PONT AI was designed around one rule: Tally's data stays on your own computer. Everything else is built to protect that. Data stays on your machine. No open ports. Hosted on AWS in Mumbai. Independently penetration tested. Every client walled off. Encrypted secrets. Tamper-proof history. Secure sign-in.
 - Setup: Our team sets everything up with you, in about 4 to 5 hours. Needs: TallyPrime running on Windows; An internet connection on the Tally computer; A Claude account (custom connectors work on every Claude plan); Tell us your Tally version and we'll confirm it before setup..
 - Price: ₹11,500 per month if you pay monthly, ₹10,000 per month for 3 months, ₹9,000 per month for 6 months, or ₹7,500 per month for 1 year. GST is extra. Longer plans have more features, and the 6 month plan adds custom options. The 1 year plan is paid upfront for the full year and includes full customisation. GST is extra on all prices and totals. You also need your own Claude account, which is not part of these prices.
-- Monthly plan: What you get. Receipts, payments, contra and journal entries; Sales orders, delivery notes, invoices and credit notes; Purchase orders, goods receipts (GRN) and debit notes; Supplier bills from a photo, with or without an order; Customer orders and bank statements read from a file; Bank deposits matched to sales invoices; Bulk upload from Excel; New parties, ledgers and stock items from chat; GST worked out on every entry, and a GST summary; Purchases matched with GSTR-2B; Balance sheet, P&L, stock, ledgers and dues, in Excel; English, Hindi, Gujarati and more; Many companies, always kept apart; Team roles and a full activity history; Set up with our team in one working day.
+- Monthly plan: What you get. Receipts, payments, contra and journal entries; Sales orders, delivery notes, invoices and credit notes; Purchase orders, goods receipts (GRN) and debit notes; Supplier bills from a photo, with or without an order; Customer orders and bank statements read from a file; Bank deposits matched to sales invoices; Bulk upload from Excel; New parties, ledgers and stock items from chat; GST worked out on every entry, and a GST summary; Purchases matched with GSTR-2B; Balance sheet, P&L, stock, ledgers and dues, in Excel; English, Hindi, Gujarati and more; Many companies, always kept apart; Same-day corrections, shown before and after; Admin and Team member roles, with a full activity history; Set up with our team in one working day.
 - 3 months plan: Monthly plan, plus all of these. Full bank reconciliation: UPI, NEFT, cheques and part payments; TDS matching, challans and return data; Books checked against GSTR-1 and GSTR-3B; Bills by email or WhatsApp, many in one go; Payment reminders, credit limits and MSME dues; Cash flow, expense and profit reports, sent on a schedule; Management dashboard; Recurring entries, stock journals, batches and cost centres; Checks for suspense, unusual entries and negative cash; Approval before posting, and custom roles; Google Sheets, payment gateways and an open API.
 - 6 months plan: 3 months plan, plus all of these. Supplier bills and challans in your own formats; Expense bills, and handwritten changes on bills; TDS entries in one journal; E-way bill transport details on invoices; Ledger suggestions for each bill; Day book, and this month against last month; Customer advances and credit balances; Entry numbers shown behind each answer; Phone app for requests and alerts.
 - 1 year plan: All of the features, plus full customisation. Your ERP, CRM, billing or POS software connected; E-commerce and quick commerce orders and settlements; Manufacturing entries from your bill of materials; Payroll entries with PF and ESI; Import and export bills in foreign currency; Direct bank feed, and payment files for your bank; GST portal connection; An AI agent for one job, such as daily order entry.
@@ -288,9 +288,9 @@ No. Nothing on your network is opened to the internet, and Tally stays on your o
 
 Link: https://pontai.gaa-tha.com/faqs/#q-open-ports
 
-### Can it edit or delete old entries?
+### Can it edit or delete entries?
 
-No, by design. PONT AI never edits, cancels or deletes existing vouchers. Make those changes directly in Tally.
+An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are changed only by you, in Tally. PONT AI never cancels or deletes a voucher.
 
 Link: https://pontai.gaa-tha.com/faqs/#q-edit-delete
 
@@ -334,7 +334,7 @@ Link: https://pontai.gaa-tha.com/faqs/#q-ca-clients
 
 ### Can my team use it?
 
-Yes, with roles: Super Admin, Admin, User and Viewer. Viewers can look but can't post, and admins see everyone's activity.
+Yes, with two roles: Admin and Team member. Team members make entries but don't see balances or reports, and Admins see everyone's activity. From the 3 month plan, you can also create custom roles.
 
 Link: https://pontai.gaa-tha.com/faqs/#q-team-roles
 
@@ -495,7 +495,7 @@ PONT AI checks every entry against your own Tally books before posting, and veri
 - Read-back after saving. Every entry is read back from Tally and compared line by line. Any difference is reported plainly, never quietly "fixed".
 - No duplicates. The same request, document or supplier invoice is never posted twice, even if the connection drops.
 - Wrong-GSTIN guard. A bill made out to a GSTIN that isn't yours is refused.
-- Past entries never touched. PONT AI never edits, cancels or deletes existing vouchers.
+- Same-day corrections only. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 Your Tally data stays on your computer, and nothing on your network is opened to the internet. See the full list on the checks section (https://pontai.gaa-tha.com/#checks) and how your data is handled on the security section (https://pontai.gaa-tha.com/#security), or read is it safe to let AI post entries in Tally? (https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/)
 
@@ -518,7 +518,7 @@ PONT AI suits anyone who keys entries into TallyPrime, from a single-company own
 - Business owners post from a sentence or a photo, and check balances from Claude's phone app.
 - Multi-company owners and accountants name the company once per chat. A request with no company, a name that doesn't match exactly, or a company that isn't open in Tally is refused.
 - CAs and bookkeeping firms work across clients from one chat, with every request locked to the client you name.
-- Firms with teams give staff roles: Super Admin, Admin, User and Viewer. Viewers can look but never post, and admins see everyone's activity.
+- Firms with teams give staff one of two roles, Admin or Team member. Team members make entries but don't see balances or reports, and Admins see everyone's activity.
 
 More on the who it's for section (https://pontai.gaa-tha.com/#who).
 
@@ -560,7 +560,7 @@ TallyPrime running on Windows with your company open, an internet connection on 
 
 ### Will PONT AI change my old entries in Tally?
 
-No. PONT AI never edits, cancels or deletes existing vouchers. Changes to old entries stay in your hands, in Tally.
+No. Only an entry made the same day can be corrected, once an Admin allows it, and you see it before and after first. Changes to older entries stay in your hands, in Tally.
 
 ---
 
@@ -649,7 +649,7 @@ PONT AI checks every entry against your own books before it posts, then reads it
 - Read-back. Every entry is read back and compared line by line. Any difference is reported plainly, never quietly "fixed".
 - No duplicates. The same request, document or supplier invoice is never posted twice.
 - Wrong-GSTIN guard. A bill made out to a GSTIN that isn't yours is refused.
-- Past entries untouched. Existing vouchers are never edited, cancelled or deleted.
+- Same-day corrections only. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 You: payment 40000 to krishna distributor from city bank
 PONT AI: Mehta Traders. Nothing posted. There is no ledger named "Krishna Distributor". Closest match: Krishna Distributors. Reply with the correct name and I will post it.
@@ -658,7 +658,7 @@ PONT AI posts a checked entry straight away and shows you exactly what went in. 
 
 ## Who is it for, and what can't it do yet?
 
-PONT AI suits anyone whose books are in TallyPrime: business owners with one company, owners and accountants who handle several companies, CAs with many clients, and accounting and bookkeeping firms with teams. Teams get roles (Super Admin, Admin, User and Viewer). Viewers can look but never post, admins see everyone's activity and staff see their own.
+PONT AI suits anyone whose books are in TallyPrime: business owners with one company, owners and accountants who handle several companies, CAs with many clients, and accounting and bookkeeping firms with teams. Teams get two roles, Admin and Team member. Team members make entries but don't see balances or reports, and Admins see everyone's activity.
 
 Some honest limits:
 
@@ -790,7 +790,7 @@ PONT AI blocks duplicates at three levels:
 2. The same document, such as a bill photo you attach a second time, is never posted twice.
 3. The same supplier invoice is never entered twice.
 
-One more rule protects your history: PONT AI never edits, cancels or deletes existing vouchers. If an old invoice needs correcting, you make that change yourself in Tally. For every safeguard, see is it safe to let AI post entries in Tally (https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/) or the checks section (https://pontai.gaa-tha.com/#checks).
+One more rule protects your history. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. An older invoice is corrected only by you, in Tally, and PONT AI never cancels or deletes a voucher. For every safeguard, see is it safe to let AI post entries in Tally (https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/) or the checks section (https://pontai.gaa-tha.com/#checks).
 
 ## What can't PONT AI's billing automation do yet?
 
@@ -845,9 +845,9 @@ URL: https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/
 Category: AI for accounting
 Updated: 2026-12-27
 
-Quick answer: Yes, with PONT AI. Claude only understands your request, while ledger names, tax and totals come from your own Tally masters. Every entry is read back from Tally after posting, duplicates are blocked, past entries are never touched and your Tally data stays on your own computer.
+Quick answer: Yes, with PONT AI. Claude only understands your request, while ledger names, tax and totals come from your own Tally masters. Every entry is read back from Tally after posting, duplicates are blocked, older entries are never touched and your Tally data stays on your own computer.
 
-Yes, it is safe to let AI post entries in Tally when you use PONT AI. Claude's job is only to understand what you asked. PONT AI takes ledger names, tax and totals from your own Tally masters, reads every entry back after posting, blocks duplicates and never touches past entries. Your Tally data stays on your own computer.
+Yes, it is safe to let AI post entries in Tally when you use PONT AI. Claude's job is only to understand what you asked. PONT AI takes ledger names, tax and totals from your own Tally masters, reads every entry back after posting, blocks duplicates and never touches older entries. Your Tally data stays on your own computer.
 
 This guide walks through each safeguard PONT AI gives you, where your data goes and what Claude sees.
 
@@ -873,7 +873,7 @@ PONT AI guards against the slips that creep into any busy accounts team: misread
 | The wrong company | A request with no company, a non-matching name or a company not open in Tally is refused |
 | A bill not addressed to you | A bill made out to a GSTIN that isn't yours is refused |
 | A difference after saving | Every entry is read back from Tally and compared line by line; differences are reported plainly, never quietly "fixed" |
-| Changes to old entries | Existing vouchers are never edited, cancelled or deleted |
+| Changes to old entries | Only same-day entries can be corrected, with an Admin's permission. Nothing is cancelled or deleted |
 
 When something is unclear, PONT AI asks before it posts. Otherwise it posts the checked entry straight away and shows you exactly what was entered. Here is how a refusal and a question look, with invented names:
 
@@ -893,7 +893,7 @@ With PONT AI, your Tally data stays on your own computer or server. All the chec
 - Hosted on AWS in Mumbai. The PONT AI cloud runs on Amazon Web Services in India, behind an AWS web application firewall.
 - Every client kept apart. Each company's records are walled off from every other company's.
 - Tamper-proof history. Every request and entry is recorded on your machine: who asked, when, what was posted and the result.
-- Past entries never edited. Corrections to old vouchers stay in your hands, in Tally.
+- Same-day corrections only. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 See the security section (https://pontai.gaa-tha.com/#security) for more.
 
@@ -907,13 +907,13 @@ For a full walk-through of posting and asking questions, read how to use Claude 
 
 ## Who can post, and who can only look?
 
-PONT AI gives your team roles, so the right people post and everyone else can only look. The roles are Super Admin, Admin, User and Viewer. Viewers can look but never post. Admins see everyone's activity, and staff see their own.
+PONT AI gives your team roles, so each person sees only what they need. There are two, Admin and Team member. Team members make entries but don't see balances or reports. Admins see everyone's activity.
 
 If you handle several companies, name the company once per chat, for example "continue in Mehta Traders". Every request in that chat goes there, and every reply starts with the company name. Each request is locked to the company you name, and the same party name in two companies is always kept apart.
 
 ## So, is AI safe for your books?
 
-With PONT AI, AI is the interpreter and your books are the source of truth. Names, tax and totals come from your masters, debits equal credits, every entry is read back, duplicates and wrong companies are refused and past vouchers are never touched. Your Tally data stays on your own machine, and judgement and sign-off stay with people.
+With PONT AI, AI is the interpreter and your books are the source of truth. Names, tax and totals come from your masters, debits equal credits, every entry is read back, duplicates and wrong companies are refused and older vouchers are never touched. Your Tally data stays on your own machine, and judgement and sign-off stay with people.
 
 PONT AI is also honest about what it doesn't do: RCM, TCS, changing item prices and filing GST returns. If you want to see how it would handle your kind of entries, read how to automate Tally (https://pontai.gaa-tha.com/blogs/how-to-automate-tally/) or the FAQs (https://pontai.gaa-tha.com/faqs/).
 
@@ -939,7 +939,7 @@ No. Your Tally data stays on your own computer or server, and the PONT AI cloud,
 
 ### Can AI change or delete my old entries in Tally?
 
-PONT AI never edits, cancels or deletes existing vouchers, by design. Any change to an old entry stays in your hands, in Tally.
+No. Only an entry made the same day can be corrected, once an Admin allows it, and you see it before and after first. Older entries are changed only by you, in Tally, and PONT AI never cancels or deletes a voucher.
 
 ### Does PONT AI ask me before it posts?
 
@@ -1013,13 +1013,13 @@ Every entry is checked against your own books before it posts, and verified afte
 - Read-back after saving. Every entry is read back from Tally and compared line by line. If anything differs, you are told plainly. It is never quietly "fixed".
 - No duplicates. The same request, document or supplier invoice is never posted twice.
 - Wrong-GSTIN guard. A bill made out to a GSTIN that isn't yours is refused.
-- Past entries are never touched. PONT AI never edits, cancels or deletes existing vouchers.
+- Same-day corrections only. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 Your Tally data stays on your computer, and nothing on your network is opened to the internet. See our checks (https://pontai.gaa-tha.com/#checks) and security (https://pontai.gaa-tha.com/#security) for more, or read is it safe to let AI post entries in Tally (https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/).
 
 ## What still needs your accountant?
 
-Judgement, review and filing. PONT AI posts checked entries, but it does not decide whether a large repair is capital or revenue, whether a disputed bill needs a provision, or whether your return is ready to file. Corrections to past entries also stay with your accountant, made deliberately in Tally.
+Judgement, review and filing. PONT AI posts checked entries, but it does not decide whether a large repair is capital or revenue, whether a disputed bill needs a provision, or whether your return is ready to file. Corrections to older entries also stay with your accountant, made deliberately in Tally.
 
 What changes is the review. When entries go in the day they happen and reports are a question away, your accountant can look over the books every week instead of untangling them at year end.
 
@@ -1141,9 +1141,9 @@ PONT AI's other safeguards for billing:
 
 - No duplicates. The same request, document or supplier invoice is never posted twice.
 - Wrong-GSTIN guard. A bill made out to a GSTIN that isn't yours is refused.
-- Past entries are never touched. PONT AI never edits, cancels or deletes existing vouchers.
+- Same-day corrections only. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 - It asks when unclear. If a ledger name could mean more than one account, it asks before posting.
-- Roles. Super Admin, Admin, User and Viewer. Viewers can look but never post.
+- Roles. Admin and Team member. Team members make entries but don't see balances or reports.
 - Your data stays on your computer. Nothing on your network is opened to the internet.
 
 What Claude sees is your request, the files you attach and the answers PONT AI sends back, under your own Claude account and Anthropic's terms. See the checks (https://pontai.gaa-tha.com/#checks) and security (https://pontai.gaa-tha.com/#security) sections, or read is it safe to let AI post entries in Tally (https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/).
@@ -1258,7 +1258,7 @@ PONT AI lets Claude understand your request, but the names and numbers come from
 - Debits equal credits before anything is posted.
 - Read-back after saving. Every entry is compared line by line, and any difference is reported plainly.
 - No duplicates. The same request, document or supplier invoice is never posted twice.
-- Past entries untouched. PONT AI never edits, cancels or deletes existing vouchers.
+- Same-day corrections only. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 Your Tally data stays on your computer, and nothing on your network is opened to the internet. Read more in the checks (https://pontai.gaa-tha.com/#checks) and security (https://pontai.gaa-tha.com/#security) sections, or in is it safe to let AI post entries in Tally? (https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/)
 
@@ -1373,7 +1373,7 @@ PONT AI checks every entry from your sheet against your own Tally books before p
 - Debits equal credits on every voucher, before posting.
 - No duplicates. The same request, document or supplier invoice is never posted twice, even if the connection drops or someone sends the sheet again.
 - Read-back after saving. Every voucher is read back from Tally and compared line by line, and any difference is reported plainly, never quietly "fixed".
-- Past entries never touched. A sheet can only add entries. PONT AI never edits, cancels or deletes existing vouchers.
+- Existing entries never touched by a sheet. A sheet can only add entries. PONT AI never cancels or deletes a voucher.
 
 Your Tally data stays on your computer. See every safeguard on the checks section (https://pontai.gaa-tha.com/#checks), and how your data is handled on the security section (https://pontai.gaa-tha.com/#security).
 
@@ -1498,7 +1498,7 @@ New customers and suppliers can be created through PONT AI too, with GSTIN, regi
 
 Speed only helps if the books stay right, so PONT AI checks every entry before posting and verifies it after. Tax and totals are recalculated from your own masters, debits must equal credits, and every entry is read back from Tally and compared line by line, with any difference reported plainly.
 
-The same request, document or supplier invoice is never posted twice. A bill made out to a GSTIN that isn't yours is refused. Past entries are never edited, cancelled or deleted, so corrections to old vouchers stay in your hands, in Tally. Your Tally data stays on your computer. You can see each safeguard on the checks section (https://pontai.gaa-tha.com/#checks), and read more in is it safe to let AI post entries in Tally? (https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/)
+The same request, document or supplier invoice is never posted twice. A bill made out to a GSTIN that isn't yours is refused. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted. Your Tally data stays on your computer. You can see each safeguard on the checks section (https://pontai.gaa-tha.com/#checks), and read more in is it safe to let AI post entries in Tally? (https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/)
 
 ## What can't PONT AI do yet, and how do you get started?
 
@@ -1557,7 +1557,7 @@ A good billing checklist covers three stages: the masters every bill depends on,
 | 5. Wrong-GSTIN bills | Refuses a bill made out to a GSTIN that isn't yours | Your own GSTIN on each company |
 | 6. Read-back after saving | Reads every entry back from Tally and compares it line by line | Nothing extra |
 | 7. Receivables with ageing | Answers with ageing from 0 to 30 days up to over 180 days | Bills posted against the right party |
-| 8. Roles and history | Super Admin, Admin, User and Viewer roles, with a tamper-proof activity log | Nothing extra |
+| 8. Roles and history | Admin and Team member roles, with a tamper-proof activity log | Nothing extra |
 
 The sections below go through each item.
 
@@ -1609,7 +1609,7 @@ PONT AI reads every bill back from Tally after saving and compares it line by li
 
 ### Item 6: read-back after saving
 
-Before anything posts, debits must equal credits. After saving, PONT AI reads the entry back and compares party, items, quantities, rates, tax and total. If anything differs, you are told plainly, and it is never quietly "fixed". PONT AI also never edits, cancels or deletes past vouchers, so your history stays as it was.
+Before anything posts, debits must equal credits. After saving, PONT AI reads the entry back and compares party, items, quantities, rates, tax and total. If anything differs, you are told plainly, and it is never quietly "fixed". An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 ### Item 7: receivables with ageing
 
@@ -1626,7 +1626,7 @@ Only the people who need to post bills should be able to, and every entry should
 
 ### Item 8: roles and history
 
-PONT AI has four roles: Super Admin, Admin, User and Viewer. Viewers can look but never post. Admins see everyone's activity, and staff see their own. Every request and entry is recorded on your machine in a tamper-proof activity log: who asked, when, what was posted and the result. You add, disable and reset staff in the PONT AI desktop app.
+PONT AI has two roles: Admin and Team member. Team members make entries but don't see balances or reports. Admins see everyone's activity. Every request and entry is recorded on your machine in a tamper-proof activity log: who asked, when, what was posted and the result. You add, disable and reset staff in the PONT AI desktop app.
 
 This suits business owners who want to see bills without touching them, and accounting and bookkeeping firms with several people in the books. More in is it safe to let AI post entries in Tally (https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/).
 
@@ -1731,7 +1731,7 @@ For more Tally-specific advice, see how to optimize Tally (https://pontai.gaa-th
 
 PONT AI's checks are built in, so speed does not cost you control. Before posting, tax and totals are recalculated from your own masters, rates are compared with the item's price in Tally, and debits must equal credits. After saving, every entry is read back from Tally and compared line by line, and any difference is reported plainly.
 
-A bill made out to a GSTIN that isn't yours is refused. Past entries are never edited, cancelled or deleted, so corrections stay in your hands, in Tally. Your team gets roles: Super Admin, Admin, User and Viewer. Viewers can look but never post, admins see everyone's activity and staff see their own, and every request and entry is recorded in a tamper-proof history on your machine. Read more on our checks (https://pontai.gaa-tha.com/#checks).
+A bill made out to a GSTIN that isn't yours is refused. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted. Your team gets two roles, Admin and Team member. Team members make entries but don't see balances or reports, Admins see everyone's activity, and every request and entry is recorded in a tamper-proof history on your machine. Read more on our checks (https://pontai.gaa-tha.com/#checks).
 
 ## What can't PONT AI do yet?
 
@@ -1764,7 +1764,7 @@ Usually, yes. Balances stay current and mistakes are caught while people still r
 
 ### How do I speed up accounting without losing control?
 
-PONT AI checks names, tax and totals against your own masters before posting, reads every entry back from Tally after, refuses duplicates and never edits past entries. Roles and an activity history show who did what.
+PONT AI checks names, tax and totals against your own masters before posting, reads every entry back from Tally after, refuses duplicates and never touches older entries. Roles and an activity history show who did what.
 
 ### What do I need in Tally for PONT AI to work well?
 
@@ -1831,14 +1831,14 @@ To keep refusals to a minimum, give client companies clearly different names in 
 
 The same checks run for every client. Tax and totals are recalculated from that client's own masters, rates are compared with the item's price in Tally, and debits must equal credits before anything posts. After saving, every entry is read back from Tally and compared line by line, and any difference is reported plainly, never quietly "fixed".
 
-The same request, document or supplier invoice is never posted twice, which matters when bills arrive from a client more than once. A bill made out to a GSTIN that isn't the client's own is refused. Past vouchers are never edited, cancelled or deleted, so corrections stay with your team, in Tally. Read more on our checks (https://pontai.gaa-tha.com/#checks), or in is it safe to let AI post entries in Tally (https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/).
+The same request, document or supplier invoice is never posted twice, which matters when bills arrive from a client more than once. A bill made out to a GSTIN that isn't the client's own is refused. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted. Read more on our checks (https://pontai.gaa-tha.com/#checks), or in is it safe to let AI post entries in Tally (https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/).
 
 ## How does PONT AI help a team of accountants?
 
 PONT AI gives your firm roles and a full history of who entered what.
 
-- Four roles. Super Admin, Admin, User and Viewer. Viewers can look but never post, which suits someone who only needs balances and reports.
-- Activity you can review. Admins see everyone's activity and staff see their own. Every request and entry is recorded in a tamper-proof history on your machine: who asked, when, what was posted and the result.
+- Two roles. Admin and Team member. Team members make entries but don't see balances or reports, so staff see only what they need. From the 3 month plan you can also create custom roles.
+- Activity you can review. Admins see everyone's activity. Every request and entry is recorded in a tamper-proof history on your machine: who asked, when, what was posted and the result.
 - Staff in one place. Add, disable and reset staff in the PONT AI desktop app.
 - Client limits. From the 3 month plan, each staff member can be limited to chosen clients.
 
@@ -1875,7 +1875,7 @@ A request with no company named, a company name that does not exactly match, or 
 
 ### Can I control what my staff can do?
 
-Yes. Staff get one of four roles: Super Admin, Admin, User or Viewer. Viewers can look but never post, admins see everyone's activity and staff see their own. From the 3 month plan, each staff member can be limited to chosen clients.
+Yes. There are two roles, Admin and Team member. Team members make entries but don't see balances or reports, and Admins see everyone's activity. From the 3 month plan, each staff member can be limited to chosen clients.
 
 ### Does it work if our client companies are on a Tally server used over Remote Desktop?
 

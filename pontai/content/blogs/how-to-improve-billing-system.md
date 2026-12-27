@@ -40,7 +40,7 @@ A good billing checklist covers three stages: the masters every bill depends on,
 | 5. Wrong-GSTIN bills | Refuses a bill made out to a GSTIN that isn't yours | Your own GSTIN on each company |
 | 6. Read-back after saving | Reads every entry back from Tally and compares it line by line | Nothing extra |
 | 7. Receivables with ageing | Answers with ageing from 0 to 30 days up to over 180 days | Bills posted against the right party |
-| 8. Roles and history | Super Admin, Admin, User and Viewer roles, with a tamper-proof activity log | Nothing extra |
+| 8. Roles and history | Admin and Team member roles, with a tamper-proof activity log | Nothing extra |
 
 The sections below go through each item.
 
@@ -96,7 +96,7 @@ PONT AI reads every bill back from Tally after saving and compares it line by li
 
 ### Item 6: read-back after saving
 
-Before anything posts, debits must equal credits. After saving, PONT AI reads the entry back and compares party, items, quantities, rates, tax and total. If anything differs, you are told plainly, and it is never quietly "fixed". PONT AI also never edits, cancels or deletes past vouchers, so your history stays as it was.
+Before anything posts, debits must equal credits. After saving, PONT AI reads the entry back and compares party, items, quantities, rates, tax and total. If anything differs, you are told plainly, and it is never quietly "fixed". An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 ### Item 7: receivables with ageing
 
@@ -115,7 +115,7 @@ Only the people who need to post bills should be able to, and every entry should
 
 ### Item 8: roles and history
 
-PONT AI has four roles: Super Admin, Admin, User and Viewer. Viewers can look but never post. Admins see everyone's activity, and staff see their own. Every request and entry is recorded on your machine in a tamper-proof activity log: who asked, when, what was posted and the result. You add, disable and reset staff in the PONT AI desktop app.
+PONT AI has two roles: Admin and Team member. Team members make entries but don't see balances or reports. Admins see everyone's activity. Every request and entry is recorded on your machine in a tamper-proof activity log: who asked, when, what was posted and the result. You add, disable and reset staff in the PONT AI desktop app.
 
 This suits business owners who want to see bills without touching them, and accounting and bookkeeping firms with several people in the books. More in [is it safe to let AI post entries in Tally](/blogs/is-ai-safe-for-accounting/).
 

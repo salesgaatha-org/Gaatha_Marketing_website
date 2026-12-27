@@ -91,7 +91,7 @@ PONT AI checks every entry from your sheet against your own Tally books before p
 - **Debits equal credits** on every voucher, before posting.
 - **No duplicates.** The same request, document or supplier invoice is never posted twice, even if the connection drops or someone sends the sheet again.
 - **Read-back after saving.** Every voucher is read back from Tally and compared line by line, and any difference is reported plainly, never quietly "fixed".
-- **Past entries never touched.** A sheet can only add entries. PONT AI never edits, cancels or deletes existing vouchers.
+- **Existing entries never touched by a sheet.** A sheet can only add entries. PONT AI never cancels or deletes a voucher.
 
 Your Tally data stays on your computer. See every safeguard on the [checks section](/#checks), and how your data is handled on the [security section](/#security).
 

@@ -86,13 +86,13 @@ Every entry is checked against your own books before it posts, and verified afte
 - **Read-back after saving.** Every entry is read back from Tally and compared line by line. If anything differs, you are told plainly. It is never quietly "fixed".
 - **No duplicates.** The same request, document or supplier invoice is never posted twice.
 - **Wrong-GSTIN guard.** A bill made out to a GSTIN that isn't yours is refused.
-- **Past entries are never touched.** PONT AI never edits, cancels or deletes existing vouchers.
+- **Same-day corrections only.** An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 Your Tally data stays on your computer, and nothing on your network is opened to the internet. See our [checks](/#checks) and [security](/#security) for more, or read [is it safe to let AI post entries in Tally](/blogs/is-ai-safe-for-accounting/).
 
 ## What still needs your accountant?
 
-Judgement, review and filing. PONT AI posts checked entries, but it does not decide whether a large repair is capital or revenue, whether a disputed bill needs a provision, or whether your return is ready to file. Corrections to past entries also stay with your accountant, made deliberately in Tally.
+Judgement, review and filing. PONT AI posts checked entries, but it does not decide whether a large repair is capital or revenue, whether a disputed bill needs a provision, or whether your return is ready to file. Corrections to older entries also stay with your accountant, made deliberately in Tally.
 
 What changes is the review. When entries go in the day they happen and reports are a question away, your accountant can look over the books every week instead of untangling them at year end.
 

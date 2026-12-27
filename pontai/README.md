@@ -209,7 +209,6 @@ Add the files to `media/` and switch the flags on in `src/site.mjs`:
 | `TODO(legal)` | `src/site.mjs` → `footer`, `build.mjs` footer | Privacy policy and Terms links, commented out until the pages exist |
 | `TODO(content)` | `src/site.mjs` → `security.tiles[3]` | Penetration test wording and date (tile body is a placeholder) |
 | `TODO(content)` | `src/site.mjs` → `cta.sub` | Confirm the demo length (20 minutes) |
-| `TODO(content)` | `src/site.mjs` → `who.roles` | How Super Admin differs from Admin |
 | `TODO(content)` | `src/site.mjs` → `faq.h2` | FAQ heading ("Questions, answered.") was not in the brief |
 
 Also see `CLAIMS.md`, which lists claims in the blog posts to confirm as well.

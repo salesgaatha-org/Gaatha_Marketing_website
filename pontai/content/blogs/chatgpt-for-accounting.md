@@ -94,7 +94,7 @@ PONT AI lets Claude understand your request, but the names and numbers come from
 - **Debits equal credits** before anything is posted.
 - **Read-back after saving.** Every entry is compared line by line, and any difference is reported plainly.
 - **No duplicates.** The same request, document or supplier invoice is never posted twice.
-- **Past entries untouched.** PONT AI never edits, cancels or deletes existing vouchers.
+- **Same-day corrections only.** An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 Your Tally data stays on your computer, and nothing on your network is opened to the internet. Read more in the [checks](/#checks) and [security](/#security) sections, or in [is it safe to let AI post entries in Tally?](/blogs/is-ai-safe-for-accounting/)
 

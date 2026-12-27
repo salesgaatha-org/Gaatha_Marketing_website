@@ -111,7 +111,7 @@ PONT AI checks every entry against your own books before it posts, then reads it
 - **Read-back.** Every entry is read back and compared line by line. Any difference is reported plainly, never quietly "fixed".
 - **No duplicates.** The same request, document or supplier invoice is never posted twice.
 - **Wrong-GSTIN guard.** A bill made out to a GSTIN that isn't yours is refused.
-- **Past entries untouched.** Existing vouchers are never edited, cancelled or deleted.
+- **Same-day corrections only.** An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 :::chat
 you: payment 40000 to krishna distributor from city bank
@@ -122,7 +122,7 @@ PONT AI posts a checked entry straight away and shows you exactly what went in. 
 
 ## Who is it for, and what can't it do yet?
 
-PONT AI suits anyone whose books are in TallyPrime: business owners with one company, owners and accountants who handle several companies, CAs with many clients, and accounting and bookkeeping firms with teams. Teams get roles (Super Admin, Admin, User and Viewer). Viewers can look but never post, admins see everyone's activity and staff see their own.
+PONT AI suits anyone whose books are in TallyPrime: business owners with one company, owners and accountants who handle several companies, CAs with many clients, and accounting and bookkeeping firms with teams. Teams get two roles, Admin and Team member. Team members make entries but don't see balances or reports, and Admins see everyone's activity.
 
 Some honest limits:
 

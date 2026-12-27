@@ -14,7 +14,7 @@ the copy there, then run `node pontai/build.mjs`.
 | 6 | Demo length: "Book a 20-minute demo" | Final call to action (`cta.sub`) | Confirm the length. |
 | 7 | Prices and what each plan includes, "full customisation" on the 1 year plan, setup included, and the Claude account not included | Pricing section, FAQ, `llms.txt` (`pricing` in `src/site.mjs`) | Prices given by the team 25-Dec-2026, GST extra. Confirm setup and the Claude line. |
 | 8 | All features in the Monthly and 3 months plans are live | Pricing cards, Compare plans, FAQ, guides (`pricing.cards`, `src/plans.mjs`) | CONFIRMED BY TEAM 27-Dec-2026. The feature sheet of the same day still listed 62 of them as "Can be built"; update the sheet. |
-| 9 | Unlike the sheet: four team roles, up to 1,000 lines, and "never edits" old entries. The sheet says two roles, 500 rows for bulk upload, and same-day correction when an Admin allows it | Features, Security, FAQ | Team to confirm which is right. |
+| 9 | Two roles (Admin, Team member) and same-day corrections, which an Admin switches on | Features, Security, FAQ, guides | CONFIRMED BY TEAM 27-Dec-2026. Super Admin is internal and stays off the site. Bulk upload limit still to confirm: the sheet says 500 rows. |
 
 ## Also worth a look
 
@@ -22,8 +22,6 @@ the copy there, then run `node pontai/build.mjs`.
   (ageing amounts, voucher numbers, the `PA-7KX2M9QD` reference format,
   the Patel Pharma purchase invoice in the problem section, the Mehta Traders
   sales invoice in the final card). Only the names allowed by the brief are used.
-- **Roles illustration.** The brief does not say how Super Admin differs from
-  Admin, so both read "Sees everyone's activity". Reword once confirmed.
 - **FAQ heading.** "Questions, answered." was not in the brief.
 
 ## Blog posts and FAQs

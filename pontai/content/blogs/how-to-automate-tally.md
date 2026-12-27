@@ -24,7 +24,7 @@ faq:
 - q: What do I need to automate Tally with PONT AI?
   a: TallyPrime running on Windows with your company open, an internet connection on the Tally computer and a Claude account. Our team sets PONT AI up with you in one working day, in about 4 to 5 hours.
 - q: Will PONT AI change my old entries in Tally?
-  a: No. PONT AI never edits, cancels or deletes existing vouchers. Changes to old entries stay in your hands, in Tally.
+  a: No. Only an entry made the same day can be corrected, once an Admin allows it, and you see it before and after first. Changes to older entries stay in your hands, in Tally.
 ---
 The simplest way to automate Tally is PONT AI: type the entry or snap the bill in Claude, and PONT AI checks it against your books, posts it into TallyPrime and reads it back. You say it the way you would tell your accountant, and PONT AI does the typing, the checking and the double-checking.
 
@@ -95,7 +95,7 @@ PONT AI checks every entry against your own Tally books before posting, and veri
 - **Read-back after saving.** Every entry is read back from Tally and compared line by line. Any difference is reported plainly, never quietly "fixed".
 - **No duplicates.** The same request, document or supplier invoice is never posted twice, even if the connection drops.
 - **Wrong-GSTIN guard.** A bill made out to a GSTIN that isn't yours is refused.
-- **Past entries never touched.** PONT AI never edits, cancels or deletes existing vouchers.
+- **Same-day corrections only.** An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.
 
 Your Tally data stays on your computer, and nothing on your network is opened to the internet. See the full list on the [checks section](/#checks) and how your data is handled on the [security section](/#security), or read [is it safe to let AI post entries in Tally?](/blogs/is-ai-safe-for-accounting/)
 
@@ -118,7 +118,7 @@ PONT AI suits anyone who keys entries into TallyPrime, from a single-company own
 - **Business owners** post from a sentence or a photo, and check balances from Claude's phone app.
 - **Multi-company owners and accountants** name the company once per chat. A request with no company, a name that doesn't match exactly, or a company that isn't open in Tally is refused.
 - **CAs and bookkeeping firms** work across clients from one chat, with every request locked to the client you name.
-- **Firms with teams** give staff roles: Super Admin, Admin, User and Viewer. Viewers can look but never post, and admins see everyone's activity.
+- **Firms with teams** give staff one of two roles, Admin or Team member. Team members make entries but don't see balances or reports, and Admins see everyone's activity.
 
 More on the [who it's for section](/#who).
 

@@ -98,7 +98,7 @@ New customers and suppliers can be created through PONT AI too, with GSTIN, regi
 
 Speed only helps if the books stay right, so PONT AI checks every entry before posting and verifies it after. Tax and totals are recalculated from your own masters, debits must equal credits, and every entry is read back from Tally and compared line by line, with any difference reported plainly.
 
-The same request, document or supplier invoice is never posted twice. A bill made out to a GSTIN that isn't yours is refused. Past entries are never edited, cancelled or deleted, so corrections to old vouchers stay in your hands, in Tally. Your Tally data stays on your computer. You can see each safeguard on the [checks section](/#checks), and read more in [is it safe to let AI post entries in Tally?](/blogs/is-ai-safe-for-accounting/)
+The same request, document or supplier invoice is never posted twice. A bill made out to a GSTIN that isn't yours is refused. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted. Your Tally data stays on your computer. You can see each safeguard on the [checks section](/#checks), and read more in [is it safe to let AI post entries in Tally?](/blogs/is-ai-safe-for-accounting/)
 
 ## What can't PONT AI do yet, and how do you get started?
 

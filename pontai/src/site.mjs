@@ -298,7 +298,7 @@ export const checks = {
   ],
   more: [
     { icon: 'badge-check', title: 'Wrong-GSTIN guard.', body: 'A bill made out to a GSTIN that isn\'t yours is refused.' },
-    { icon: 'lock', title: 'Past entries are never touched.', body: 'PONT AI never edits, cancels or deletes existing vouchers. Changes to old entries stay in your hands, in Tally.' },
+    { icon: 'lock', title: 'Same-day corrections only.', body: 'An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted.' },
   ],
   note: 'When something is unclear, like which of four HDFC ledgers you meant, PONT AI asks before it posts.',
   voucher: {
@@ -351,14 +351,14 @@ export const who = {
       id: 'firms', icon: 'users', label: 'Accounting firms with teams', sub: '',
       pain: 'Many hands in the books, and no easy way to see who did what.',
       fit: 'Give your team roles, and see every request and entry in one place.',
-      bullets: ['Roles: Super Admin, Admin, User and Viewer', 'Viewers can look but never post', 'Admins see everyone\'s activity, staff see their own', 'Add, disable and reset staff in the desktop app'],
+      bullets: ['Two roles: Admin and Team member', 'Team members make entries but don\'t see balances or reports', 'Admins see everyone\'s activity', 'Add, disable and reset staff in the desktop app'],
       illo: 'roles',
     },
     {
       id: 'bookkeeping', icon: 'book-open-check', label: 'Consultancy and bookkeeping firms', sub: '',
       pain: 'Outsourced books mean volume, deadlines and zero room for mistakes.',
       fit: 'Post faster for every client without giving up control: every entry checked before and verified after.',
-      bullets: ['Works for service businesses (professional fees with GST, no stock)', 'Client-by-client separation', 'Tamper-proof history of every entry', 'Past vouchers never edited'],
+      bullets: ['Works for service businesses (professional fees with GST, no stock)', 'Client-by-client separation', 'Tamper-proof history of every entry', 'Same-day corrections, shown before and after'],
       illo: 'service',
     },
   ],
@@ -376,12 +376,10 @@ export const who = {
   phone: { prompt: 'what does Sunrise Traders owe us?', reply: 'Sunrise Traders owes ₹2,78,700. Oldest bill: 96 days.' },
   clients: ['ABC International Pvt Ltd', 'Mehta Traders', 'Patel Pharma Distributors', 'Shah Consulting Services'],
   clientsActive: 'Locked to',
-  // TODO(content): the brief does not say how Super Admin differs from Admin; confirm and reword.
+  // Customers get these two roles (confirmed by the team, 27-Dec-2026). Super Admin is internal: keep it off the site.
   roles: [
-    { role: 'Super Admin', can: 'Sees everyone\'s activity' },
-    { role: 'Admin', can: 'Sees everyone\'s activity' },
-    { role: 'User', can: 'Sees their own activity' },
-    { role: 'Viewer', can: 'Looks, never posts' },
+    { role: 'Admin', can: 'Sees all activity and reports' },
+    { role: 'Team member', can: 'Makes entries, no balances or reports' },
   ],
   service: {
     party: 'Shah Consulting Services',
@@ -489,7 +487,8 @@ export const pricing = {
       'Balance sheet, P&L, stock, ledgers and dues, in Excel',
       'English, Hindi, Gujarati and more',
       'Many companies, always kept apart',
-      'Team roles and a full activity history',
+      'Same-day corrections, shown before and after',
+      'Admin and Team member roles, with a full activity history',
       'Set up with our team in one working day',
     ] },
     three: { title: 'Monthly plan, plus all of these', items: [
@@ -548,12 +547,12 @@ export const faq = {
     ['Is my Tally data safe?', 'Your Tally data stays on your own computer or server. The PONT AI cloud only relays requests and doesn\'t store your books. The agent connects outward, so no port on your network is opened.'],
     ['Will AI mess up my books?', 'Every name must match Tally exactly, tax and totals are recalculated from your own masters, and every entry is read back and compared after posting. If anything is unclear, PONT AI asks first.'],
     ['Does it post straight away, or ask me to approve?', 'It posts a checked entry straight away and shows you exactly what was entered. It only stops to ask when something is unclear, like which bank ledger you meant. From the 3 month plan, you can also ask for a second person\'s approval before posting.'],
-    ['Can it edit or delete old entries?', 'No, by design. PONT AI never edits, cancels or deletes existing vouchers. Make those changes directly in Tally.'],
+    ['Can it edit or delete entries?', 'An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are changed only by you, in Tally. PONT AI never cancels or deletes a voucher.'],
     ['What if the same bill gets sent twice?', 'Every entry carries a unique reference. The same request, document or supplier invoice is never posted twice.'],
     ['Does Tally need to be open?', 'Yes. TallyPrime must be running with your company open on the computer where the agent is installed.'],
     ['Does it work with Tally on a server and Remote Desktop?', 'Yes. Install the agent on the server, next to Tally. Staff should disconnect their Remote Desktop session rather than sign out, so Tally keeps running.'],
     ['I handle many companies. How do I stop entries landing in the wrong one?', 'Name the company and every request in that chat goes there. A request with no company, a wrong name or a company that isn\'t open is refused, and nothing is posted.'],
-    ['Can my team use it?', 'Yes, with roles: Super Admin, Admin, User and Viewer. Viewers can look but can\'t post, and admins see everyone\'s activity.'],
+    ['Can my team use it?', 'Yes, with two roles: Admin and Team member. Team members make entries but don\'t see balances or reports, and Admins see everyone\'s activity. From the 3 month plan, you can also create custom roles.'],
     ['Which Claude plan do I need?', 'PONT AI connects to Claude as a custom connector, which works on every Claude plan. We\'ll help you pick the right one in the demo.'],
     ['Which Tally versions are supported?', 'PONT AI works with TallyPrime. Tell us your version and we\'ll confirm before setup.'],
     ['How much does PONT AI cost?', `${pricing.plans[0].price} per month if you pay monthly, ${pricing.plans[1].price} per month for 3 months, ${pricing.plans[2].price} per month for 6 months, or ${pricing.plans[3].price} per month for 1 year. GST is extra. Longer plans have more features, and the 6 month plan adds custom options. The 1 year plan is paid upfront for the full year and includes full customisation.`],

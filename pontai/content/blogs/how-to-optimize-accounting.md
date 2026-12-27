@@ -20,7 +20,7 @@ faq:
 - q: Is daily entry really better than month-end entry?
   a: Usually, yes. Balances stay current and mistakes are caught while people still remember the transaction. With PONT AI, a daily entry is one line or one photo in Claude.
 - q: How do I speed up accounting without losing control?
-  a: PONT AI checks names, tax and totals against your own masters before posting, reads every entry back from Tally after, refuses duplicates and never edits past entries. Roles and an activity history show who did what.
+  a: PONT AI checks names, tax and totals against your own masters before posting, reads every entry back from Tally after, refuses duplicates and never touches older entries. Roles and an activity history show who did what.
 - q: What do I need in Tally for PONT AI to work well?
   a: Consistent party and item names, GSTIN, registration type and state on every party, distinct bank ledger names, and the item masters you sell and buy already in Tally.
 ---
@@ -89,7 +89,7 @@ For more Tally-specific advice, see [how to optimize Tally](/blogs/how-to-optimi
 
 PONT AI's checks are built in, so speed does not cost you control. Before posting, tax and totals are recalculated from your own masters, rates are compared with the item's price in Tally, and debits must equal credits. After saving, every entry is read back from Tally and compared line by line, and any difference is reported plainly.
 
-A bill made out to a GSTIN that isn't yours is refused. Past entries are never edited, cancelled or deleted, so corrections stay in your hands, in Tally. Your team gets roles: Super Admin, Admin, User and Viewer. Viewers can look but never post, admins see everyone's activity and staff see their own, and every request and entry is recorded in a tamper-proof history on your machine. Read more on our [checks](/#checks).
+A bill made out to a GSTIN that isn't yours is refused. An entry can be corrected on the same day, once an Admin allows it. You see it before and after, and nothing changes until you say yes. Older entries are never touched, and nothing is ever cancelled or deleted. Your team gets two roles, Admin and Team member. Team members make entries but don't see balances or reports, Admins see everyone's activity, and every request and entry is recorded in a tamper-proof history on your machine. Read more on our [checks](/#checks).
 
 ## What can't PONT AI do yet?
 
