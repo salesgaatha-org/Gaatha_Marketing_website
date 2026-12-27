@@ -29,6 +29,13 @@ Prices live in one place: `plans` in `src/site.mjs`. Change `perMonth` there and
 rebuild. The cards, totals, savings, FAQ answer, search data and `llms.txt` all
 follow.
 
+## Change what a plan includes
+
+`src/plans.mjs` holds the full feature table and `pricing.cards` in `src/site.mjs`
+the short lists on the cards. When a feature goes live, change its word to `live`
+in `plans.mjs` and move its line to "Ready today" on the card. Keep the clock on
+anything that does not work yet: people pay for these plans upfront.
+
 ## Write a blog post
 
 Posts are Markdown files in **`content/blogs/<slug>.md`**. The file name is

@@ -9,7 +9,7 @@ takeaways:
 - With PONT AI, one typed line in Claude becomes a sales invoice in TallyPrime, with GST worked out from your own masters.
 - A photo of a supplier bill becomes a purchase order and a purchase invoice, with the supplier's invoice number and date.
 - PONT AI checks names, rates, tax, totals and duplicates before posting, and reads every bill back from Tally after saving.
-- Purchase invoices are posted against a purchase order for now, and PDF bills are coming soon.
+- Purchase invoices are posted against a purchase order for now.
 related: how-to-improve-billing-system, how-to-use-claude-for-billing, excel-to-tally
 faq:
 - q: Can I automate sales invoices in Tally without changing my masters?
@@ -118,9 +118,9 @@ One more rule protects your history: PONT AI never edits, cancels or deletes exi
 PONT AI covers everyday sales and purchase billing, but not everything yet:
 
 - **Purchase invoices need a purchase order.** A purchase invoice is always posted against a purchase order. From a bill photo, PONT AI posts both. A standalone purchase invoice without a purchase order isn't supported yet.
-- **PDF bills are coming soon.** Photos of bills, Excel and CSV work today. PDF bills, voice notes, and Hindi and Gujarati are coming soon.
+- **Voice notes are coming soon.** Photos and PDFs of bills, Excel and CSV work today.
 - **E-invoices and e-way bills.** They aren't on PONT AI's list of supported entries. PONT AI posts and checks vouchers in Tally, so keep your current process for e-invoicing, e-way bills and sending invoices to customers.
-- **Some vouchers and masters are out of scope.** Stock journals, delivery and receipt notes, batch-wise items, creating stock items and changing prices are not supported yet.
+- **Some vouchers and masters are out of scope.** Stock journals, batch-wise items, creating stock items and changing prices are not supported yet.
 - **Some tax work stays with you.** RCM, TDS and TCS, and GST return filing are not supported yet.
 
 PONT AI needs TallyPrime running on Windows with your company open, and an internet connection on the Tally computer. Tally pauses for a second or two while it answers a request.

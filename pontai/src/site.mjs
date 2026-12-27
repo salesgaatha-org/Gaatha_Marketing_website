@@ -251,7 +251,7 @@ export const features = {
         'Receipts, payments, contra and journal entries, against a bill, as a new reference, as an advance or on account',
         'Sales invoices with items, with GST worked out automatically',
         'Credit notes (sales returns) with items',
-        'Sales orders and purchase orders',
+        'Sales orders and purchase orders, delivery notes and goods receipts (GRN)',
         'Purchase invoices against a purchase order, with the supplier\'s invoice number and date',
         'Debit notes (purchase returns) against a purchase invoice',
         'New customers and suppliers, with GSTIN, registration type and state',
@@ -261,14 +261,12 @@ export const features = {
     {
       id: 'inputs', icon: 'inbox', label: 'Inputs',
       items: [
-        'Typed requests in plain English, shorthand and Indian number formats welcome ("5lac", "2.5 cr")',
-        'Photos of bills and invoices',
+        'Typed requests in English, Hindi, Gujarati and more, shorthand and Indian number formats welcome ("5lac", "2.5 cr")',
+        'Photos of bills and invoices, and bank statements in PDF or Excel',
         'Excel and CSV sheets, in Claude or through the PONT AI desktop app\'s checked import',
       ],
       soon: [
         { icon: 'mic', label: 'Voice notes' },
-        { icon: 'file-text', label: 'PDF bills' },
-        { icon: 'languages', label: 'Hindi and Gujarati' },
       ],
     },
     {
@@ -472,24 +470,86 @@ const plans = [
 const monthly = plans[0].perMonth;
 export const pricing = {
   h2: 'Pay by the month. Save by the year.',
-  sub: 'Every plan has everything PONT AI does today. Stay longer and each month costs less. Take the full year and we customise it for your business.',
+  sub: 'Every plan starts with everything PONT AI does today. Longer plans cost less each month and add more, up to a version built around your business.',
   per: 'per month + GST',
   plans: plans.map((p) => ({ ...p, saving: p.months > 1 ? `You save ${inr((monthly - p.perMonth) * p.months)}` : '' })),
-  includedTitle: 'What you get',
-  included: [
-    'Receipts, payments, contra and journal entries',
-    'Sales invoices with GST, credit notes and orders',
-    'Purchase bills from a photo, and debit notes',
-    'Excel and CSV sheets posted for you',
-    'Balances, ledgers, ageing and GST summary, as PDF or Excel',
-    'Every entry checked before and verified after',
-    'Many companies, always kept apart',
-    'Team roles and a full activity history',
-    'Set up with our team in one working day',
-  ],
-  customTitle: 'Full customisation',
-  customBody: 'PONT AI shaped around how your business works. We agree on what to build with you first.',
-  customPlus: 'Everything in the other plans, too',
+  // What each card lists. `ready` items work today. `next` items are on the way and
+  // carry a clock, so nobody pays for something thinking it already works.
+  cards: {
+    monthly: [
+      { title: 'Ready today', kind: 'ready', items: [
+        'Receipts, payments, contra and journal entries',
+        'Sales orders, delivery notes, invoices and credit notes',
+        'Purchase orders, goods receipts (GRN) and debit notes',
+        'Supplier bills from a photo, against an order',
+        'Customer orders and bank statements read from a file',
+        'Bulk upload from Excel',
+        'GST worked out on every entry, and a GST summary',
+        'Balance sheet, P&L, stock, ledgers and dues, in Excel',
+        'English, Hindi, Gujarati and more',
+        'Many companies, always kept apart',
+        'Team roles and a full activity history',
+        'Set up with our team in one working day',
+      ] },
+      { title: 'On the way in this plan', kind: 'next', items: [
+        'Bank deposits matched to sales invoices',
+        'Purchase bills without an order',
+        'New ledgers and stock items from chat',
+        'Purchases matched with GSTR-2B',
+      ] },
+    ],
+    three: [
+      { lead: 'Everything in Monthly, plus' },
+      { title: 'On the way in this plan', kind: 'next', items: [
+        'Full bank reconciliation: UPI, NEFT, cheques and part payments',
+        'TDS matching, challans and return data',
+        'Books checked against GSTR-1 and GSTR-3B',
+        'Bills by email or WhatsApp, many in one go',
+        'Payment reminders, credit limits and MSME dues',
+        'Cash flow, expense and profit reports, sent on a schedule',
+        'Management dashboard',
+        'Recurring entries, stock journals, batches and cost centres',
+        'Checks for suspense, unusual entries and negative cash',
+        'Approval before posting, and custom roles',
+        'Google Sheets, payment gateways and an open API',
+      ] },
+    ],
+    six: [
+      { lead: 'Everything in 3 months, plus' },
+      { title: 'Custom options', text: 'Pick what you need. We set it up and test it with you.', kind: 'option', items: [
+        'Supplier bills and challans in your own formats',
+        'Expense bills, and handwritten changes on bills',
+        'TDS entries in one journal',
+        'E-way bill transport details on invoices',
+        'Ledger suggestions for each bill',
+        'Day book, and this month against last month',
+        'Customer advances and credit balances',
+        'Entry numbers shown behind each answer',
+        'Phone app for requests and alerts',
+      ] },
+    ],
+    year: [
+      { lead: 'Everything in 6 months, plus' },
+      { title: 'Full customisation', text: 'PONT AI built around how your business works. For example:', kind: 'project', items: [
+        'Your ERP, CRM, billing or POS software connected',
+        'E-commerce and quick commerce orders and settlements',
+        'Manufacturing entries from your bill of materials',
+        'Payroll entries with PF and ESI',
+        'Import and export bills in foreign currency',
+        'Direct bank feed, and payment files for your bank',
+        'GST portal connection',
+        'An AI agent for one job, such as daily order entry',
+      ], after: 'These are only examples. Need something else? Tell us and we will build it. We agree on the scope with you first.' },
+    ],
+  },
+  legend: 'On the way: not ready today. Ask us for the date before you choose a plan.',
+  table: {
+    title: 'Every feature, plan by plan',
+    feature: 'Feature',
+    cols: ['Monthly', '3 months', '6 months', '1 year'],
+    ready: 'Ready today', next: 'On the way', custom: 'Custom', none: 'Not in this plan',
+    customNote: 'Set up or built for you',
+  },
   choose: 'Choose',
   note: 'GST is extra on all prices and totals. You also need your own Claude account, which is not part of these prices.',
 };
@@ -511,11 +571,11 @@ export const faq = {
     ['Can my team use it?', 'Yes, with roles: Super Admin, Admin, User and Viewer. Viewers can look but can\'t post, and admins see everyone\'s activity.'],
     ['Which Claude plan do I need?', 'PONT AI connects to Claude as a custom connector, which works on every Claude plan. We\'ll help you pick the right one in the demo.'],
     ['Which Tally versions are supported?', 'PONT AI works with TallyPrime. Tell us your version and we\'ll confirm before setup.'],
-    ['How much does PONT AI cost?', `${pricing.plans[0].price} per month if you pay monthly, ${pricing.plans[1].price} per month for 3 months, ${pricing.plans[2].price} per month for 6 months, or ${pricing.plans[3].price} per month for 1 year. GST is extra. Every plan has all the features. The 1 year plan is paid upfront for the full year and includes full customisation.`],
+    ['How much does PONT AI cost?', `${pricing.plans[0].price} per month if you pay monthly, ${pricing.plans[1].price} per month for 3 months, ${pricing.plans[2].price} per month for 6 months, or ${pricing.plans[3].price} per month for 1 year. GST is extra. Every plan includes everything PONT AI does today. Longer plans add more features and custom options, and the ones still on the way are marked with a clock in the plan list. The 1 year plan is paid upfront for the full year and includes full customisation.`],
     // CLAIM: setup time, see CLAIMS.md item 5.
     ['How long does setup take?', 'About 4 to 5 hours, done with our team, in one working day.'],
     ['Does Tally slow down while PONT AI works?', 'Tally pauses briefly while it answers a request, usually a second or two, and a few seconds for very long vouchers.'],
-    ['What can\'t it do yet?', 'Purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing. Voice notes and PDF bills are coming soon.'],
+    ['What can\'t it do yet?', 'Purchase invoices without a purchase order, stock journals, Tally batches, creating stock items, matching bank lines to bills by itself, TDS matching and checks against GST returns are on the way. RCM, TCS, price changes and filing GST returns are not supported today. Voice notes are coming soon.'],
   ],
 };
 

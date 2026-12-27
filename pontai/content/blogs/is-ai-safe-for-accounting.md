@@ -98,7 +98,7 @@ If you handle several companies, name the company once per chat, for example "co
 
 With PONT AI, AI is the interpreter and your books are the source of truth. Names, tax and totals come from your masters, debits equal credits, every entry is read back, duplicates and wrong companies are refused and past vouchers are never touched. Your Tally data stays on your own machine, and judgement and sign-off stay with people.
 
-PONT AI is also honest about what it can't do yet: purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing. If you want to see how it would handle your kind of entries, read [how to automate Tally](/blogs/how-to-automate-tally/) or the [FAQs](/faqs/).
+PONT AI is also honest about what it can't do yet: purchase invoices without a purchase order, stock journals, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing. If you want to see how it would handle your kind of entries, read [how to automate Tally](/blogs/how-to-automate-tally/) or the [FAQs](/faqs/).
 
 Book a demo to watch PONT AI check, post and read back entries on sample books, live. Setup is done with our team in one working day, in about 4 to 5 hours.
 

@@ -13,6 +13,8 @@ the copy there, then run `node pontai/build.mjs`.
 | 5 | "Set up in one day, about 4 to 5 hours" | Set-up section heading and sub, FAQ 12 | Recheck. |
 | 6 | Demo length: "Book a 20-minute demo" | Final call to action (`cta.sub`) | Confirm the length. |
 | 7 | Prices and what each plan includes, "full customisation" on the 1 year plan, setup included, and the Claude account not included | Pricing section, FAQ, `llms.txt` (`pricing` in `src/site.mjs`) | Prices given by the team 25-Dec-2026, GST extra. Confirm setup and the Claude line. |
+| 8 | Which features are ready, on the way, optional or custom | Pricing cards and table (`pricing.cards`, `src/plans.mjs`) | From the team's feature sheet, 27-Dec-2026. |
+| 9 | Unlike the sheet: four team roles, up to 1,000 lines, and "never edits" old entries. The sheet says two roles, 500 rows for bulk upload, and same-day correction when an Admin allows it | Features, Security, FAQ | Team to confirm which is right. |
 
 ## Also worth a look
 

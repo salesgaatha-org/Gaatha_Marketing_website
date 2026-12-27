@@ -102,7 +102,7 @@ The same request, document or supplier invoice is never posted twice. A bill mad
 
 ## What can't PONT AI do yet, and how do you get started?
 
-PONT AI does not yet post purchase invoices without a purchase order, stock journals, delivery or receipt notes, batch-wise items, RCM, TDS or TCS entries, and it does not file GST returns. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+PONT AI does not yet post purchase invoices without a purchase order, stock journals, batch-wise items, RCM, TDS or TCS entries, and it does not file GST returns. Voice notes are coming soon.
 
 To get started, you need TallyPrime running on Windows with your company open, an internet connection on the Tally computer and a Claude account. PONT AI works with Claude, and our team sets it up with you in one working day, in about 4 to 5 hours.
 

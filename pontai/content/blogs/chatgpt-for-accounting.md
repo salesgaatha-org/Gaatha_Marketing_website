@@ -102,7 +102,7 @@ Your Tally data stays on your computer, and nothing on your network is opened to
 
 PONT AI suits business owners, owners with several companies, CAs with many clients, and accounting and bookkeeping firms with teams, as long as the books are in TallyPrime. If you use ChatGPT for other work, nothing here asks you to change that. For your Tally entries and answers from your books, PONT AI in Claude is the way.
 
-It can't do everything yet. Purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing are not supported. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+It can't do everything yet. Purchase invoices without a purchase order, stock journals, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing are not supported. Voice notes are coming soon.
 
 :::note
 You need TallyPrime running on Windows with your company open, an internet connection on the Tally computer and a Claude account.

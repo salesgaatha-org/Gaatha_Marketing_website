@@ -128,8 +128,8 @@ export const faqGroups = [
     id: 'limits', icon: 'list-checks', title: 'Limits and what\'s coming',
     items: [
       { id: 'cant-do', q: 'What can\'t it do yet?', a: landing('What can\'t it do yet?') },
-      { id: 'languages', q: 'Does it work in Hindi or Gujarati?', a: 'Not yet. Hindi and Gujarati are coming soon. Today PONT AI understands English, including shorthand and Indian number formats.' },
-      { id: 'pdf-voice', q: 'Can I send a PDF bill or a voice note?', a: 'Not yet. PDF bills and voice notes are coming soon. Today you can send typed requests, photos of bills and invoices, and Excel or CSV sheets.' },
+      { id: 'languages', q: 'Does it work in Hindi or Gujarati?', a: 'Yes. You can ask in English, Hindi, Gujarati and other languages, with shorthand and Indian number formats.' },
+      { id: 'pdf-voice', q: 'Can I send a PDF bill or a voice note?', a: 'PDFs, yes: bank statements, and supplier bills against a purchase order. You can also send typed requests, photos of bills, and Excel or CSV sheets. Voice notes are coming soon.' },
       { id: 'purchase-without-po', q: 'Can it post a purchase invoice without a purchase order?', a: 'Not yet. Purchase invoices are posted against a purchase order. When you send a bill photo, PONT AI posts the purchase order and the purchase invoice together.' },
     ],
   },

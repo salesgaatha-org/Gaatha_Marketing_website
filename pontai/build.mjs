@@ -16,6 +16,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import * as S from './src/site.mjs';
+import { featureGroups } from './src/plans.mjs';
 import * as B from './src/blog.mjs';
 import { faqPage as FP, faqGroups } from './src/faqs.mjs';
 import ICONS from './src/icons.mjs';
@@ -431,8 +432,15 @@ function setup() {
 }
 
 function pricingSec() {
-  const p = S.pricing;
-  const li = (t) => `<li>${icon('check')}<span>${esc(t)}</span></li>`;
+  const p = S.pricing, t = p.table;
+  const mark = { ready: 'check', next: 'clock', option: 'settings', project: 'settings' };
+  const block = (b) => b.lead ? `<p class="plan-lead">${esc(b.lead)}</p>` : `<div class="plan-block plan-${b.kind}">
+        <p class="plan-k">${esc(b.title)}</p>${b.text ? `<p class="plan-t">${esc(b.text)}</p>` : ''}
+        <ul>${b.items.map((s) => `<li>${icon(mark[b.kind])}<span>${esc(s)}</span></li>`).join('')}</ul>${b.after ? `<p class="plan-after">${esc(b.after)}</p>` : ''}
+      </div>`;
+  const cell = { r: `${icon('check')}${srOnly(t.ready)}`, n: `${icon('clock')}${srOnly(t.next)}`, c: `<b>${esc(t.custom)}</b>`, x: `<i aria-hidden="true"></i>${srOnly(t.none)}` };
+  const cols = { live: 'rrrr', monthly: 'nnnn', next: 'xnnn', option: 'xxcc', project: 'xxxc' };
+  const row = ([name, s]) => `<tr><th scope="row">${esc(name)}</th>${[...cols[s]].map((c) => `<td class="c-${c}">${cell[c]}</td>`).join('')}</tr>`;
   return `<section class="pricing" id="pricing">
   <div class="wrap">
     <div class="sec-head center">
@@ -445,11 +453,16 @@ function pricingSec() {
       <p class="plan-term">${esc(x.term)}</p>
       <p class="plan-save">${esc(x.saving)}</p>
       <a class="btn ${x.custom ? 'btn-primary' : 'btn-ghost'}" href="#demo-form" data-plan="${esc(x.name)}"><span>${esc(p.choose)} ${esc(x.months === 1 ? x.name.toLowerCase() : x.name)}</span></a>
-      ${x.custom ? `<div class="plan-extra"><p class="plan-extra-t">${icon('settings')}<span>${esc(p.customTitle)}</span></p><p>${esc(p.customBody)}</p></div>` : ''}
-      <p class="plan-k">${esc(x.custom ? p.customPlus : p.includedTitle)}</p>
-      <ul>${p.included.map(li).join('')}</ul>
+      ${p.cards[x.id].map(block).join('')}
     </article>`).join('')}</div>
+    <p class="plan-note plan-clock r">${icon('clock')}<span>${esc(p.legend)}</span></p>
     <p class="plan-note r">${icon('info')}<span>${esc(p.note)}</span></p>
+    <div class="fx r">
+      <h3 class="h3">${esc(t.title)}</h3>
+      <ul class="fx-key"><li>${icon('check')}${esc(t.ready)}</li><li>${icon('clock')}${esc(t.next)}</li><li><b>${esc(t.custom)}</b>${esc(t.customNote)}</li></ul>
+      ${featureGroups.map((g) => `<details class="fx-g"><summary><span>${esc(g.title)}</span><small>${g.items.length}</small>${icon('plus')}</summary>
+        <table><thead><tr><th scope="col">${esc(t.feature)}</th>${t.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${g.items.map(row).join('')}</tbody></table></details>`).join('')}
+    </div>
   </div>
 </section>`;
 }
@@ -1120,6 +1133,10 @@ function llms() {
     `Security: ${S.security.sub} ${S.security.tiles.map((t) => t.title).join(' ')}`,
     `Setup: ${S.setup.sub} Needs: ${S.setup.need.map((n) => n.text).join('; ')}.`,
     `Price: ${landingAnswer('How much does PONT AI cost?')} ${S.pricing.note}`,
+    `Ready today in every plan: ${featureGroups.flatMap((g) => g.items).filter(([, s]) => s === 'live').map(([n]) => n).join('; ')}.`,
+    `On the way, not ready today: ${featureGroups.flatMap((g) => g.items).filter(([, s]) => s === 'monthly' || s === 'next').map(([n]) => n).join('; ')}.`,
+    `Custom options (6 month and 1 year plans): ${S.pricing.cards.six[1].items.join('; ')}.`,
+    `Custom projects (1 year plan), for example: ${S.pricing.cards.year[1].items.join('; ')}.`,
     `Not yet supported: ${landingAnswer('What can\'t it do yet?')}`,
   ];
   return `# PONT AI

@@ -124,10 +124,10 @@ More on the [who it's for section](/#who).
 
 ## What can't PONT AI automate in Tally yet?
 
-PONT AI is honest about its limits. Today it does not post purchase invoices without a purchase order, stock journals, delivery or receipt notes, batch-wise items, RCM, TDS or TCS entries. It does not create stock items or change prices, and it does not file GST returns.
+PONT AI is honest about its limits. Today it does not post purchase invoices without a purchase order, stock journals, batch-wise items, RCM, TDS or TCS entries. It does not create stock items or change prices, and it does not file GST returns.
 
 :::note
-Voice notes, PDF bills, and Hindi and Gujarati are coming soon. Until then, type the entry or send a photo of the bill.
+Voice notes are coming soon. Until then, type the entry or send a photo of the bill.
 :::
 
 ## How do you get started with PONT AI for Tally?

@@ -109,7 +109,7 @@ pontai: Shah Consulting Services: Done. Sales invoice no. 58 posted. Mehta Trade
 
 ## What still needs the firm's own judgement?
 
-Classification, compliance and advice stay with the firm. PONT AI does not handle TDS, TCS or RCM, does not file GST returns, and does not yet post purchase invoices without a purchase order, stock journals, delivery and receipt notes or batch-wise items. It does not create stock items or change prices. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+Classification, compliance and advice stay with the firm. PONT AI does not handle TDS, TCS or RCM, does not file GST returns, and does not yet post purchase invoices without a purchase order, stock journals or batch-wise items. It does not create stock items or change prices. Voice notes are coming soon.
 
 What changes is where your team's hours go: less time switching companies and keying bills, more time reviewing books and advising clients. Setup is done with the PONT AI team in one working day, about 4 to 5 hours. You need TallyPrime on Windows with the client companies open, internet on the Tally computer and a Claude account. Book a demo and we will show PONT AI working across sample client companies. See also [who PONT AI is for](/#who) and [how to automate accounting](/blogs/how-to-automate-accounting/).
 

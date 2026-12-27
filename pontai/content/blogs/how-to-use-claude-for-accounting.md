@@ -126,8 +126,8 @@ PONT AI suits anyone whose books are in TallyPrime: business owners with one com
 
 Some honest limits:
 
-- **Not supported yet:** purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing.
-- **Coming soon, not available today:** voice notes, PDF bills, and Hindi and Gujarati.
+- **Not supported yet:** purchase invoices without a purchase order, stock journals, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing.
+- **Coming soon, not available today:** voice notes.
 - **Tally must be running** with your company open. It pauses for a second or two while it answers a request.
 
 :::note

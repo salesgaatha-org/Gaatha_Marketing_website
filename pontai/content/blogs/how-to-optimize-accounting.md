@@ -93,7 +93,7 @@ A bill made out to a GSTIN that isn't yours is refused. Past entries are never e
 
 ## What can't PONT AI do yet?
 
-Today PONT AI does not post purchase invoices without a purchase order, stock journals, delivery and receipt notes or batch-wise items. It does not handle RCM, TDS or TCS, create stock items, change prices or file GST returns. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+Today PONT AI does not post purchase invoices without a purchase order, stock journals or batch-wise items. It does not handle RCM, TDS or TCS, create stock items, change prices or file GST returns. Voice notes are coming soon.
 
 ## What should you do in the first month?
 

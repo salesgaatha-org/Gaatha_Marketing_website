@@ -530,17 +530,46 @@ section { position: relative; padding-block: var(--sec); scroll-margin-top: 0; }
 .plan-save { font-size: 14px; line-height: 1.45; min-height: 1.45em; margin-top: 4px; font-weight: 600; }
 .plan .btn { margin: 20px 0 24px; min-height: 48px; padding: 0 16px; }
 .plan .btn-ghost { box-shadow: 0 0 0 1.5px var(--ink) inset; }
-.plan-k { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.plan-lead { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--ink-12); font-size: 15px; font-weight: 600; }
+.plan-block + .plan-block { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--ink-12); }
+.plan-k { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+.plan-t { margin: -4px 0 14px; font-size: 15px; line-height: 1.5; color: var(--ink-70); }
+.plan-after { margin-top: 18px; padding: 16px; border-radius: var(--r-sm); background: rgba(18, 181, 166, .16); font-size: 15px; line-height: 1.5; }
 .plan ul { display: flex; flex-direction: column; gap: 10px; }
 .plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
 .plan li .i { width: 17px; height: 17px; margin-top: 2px; color: var(--teal); }
 .plan-custom { background: var(--ink); color: var(--mist); }
 .plan-custom .plan-price span { color: var(--mist-70); }
-.plan-extra { padding: 16px; margin-bottom: 22px; border-radius: var(--r-sm); background: rgba(18, 181, 166, .16); font-size: 15px; line-height: 1.45; }
-.plan-extra-t { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 17px; font-weight: 700; }
-.plan-extra .i { color: var(--teal); }
+.plan-custom .plan-lead { border-color: var(--mist-20); }
+.plan-custom .plan-k { font-size: 18px; }
+.plan-custom .plan-t { color: var(--mist-70); }
+.plan .plan-next .i { color: var(--ink-60); }
 .plan-note { display: flex; justify-content: center; gap: 10px; margin-top: 32px; font-size: 15px; color: var(--ink-70); }
 .plan-note .i { color: var(--teal); margin-top: 2px; }
+.plan-clock + .plan-note { margin-top: 10px; }
+.plan-clock .i { color: var(--ink-60); }
+.fx { max-width: 980px; margin: clamp(56px, 6vw, 88px) auto 0; }
+.fx-key { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 20px; font-size: 15px; color: var(--ink-70); }
+.fx-key li { display: flex; align-items: center; gap: 8px; }
+.fx .i { width: 18px; height: 18px; color: var(--ink-60); }
+.fx .c-r .i, .fx-key li:first-child .i { color: var(--teal); }
+.fx-key b, .fx td b { font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--teal-20); color: var(--ink); }
+.fx-g { border-top: 1px solid var(--ink-12); }
+.fx-g:last-child { border-bottom: 1px solid var(--ink-12); }
+.fx-g summary { display: flex; align-items: center; gap: 10px; padding: 18px 4px; font-size: 18px; font-weight: 600; cursor: pointer; list-style: none; border-radius: 10px; }
+.fx-g summary::-webkit-details-marker { display: none; }
+.fx-g summary small { font-size: 14px; font-weight: 500; color: var(--ink-70); }
+.fx-g summary .i { margin-left: auto; transition: transform .35s var(--ease); }
+.fx-g[open] summary .i { transform: rotate(45deg); }
+.fx table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 20px; font-size: 15px; line-height: 1.4; }
+.fx th { text-align: left; font-weight: 500; padding: 12px 12px 12px 4px; }
+.fx thead th { font-size: 14px; font-weight: 600; color: var(--ink-70); }
+.fx thead th:first-child { width: 46%; }
+.fx thead th + th, .fx td { text-align: center; padding: 12px 4px; }
+.fx tbody tr { border-top: 1px solid var(--ink-6); }
+.fx td .i { display: block; margin: 0 auto; }
+.fx td i { display: inline-block; width: 10px; height: 2px; vertical-align: middle; background: var(--ink-60); opacity: .5; }
+@media (max-width: 560px) { .fx thead th:first-child { width: 38%; } .fx table { font-size: 14px; } .fx thead th { font-size: 12px; } .fx td, .fx thead th + th { padding-inline: 1px; } .fx td b { font-size: 11px; padding: 2px 3px; letter-spacing: -.02em; } }
 .field-wide { grid-column: 1 / -1; }
 @media (min-width: 1101px) { .plan-term { min-height: 2.9em; } }
 @media (max-width: 899px) { .plan-save:empty { display: none; } }
