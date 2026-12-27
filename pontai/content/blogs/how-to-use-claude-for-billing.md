@@ -63,7 +63,7 @@ pontai: Done in ABC International Pvt Ltd. Purchase order posted, and purchase i
 :::
 
 :::note
-Photos of bills work today. PDF bills are coming soon. Purchase invoices are always posted against a purchase order, and a purchase invoice without one isn't supported yet.
+Photos and PDFs of bills work today. Purchase invoices are posted against a purchase order when there is one, and on their own when there isn't.
 :::
 
 For a stack of bills in a spreadsheet, PONT AI takes Excel and CSV too. See [how to import Excel data into Tally without mistakes](/blogs/excel-to-tally/).
@@ -106,7 +106,7 @@ What Claude sees is your request, the files you attach and the answers PONT AI s
 
 ## What can't you do for billing with PONT AI yet?
 
-PONT AI covers everyday sales and purchase billing, and a few things are not supported yet: purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or changing prices, RCM, TDS and TCS, and GST return filing. PDF bills, voice notes, and Hindi and Gujarati are coming soon.
+PONT AI covers everyday sales and purchase billing, and a few things are not supported: RCM, TCS, changing item prices and filing GST returns. Voice notes are coming soon.
 
 ## How do you get started using Claude for billing?
 

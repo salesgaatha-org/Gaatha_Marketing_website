@@ -2,7 +2,7 @@
  * PONT AI FAQ page (pontai.gaa-tha.com/faqs/): every question and answer.
  *
  * Same house rules as src/site.mjs: only facts that site.mjs already states,
- * no pricing, no em dashes, invented example names only. Questions marked
+ * prices only through the landing page's answer, no em dashes, invented example names only. Questions marked
  * `landing` reuse the landing page's answer word for word, so the two never
  * drift apart. Each question gets a stable anchor (#q-...) built from `id`,
  * so links to a single answer keep working: change the wording, keep the id.
@@ -41,7 +41,7 @@ export const faqGroups = [
     items: [
       { id: 'what-is-pont-ai', q: 'What is PONT AI?', a: 'PONT AI connects TallyPrime to Claude. You type an entry in plain words or snap a photo of a bill, and PONT AI checks it against your own books, posts it into Tally and reads it back to you to verify it.' },
       { id: 'who-is-it-for', q: 'Who is PONT AI for?', a: 'Anyone who keys entries into TallyPrime: business owners with one company, owners and accountants with several companies, CAs with many clients, accounting firms with teams, and consultancy and bookkeeping firms.' },
-      { id: 'what-can-it-do', q: 'What can PONT AI do in Tally?', a: 'It posts receipts, payments, contra and journal entries, sales invoices with GST, credit notes, sales and purchase orders, purchase invoices against a purchase order, debit notes, and new customers and suppliers. It also answers questions from your books: balances, ledgers, outstanding with ageing, registers and a GST summary.' },
+      { id: 'what-can-it-do', q: 'What can PONT AI do in Tally?', a: 'It posts receipts, payments, contra and journal entries, sales invoices with GST, credit notes, sales and purchase orders, purchase invoices with or without a purchase order, debit notes, and new customers and suppliers. It also answers questions from your books: balances, ledgers, outstanding with ageing, registers and a GST summary.' },
       { id: 'replace-accountant', q: 'Does PONT AI replace my accountant?', a: 'No. PONT AI does the typing, the checking and the double-checking. Judgement, review, corrections to old entries and filing stay with you and your accountant.' },
       { id: 'phone', q: 'Can I use PONT AI from my phone?', a: 'Yes. Ask for balances, statements and entries from your phone through Claude\'s mobile app. Tally keeps running on your office computer or server, and PONT AI does the work there.' },
       { id: 'who-makes-it', q: 'Who makes PONT AI? Is it made by Tally or Anthropic?', a: 'PONT AI is a product of gaa-tha (Gaatha Global Marketing Private Limited, Gujarat, India). It is an independent product and is not affiliated with or endorsed by Tally Solutions or Anthropic.' },
@@ -109,13 +109,14 @@ export const faqGroups = [
       { id: 'ca-clients', q: 'Can a CA firm use one chat for many clients?', a: 'Yes. Work across every client from one chat. Each request is locked to the client you name and checked against that client\'s own books, and the same party name in two companies is always kept apart.' },
       { id: 'team-roles', q: 'Can my team use it?', a: landing('Can my team use it?') },
       { id: 'staff-management', q: 'How do I add or remove staff?', a: 'Add, disable and reset staff in the PONT AI desktop app.' },
-      { id: 'client-limits', q: 'Can I limit a staff member to certain clients?', a: 'Not yet. Limiting each staff member to chosen clients is coming soon.' },
+      { id: 'client-limits', q: 'Can I limit a staff member to certain clients?', a: 'Yes, from the 3 month plan. Each staff member can be limited to the clients you choose.' },
     ],
   },
   {
     id: 'setup', icon: 'settings', title: 'Setup and requirements',
     items: [
       { id: 'requirements', q: 'What do I need to use PONT AI?', a: 'TallyPrime running on Windows, an internet connection on the Tally computer and a Claude account. Tell us your Tally version and we\'ll confirm it before setup.' },
+      { id: 'price', q: 'How much does PONT AI cost?', a: landing('How much does PONT AI cost?') },
       { id: 'setup-time', q: 'How long does setup take?', a: landing('How long does setup take?') },
       { id: 'setup-steps', q: 'What happens during setup?', a: 'Our team does it with you: we create your PONT AI account, install PONT AI on your Tally computer or server along with the desktop app, then add PONT AI to Claude and check that it can reach Tally.' },
       { id: 'versions', q: 'Which Tally versions are supported?', a: landing('Which Tally versions are supported?') },
@@ -127,9 +128,9 @@ export const faqGroups = [
     id: 'limits', icon: 'list-checks', title: 'Limits and what\'s coming',
     items: [
       { id: 'cant-do', q: 'What can\'t it do yet?', a: landing('What can\'t it do yet?') },
-      { id: 'languages', q: 'Does it work in Hindi or Gujarati?', a: 'Not yet. Hindi and Gujarati are coming soon. Today PONT AI understands English, including shorthand and Indian number formats.' },
-      { id: 'pdf-voice', q: 'Can I send a PDF bill or a voice note?', a: 'Not yet. PDF bills and voice notes are coming soon. Today you can send typed requests, photos of bills and invoices, and Excel or CSV sheets.' },
-      { id: 'purchase-without-po', q: 'Can it post a purchase invoice without a purchase order?', a: 'Not yet. Purchase invoices are posted against a purchase order. When you send a bill photo, PONT AI posts the purchase order and the purchase invoice together.' },
+      { id: 'languages', q: 'Does it work in Hindi or Gujarati?', a: 'Yes. You can ask in English, Hindi, Gujarati and other languages, with shorthand and Indian number formats.' },
+      { id: 'pdf-voice', q: 'Can I send a PDF bill or a voice note?', a: 'PDFs, yes: bank statements, and supplier bills. You can also send typed requests, photos of bills, and Excel or CSV sheets. Voice notes are coming soon.' },
+      { id: 'purchase-without-po', q: 'Can it post a purchase invoice without a purchase order?', a: 'Yes, in every plan. With a purchase order, the bill is posted against it. Without one, for services or small buys, the purchase invoice is posted on its own.' },
     ],
   },
 ];

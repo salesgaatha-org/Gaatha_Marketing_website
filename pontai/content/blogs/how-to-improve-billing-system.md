@@ -123,7 +123,7 @@ This suits business owners who want to see bills without touching them, and acco
 
 Begin with items 1 and 2, because clean masters make every other check work better. Then post your everyday bills through PONT AI, and the checks for rates, duplicates, wrong GSTINs and read-back run on every one.
 
-Be clear on the limits too. PONT AI can't yet post purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, RCM, TDS and TCS, or file GST returns. PDF bills are coming soon.
+Be clear on the limits too. PONT AI does not post RCM or TCS entries, change item prices or file GST returns.
 
 Book a demo to see it on sample books. Setup is done with the PONT AI team in one working day, about 4 to 5 hours. For the full billing flow, read [how to automate billing in Tally](/blogs/how-to-automate-billing/), see every check on the [checks section](/#checks), or browse the [FAQs](/faqs/).
 

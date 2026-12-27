@@ -72,9 +72,9 @@ PONT AI checks every entry against your own masters, so tidy masters mean entrie
 - **Keep party names consistent.** Merge near-duplicates such as "Sunrise Traders" and "Sunrise Trader", so there is one clear name to match.
 - **Add GSTIN, registration type and state to every party.** PONT AI uses the party's state to decide CGST and SGST or IGST. New customers and suppliers can be created through PONT AI with these details.
 - **Give bank ledgers distinct names.** If two ledgers look alike, PONT AI will ask which you meant. Clear names mean fewer questions.
-- **Keep item masters up to date.** PONT AI does not create stock items or change prices, so items you buy and sell should already exist in Tally with their GST details and usual price.
+- **Keep item masters up to date.** PONT AI works from your item masters and does not change prices, so keep each item's GST details and usual price correct in Tally.
 - **Keep the supplier's invoice number on every bill.** It is posted with the purchase invoice and is how PONT AI makes sure the same bill never goes in twice.
-- **Raise purchase orders.** Purchase invoices are posted against a purchase order today. When you snap a bill, PONT AI posts both.
+- **Raise purchase orders.** With an order in Tally, PONT AI checks each supplier bill against what you ordered.
 
 When a name does not match, nothing is posted, and the reply shows you where the masters need attention:
 
@@ -93,7 +93,7 @@ A bill made out to a GSTIN that isn't yours is refused. Past entries are never e
 
 ## What can't PONT AI do yet?
 
-Today PONT AI does not post purchase invoices without a purchase order, stock journals, delivery and receipt notes or batch-wise items. It does not handle RCM, TDS or TCS, create stock items, change prices or file GST returns. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+PONT AI does not handle RCM or TCS, change item prices or file GST returns. Voice notes are coming soon.
 
 ## What should you do in the first month?
 

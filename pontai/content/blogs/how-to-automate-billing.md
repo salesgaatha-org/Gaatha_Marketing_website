@@ -9,7 +9,7 @@ takeaways:
 - With PONT AI, one typed line in Claude becomes a sales invoice in TallyPrime, with GST worked out from your own masters.
 - A photo of a supplier bill becomes a purchase order and a purchase invoice, with the supplier's invoice number and date.
 - PONT AI checks names, rates, tax, totals and duplicates before posting, and reads every bill back from Tally after saving.
-- Purchase invoices are posted against a purchase order for now, and PDF bills are coming soon.
+- Purchase invoices are posted with or without a purchase order.
 related: how-to-improve-billing-system, how-to-use-claude-for-billing, excel-to-tally
 faq:
 - q: Can I automate sales invoices in Tally without changing my masters?
@@ -19,9 +19,9 @@ faq:
 - q: Can I enter a purchase bill in Tally from a photo?
   a: Yes. Attach a photo of the bill in Claude and PONT AI reads the items, quantities, rates and GST, then posts a purchase order and a purchase invoice against it, with the supplier's invoice number and date.
 - q: Can PONT AI post a purchase invoice without a purchase order?
-  a: Not yet. Purchase invoices are posted against a purchase order. When you send a bill photo, PONT AI posts the purchase order and the purchase invoice for you.
+  a: Yes. If there is a purchase order, the bill is posted against it. If there isn't, the purchase invoice is posted on its own.
 - q: Does PONT AI create e-invoices or e-way bills?
-  a: They aren't on PONT AI's list of supported entries. PONT AI posts and checks vouchers in TallyPrime, so keep your current process for e-invoices and e-way bills, and ask us about your setup in the demo.
+  a: No. You make both in Tally. As a custom option from the 6 month plan, PONT AI can write the transport details an e-way bill needs on the invoice.
 - q: What happens if the same bill is sent twice?
   a: It is not posted again. The same request, the same document or the same supplier invoice is never entered twice, even if the connection drops.
 ---
@@ -117,11 +117,10 @@ One more rule protects your history: PONT AI never edits, cancels or deletes exi
 
 PONT AI covers everyday sales and purchase billing, but not everything yet:
 
-- **Purchase invoices need a purchase order.** A purchase invoice is always posted against a purchase order. From a bill photo, PONT AI posts both. A standalone purchase invoice without a purchase order isn't supported yet.
-- **PDF bills are coming soon.** Photos of bills, Excel and CSV work today. PDF bills, voice notes, and Hindi and Gujarati are coming soon.
-- **E-invoices and e-way bills.** They aren't on PONT AI's list of supported entries. PONT AI posts and checks vouchers in Tally, so keep your current process for e-invoicing, e-way bills and sending invoices to customers.
-- **Some vouchers and masters are out of scope.** Stock journals, delivery and receipt notes, batch-wise items, creating stock items and changing prices are not supported yet.
-- **Some tax work stays with you.** RCM, TDS and TCS, and GST return filing are not supported yet.
+- **Voice notes are coming soon.** Photos and PDFs of bills, Excel and CSV work today.
+- **E-invoices and e-way bills.** You make both in Tally. PONT AI can write the transport details an e-way bill needs on the invoice, as a custom option from the 6 month plan.
+- **Item prices.** PONT AI does not change the prices of your items.
+- **Some tax work stays with you.** RCM and TCS are not supported, and filing GST returns stays with you or your CA.
 
 PONT AI needs TallyPrime running on Windows with your company open, and an internet connection on the Tally computer. Tally pauses for a second or two while it answers a request.
 

@@ -8,7 +8,7 @@
  *   [[words]]  teal marker highlight (sweeps in on scroll)
  *   {{words}}  warn red emphasis (problem section only)
  *
- * House rules (from the brief): no pricing, no em dashes, Indian number
+ * House rules (from the brief): prices only in `pricing` below, no em dashes, Indian number
  * formatting, invented names only (see DEMO_NAMES), no real screenshots.
  * Claims the team must recheck before launch are tagged CLAIM and listed in
  * pontai/CLAIMS.md.
@@ -86,6 +86,7 @@ export const nav = [
   { label: 'Features', href: '#features' },
   { label: 'Who it\'s for', href: '#who' },
   { label: 'Security', href: '#security' },
+  { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Blogs', href: '/blogs/' },
 ];
@@ -95,6 +96,7 @@ export const navContent = [
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'Features', href: '/#features' },
   { label: 'Security', href: '/#security' },
+  { label: 'Pricing', href: '/#pricing' },
   { label: 'Blogs', href: '/blogs/' },
   { label: 'FAQs', href: '/faqs/' },
 ];
@@ -249,8 +251,8 @@ export const features = {
         'Receipts, payments, contra and journal entries, against a bill, as a new reference, as an advance or on account',
         'Sales invoices with items, with GST worked out automatically',
         'Credit notes (sales returns) with items',
-        'Sales orders and purchase orders',
-        'Purchase invoices against a purchase order, with the supplier\'s invoice number and date',
+        'Sales orders and purchase orders, delivery notes and goods receipts (GRN)',
+        'Purchase invoices, with or without a purchase order, with the supplier\'s invoice number and date',
         'Debit notes (purchase returns) against a purchase invoice',
         'New customers and suppliers, with GSTIN, registration type and state',
         'Long vouchers: up to 1,000 item lines in one voucher',
@@ -259,14 +261,12 @@ export const features = {
     {
       id: 'inputs', icon: 'inbox', label: 'Inputs',
       items: [
-        'Typed requests in plain English, shorthand and Indian number formats welcome ("5lac", "2.5 cr")',
-        'Photos of bills and invoices',
+        'Typed requests in English, Hindi, Gujarati and more, shorthand and Indian number formats welcome ("5lac", "2.5 cr")',
+        'Photos of bills and invoices, and bank statements in PDF or Excel',
         'Excel and CSV sheets, in Claude or through the PONT AI desktop app\'s checked import',
       ],
       soon: [
         { icon: 'mic', label: 'Voice notes' },
-        { icon: 'file-text', label: 'PDF bills' },
-        { icon: 'languages', label: 'Hindi and Gujarati' },
       ],
     },
     {
@@ -362,7 +362,7 @@ export const who = {
       illo: 'service',
     },
   ],
-  soon: 'Coming soon: limit each staff member to chosen clients.',
+  soon: 'From the 3 month plan, limit each staff member to chosen clients.',
   // Illustration data (invented names and figures only).
   switcher: {
     label: 'Company',
@@ -452,6 +452,93 @@ export const setup = {
   ],
 };
 
+/* ----------------------------------------------------------------- Pricing */
+/* Change a price here only. Totals and savings on the page, the FAQ answer, the
+   search data and llms.txt are all worked out from `perMonth` and `months`. */
+const inr = (n) => '₹' + n.toLocaleString('en-IN');
+const plans = [
+  { id: 'monthly', name: 'Monthly', months: 1, perMonth: 11500, term: 'Pay month by month.' },
+  { id: 'three', name: '3 months', months: 3, perMonth: 10000 },
+  { id: 'six', name: '6 months', months: 6, perMonth: 9000 },
+  { id: 'year', name: '1 year', months: 12, perMonth: 7500, custom: true },
+].map((p) => ({
+  ...p,
+  price: inr(p.perMonth),
+  total: p.perMonth * p.months,
+  term: p.term || `${inr(p.perMonth * p.months)} for ${p.custom ? 'the full year, paid upfront' : p.name}.`,
+}));
+const monthly = plans[0].perMonth;
+export const pricing = {
+  h2: 'Pay by the month. Save by the year.',
+  sub: 'Longer plans cost less each month and add more features, up to a version built around your business.',
+  per: 'per month + GST',
+  plans: plans.map((p) => ({ ...p, saving: p.months > 1 ? `You save ${inr((monthly - p.perMonth) * p.months)}` : '' })),
+  // What each card lists. Every plan has all the features of the plan before it.
+  cards: {
+    monthly: { title: 'What you get', items: [
+      'Receipts, payments, contra and journal entries',
+      'Sales orders, delivery notes, invoices and credit notes',
+      'Purchase orders, goods receipts (GRN) and debit notes',
+      'Supplier bills from a photo, with or without an order',
+      'Customer orders and bank statements read from a file',
+      'Bank deposits matched to sales invoices',
+      'Bulk upload from Excel',
+      'New parties, ledgers and stock items from chat',
+      'GST worked out on every entry, and a GST summary',
+      'Purchases matched with GSTR-2B',
+      'Balance sheet, P&L, stock, ledgers and dues, in Excel',
+      'English, Hindi, Gujarati and more',
+      'Many companies, always kept apart',
+      'Team roles and a full activity history',
+      'Set up with our team in one working day',
+    ] },
+    three: { title: 'Monthly plan, plus all of these', items: [
+      'Full bank reconciliation: UPI, NEFT, cheques and part payments',
+      'TDS matching, challans and return data',
+      'Books checked against GSTR-1 and GSTR-3B',
+      'Bills by email or WhatsApp, many in one go',
+      'Payment reminders, credit limits and MSME dues',
+      'Cash flow, expense and profit reports, sent on a schedule',
+      'Management dashboard',
+      'Recurring entries, stock journals, batches and cost centres',
+      'Checks for suspense, unusual entries and negative cash',
+      'Approval before posting, and custom roles',
+      'Google Sheets, payment gateways and an open API',
+    ] },
+    six: { title: '3 months plan, plus all of these', text: 'Custom options, set up for you.', items: [
+      'Supplier bills and challans in your own formats',
+      'Expense bills, and handwritten changes on bills',
+      'TDS entries in one journal',
+      'E-way bill transport details on invoices',
+      'Ledger suggestions for each bill',
+      'Day book, and this month against last month',
+      'Customer advances and credit balances',
+      'Entry numbers shown behind each answer',
+      'Phone app for requests and alerts',
+    ] },
+    year: { title: 'All of the features, plus full customisation', text: 'PONT AI built around how your business works. For example:', items: [
+      'Your ERP, CRM, billing or POS software connected',
+      'E-commerce and quick commerce orders and settlements',
+      'Manufacturing entries from your bill of materials',
+      'Payroll entries with PF and ESI',
+      'Import and export bills in foreign currency',
+      'Direct bank feed, and payment files for your bank',
+      'GST portal connection',
+      'An AI agent for one job, such as daily order entry',
+    ], after: 'These are only examples. Need something else? Tell us and we will build it. We agree on the scope with you first.' },
+  },
+  table: {
+    open: 'Compare plans',
+    close: 'Hide comparison',
+    feature: 'Feature',
+    cols: ['Monthly', '3 months', '6 months', '1 year'],
+    yes: 'Included', no: 'Not included',
+    six: 'Custom option', year: 'Built for you',
+  },
+  choose: 'Choose',
+  note: 'GST is extra on all prices and totals. You also need your own Claude account, which is not part of these prices.',
+};
+
 /* ------------------------------------------------------------------ 5.11 FAQ */
 export const faq = {
   h2: 'Questions, answered.', // TODO(content): the brief gives no FAQ heading; confirm.
@@ -460,7 +547,7 @@ export const faq = {
   items: [
     ['Is my Tally data safe?', 'Your Tally data stays on your own computer or server. The PONT AI cloud only relays requests and doesn\'t store your books. The agent connects outward, so no port on your network is opened.'],
     ['Will AI mess up my books?', 'Every name must match Tally exactly, tax and totals are recalculated from your own masters, and every entry is read back and compared after posting. If anything is unclear, PONT AI asks first.'],
-    ['Does it post straight away, or ask me to approve?', 'It posts a checked entry straight away and shows you exactly what was entered. It only stops to ask when something is unclear, like which bank ledger you meant.'],
+    ['Does it post straight away, or ask me to approve?', 'It posts a checked entry straight away and shows you exactly what was entered. It only stops to ask when something is unclear, like which bank ledger you meant. From the 3 month plan, you can also ask for a second person\'s approval before posting.'],
     ['Can it edit or delete old entries?', 'No, by design. PONT AI never edits, cancels or deletes existing vouchers. Make those changes directly in Tally.'],
     ['What if the same bill gets sent twice?', 'Every entry carries a unique reference. The same request, document or supplier invoice is never posted twice.'],
     ['Does Tally need to be open?', 'Yes. TallyPrime must be running with your company open on the computer where the agent is installed.'],
@@ -469,10 +556,11 @@ export const faq = {
     ['Can my team use it?', 'Yes, with roles: Super Admin, Admin, User and Viewer. Viewers can look but can\'t post, and admins see everyone\'s activity.'],
     ['Which Claude plan do I need?', 'PONT AI connects to Claude as a custom connector, which works on every Claude plan. We\'ll help you pick the right one in the demo.'],
     ['Which Tally versions are supported?', 'PONT AI works with TallyPrime. Tell us your version and we\'ll confirm before setup.'],
+    ['How much does PONT AI cost?', `${pricing.plans[0].price} per month if you pay monthly, ${pricing.plans[1].price} per month for 3 months, ${pricing.plans[2].price} per month for 6 months, or ${pricing.plans[3].price} per month for 1 year. GST is extra. Longer plans have more features, and the 6 month plan adds custom options. The 1 year plan is paid upfront for the full year and includes full customisation.`],
     // CLAIM: setup time, see CLAIMS.md item 5.
     ['How long does setup take?', 'About 4 to 5 hours, done with our team, in one working day.'],
     ['Does Tally slow down while PONT AI works?', 'Tally pauses briefly while it answers a request, usually a second or two, and a few seconds for very long vouchers.'],
-    ['What can\'t it do yet?', 'Purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing. Voice notes and PDF bills are coming soon.'],
+    ['What can\'t it do yet?', 'RCM, TCS and changing item prices are not supported. PONT AI prepares and checks GST and TDS data, but the return itself is filed by you or your CA. Voice notes are coming soon.'],
   ],
 };
 
@@ -504,6 +592,8 @@ export const cta = {
     requiredError: 'Please fill in this field.',
     role: 'I am a',
     roles: ['Business owner', 'Multi-company owner', 'CA', 'Accounting firm', 'Bookkeeping firm'],
+    plan: 'Plan',
+    planUnsure: 'Not sure yet',
     submit: 'Email my demo request',
     note: 'This opens your email app with the details filled in. Nothing is stored on this page.',
     subject: 'PONT AI demo request',
@@ -524,6 +614,7 @@ export const footer = {
     { label: 'Features', href: '#features' },
     { label: 'Who it\'s for', href: '#who' },
     { label: 'Security', href: '#security' },
+    { label: 'Pricing', href: '#pricing' },
     { label: 'Book a demo', href: '#demo' },
   ],
   learnTitle: 'Learn',

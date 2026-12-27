@@ -7,8 +7,8 @@ PONT AI is a product of gaa-tha (Gaatha Global Marketing Private Limited, Gujara
 ## Key facts
 
 - PONT AI connects TallyPrime to Claude. Type an entry in plain words or snap a photo of a bill. PONT AI checks it against your own books, posts it into Tally and reads it back to you.
-- Entries: Receipts, payments, contra and journal entries, against a bill, as a new reference, as an advance or on account; Sales invoices with items, with GST worked out automatically; Credit notes (sales returns) with items; Sales orders and purchase orders; Purchase invoices against a purchase order, with the supplier's invoice number and date; Debit notes (purchase returns) against a purchase invoice; New customers and suppliers, with GSTIN, registration type and state; Long vouchers: up to 1,000 item lines in one voucher.
-- Inputs: Typed requests in plain English, shorthand and Indian number formats welcome ("5lac", "2.5 cr"); Photos of bills and invoices; Excel and CSV sheets, in Claude or through the PONT AI desktop app's checked import. Coming soon: Voice notes, PDF bills, Hindi and Gujarati.
+- Entries: Receipts, payments, contra and journal entries, against a bill, as a new reference, as an advance or on account; Sales invoices with items, with GST worked out automatically; Credit notes (sales returns) with items; Sales orders and purchase orders, delivery notes and goods receipts (GRN); Purchase invoices, with or without a purchase order, with the supplier's invoice number and date; Debit notes (purchase returns) against a purchase invoice; New customers and suppliers, with GSTIN, registration type and state; Long vouchers: up to 1,000 item lines in one voucher.
+- Inputs: Typed requests in English, Hindi, Gujarati and more, shorthand and Indian number formats welcome ("5lac", "2.5 cr"); Photos of bills and invoices, and bank statements in PDF or Excel; Excel and CSV sheets, in Claude or through the PONT AI desktop app's checked import. Coming soon: Voice notes.
 - Answers from your books: Ledger balances and full ledger statements for any period; Outstanding receivables and payables with ageing (0 to 30 up to over 180 days); Sales and purchase registers, GST summary; Pending purchase orders and pending quantities; Find any ledger, item or voucher and open it in full; Turn any of it into a PDF or Excel in Claude (example: "5 parties' full-year ledgers in one PDF, every closing balance matching Tally to the paisa").
 - Exact names only. Every ledger, item, godown and voucher type must match Tally exactly. If not, nothing is posted, and you get the closest matches to choose from.
 - Numbers from Tally, not from the AI. Tax and totals are recalculated from your own masters. CGST and SGST or IGST is worked out from your state and the party's state.
@@ -20,11 +20,16 @@ PONT AI is a product of gaa-tha (Gaatha Global Marketing Private Limited, Gujara
 - Past entries are never touched. PONT AI never edits, cancels or deletes existing vouchers. Changes to old entries stay in your hands, in Tally.
 - Security: PONT AI was designed around one rule: Tally's data stays on your own computer. Everything else is built to protect that. Data stays on your machine. No open ports. Hosted on AWS in Mumbai. Independently penetration tested. Every client walled off. Encrypted secrets. Tamper-proof history. Secure sign-in.
 - Setup: Our team sets everything up with you, in about 4 to 5 hours. Needs: TallyPrime running on Windows; An internet connection on the Tally computer; A Claude account (custom connectors work on every Claude plan); Tell us your Tally version and we'll confirm it before setup..
-- Not yet supported: Purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing. Voice notes and PDF bills are coming soon.
+- Price: ₹11,500 per month if you pay monthly, ₹10,000 per month for 3 months, ₹9,000 per month for 6 months, or ₹7,500 per month for 1 year. GST is extra. Longer plans have more features, and the 6 month plan adds custom options. The 1 year plan is paid upfront for the full year and includes full customisation. GST is extra on all prices and totals. You also need your own Claude account, which is not part of these prices.
+- Monthly plan: What you get. Receipts, payments, contra and journal entries; Sales orders, delivery notes, invoices and credit notes; Purchase orders, goods receipts (GRN) and debit notes; Supplier bills from a photo, with or without an order; Customer orders and bank statements read from a file; Bank deposits matched to sales invoices; Bulk upload from Excel; New parties, ledgers and stock items from chat; GST worked out on every entry, and a GST summary; Purchases matched with GSTR-2B; Balance sheet, P&L, stock, ledgers and dues, in Excel; English, Hindi, Gujarati and more; Many companies, always kept apart; Team roles and a full activity history; Set up with our team in one working day.
+- 3 months plan: Monthly plan, plus all of these. Full bank reconciliation: UPI, NEFT, cheques and part payments; TDS matching, challans and return data; Books checked against GSTR-1 and GSTR-3B; Bills by email or WhatsApp, many in one go; Payment reminders, credit limits and MSME dues; Cash flow, expense and profit reports, sent on a schedule; Management dashboard; Recurring entries, stock journals, batches and cost centres; Checks for suspense, unusual entries and negative cash; Approval before posting, and custom roles; Google Sheets, payment gateways and an open API.
+- 6 months plan: 3 months plan, plus all of these. Supplier bills and challans in your own formats; Expense bills, and handwritten changes on bills; TDS entries in one journal; E-way bill transport details on invoices; Ledger suggestions for each bill; Day book, and this month against last month; Customer advances and credit balances; Entry numbers shown behind each answer; Phone app for requests and alerts.
+- 1 year plan: All of the features, plus full customisation. Your ERP, CRM, billing or POS software connected; E-commerce and quick commerce orders and settlements; Manufacturing entries from your bill of materials; Payroll entries with PF and ESI; Import and export bills in foreign currency; Direct bank feed, and payment files for your bank; GST portal connection; An AI agent for one job, such as daily order entry.
+- Not yet supported: RCM, TCS and changing item prices are not supported. PONT AI prepares and checks GST and TDS data, but the return itself is filed by you or your CA. Voice notes are coming soon.
 
 ## Pages
 
-- [PONT AI home](https://pontai.gaa-tha.com/): what PONT AI does, how it works, checks, security, setup.
+- [PONT AI home](https://pontai.gaa-tha.com/): what PONT AI does, how it works, checks, security, setup, prices.
 - [FAQs](https://pontai.gaa-tha.com/faqs/): Answers about automating Tally with AI: posting entries from plain words and bill photos, GST, Claude and ChatGPT, data safety, teams, setup and limits.
 - [Blog](https://pontai.gaa-tha.com/blogs/): Practical guides for Indian businesses, CAs and accountants: automate Tally entries, billing and GST, and use Claude for accounting, safely.
 
@@ -73,7 +78,7 @@ Link: https://pontai.gaa-tha.com/faqs/#q-who-is-it-for
 
 ### What can PONT AI do in Tally?
 
-It posts receipts, payments, contra and journal entries, sales invoices with GST, credit notes, sales and purchase orders, purchase invoices against a purchase order, debit notes, and new customers and suppliers. It also answers questions from your books: balances, ledgers, outstanding with ageing, registers and a GST summary.
+It posts receipts, payments, contra and journal entries, sales invoices with GST, credit notes, sales and purchase orders, purchase invoices with or without a purchase order, debit notes, and new customers and suppliers. It also answers questions from your books: balances, ledgers, outstanding with ageing, registers and a GST summary.
 
 Link: https://pontai.gaa-tha.com/faqs/#q-what-can-it-do
 
@@ -141,7 +146,7 @@ Link: https://pontai.gaa-tha.com/faqs/#q-pdf-excel-reports
 
 ### Does it post straight away, or ask me to approve?
 
-It posts a checked entry straight away and shows you exactly what was entered. It only stops to ask when something is unclear, like which bank ledger you meant.
+It posts a checked entry straight away and shows you exactly what was entered. It only stops to ask when something is unclear, like which bank ledger you meant. From the 3 month plan, you can also ask for a second person's approval before posting.
 
 Link: https://pontai.gaa-tha.com/faqs/#q-direct-post
 
@@ -341,7 +346,7 @@ Link: https://pontai.gaa-tha.com/faqs/#q-staff-management
 
 ### Can I limit a staff member to certain clients?
 
-Not yet. Limiting each staff member to chosen clients is coming soon.
+Yes, from the 3 month plan. Each staff member can be limited to the clients you choose.
 
 Link: https://pontai.gaa-tha.com/faqs/#q-client-limits
 
@@ -352,6 +357,12 @@ Link: https://pontai.gaa-tha.com/faqs/#q-client-limits
 TallyPrime running on Windows, an internet connection on the Tally computer and a Claude account. Tell us your Tally version and we'll confirm it before setup.
 
 Link: https://pontai.gaa-tha.com/faqs/#q-requirements
+
+### How much does PONT AI cost?
+
+₹11,500 per month if you pay monthly, ₹10,000 per month for 3 months, ₹9,000 per month for 6 months, or ₹7,500 per month for 1 year. GST is extra. Longer plans have more features, and the 6 month plan adds custom options. The 1 year plan is paid upfront for the full year and includes full customisation.
+
+Link: https://pontai.gaa-tha.com/faqs/#q-price
 
 ### How long does setup take?
 
@@ -387,25 +398,25 @@ Link: https://pontai.gaa-tha.com/faqs/#q-demo
 
 ### What can't it do yet?
 
-Purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing. Voice notes and PDF bills are coming soon.
+RCM, TCS and changing item prices are not supported. PONT AI prepares and checks GST and TDS data, but the return itself is filed by you or your CA. Voice notes are coming soon.
 
 Link: https://pontai.gaa-tha.com/faqs/#q-cant-do
 
 ### Does it work in Hindi or Gujarati?
 
-Not yet. Hindi and Gujarati are coming soon. Today PONT AI understands English, including shorthand and Indian number formats.
+Yes. You can ask in English, Hindi, Gujarati and other languages, with shorthand and Indian number formats.
 
 Link: https://pontai.gaa-tha.com/faqs/#q-languages
 
 ### Can I send a PDF bill or a voice note?
 
-Not yet. PDF bills and voice notes are coming soon. Today you can send typed requests, photos of bills and invoices, and Excel or CSV sheets.
+PDFs, yes: bank statements, and supplier bills. You can also send typed requests, photos of bills, and Excel or CSV sheets. Voice notes are coming soon.
 
 Link: https://pontai.gaa-tha.com/faqs/#q-pdf-voice
 
 ### Can it post a purchase invoice without a purchase order?
 
-Not yet. Purchase invoices are posted against a purchase order. When you send a bill photo, PONT AI posts the purchase order and the purchase invoice together.
+Yes, in every plan. With a purchase order, the bill is posted against it. Without one, for services or small buys, the purchase invoice is posted on its own.
 
 Link: https://pontai.gaa-tha.com/faqs/#q-purchase-without-po
 
@@ -415,7 +426,7 @@ Link: https://pontai.gaa-tha.com/faqs/#q-purchase-without-po
 
 URL: https://pontai.gaa-tha.com/blogs/how-to-automate-tally/
 Category: Tally
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: The simplest way to automate Tally is PONT AI. Type the entry in plain words or snap a photo of the bill in Claude, and PONT AI checks it against your own books, posts it into TallyPrime and reads it back to verify it. Excel and CSV sheets work too, and setup takes one working day.
 
@@ -467,7 +478,7 @@ PONT AI covers the entries most businesses key in every day, from a typed senten
 | Sales invoices | Items, with GST worked out automatically |
 | Credit notes | Sales returns, with items |
 | Sales orders and purchase orders | With items and quantities |
-| Purchase invoices | Against a purchase order, with the supplier's invoice number and date |
+| Purchase invoices | With or without a purchase order, with the supplier's invoice number and date |
 | Debit notes | Purchase returns, against a purchase invoice |
 | New customers and suppliers | With GSTIN, registration type and state |
 
@@ -513,9 +524,9 @@ More on the who it's for section (https://pontai.gaa-tha.com/#who).
 
 ## What can't PONT AI automate in Tally yet?
 
-PONT AI is honest about its limits. Today it does not post purchase invoices without a purchase order, stock journals, delivery or receipt notes, batch-wise items, RCM, TDS or TCS entries. It does not create stock items or change prices, and it does not file GST returns.
+PONT AI is honest about its limits. It does not post RCM or TCS entries, change item prices or file GST returns.
 
-Voice notes, PDF bills, and Hindi and Gujarati are coming soon. Until then, type the entry or send a photo of the bill.
+Voice notes are coming soon. Until then, type the entry or send a photo of the bill.
 
 ## How do you get started with PONT AI for Tally?
 
@@ -541,7 +552,7 @@ No. PONT AI works with Claude, the AI assistant made by Anthropic, in Claude on 
 
 ### Which entries can PONT AI post into Tally today?
 
-Receipts, payments, contra and journal entries, sales invoices with GST, credit notes, sales and purchase orders, purchase invoices against a purchase order, debit notes and new parties. Purchase invoices without a purchase order, stock journals, RCM, TDS and TCS are not supported yet.
+Receipts, payments, contra and journal entries, sales invoices with GST, credit notes, sales and purchase orders, purchase invoices with or without a purchase order, debit notes and new parties. RCM and TCS are not supported.
 
 ### What do I need to automate Tally with PONT AI?
 
@@ -557,7 +568,7 @@ No. PONT AI never edits, cancels or deletes existing vouchers. Changes to old en
 
 URL: https://pontai.gaa-tha.com/blogs/how-to-use-claude-for-accounting/
 Category: AI for accounting
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: The way to use Claude for accounting with Tally is PONT AI. It connects Claude to TallyPrime: you type an entry in plain words or attach a bill photo or Excel sheet in Claude, and PONT AI checks it against your books, posts it into Tally, reads it back and answers questions from your real ledgers.
 
@@ -591,7 +602,7 @@ Claude with PONT AI posts the everyday entries you would otherwise key in by han
 - Sales invoices with items, with GST worked out automatically
 - Credit notes (sales returns) with items
 - Sales orders and purchase orders
-- Purchase invoices against a purchase order, with the supplier's invoice number and date
+- Purchase invoices, with or without a purchase order, with the supplier's invoice number and date
 - Debit notes (purchase returns) against a purchase invoice
 - New customers and suppliers, with GSTIN, registration type and state
 - Long vouchers, up to 1,000 item lines in one voucher
@@ -651,8 +662,8 @@ PONT AI suits anyone whose books are in TallyPrime: business owners with one com
 
 Some honest limits:
 
-- Not supported yet: purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing.
-- Coming soon, not available today: voice notes, PDF bills, and Hindi and Gujarati.
+- Not supported: RCM, TCS, changing item prices and filing GST returns.
+- Coming soon, not available today: voice notes.
 - Tally must be running with your company open. It pauses for a second or two while it answers a request.
 
 Claude with PONT AI is not a replacement for your accountant or CA. Judgement calls, corrections to old entries, tax filing and sign-off stay with you.
@@ -695,7 +706,7 @@ Book a demo to see PONT AI working on sample books. If it suits you, our team se
 
 URL: https://pontai.gaa-tha.com/blogs/how-to-automate-billing/
 Category: Billing
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: The simplest way to automate billing in Tally is PONT AI. Type a sales invoice in plain words or attach a photo of a supplier bill in Claude, and PONT AI matches it to your own masters, works out GST, posts it into TallyPrime and reads it back. It handles sales invoices, purchase bills, credit notes and debit notes.
 
@@ -785,11 +796,10 @@ One more rule protects your history: PONT AI never edits, cancels or deletes exi
 
 PONT AI covers everyday sales and purchase billing, but not everything yet:
 
-- Purchase invoices need a purchase order. A purchase invoice is always posted against a purchase order. From a bill photo, PONT AI posts both. A standalone purchase invoice without a purchase order isn't supported yet.
-- PDF bills are coming soon. Photos of bills, Excel and CSV work today. PDF bills, voice notes, and Hindi and Gujarati are coming soon.
-- E-invoices and e-way bills. They aren't on PONT AI's list of supported entries. PONT AI posts and checks vouchers in Tally, so keep your current process for e-invoicing, e-way bills and sending invoices to customers.
-- Some vouchers and masters are out of scope. Stock journals, delivery and receipt notes, batch-wise items, creating stock items and changing prices are not supported yet.
-- Some tax work stays with you. RCM, TDS and TCS, and GST return filing are not supported yet.
+- Voice notes are coming soon. Photos and PDFs of bills, Excel and CSV work today.
+- E-invoices and e-way bills. You make both in Tally. PONT AI can write the transport details an e-way bill needs on the invoice, as a custom option from the 6 month plan.
+- Item prices. PONT AI does not change the prices of your items.
+- Some tax work stays with you. RCM and TCS are not supported, and filing GST returns stays with you or your CA.
 
 PONT AI needs TallyPrime running on Windows with your company open, and an internet connection on the Tally computer. Tally pauses for a second or two while it answers a request.
 
@@ -817,11 +827,11 @@ Yes. Attach a photo of the bill in Claude and PONT AI reads the items, quantitie
 
 ### Can PONT AI post a purchase invoice without a purchase order?
 
-Not yet. Purchase invoices are posted against a purchase order. When you send a bill photo, PONT AI posts the purchase order and the purchase invoice for you.
+Yes. If there is a purchase order, the bill is posted against it. If there isn't, the purchase invoice is posted on its own.
 
 ### Does PONT AI create e-invoices or e-way bills?
 
-They aren't on PONT AI's list of supported entries. PONT AI posts and checks vouchers in TallyPrime, so keep your current process for e-invoices and e-way bills, and ask us about your setup in the demo.
+No. You make both in Tally. As a custom option from the 6 month plan, PONT AI can write the transport details an e-way bill needs on the invoice.
 
 ### What happens if the same bill is sent twice?
 
@@ -833,7 +843,7 @@ It is not posted again. The same request, the same document or the same supplier
 
 URL: https://pontai.gaa-tha.com/blogs/is-ai-safe-for-accounting/
 Category: AI for accounting
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: Yes, with PONT AI. Claude only understands your request, while ledger names, tax and totals come from your own Tally masters. Every entry is read back from Tally after posting, duplicates are blocked, past entries are never touched and your Tally data stays on your own computer.
 
@@ -843,11 +853,11 @@ This guide walks through each safeguard PONT AI gives you, where your data goes 
 
 ## Can AI do bookkeeping safely in Tally?
 
-With PONT AI, AI can do routine bookkeeping in Tally safely, because every entry is checked against your books before it is posted and verified after. Receipts, payments, contra and journal entries, sales invoices, credit notes, orders and purchase invoices against a purchase order are all covered.
+With PONT AI, AI can do routine bookkeeping in Tally safely, because every entry is checked against your books before it is posted and verified after. Receipts, payments, contra and journal entries, sales invoices, credit notes, orders and purchase invoices are all covered.
 
 What makes it safe is not the AI being clever. It is how PONT AI is designed: Claude interprets your words, and your books are the source of truth. A chat assistant by itself can't reach or post into your Tally books. PONT AI is what connects Claude to TallyPrime, with its checks in between.
 
-Some things stay with people: judgement calls on how to treat a transaction, corrections to past entries, reconciliation, tax filing and final sign-off.
+Some things stay with people: judgement calls on how to treat a transaction, corrections to past entries, tax filing and final sign-off.
 
 ## What mistakes does PONT AI guard against?
 
@@ -905,7 +915,7 @@ If you handle several companies, name the company once per chat, for example "co
 
 With PONT AI, AI is the interpreter and your books are the source of truth. Names, tax and totals come from your masters, debits equal credits, every entry is read back, duplicates and wrong companies are refused and past vouchers are never touched. Your Tally data stays on your own machine, and judgement and sign-off stay with people.
 
-PONT AI is also honest about what it can't do yet: purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing. If you want to see how it would handle your kind of entries, read how to automate Tally (https://pontai.gaa-tha.com/blogs/how-to-automate-tally/) or the FAQs (https://pontai.gaa-tha.com/faqs/).
+PONT AI is also honest about what it doesn't do: RCM, TCS, changing item prices and filing GST returns. If you want to see how it would handle your kind of entries, read how to automate Tally (https://pontai.gaa-tha.com/blogs/how-to-automate-tally/) or the FAQs (https://pontai.gaa-tha.com/faqs/).
 
 Book a demo to watch PONT AI check, post and read back entries on sample books, live. Setup is done with our team in one working day, in about 4 to 5 hours.
 
@@ -917,7 +927,7 @@ With PONT AI, yes for routine Tally entries. The AI understands your request, wh
 
 ### Can AI do bookkeeping?
 
-With PONT AI, Claude can post receipts, payments, contra and journal entries, sales invoices, credit notes, orders and purchase invoices against a purchase order into TallyPrime, each checked and verified. Reconciliation, tax filing and sign-off stay with you and your accountant.
+With PONT AI, Claude can post receipts, payments, contra and journal entries, sales invoices, credit notes, orders and purchase invoices into TallyPrime, each checked and verified. Tax filing and sign-off stay with you and your accountant.
 
 ### What stops AI from making mistakes in my books?
 
@@ -941,7 +951,7 @@ It posts a checked entry straight away and shows you exactly what was entered. I
 
 URL: https://pontai.gaa-tha.com/blogs/how-to-automate-accounting/
 Category: Accounting automation
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: The simplest way to automate accounting for a small business in India that uses TallyPrime is PONT AI. Type an entry in plain words or snap a photo of a bill in Claude, and PONT AI checks it against your books, posts it into Tally, reads it back and answers questions from your books.
 
@@ -1013,7 +1023,7 @@ Judgement, review and filing. PONT AI posts checked entries, but it does not dec
 
 What changes is the review. When entries go in the day they happen and reports are a question away, your accountant can look over the books every week instead of untangling them at year end.
 
-PONT AI is honest about its limits. Today it does not post purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, RCM, TDS or TCS, and it does not create stock items, change prices or file GST returns. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+PONT AI is honest about its limits. RCM, TCS and changing item prices are not supported, and filing GST returns stays with you or your CA. Voice notes are coming soon.
 
 ## How do you get started with PONT AI?
 
@@ -1041,7 +1051,7 @@ Use PONT AI. Type an entry such as "paid 25,000 to Krishna Distributors from Cit
 
 ### Can I post a Tally entry from a photo of a bill?
 
-Yes, with PONT AI. Attach a photo of a supplier bill in Claude and PONT AI reads the items, quantities, rates and GST, checks them against your masters and posts a purchase order and purchase invoice. PDF bills are coming soon.
+Yes, with PONT AI. Attach a photo of a supplier bill in Claude and PONT AI reads the items, quantities, rates and GST, checks them against your masters and posts a purchase order and purchase invoice.
 
 ### Does PONT AI work with ChatGPT?
 
@@ -1061,7 +1071,7 @@ No. PONT AI posts entries and gives you a GST summary and sales and purchase reg
 
 URL: https://pontai.gaa-tha.com/blogs/how-to-use-claude-for-billing/
 Category: Billing
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: To use Claude for billing with Tally, add PONT AI. Attach a supplier bill photo or type a sales invoice in Claude, and PONT AI checks it against your own masters, works out GST, posts it into TallyPrime and reads it back. Claude by itself can't reach your Tally books, and PONT AI is what connects them.
 
@@ -1100,7 +1110,7 @@ Before it posts, PONT AI checks the bill for you. It must be made out to your GS
 You: (photo of the Krishna Distributors bill) post this in ABC International Pvt Ltd
 PONT AI: Done in ABC International Pvt Ltd. Purchase order posted, and purchase invoice 118 posted against it. Krishna Distributors, supplier inv. KD/26-27/1187 dated 12 Dec 2026. Liquid Glucose 13,500 kg at ₹47 = ₹6,34,500 to Purchase 5% IGST. IGST 5% ₹31,725. Total ₹6,66,225. Dr ₹6,66,225 = Cr ₹6,66,225. Read back from Tally: 4 of 4 lines match.
 
-Photos of bills work today. PDF bills are coming soon. Purchase invoices are always posted against a purchase order, and a purchase invoice without one isn't supported yet.
+Photos and PDFs of bills work today. Purchase invoices are posted against a purchase order when there is one, and on their own when there isn't.
 
 For a stack of bills in a spreadsheet, PONT AI takes Excel and CSV too. See how to import Excel data into Tally without mistakes (https://pontai.gaa-tha.com/blogs/excel-to-tally/).
 
@@ -1140,7 +1150,7 @@ What Claude sees is your request, the files you attach and the answers PONT AI s
 
 ## What can't you do for billing with PONT AI yet?
 
-PONT AI covers everyday sales and purchase billing, and a few things are not supported yet: purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or changing prices, RCM, TDS and TCS, and GST return filing. PDF bills, voice notes, and Hindi and Gujarati are coming soon.
+PONT AI covers everyday sales and purchase billing, and a few things are not supported: RCM, TCS, changing item prices and filing GST returns. Voice notes are coming soon.
 
 ## How do you get started using Claude for billing?
 
@@ -1182,7 +1192,7 @@ TallyPrime running on Windows with your company open, an internet connection on 
 
 URL: https://pontai.gaa-tha.com/blogs/chatgpt-for-accounting/
 Category: AI for accounting
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: To have AI actually post your Tally entries and answer from your books, use PONT AI. It works with Claude, not ChatGPT. You type an entry or attach a bill photo in Claude, and PONT AI checks it against your own books, posts it into TallyPrime and reads it back to verify it.
 
@@ -1214,7 +1224,7 @@ PONT AI: Done. Contra voucher no. 4 posted in ABC International Pvt Ltd. City Ba
 You: payment 40000 to patel pharma distributors from city bank
 PONT AI: ABC International Pvt Ltd. Nothing posted yet. Two ledgers match "city bank": City Bank Ltd Current A/c and City Bank Ltd OD A/c. Which one should I use?
 
-PONT AI posts receipts, payments, contra and journal entries, sales invoices with GST worked out, credit notes, sales and purchase orders, purchase invoices against a purchase order, debit notes and new customers and suppliers with GSTIN and state. The full list is in the features section (https://pontai.gaa-tha.com/#features).
+PONT AI posts receipts, payments, contra and journal entries, sales invoices with GST worked out, credit notes, sales and purchase orders, purchase invoices with or without a purchase order, debit notes and new customers and suppliers with GSTIN and state. The full list is in the features section (https://pontai.gaa-tha.com/#features).
 
 ## What happens when you snap a bill?
 
@@ -1256,7 +1266,7 @@ Your Tally data stays on your computer, and nothing on your network is opened to
 
 PONT AI suits business owners, owners with several companies, CAs with many clients, and accounting and bookkeeping firms with teams, as long as the books are in TallyPrime. If you use ChatGPT for other work, nothing here asks you to change that. For your Tally entries and answers from your books, PONT AI in Claude is the way.
 
-It can't do everything yet. Purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, creating stock items or price changes, RCM, TDS and TCS, and GST return filing are not supported. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+It can't do everything yet. RCM, TCS and changing item prices are not supported, and filing GST returns stays with you or your CA. Voice notes are coming soon.
 
 You need TallyPrime running on Windows with your company open, an internet connection on the Tally computer and a Claude account.
 
@@ -1294,7 +1304,7 @@ TallyPrime running on Windows, an internet connection on the Tally computer and 
 
 URL: https://pontai.gaa-tha.com/blogs/excel-to-tally/
 Category: Tally
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: The simplest way to import Excel data into Tally without mistakes is PONT AI. Attach the Excel or CSV sheet in Claude, or use the PONT AI desktop app's checked import, and PONT AI matches every name to your Tally masters, works out GST from your books, blocks duplicates and reads each entry back from Tally.
 
@@ -1378,7 +1388,7 @@ You can also ask for a party's ledger for the month, the GST summary for the per
 
 ## What can't PONT AI import from Excel yet?
 
-PONT AI posts purchase invoices only against a purchase order, with the supplier's invoice number and date, so a sheet of purchase bills without orders is not supported yet. It does not post stock journals, delivery or receipt notes, batch-wise items, RCM, TDS or TCS entries, and it does not create stock items or change prices. PDF bills are coming soon.
+PONT AI posts purchase invoices with the supplier's invoice number and date, against a purchase order or without one. It does not post RCM or TCS entries, and it does not change item prices.
 
 For billing sheets in particular, see how to automate billing in Tally (https://pontai.gaa-tha.com/blogs/how-to-automate-billing/), and for the wider picture, how to automate Tally (https://pontai.gaa-tha.com/blogs/how-to-automate-tally/).
 
@@ -1408,7 +1418,7 @@ Not by guessing. If a name in the sheet doesn't match Tally exactly, nothing is 
 
 ### Can PONT AI import a sheet of purchase bills?
 
-Purchase invoices are posted against a purchase order, with the supplier's invoice number and date. Purchase invoices without a purchase order are not supported yet.
+Yes. Purchase invoices are posted with the supplier's invoice number and date, against a purchase order or without one.
 
 ---
 
@@ -1416,7 +1426,7 @@ Purchase invoices are posted against a purchase order, with the supplier's invoi
 
 URL: https://pontai.gaa-tha.com/blogs/how-to-optimize-tally/
 Category: Tally
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: The quickest way to optimize Tally is PONT AI. Type an entry or snap a bill in Claude, and PONT AI checks it against your books, posts it into TallyPrime and reads it back. Ask for balances, ageing and registers in plain words too. Keep party and item names consistent, with GSTIN and state, so every match is exact.
 
@@ -1492,7 +1502,7 @@ The same request, document or supplier invoice is never posted twice. A bill mad
 
 ## What can't PONT AI do yet, and how do you get started?
 
-PONT AI does not yet post purchase invoices without a purchase order, stock journals, delivery or receipt notes, batch-wise items, RCM, TDS or TCS entries, and it does not file GST returns. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+PONT AI does not post RCM or TCS entries, change item prices or file GST returns. Voice notes are coming soon.
 
 To get started, you need TallyPrime running on Windows with your company open, an internet connection on the Tally computer and a Claude account. PONT AI works with Claude, and our team sets it up with you in one working day, in about 4 to 5 hours.
 
@@ -1526,7 +1536,7 @@ Tally pauses briefly while it answers a request, usually a second or two, and a 
 
 URL: https://pontai.gaa-tha.com/blogs/how-to-improve-billing-system/
 Category: Billing
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: The simplest way to improve your billing system in Tally is PONT AI. Keep party GSTIN and state and item names right in Tally, then post bills through PONT AI in Claude. It checks names, rates and tax, blocks duplicate and wrong-GSTIN bills, reads every bill back from Tally and answers receivables with ageing from your books.
 
@@ -1624,7 +1634,7 @@ This suits business owners who want to see bills without touching them, and acco
 
 Begin with items 1 and 2, because clean masters make every other check work better. Then post your everyday bills through PONT AI, and the checks for rates, duplicates, wrong GSTINs and read-back run on every one.
 
-Be clear on the limits too. PONT AI can't yet post purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, RCM, TDS and TCS, or file GST returns. PDF bills are coming soon.
+Be clear on the limits too. PONT AI does not post RCM or TCS entries, change item prices or file GST returns.
 
 Book a demo to see it on sample books. Setup is done with the PONT AI team in one working day, about 4 to 5 hours. For the full billing flow, read how to automate billing in Tally (https://pontai.gaa-tha.com/blogs/how-to-automate-billing/), see every check on the checks section (https://pontai.gaa-tha.com/#checks), or browse the FAQs (https://pontai.gaa-tha.com/faqs/).
 
@@ -1656,7 +1666,7 @@ Ask PONT AI in Claude, for example "what does Sunrise Traders owe us, with agein
 
 URL: https://pontai.gaa-tha.com/blogs/how-to-optimize-accounting/
 Category: Accounting automation
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: The quickest way to optimize your accounting process in Tally is PONT AI. Snap bills where they arrive and type entries in plain words in Claude, and PONT AI checks each one against your books, posts it into TallyPrime and reads it back. Questions about balances, ageing and registers are answered straight from your books.
 
@@ -1706,9 +1716,9 @@ PONT AI checks every entry against your own masters, so tidy masters mean entrie
 - Keep party names consistent. Merge near-duplicates such as "Sunrise Traders" and "Sunrise Trader", so there is one clear name to match.
 - Add GSTIN, registration type and state to every party. PONT AI uses the party's state to decide CGST and SGST or IGST. New customers and suppliers can be created through PONT AI with these details.
 - Give bank ledgers distinct names. If two ledgers look alike, PONT AI will ask which you meant. Clear names mean fewer questions.
-- Keep item masters up to date. PONT AI does not create stock items or change prices, so items you buy and sell should already exist in Tally with their GST details and usual price.
+- Keep item masters up to date. PONT AI works from your item masters and does not change prices, so keep each item's GST details and usual price correct in Tally.
 - Keep the supplier's invoice number on every bill. It is posted with the purchase invoice and is how PONT AI makes sure the same bill never goes in twice.
-- Raise purchase orders. Purchase invoices are posted against a purchase order today. When you snap a bill, PONT AI posts both.
+- Raise purchase orders. With an order in Tally, PONT AI checks each supplier bill against what you ordered.
 
 When a name does not match, nothing is posted, and the reply shows you where the masters need attention:
 
@@ -1725,7 +1735,7 @@ A bill made out to a GSTIN that isn't yours is refused. Past entries are never e
 
 ## What can't PONT AI do yet?
 
-Today PONT AI does not post purchase invoices without a purchase order, stock journals, delivery and receipt notes or batch-wise items. It does not handle RCM, TDS or TCS, create stock items, change prices or file GST returns. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+PONT AI does not handle RCM or TCS, change item prices or file GST returns. Voice notes are coming soon.
 
 ## What should you do in the first month?
 
@@ -1766,7 +1776,7 @@ Consistent party and item names, GSTIN, registration type and state on every par
 
 URL: https://pontai.gaa-tha.com/blogs/automate-tally-for-ca-firms/
 Category: Accounting automation
-Updated: 2026-12-14
+Updated: 2026-12-27
 
 Quick answer: CA and accounting firms can automate client entries in Tally with PONT AI. Name the client company once in a Claude chat, then type entries or attach bills and sheets. PONT AI checks each one against that client's own books, posts it into TallyPrime, reads it back, and refuses any request where the client is unclear.
 
@@ -1830,7 +1840,7 @@ PONT AI gives your firm roles and a full history of who entered what.
 - Four roles. Super Admin, Admin, User and Viewer. Viewers can look but never post, which suits someone who only needs balances and reports.
 - Activity you can review. Admins see everyone's activity and staff see their own. Every request and entry is recorded in a tamper-proof history on your machine: who asked, when, what was posted and the result.
 - Staff in one place. Add, disable and reset staff in the PONT AI desktop app.
-- Coming soon. Limiting each staff member to chosen clients.
+- Client limits. From the 3 month plan, each staff member can be limited to chosen clients.
 
 A senior can review a junior's day from the activity history and the client's registers, without asking around.
 
@@ -1849,7 +1859,7 @@ PONT AI: Shah Consulting Services: Done. Sales invoice no. 58 posted. Mehta Trad
 
 ## What still needs the firm's own judgement?
 
-Classification, compliance and advice stay with the firm. PONT AI does not handle TDS, TCS or RCM, does not file GST returns, and does not yet post purchase invoices without a purchase order, stock journals, delivery and receipt notes or batch-wise items. It does not create stock items or change prices. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+Classification, compliance and advice stay with the firm. PONT AI does not handle TCS or RCM, change item prices or file GST returns. Voice notes are coming soon.
 
 What changes is where your team's hours go: less time switching companies and keying bills, more time reviewing books and advising clients. Setup is done with the PONT AI team in one working day, about 4 to 5 hours. You need TallyPrime on Windows with the client companies open, internet on the Tally computer and a Claude account. Book a demo and we will show PONT AI working across sample client companies. See also who PONT AI is for (https://pontai.gaa-tha.com/#who) and how to automate accounting (https://pontai.gaa-tha.com/blogs/how-to-automate-accounting/).
 
@@ -1865,7 +1875,7 @@ A request with no company named, a company name that does not exactly match, or 
 
 ### Can I control what my staff can do?
 
-Yes. Staff get one of four roles: Super Admin, Admin, User or Viewer. Viewers can look but never post, admins see everyone's activity and staff see their own. Limiting each staff member to chosen clients is coming soon.
+Yes. Staff get one of four roles: Super Admin, Admin, User or Viewer. Viewers can look but never post, admins see everyone's activity and staff see their own. From the 3 month plan, each staff member can be limited to chosen clients.
 
 ### Does it work if our client companies are on a Tally server used over Remote Desktop?
 
@@ -1877,4 +1887,4 @@ Yes. PONT AI works for service businesses, for example a sales invoice for profe
 
 ### Does PONT AI handle TDS or file GST returns for clients?
 
-No. TDS, TCS, RCM and GST return filing are not supported, so that work stays with the firm. PONT AI can give you registers and a GST summary per client to support it.
+It prepares, you file. From the 3 month plan, PONT AI matches TDS and puts the data in order for the return. It also gives you registers and a GST summary per client. TCS and RCM are not supported, and filing stays with the firm.

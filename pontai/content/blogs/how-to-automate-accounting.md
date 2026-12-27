@@ -18,7 +18,7 @@ faq:
 - q: What is the easiest way to automate bookkeeping in Tally?
   a: Use PONT AI. Type an entry such as "paid 25,000 to Krishna Distributors from City Bank" in Claude, or attach a bill photo, and PONT AI checks it against your books, posts it into TallyPrime and reads it back.
 - q: Can I post a Tally entry from a photo of a bill?
-  a: Yes, with PONT AI. Attach a photo of a supplier bill in Claude and PONT AI reads the items, quantities, rates and GST, checks them against your masters and posts a purchase order and purchase invoice. PDF bills are coming soon.
+  a: Yes, with PONT AI. Attach a photo of a supplier bill in Claude and PONT AI reads the items, quantities, rates and GST, checks them against your masters and posts a purchase order and purchase invoice.
 - q: Does PONT AI work with ChatGPT?
   a: PONT AI works with Claude, Anthropic's AI assistant, on the web, desktop or phone. It is not a ChatGPT plugin.
 - q: Will PONT AI replace my accountant?
@@ -96,7 +96,7 @@ Judgement, review and filing. PONT AI posts checked entries, but it does not dec
 
 What changes is the review. When entries go in the day they happen and reports are a question away, your accountant can look over the books every week instead of untangling them at year end.
 
-PONT AI is honest about its limits. Today it does not post purchase invoices without a purchase order, stock journals, delivery and receipt notes, batch-wise items, RCM, TDS or TCS, and it does not create stock items, change prices or file GST returns. Voice notes, PDF bills, and Hindi and Gujarati are coming soon.
+PONT AI is honest about its limits. RCM, TCS and changing item prices are not supported, and filing GST returns stays with you or your CA. Voice notes are coming soon.
 
 ## How do you get started with PONT AI?
 
