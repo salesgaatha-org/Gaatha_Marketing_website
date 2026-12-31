@@ -457,7 +457,7 @@ export const setup = {
    search data and llms.txt are all worked out from `perMonth` and `months`. */
 const inr = (n) => '₹' + n.toLocaleString('en-IN');
 const plans = [
-  { id: 'monthly', name: '1 month', months: 1, perMonth: 11500, term: 'Pay month by month.' },
+  { id: 'monthly', name: '1 month', months: 1, perMonth: 11500 },
   { id: 'three', name: '3 months', months: 3, perMonth: 10000 },
   { id: 'six', name: '6 months', months: 6, perMonth: 9000 },
   { id: 'year', name: '1 year', months: 12, perMonth: 7500, best: true },
@@ -465,14 +465,22 @@ const plans = [
   ...p,
   price: inr(p.perMonth),
   total: p.perMonth * p.months,
-  term: p.term || `${inr(p.perMonth * p.months)} for ${p.name}${p.best ? ', upfront' : ''}.`,
+  totalLabel: `Total ${p.months < 12 ? `${p.months}-month` : '1-year'} cost${p.best ? ', upfront' : ''}`,
+  totalText: inr(p.perMonth * p.months),
+  yearly: inr(p.perMonth * 12),
 }));
 const monthly = plans[0].perMonth;
 export const pricing = {
   h2: 'Pay by the month. Save by the year.',
   sub: 'The longer you stay, the less you pay each month.',
   per: 'per month + GST',
-  plans: plans.map((p) => ({ ...p, saving: p.months > 1 ? `You save ${inr((monthly - p.perMonth) * p.months)}` : '' })),
+  // Yearly figures: 12 months at each plan's price, against 12 months on the 1 month plan.
+  plans: plans.map((p) => ({ ...p, saving: p.perMonth < monthly ? `You save ${inr((monthly - p.perMonth) * 12)} a year` : '' })),
+  yearlyLabel: 'Yearly cost',
+  yearlyFull: inr(monthly * 12),
+  insteadOf: 'instead of',
+  noSaving: 'Regular price',
+  note: 'GST is extra on all prices and totals. Yearly savings are compared with staying on the 1 month plan for 12 months.',
   choose: 'Choose',
   // The two lines under the cards.
   terms: [

@@ -441,10 +441,14 @@ function pricingSec() {
     <div class="plans">${p.plans.map((x) => `<article class="plan r3${x.best ? ' plan-best' : ''}">
       <h3 class="plan-name">${esc(x.name)}</h3>
       <p class="plan-price"><b class="num">${esc(x.price)}</b> <span>${esc(p.per)}</span></p>
-      <p class="plan-term">${esc(x.term)}</p>
-      <p class="plan-save">${esc(x.saving)}</p>
+      <dl class="plan-sum">
+        <div><dt>${esc(x.totalLabel)}</dt><dd class="num">${esc(x.totalText)}</dd></div>
+        <div><dt>${esc(p.yearlyLabel)}</dt><dd class="num">${esc(x.yearly)}${x.saving ? ` ${srOnly(p.insteadOf)} <s>${esc(p.yearlyFull)}</s>` : ''}</dd></div>
+      </dl>
+      <p class="plan-save${x.saving ? '' : ' plan-save-none'}">${esc(x.saving || p.noSaving)}</p>
       <a class="btn ${x.best ? 'btn-primary' : 'btn-ghost'}" href="#demo-form" data-plan="${esc(x.name)}"><span>${esc(p.choose)} ${esc(x.name)}</span></a>
     </article>`).join('')}</div>
+    <p class="plan-note r">${esc(p.note)}</p>
     <ul class="plan-terms r">${p.terms.map((x) => `<li>${icon(x.icon)}<p><b>${esc(x.title)}</b> ${esc(x.text)}</p></li>`).join('')}</ul>
   </div>
 </section>`;
