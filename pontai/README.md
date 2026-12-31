@@ -29,11 +29,8 @@ Prices live in one place: `plans` in `src/site.mjs`. Change `perMonth` there and
 rebuild. The cards, totals, savings, FAQ answer, search data and `llms.txt` all
 follow.
 
-## Change what a plan includes
-
-`src/plans.mjs` holds the table behind "Compare plans" and `pricing.cards` in
-`src/site.mjs` the lists on the cards. The word after each feature is the first
-plan that has it. Only list features that work: people pay for plans upfront.
+The two lines under the cards (setup cost and customisation) are `pricing.terms`
+in the same file. The FAQ answer repeats them, so change both together.
 
 ## Write a blog post
 

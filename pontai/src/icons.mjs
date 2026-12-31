@@ -1,5 +1,6 @@
 // Lucide icons (ISC licence, lucide.dev). Inner SVG only; wrapped by icon() in build.mjs.
 export default {
+  "receipt-rupee": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /><path d=\"M8 7h8\" /><path d=\"M12 17.5 8 15h1a4 4 0 0 0 0-8\" /><path d=\"M8 11h8\" />",
   "arrow-right": "<path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" />",
   "play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />",
   "x": "<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />",

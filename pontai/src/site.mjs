@@ -457,86 +457,37 @@ export const setup = {
    search data and llms.txt are all worked out from `perMonth` and `months`. */
 const inr = (n) => '₹' + n.toLocaleString('en-IN');
 const plans = [
-  { id: 'monthly', name: 'Monthly', months: 1, perMonth: 11500, term: 'Pay month by month.' },
+  { id: 'monthly', name: '1 month', months: 1, perMonth: 11500 },
   { id: 'three', name: '3 months', months: 3, perMonth: 10000 },
   { id: 'six', name: '6 months', months: 6, perMonth: 9000 },
-  { id: 'year', name: '1 year', months: 12, perMonth: 7500, custom: true },
+  { id: 'year', name: '1 year', months: 12, perMonth: 7500, best: true },
 ].map((p) => ({
   ...p,
   price: inr(p.perMonth),
   total: p.perMonth * p.months,
-  term: p.term || `${inr(p.perMonth * p.months)} for ${p.custom ? 'the full year, paid upfront' : p.name}.`,
+  totalLabel: `Total ${p.months < 12 ? `${p.months}-month` : '1-year'} cost${p.best ? ', upfront' : ''}`,
+  totalText: inr(p.perMonth * p.months),
+  yearly: inr(p.perMonth * 12),
 }));
 const monthly = plans[0].perMonth;
 export const pricing = {
   h2: 'Pay by the month. Save by the year.',
-  sub: 'Longer plans cost less each month and add more features, up to a version built around your business.',
+  sub: 'The longer you stay, the less you pay each month.',
   per: 'per month + GST',
-  plans: plans.map((p) => ({ ...p, saving: p.months > 1 ? `You save ${inr((monthly - p.perMonth) * p.months)}` : '' })),
-  // What each card lists. Every plan has all the features of the plan before it.
-  cards: {
-    monthly: { title: 'What you get', items: [
-      'Receipts, payments, contra and journal entries',
-      'Sales orders, delivery notes, invoices and credit notes',
-      'Purchase orders, goods receipts (GRN) and debit notes',
-      'Supplier bills from a photo, with or without an order',
-      'Customer orders and bank statements read from a file',
-      'Bank deposits matched to sales invoices',
-      'Bulk upload from Excel',
-      'New parties, ledgers and stock items from chat',
-      'GST worked out on every entry, and a GST summary',
-      'Purchases matched with GSTR-2B',
-      'Balance sheet, P&L, stock, ledgers and dues, in Excel',
-      'English, Hindi, Gujarati and more',
-      'Many companies, always kept apart',
-      'Team roles and a full activity history',
-      'Set up with our team in one working day',
-    ] },
-    three: { title: 'Monthly plan, plus all of these', items: [
-      'Full bank reconciliation: UPI, NEFT, cheques and part payments',
-      'TDS matching, challans and return data',
-      'Books checked against GSTR-1 and GSTR-3B',
-      'Bills by email or WhatsApp, many in one go',
-      'Payment reminders, credit limits and MSME dues',
-      'Cash flow, expense and profit reports, sent on a schedule',
-      'Management dashboard',
-      'Recurring entries, stock journals, batches and cost centres',
-      'Checks for suspense, unusual entries and negative cash',
-      'Approval before posting, and custom roles',
-      'Google Sheets, payment gateways and an open API',
-    ] },
-    six: { title: '3 months plan, plus all of these', text: 'Custom options, set up for you.', items: [
-      'Supplier bills and challans in your own formats',
-      'Expense bills, and handwritten changes on bills',
-      'TDS entries in one journal',
-      'E-way bill transport details on invoices',
-      'Ledger suggestions for each bill',
-      'Day book, and this month against last month',
-      'Customer advances and credit balances',
-      'Entry numbers shown behind each answer',
-      'Phone app for requests and alerts',
-    ] },
-    year: { title: 'All of the features, plus full customisation', text: 'PONT AI built around how your business works. For example:', items: [
-      'Your ERP, CRM, billing or POS software connected',
-      'E-commerce and quick commerce orders and settlements',
-      'Manufacturing entries from your bill of materials',
-      'Payroll entries with PF and ESI',
-      'Import and export bills in foreign currency',
-      'Direct bank feed, and payment files for your bank',
-      'GST portal connection',
-      'An AI agent for one job, such as daily order entry',
-    ], after: 'These are only examples. Need something else? Tell us and we will build it. We agree on the scope with you first.' },
-  },
-  table: {
-    open: 'Compare plans',
-    close: 'Hide comparison',
-    feature: 'Feature',
-    cols: ['Monthly', '3 months', '6 months', '1 year'],
-    yes: 'Included', no: 'Not included',
-    six: 'Custom option', year: 'Built for you',
-  },
+  // Yearly figures: 12 months at each plan's price, against 12 months on the 1 month plan.
+  plans: plans.map((p) => ({ ...p, saving: p.perMonth < monthly ? `You save ${inr((monthly - p.perMonth) * 12)} a year` : '' })),
+  yearlyLabel: 'Yearly cost',
+  yearlyFull: inr(monthly * 12),
+  insteadOf: 'instead of',
+  noSaving: 'Regular price',
+  note: 'GST is extra on all prices and totals. Yearly savings are compared with staying on the 1 month plan for 12 months.',
   choose: 'Choose',
-  note: 'GST is extra on all prices and totals. You also need your own Claude account, which is not part of these prices.',
+  // The two lines under the cards.
+  terms: [
+    { icon: 'receipt-rupee', title: 'One-time setup cost', text: 'Applies to every plan, on top of the prices above.' },
+    { icon: 'settings', title: 'Full customisation', text: 'Only on the 6 months and 1 year plans. Customisation is charged on actuals.' },
+  ],
+  claude: 'You also need your own Claude account, which is not part of these prices.',
 };
 
 /* ------------------------------------------------------------------ 5.11 FAQ */
@@ -556,7 +507,7 @@ export const faq = {
     ['Can my team use it?', 'Yes, with roles: Super Admin, Admin, User and Viewer. Viewers can look but can\'t post, and admins see everyone\'s activity.'],
     ['Which Claude plan do I need?', 'PONT AI connects to Claude as a custom connector, which works on every Claude plan. We\'ll help you pick the right one in the demo.'],
     ['Which Tally versions are supported?', 'PONT AI works with TallyPrime. Tell us your version and we\'ll confirm before setup.'],
-    ['How much does PONT AI cost?', `${pricing.plans[0].price} per month if you pay monthly, ${pricing.plans[1].price} per month for 3 months, ${pricing.plans[2].price} per month for 6 months, or ${pricing.plans[3].price} per month for 1 year. GST is extra. Longer plans have more features, and the 6 month plan adds custom options. The 1 year plan is paid upfront for the full year and includes full customisation.`],
+    ['How much does PONT AI cost?', `${pricing.plans[0].price} per month for 1 month, ${pricing.plans[1].price} per month for 3 months, ${pricing.plans[2].price} per month for 6 months, or ${pricing.plans[3].price} per month for 1 year. GST is extra, and a one-time setup cost applies to every plan. The 1 year plan is paid upfront for the full year. Full customisation is available only on the 6 months and 1 year plans, and is charged on actuals. ${pricing.claude}`],
     // CLAIM: setup time, see CLAIMS.md item 5.
     ['How long does setup take?', 'About 4 to 5 hours, done with our team, in one working day.'],
     ['Does Tally slow down while PONT AI works?', 'Tally pauses briefly while it answers a request, usually a second or two, and a few seconds for very long vouchers.'],

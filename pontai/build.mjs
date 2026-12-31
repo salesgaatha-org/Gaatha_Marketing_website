@@ -16,7 +16,6 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import * as S from './src/site.mjs';
-import { featureGroups } from './src/plans.mjs';
 import * as B from './src/blog.mjs';
 import { faqPage as FP, faqGroups } from './src/faqs.mjs';
 import ICONS from './src/icons.mjs';
@@ -432,32 +431,25 @@ function setup() {
 }
 
 function pricingSec() {
-  const p = S.pricing, t = p.table;
-  const block = (b) => `<p class="plan-k">${esc(b.title)}</p>${b.text ? `<p class="plan-t">${esc(b.text)}</p>` : ''}
-      <ul>${b.items.map((s) => `<li>${icon('check')}<span>${esc(s)}</span></li>`).join('')}</ul>${b.after ? `<p class="plan-after">${esc(b.after)}</p>` : ''}`;
-  const order = p.plans.map((x) => x.id);
-  const yes = `<td>${icon('check')}${srOnly(t.yes)}</td>`, no = `<td><i aria-hidden="true"></i>${srOnly(t.no)}</td>`;
-  const row = ([name, from]) => `<tr><th scope="row">${esc(name)}${t[from] ? `<small>${esc(t[from])}</small>` : ''}</th>${order.map((_, i) => (i >= order.indexOf(from) ? yes : no)).join('')}</tr>`;
+  const p = S.pricing;
   return `<section class="pricing" id="pricing">
   <div class="wrap">
     <div class="sec-head center">
       <h2 class="h2 split">${split(p.h2)}</h2>
       <p class="sub r">${esc(p.sub)}</p>
     </div>
-    <div class="plans">${p.plans.map((x) => `<article class="plan r3${x.custom ? ' plan-custom' : ''}">
+    <div class="plans">${p.plans.map((x) => `<article class="plan r3${x.best ? ' plan-best' : ''}">
       <h3 class="plan-name">${esc(x.name)}</h3>
       <p class="plan-price"><b class="num">${esc(x.price)}</b> <span>${esc(p.per)}</span></p>
-      <p class="plan-term">${esc(x.term)}</p>
-      <p class="plan-save">${esc(x.saving)}</p>
-      <a class="btn ${x.custom ? 'btn-primary' : 'btn-ghost'}" href="#demo-form" data-plan="${esc(x.name)}"><span>${esc(p.choose)} ${esc(x.months === 1 ? x.name.toLowerCase() : x.name)}</span></a>
-      ${block(p.cards[x.id])}
+      <dl class="plan-sum">
+        <div><dt>${esc(x.totalLabel)}</dt><dd class="num">${esc(x.totalText)}</dd></div>
+        <div><dt>${esc(p.yearlyLabel)}</dt><dd class="num">${esc(x.yearly)}${x.saving ? ` ${srOnly(p.insteadOf)} <s>${esc(p.yearlyFull)}</s>` : ''}</dd></div>
+      </dl>
+      <p class="plan-save${x.saving ? '' : ' plan-save-none'}">${esc(x.saving || p.noSaving)}</p>
+      <a class="btn ${x.best ? 'btn-primary' : 'btn-ghost'}" href="#demo-form" data-plan="${esc(x.name)}"><span>${esc(p.choose)} ${esc(x.name)}</span></a>
     </article>`).join('')}</div>
-    <p class="plan-note r">${icon('info')}<span>${esc(p.note)}</span></p>
-    <details class="cmp r" id="compare">
-      <summary class="btn btn-ghost btn-lg"><span class="cmp-o">${esc(t.open)}</span><span class="cmp-c">${esc(t.close)}</span>${icon('plus')}</summary>
-      ${featureGroups.map((g, i) => `<details class="cmp-g"${i ? '' : ' open'}><summary><span>${esc(g.title)}</span>${icon('plus')}</summary>
-        <table><thead><tr><th scope="col">${esc(t.feature)}</th>${t.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${g.items.map(row).join('')}</tbody></table></details>`).join('')}
-    </details>
+    <p class="plan-note r">${esc(p.note)}</p>
+    <ul class="plan-terms r">${p.terms.map((x) => `<li>${icon(x.icon)}<p><b>${esc(x.title)}</b> ${esc(x.text)}</p></li>`).join('')}</ul>
   </div>
 </section>`;
 }
@@ -1127,8 +1119,7 @@ function llms() {
     ...S.checks.more.map((c) => `${c.title} ${c.body}`),
     `Security: ${S.security.sub} ${S.security.tiles.map((t) => t.title).join(' ')}`,
     `Setup: ${S.setup.sub} Needs: ${S.setup.need.map((n) => n.text).join('; ')}.`,
-    `Price: ${landingAnswer('How much does PONT AI cost?')} ${S.pricing.note}`,
-    ...S.pricing.plans.map((x) => `${x.name} plan: ${S.pricing.cards[x.id].title}. ${S.pricing.cards[x.id].items.join('; ')}.`),
+    `Price: ${landingAnswer('How much does PONT AI cost?')}`,
     `Not yet supported: ${landingAnswer('What can\'t it do yet?')}`,
   ];
   return `# PONT AI
