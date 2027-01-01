@@ -1,5 +1,5 @@
 /**
- * PONT AI brochure: 8 A4 pages, one teal line running through all of them.
+ * PONT AI brochure: 9 A4 pages, one teal line running through all of them.
  *
  *   node pontai/tools/make-brochure.mjs      (needs Playwright)
  *
@@ -46,8 +46,8 @@ const t = (x, y, w, size, html, { c = INK, wt = 400, lh = 1.45, a = 'left', ls =
 const h = (x, y, w, size, html, o = {}) => t(x, y, w, size, html, { wt: 700, lh: 1.04, ls: -0.032, tag: 'h2', ...o });
 
 const page = (n, bg, art, text, { foot = 'light' } = {}) => `<section class="pg" style="background:${bg}">
-<svg class="art" viewBox="0 0 210 297" aria-hidden="true">${art}${foot ? logoAt(20, 281.4, 5.4, foot) : ''}</svg>${text}
-${foot ? t(130, 281.8, 60, 9, `<a href="https://pontai.gaa-tha.com/">pontai.gaa-tha.com</a>`, { a: 'right', wt: 500, c: foot === 'dark' ? SOFT : GREY }) : ''}</section>`;
+<svg class="art" viewBox="0 0 210 297" aria-hidden="true">${art}${foot === 'teal' ? logoAt(20, 281.4, 5.4, 'light').replaceAll(TEAL, WHITE) : foot ? logoAt(20, 281.4, 5.4, foot) : ''}</svg>${text}
+${foot ? t(130, 281.8, 60, 9, `<a href="https://pontai.gaa-tha.com/">pontai.gaa-tha.com</a>`, { a: 'right', wt: 500, c: { dark: SOFT, light: GREY, teal: INK }[foot] }) : ''}</section>`;
 
 /* ------------------------------------------------------------- pictures */
 /** Speech bubble with a tail. tail: 'dl' | 'dr' | '' */
@@ -219,11 +219,27 @@ const p6 = page(6, INK, `
    ${t(20, 204, 80, 13, 'Your Tally stays on your own computer. Our cloud only carries the message. It keeps no copy of your books.', { c: WHITE, lh: 1.5 })}
    ${t(20, 246, 80, 11, 'Claude sees what you send it and the answers you ask for.', { c: SOFT, lh: 1.5 })}`, { foot: 'dark' });
 
-/* ------------------------------------------------------------- 7. Who and how to start */
+/* ------------------------------------------------------------- 7. Just say it */
+/* The line from page 6 opens up and fills this page, then narrows again on page 8.
+   Each big word finishes a sentence: "Enter" + "120+ bills in one go". The first
+   line of bubbles in each list is the large one. */
+const say = [
+  ['Enter', ['120+ bills in one go'], ['Sales', 'Purchases', 'Cash', 'Bank', 'Excel']],
+  ['Match', ['A whole year’s bank statement'], ['Any month’s statement', 'Your entries', 'TDS']],
+  ['See', ['Who owes you', 'What you owe'], ['How much is pending', 'Bills made today'], ['TDS you paid', 'Where TDS was cut']],
+  ['Make', ['Sales bills with GST'], ['Sales vouchers', 'LR copies', 'Ledgers in PDF'], ['Purchase orders', 'Reports in Excel']],
+];
+const p7 = page(7, TEAL, '', `${h(20, 22, 172, 52, 'Just say it.')}
+   ${t(20, 44, 170, 15, 'Say any of these in Claude. Most take just a few seconds.', { wt: 500 })}
+   <div class="say">${say.map(([verb, ...lines]) => `<div class="row"><h3>${verb}</h3><div>${lines.map((l) => `<ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul>`).join('')}</div></div>`).join('')}</div>
+   ${t(20, 262, 172, 15, 'Thought of something else? Just ask.', { wt: 700, ls: -.01 })}
+   ${t(20, 270, 172, 9, 'TDS work starts from the 3 months plan.', { wt: 500 })}`, { foot: 'teal' });
+
+/* ------------------------------------------------------------- 8. Who and how to start */
 const gY = 150;
 const win = (x, y, w = 5, hh = 6, f = TINT) => rr(x, y, w, hh, .8, f);
 const shop = (x, w, top, c) => `${rr(x, top, w, gY - top, 1, WHITE)}${rr(x + 3, top + 14, w * .42, 11, .8, TINT)}${rr(x + w * .62, top + 13, w * .26, gY - top - 13, .8, INK)}${Array.from({ length: 6 }, (_, i) => `<path d="M${x - 1.500 + i * (w + 3) / 6} ${top + 2}h${(w + 3) / 6}v6a${(w + 3) / 12} ${(w + 3) / 12} 0 0 1-${(w + 3) / 6} 0z" fill="${i % 2 ? WHITE : c}" stroke="${c}" stroke-width=".3"/>`).join('')}`;
-const p7 = page(7, MIST, `
+const p8 = page(8, MIST, `
   <circle cx="172" cy="82" r="9" fill="${PEACH}"/>
   ${shop(21, 28, 118, WARN)}
   ${rr(57, 96, 14, 54, 1, INK)}${rr(72, 108, 13, 42, 1, TEAL)}${[0, 1, 2, 3, 4].map((i) => win(59.400, 100 + i * 9, 3.800, 5) + win(65, 100 + i * 9, 3.800, 5)).join('')}${[0, 1, 2, 3].map((i) => win(74.200, 112 + i * 9, 3.400, 5, WHITE) + win(79.400, 112 + i * 9, 3.400, 5, WHITE)).join('')}
@@ -241,12 +257,12 @@ const p7 = page(7, MIST, `
     .map(([a, b], i) => t(20 + i * 59, 240, 54, 12.500, a, { wt: 700, lh: 1.25, ls: -.01 }) + t(20 + i * 59, 246, 50, 11, b, { c: GREY, lh: 1.4 })).join('')}
    ${t(20, 264, 172, 11, '<b>You need</b> TallyPrime on a Windows computer, internet, and a Claude account.')}`);
 
-/* ------------------------------------------------------------- 8. Price and contact */
+/* ------------------------------------------------------------- 9. Price and contact */
 const base = 148, scale = 88 / pricing.plans[0].perMonth;
 const colW = 40, gap = 3.300;
 const cols = pricing.plans.map((p, i) => ({ ...p, x: 20 + i * (colW + gap), hh: p.perMonth * scale }));
 const colC = [[WHITE, INK, GREY], [TINT, INK, GREY], [TEAL, INK, INK], [INK, WHITE, SOFT]];
-const p8 = page(8, MIST, `
+const p9 = page(9, MIST, `
   ${cols.map((p, i) => `<path d="M${p.x} ${base}v${-p.hh + 5}a5 5 0 0 1 5-5h${colW - 10}a5 5 0 0 1 5 5V${base}z" fill="${colC[i][0]}"/>`).join('')}
   <rect x="0" y="180" width="210" height="117" fill="${INK}"/>
   ${line('M201-3V212a8 8 0 0 1-8 8H190', TEAL)}
@@ -279,7 +295,12 @@ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:
 .art{position:absolute;inset:0;width:210mm;height:297mm;font-family:Poppins,sans-serif}
 .pg>p,.pg>h1,.pg>h2,.num{position:absolute}b{font-weight:700}a{color:inherit;text-decoration:none}
 .num{font-size:34pt;font-weight:700;line-height:1;color:${DEEP};letter-spacing:-.04em;width:13mm}
-</style></head><body>${[p1, p2, p3, p4, p5, p6, p7, p8].join('\n')}</body></html>`;
+.say{position:absolute;left:20mm;top:65mm;width:170mm;height:184mm;display:flex;flex-direction:column;justify-content:space-between}
+.row{display:flex;align-items:flex-start}.row h3{width:45mm;flex:none;font-size:38pt;font-weight:700;letter-spacing:-.035em;line-height:1;padding-top:.6mm}
+.row ul{list-style:none;padding:0;display:flex;gap:2.6mm}.row ul+ul{margin-top:2.6mm}
+.row li{background:${WHITE};font-size:13pt;font-weight:500;line-height:1.2;padding:2.6mm 4mm;border-radius:5mm 5mm 5mm 1mm;white-space:nowrap}
+.row ul:first-child li{background:${INK};color:${WHITE};font-size:17pt;font-weight:600;letter-spacing:-.015em;padding:3.4mm 5.4mm}
+</style></head><body>${[p1, p2, p3, p4, p5, p6, p7, p8, p9].join('\n')}</body></html>`;
 
 const bad = html.replace(/base64,[^)]+/g, '').match(/[–—]/);
 if (bad) throw new Error('House rule: no em or en dashes in the brochure.');

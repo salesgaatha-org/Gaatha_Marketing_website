@@ -177,7 +177,7 @@ One-time setup, outside the repo:
 
 ## Brochure
 
-`brochure/pont-ai-brochure.pdf` is an 8 page A4 brochure. Its words and drawings
+`brochure/pont-ai-brochure.pdf` is a 9 page A4 brochure. Its words and drawings
 live in `tools/make-brochure.mjs`; prices and contact details come from
 `src/site.mjs`. After changing either, rebuild it (needs Playwright):
 
