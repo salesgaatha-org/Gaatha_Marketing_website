@@ -175,6 +175,16 @@ One-time setup, outside the repo:
 2. **Netlify:** Domain management → add `pontai.gaa-tha.com` as a domain
    alias, then wait for HTTPS to cover it.
 
+## Brochure
+
+`brochure/pont-ai-brochure.pdf` is an 8 page A4 brochure. Its words and drawings
+live in `tools/make-brochure.mjs`; prices and contact details come from
+`src/site.mjs`. After changing either, rebuild it (needs Playwright):
+
+```bash
+node pontai/tools/make-brochure.mjs
+```
+
 ## Motion and accessibility
 
 - Signature moments: logo intro (first visit per session), the P's bars
