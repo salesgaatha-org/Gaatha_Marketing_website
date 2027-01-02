@@ -1,6 +1,6 @@
 # Generated URLs — review table
 
-Generated 2026-12-31 by build/build.js.
+Generated 2027-01-02 by build/build.js.
 
 | URL | Title | Meta description | Schema | Published |
 |---|---|---|---|---|
