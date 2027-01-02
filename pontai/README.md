@@ -177,10 +177,10 @@ One-time setup, outside the repo:
 
 ## Brochure
 
-`brochure/pont-ai-brochure.pdf` is a 9 page A4 brochure: one question and one
-big answer per page, in words a ten year old understands. Its words and drawings
-live in `tools/make-brochure.mjs`; prices and contact details come from
-`src/site.mjs`. After changing either, rebuild it (needs Playwright):
+`brochure/pont-ai-brochure.pdf` is a 14 page A4 brochure: one idea per page,
+in words a ten year old understands. Its words and layout live in
+`tools/make-brochure.mjs`, its font, icons and QR code in `tools/brochure/`;
+prices and contact details come from `src/site.mjs`. After changing either, rebuild it (needs Playwright):
 
 ```bash
 node pontai/tools/make-brochure.mjs

@@ -1,231 +1,188 @@
 /**
- * PONT AI brochure: 9 A4 pages. Each page asks one question a ten year old
- * would ask, and answers it in one big line.
+ * PONT AI brochure: 14 A4 pages. One idea a page, in words a ten year old knows.
  *
  *   node pontai/tools/make-brochure.mjs      (needs Playwright)
  *
  * Writes pontai/brochure/pont-ai-brochure.pdf. Prices, contact details and the
  * company lines come from src/site.mjs, so change them there and rebuild.
- * All positions are millimetres on a 210 x 297 page.
+ * tools/brochure/ holds the font (Inter, OFL), the icons (Lucide, ISC) and the QR code.
  */
 import { createRequire } from 'node:module';
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pricing, contact, footer } from '../src/site.mjs';
 
 const require = createRequire(import.meta.url);
-const here = dirname(fileURLToPath(import.meta.url));
-const root = join(here, '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p, enc = 'utf8') => readFileSync(join(root, p), enc);
 
-/* ------------------------------------------------------------- tokens */
-const INK = '#08313A', INK2 = '#0F424D', MIST = '#EEF6F4', TEAL = '#12B5A6', WARN = '#D4472F';
-const PEACH = '#FAE8DF', WHITE = '#FFFFFF', TINT = '#D3EEEA', GREY = '#4B6A71', SOFT = '#B9D0CF';
-const SKIN = '#B9754F', DEEP = '#0A7F74'; // DEEP: teal dark enough for text on light pages
-const pt = (n) => n * 0.35278;
+const ICONS = JSON.parse(read('tools/brochure/icons.json'));
+const ic = (n) => { if (!ICONS[n]) throw new Error(`No icon: ${n}`); return `<svg class="i" viewBox="0 0 24 24">${ICONS[n]}</svg>`; };
+const tile = (n, c = 'teal') => `<span class="tile ${c}">${ic(n)}</span>`;
+const logo = (on) => read(`brand/pont-ai-logo${on === 'dark' ? '-dark' : ''}.svg`).replace('<svg ', '<svg class="logo" ');
+const tick = `<span class="tick">${ic('check')}</span>`;
+const you = (t) => `<p class="say">${t}</p>`;
+const list = (a) => a.map((x) => `<li>${x}</li>`).join('');
+/* The brochure writes the name as "Pont AI" in running text. */
+const name = (t) => t.replaceAll('PONT AI', 'Pont AI');
 
-/* ------------------------------------------------------------- helpers */
-const inner = (svg) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>.*?<\/title>/, '');
-const logo = { light: inner(read('brand/pont-ai-logo.svg')), dark: inner(read('brand/pont-ai-logo-dark.svg')) };
-if (!logo.light.includes('#08313A')) [logo.light, logo.dark] = [logo.dark, logo.light];
-const qr = read('tools/brochure/qr.svg');
+const page = (cls, html) => `<section class="pg ${cls}">${html}</section>`;
 
-/** Logo artwork, h = height in mm. `on` is the background it sits on. */
-const logoAt = (x, y, h, on = 'light') => `<svg x="${x}" y="${y}" width="${h * 556.2 / 116}" height="${h}" viewBox="0 0 556.2 116">${logo[on]}</svg>`;
-/** SVG text, size in points. */
-const st = (x, y, s, size, { fill = INK, w = 500, a = 'start', ls = 0 } = {}) => `<text x="${x}" y="${y}" font-size="${pt(size)}" fill="${fill}" font-weight="${w}" text-anchor="${a}" letter-spacing="${ls}">${s}</text>`;
-const rr = (x, y, w, h, r, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
-const line = (d, stroke = TEAL, w = 2.4, extra = '') => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
-const g = (x, y, s, art, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${art}</g>`;
-const tick = (x, y, r, bg = TEAL, fg = WHITE) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${bg}"/>${line(`M${x - r * .42} ${y + r * .04}l${r * .3} ${r * .32}l${r * .56} ${-r * .64}`, fg, r * .24)}`;
-/** HTML text block. */
-const t = (x, y, w, size, html, { c = INK, wt = 400, lh = 1.45, a = 'left', ls = 0, tag = 'p' } = {}) =>
-  `<${tag} style="left:${x}mm;top:${y}mm;width:${w}mm;font-size:${size}pt;color:${c};font-weight:${wt};line-height:${lh};text-align:${a};letter-spacing:${ls}em">${html}</${tag}>`;
-const h = (x, y, w, size, html, o = {}) => t(x, y, w, size, html, { wt: 700, lh: 1.04, ls: -0.032, tag: 'h2', ...o });
+/* ------------------------------------------------------------- pages */
+const pages = [
+  page('w mid cover', `${logo('light')}
+    <h1>Just talk<br>to your<br><em>Tally.</em></h1><p class="lead">It does the work.</p>
+    <div class="chat">${you('Sold 200 packets to Ravi Stores')}<p class="ans">${tick}Done. The bill is in Tally.</p></div>
+    <p class="pill">Your first month is free</p>`),
 
-/** One page. `ask` is the small question on top; `say` the big answer, where <mark> is the highlight. */
-const PAGES = 9;
-const page = (n, bg, ask, say, art, text, { on = 'light', size = 50 } = {}) => `<section class="pg ${on}" style="background:${bg}">
-<svg class="art" viewBox="0 0 210 297" aria-hidden="true">${art}${n === 1 || n === PAGES ? '' : on === 'teal' ? logoAt(20, 279.500, 6, 'light').replaceAll(TEAL, WHITE) : logoAt(20, 279.500, 6, on)}</svg>
-${ask ? t(20, 19, 170, 16, ask, { wt: 600, c: { light: DEEP, dark: TEAL, teal: INK }[on], lh: 1.3 }) : ''}${say ? h(20, 29, 176, size, say, { c: on === 'dark' ? WHITE : INK, lh: 1.14 }) : ''}${text}
-${n === 1 || n === PAGES ? '' : t(150, 279.800, 40, 11, `${n} of ${PAGES}`, { a: 'right', wt: 500, c: { dark: SOFT, light: GREY, teal: INK }[on] })}</section>`;
+  page('ink calc', `<h2>First came<br>the calculator.</h2>
+    <ul class="ages"><li>${ic('calculator')}Calculator</li><li>${ic('monitor')}Computer</li><li>${ic('smartphone')}Smartphone</li><li class="ai">${ic('sparkles')}AI</li></ul>
+    <p class="lead">Each time, someone said <em>“later.”</em><br>Each time, someone else went ahead.</p>`),
 
-/* ------------------------------------------------------------- pictures */
-/** Speech bubble with a tail. tail: 'dl' | 'dr' | '' */
-const bubble = (x, y, w, hh, fill, tail = '') => `${rr(x, y, w, hh, 4, fill)}${tail === 'dl' ? `<path d="M${x + 7} ${y + hh - 1}v7l7-7z" fill="${fill}"/>` : ''}${tail === 'dr' ? `<path d="M${x + w - 7} ${y + hh - 1}v7l-7-7z" fill="${fill}"/>` : ''}`;
+  page('g mid what', `<h2>What is<br>Pont AI?</h2><p class="lead">In French, “pont” means <b>bridge.</b></p>
+    <svg class="bridge" viewBox="0 0 150 32"><path d="M3 29Q75-26 147 29" fill="none" stroke="#12B5A6" stroke-width="2.600"/><path d="M27 29V13.500M51 29V4.800M75 29V1.800M99 29V4.800M123 29V13.500" stroke="#12B5A6" stroke-width="1.200"/><path d="M3 29.500H147" stroke="#08313A" stroke-width="2.600" stroke-linecap="round"/></svg>
+    <div class="ends"><div>${tile('users-round', 'orange')}<b>You</b><span>speak</span></div><div>${read('brand/pont-ai-icon.svg').replace('<svg ', '<svg class="app" ')}</div><div>${tile('book-open', 'slate')}<b>Tally</b><span>remembers</span></div></div>
+    <p class="big">You say it in simple words.<br>Pont AI does it in Tally.</p><p class="lead">English, Hindi or Gujarati.</p>
+    <p class="small">You chat in Claude, an AI app for your phone and computer.</p>`),
 
-/** Supplier bill, 40 x 52, origin top left. */
-const bill = (detail = true) => {
-  let zig = 'M0 2a2 2 0 0 1 2-2h36a2 2 0 0 1 2 2v48';
-  for (let i = 0; i < 8; i++) zig += `l-2.5 ${i % 2 ? -2.4 : 2.4}l-2.5 ${i % 2 ? 2.4 : -2.4}`.slice(0, i < 8 ? undefined : 0);
-  return `<path d="${zig}z" fill="${WHITE}" stroke="${SOFT}" stroke-width=".35"/>
-  ${detail ? st(4, 7.4, 'Krishna Distributors', 7.6, { w: 700 }) : rr(4, 5, 22, 2.6, 1.3, INK)}
-  ${rr(4, 10.2, 17, 1.5, .75, SOFT)}${rr(4, 13.2, 12, 1.5, .75, SOFT)}
-  ${line('M4 18.6h32', SOFT, .35)}
-  ${rr(4, 22, 14, 1.9, .95, INK)}${rr(28, 22, 8, 1.9, .95, INK)}${rr(4, 27, 11, 1.9, .95, SOFT)}${rr(30, 27, 6, 1.9, .95, SOFT)}
-  ${line('M4 33h32', SOFT, .35)}
-  ${detail ? st(4, 40.5, 'Total', 7.6, { w: 600 }) + st(36, 40.5, '₹6,66,225', 8.6, { w: 700, a: 'end' }) : rr(4, 37, 9, 2.6, 1.3, INK) + rr(23, 37, 13, 2.6, 1.3, TEAL)}`;
-};
+  /* By hand, the 120 bills figure is the website's 90 seconds a purchase bill. The rest are examples. */
+  page('w time', `<h2>It gives you<br><em>your time back.</em></h2>
+    <div class="race"><div class="r head"><span></span><span>By hand</span><span>With Pont AI</span></div>
+    ${[['receipt-indian-rupee', 'orange', 'Enter 120 bills', '3 hours', 'Minutes'],
+       ['landmark', 'purple', 'Match a year’s bank statement', 'Hours', 'Minutes'],
+       ['percent', 'pink', 'Match your TDS', 'Hours', 'Minutes'],
+       ['wallet', 'green', 'See who has to pay you', 'Minutes', 'Seconds'],
+       ['file-text', 'blue', 'Make a customer’s full account', 'Minutes', 'Seconds'],
+       ['chart-line', 'inkt', 'See today’s sales', 'Minutes', 'Seconds']]
+      .map(([i, c, a, x, y]) => `<div class="r"><span class="job">${tile(i, c)}<b>${a}</b></span><span class="old">${x}</span><span class="new">${y}</span></div>`).join('')}</div>
+    <p class="big left">So you can go home on time.</p>
+    <p class="small left">120 bills at 90 seconds each is 3 hours. The other times are examples. Yours depend on your work.</p>`),
 
-/** Desktop computer showing Tally, 56 x 50, origin top left. */
-const computer = (done = true) => `
-  ${rr(20, 36, 16, 9, 0, SOFT)}${rr(12, 44, 32, 3.4, 1.7, INK)}
-  ${rr(0, 0, 56, 38, 3.4, INK)}${rr(2.4, 2.4, 51.2, 33.2, 1.6, WHITE)}
-  <path d="M2.4 9.6V4a1.6 1.6 0 0 1 1.6-1.6h48A1.6 1.6 0 0 1 53.6 4v5.6z" fill="${TINT}"/>
-  ${st(5, 7.7, 'Tally', 9, { w: 700 })}
-  ${[0, 1, 2].map((i) => rr(5.4, 14 + i * 6, [17, 13, 20][i], 2.2, 1.1, i === 1 ? SOFT : INK) + rr(31, 14 + i * 6, [9, 7, 9][i], 2.2, 1.1, i === 1 ? SOFT : TEAL)).join('')}
-  ${done ? tick(46.4, 28, 5.2) : ''}`;
+  page('g', `<p class="kick">Say it</p><h2>One line.<br>One bill.</h2>
+    ${you('Make a bill for Ravi Stores.<br>200 packets of biscuits.')}
+    <div class="card bill"><p class="top"><span>Sales bill</span><span class="ok">${ic('check')}In Tally</span></p><h3>Ravi Stores</h3>
+      <dl><div><dt>Biscuits, 200 × ₹32</dt><dd>₹6,400</dd></div><div><dt>GST 5%</dt><dd>₹320</dd></div><div class="tot"><dt>Total</dt><dd>₹6,720</dd></div></dl></div>
+    <p class="lead left">It found the price. It added the GST.<br><b>You only said the name and the number.</b></p>`),
 
-/** Simple person, feet at 0,0, about 50 high. */
-const person = ({ shirt = WARN, phone = true, hair = 'short' } = {}) => `
-  ${rr(-6.4, -19, 5.6, 19, 1.6, INK)}${rr(.8, -19, 5.6, 19, 1.6, INK)}${rr(-8, -2.6, 7.4, 2.9, 1.4, INK2)}${rr(.8, -2.6, 7.4, 2.9, 1.4, INK2)}
-  <path d="M-9.4-30a6 6 0 0 1 6-6h6.8a6 6 0 0 1 6 6v14.5h-18.8z" fill="${shirt}"/>
-  ${rr(-2, -39, 4, 5, 1, SKIN)}
-  ${line('M-7.6-31.4v11.6', shirt, 4.4)}<circle cx="-7.6" cy="-17" r="2.2" fill="${SKIN}"/>
-  <circle cx="0" cy="-43.6" r="6.6" fill="${SKIN}"/>
-  ${hair === 'short' ? `<path d="M-6.9-43.2c-.6-5.400 2.600-8.400 7-8.400s7.400 2.700 6.900 7.400c-1.500-.7-2.300-1.900-2.600-3.300c-2.800 1.800-6.400 2.100-9 1.500c-.9.700-1.600 1.600-2.300 2.800z" fill="${INK}"/>` : `<path d="M-7.200-36c-1.300-9 .2-15.600 7.200-15.600s8.500 6.600 7.200 15.600c-1.300.6-2.400.5-3 0c1.500-3 1.600-7.400.600-10.400c-3 1.700-6.400 1.900-9 1.300c-.8 3-.9 6.300 0 9.100c-.9.500-2 .5-3 0z" fill="${INK}"/>`}
-  <circle cx="-1.500" cy="-43" r=".75" fill="${INK}"/><circle cx="3.300" cy="-43" r=".75" fill="${INK}"/>${line('M-1.200-40.200c1.100 1.300 2.900 1.300 4 0', INK, .6)}
-  ${phone ? `${line('M7.400-31.400L10.600-23.600L16-27.400', shirt, 4.4)}${rr(14.800, -35.400, 5.600, 10, 1.100, INK)}${rr(15.500, -34.300, 4.200, 7.400, .4, TINT)}<circle cx="16.600" cy="-26.600" r="2.200" fill="${SKIN}"/>` : `${line('M7.600-31.400v11.600', shirt, 4.4)}<circle cx="7.600" cy="-17" r="2.200" fill="${SKIN}"/>`}`;
+  page('w mid show', `<p class="kick">Show it</p><h2>Click a photo.<br>Typing finished.</h2>
+    <div class="three">${[['clipboard-list', 'blue', 'Customer’s<br>order'], ['receipt-indian-rupee', 'orange', 'Supplier’s<br>bill'], ['landmark', 'purple', 'Bank<br>statement']].map(([i, c, a]) => `<div class="card">${tile(i, c)}<b>${a}</b></div>`).join('')}</div>
+    <span class="down">${ic('arrow-down')}</span><p class="done">${tick}Entered in Tally</p>
+    <p class="lead">Photo, PDF or Excel. It reads them all.</p>`),
 
-const lock = (fill = TEAL) => `${line('M-3.400 0v-3.600a3.400 3.400 0 0 1 6.800 0V0', fill, 1.700)}${rr(-5.400, -.6, 10.800, 8.600, 1.800, fill)}<circle cx="0" cy="3" r="1.200" fill="${INK}"/>${line('M0 3.200v2', INK, .9)}`;
+  page('g', `<p class="kick">Ask it</p><h2>Ask like<br>you ask a friend.</h2>
+    ${you('Who has to pay me?')}
+    <div class="card bill"><dl><div><dt>Ravi Stores</dt><dd>₹48,200</dd></div><div><dt>Asha Traders</dt><dd>₹31,500</dd></div><div><dt>City Mart</dt><dd>₹12,300</dd></div><div class="tot"><dt>Total</dt><dd>₹92,000</dd></div></dl></div>
+    <ul class="asks">${list(['How much profit?', 'How much GST?', 'What sells the most?', 'What stock is left?', 'How many bills today?', 'Where was TDS cut?'])}</ul>`),
 
-/* ------------------------------------------------------------- 1. Cover */
-const p1 = page(1, INK, '', '', `
-  ${logoAt(20, 20, 12, 'dark')}
-  ${rr(140, 19, 50, 14, 7, WARN)}${st(165, 27.800, 'First month free', 13, { fill: WHITE, w: 600, a: 'middle' })}
-  ${bubble(88, 207, 102, 23, WHITE, 'dr')}${st(139, 221.300, 'Enter these 120 bills', 23, { w: 600, a: 'middle' })}
-  ${bubble(20, 243, 68, 23, TEAL, 'dl')}${st(30, 257.300, 'Done.', 23, { w: 700 })}${tick(74, 254.500, 6, INK)}`,
-  `${h(20, 50, 185, 76, 'Hours of<br>Tally work.<br>Done in<br><mark>minutes.</mark>', { c: WHITE, lh: 1.06, tag: 'h1' })}
-   ${t(20, 173, 170, 22, 'You say it. PONT AI types it in Tally for you.', { c: WHITE, wt: 500, lh: 1.35 })}`, { on: 'dark' });
+  page('w jobs', `<h2>One helper.<br><em>All these jobs.</em></h2>
+    <div class="six">${[
+      ['store', 'green', 'Sell', ['Sales bills with GST', 'Sales orders', 'Sales vouchers', 'Delivery notes', 'Goods returned to you', 'New customers']],
+      ['shopping-cart', 'orange', 'Buy', ['Supplier bills', 'Purchase orders', 'Orders still pending', 'Goods that came', 'Goods you send back', 'New suppliers']],
+      ['wallet', 'purple', 'Money', ['Money in', 'Money out', 'Cash and bank entries', 'Who has to pay you', 'How late they are', 'Who you have to pay']],
+      ['git-compare', 'blue', 'Match', ['Any month’s bank statement', 'The whole year’s statement', 'Your entries', 'Supplier bill with its order', 'TDS you paid', 'Where TDS was cut']],
+      ['chart-line', 'pink', 'Know', ['Bills made today', 'Your profit', 'Your GST', 'Stock left', 'What sells the most', 'Any old bill, found fast']],
+      ['printer', 'inkt', 'Make', ['LR copies', 'One customer’s full account', 'Many accounts in one PDF', 'Sales and purchase lists', 'GST summary', 'Reports in Excel']],
+    ].map(([i, c, a, l]) => `<div class="card">${`<h3>${tile(i, c)}${a}</h3>`}<ul>${list(l)}</ul></div>`).join('')}</div>
+    <p class="big left">Even 120+ bills in one go.</p><p class="small left">TDS work starts from the 3 months plan.</p>`),
 
-/* ------------------------------------------------------------- 2. What is it */
-const p2 = page(2, MIST, 'What is PONT AI?', 'A helper that<br><mark>types in Tally</mark><br>for you.', `
-  ${g(42, 188, 1.500, person())}
-  ${bubble(66, 98, 96, 19, WHITE, 'dl')}${st(73, 109.800, 'Mehta Traders paid ₹5,000', 17, { w: 600 })}
-  ${g(112, 188 - 64, 1.350, computer())}${line('M20 189.200H190', INK, 1.200)}`,
-  [['Tally', 'is where a business writes down its money.'], ['Before,', 'someone had to type every bill by hand.'], ['Now,', 'you just tell PONT AI. It does the typing.']]
-    .map(([a, b], i) => t(20, 203 + i * 21, 36, 20, a, { wt: 700, lh: 1.35, c: i === 2 ? DEEP : INK }) + t(54, 203.500 + i * 21, 138, 18, b, { lh: 1.45, wt: i === 2 ? 600 : 400 })).join(''));
+  page('ink care', `<h2>Fast.<br>And <em>careful.</em></h2>
+    <ul class="rows">${[['tag', 'Right price', 'Taken from your price list'], ['percent', 'Right GST', 'Worked out for you'], ['copy-x', 'No double bills', 'Same order won’t go in twice'], ['badge-check', 'Checks again', 'Reads every bill after saving'], ['trash-2', 'Never deletes', 'It can’t remove a bill'], ['message-circle', 'Asks you first', 'When something is not clear']]
+      .map(([i, a, b]) => `<li>${tile(i, 'dim')}<div><b>${a}</b><span>${b}</span></div></li>`).join('')}</ul>`),
 
-/* ------------------------------------------------------------- 3. How it helps */
-const p3 = page(3, WHITE, 'How does it help me?', 'It gives you<br><mark>your time back.</mark>', `
-  ${rr(20, 124, 170, 42, 5, WARN)}${rr(20, 190, 15, 42, 5, TEAL)}`,
-  `${t(20, 88, 170, 24, 'You have 120 bills to enter.', { wt: 600, lh: 1.3 })}
-   ${t(20, 112, 170, 17, 'If you type them by hand', { c: GREY, wt: 500, lh: 1.3 })}${h(29, 132.500, 150, 66, '3 hours', { c: WHITE })}
-   ${t(20, 178, 170, 17, 'If you tell PONT AI', { c: GREY, wt: 500, lh: 1.3 })}${h(41, 198.500, 150, 66, 'Minutes')}
-   ${t(20, 245, 170, 20, 'So you can go home on time.', { wt: 700, lh: 1.3 })}
-   ${t(20, 257, 170, 11, 'By hand, one purchase bill takes about 90 seconds. 120 bills take 3 hours.', { c: GREY })}`);
+  page('g safe', `<div class="shield">${ic('shield-check')}</div><h2>Your data is<br><em>safe with you.</em></h2>
+    <div class="two">${[['hard-drive', 'Stays on your computer', 'Our cloud keeps no copy of your Tally.'],
+      ['lock', 'Locked on the way', 'Every message travels encrypted.'],
+      ['door-closed-locked', 'No open doors', 'Nothing on your network is opened to the internet.'],
+      ['user-check', 'Only your people', 'The boss sees everything. The team sees only what it needs.'],
+      ['building-2', 'Companies kept apart', 'One company’s books stay away from another’s.'],
+      ['history', 'Everything is noted', 'Who asked, when, and what was entered.'],
+      ['map-pin', 'Runs in India', 'Our cloud is on Amazon (AWS) in Mumbai.'],
+      ['scan-search', 'Security tested', 'Checked by an independent security tester.']]
+      .map(([i, a, b]) => `<div class="card">${tile(i, 'deep')}<div><b>${a}</b><span>${b}</span></div></div>`).join('')}</div>
+    <p class="small">Claude sees only what you send it and the answers you ask for.</p>`),
 
-/* ------------------------------------------------------------- 4. How to use it */
-const rows = [86, 144, 202];
-const p4 = page(4, MIST, 'How do I use it?', 'Just like sending<br><mark>a message.</mark>', `
-  ${rows.map((y) => rr(20, y, 170, 53, 6, WHITE)).join('')}
-  ${bubble(97, 101, 85, 20, INK, 'dr')}${st(139.500, 113.400, 'Mehta Traders paid ₹5,000', 15, { fill: WHITE, w: 500, a: 'middle' })}
-  ${g(121, 149, .840, bill(), -5)}
-  ${bubble(97, 217, 85, 20, INK, 'dr')}${st(139.500, 229.400, 'Who has to pay me?', 15, { fill: WHITE, w: 500, a: 'middle' })}`,
-  `${[['Type it.', 'Say what happened.'], ['Snap it.', 'Send a photo of the bill.'], ['Ask it.', 'Ask about your money.']]
-    .map(([a, b], i) => h(29, rows[i] + 12, 70, 34, a) + t(29, rows[i] + 28, 64, 15, b, { c: GREY, lh: 1.35 })).join('')}
-   ${t(20, 261, 172, 14, 'You do this in <b>Claude</b>, a chat app for your phone and computer.', { lh: 1.4 })}`);
+  page('w made', `<p class="kick">Made for you</p><h2>Your business.<br>Your Pont AI.</h2><p class="lead left">Every business is different. We can build it your way.</p>
+    <div class="two tall">${[['list-checks', 'blue', 'Your order style', 'Rates, codes and batch numbers fill themselves.'], ['printer', 'orange', 'Your own paper', 'Order sheets come out as a PDF, in your format.'], ['scale', 'green', 'Your goods in', 'Weight and batch noted. With or without an order.'], ['warehouse', 'purple', 'Your stock moves', 'Material used, samples given, goods shifted.'], ['shield-check', 'pink', 'Your rules', '“Warn me.” “Ask me first.” “Stop this.”'], ['chart-line', 'inkt', 'Your reports', 'The numbers you want, by a name you choose.']]
+      .map(([i, c, a, b]) => `<div class="card">${tile(i, c)}<b>${a}</b><span>${b}</span></div>`).join('')}</div>`),
 
-/* ------------------------------------------------------------- 5. What happens */
-const R = [84, 131, 178, 225];
-const p5 = page(5, TINT, 'What happens next?', 'You do step 1.<br><mark>It does the rest.</mark>', `
-  ${R.map((y, i) => rr(20, y, 170, 43, 6, i ? WHITE : INK)).join('')}
-  ${g(146, 92, .560, bill(false), -6)}${rr(165, 90, 16, 30, 2.800, TEAL)}${rr(166.600, 93, 12.800, 22, .8, WHITE)}${g(168.600, 95.500, .220, bill(false))}<circle cx="173" cy="117.500" r="1.100" fill="${WHITE}"/>
-  ${g(150, 137, .600, bill(false))}<circle cx="171" cy="151" r="8.500" fill="${WHITE}" stroke="${INK}" stroke-width="2"/>${line('M177.300 157.500l5 5', INK, 3)}${st(171, 154.400, '₹', 20, { a: 'middle', w: 700, fill: TEAL })}
-  ${g(150, 184, .600, bill(false))}${tick(174, 199.500, 9)}
-  ${g(143, 231, .680, computer())}`,
-  [['You send a bill.', 'A photo is enough.'], ['It reads the bill.', 'Names, items, prices and GST.'], ['It checks the bill.', 'Does it match your Tally?'], ['It writes it in Tally.', 'Then it looks again, to be sure.']]
-    .map(([a, b], i) => h(29, R[i] + 12, 20, 46, i + 1, { c: i ? DEEP : TEAL }) + t(50, R[i] + 10, 96, 22, a, { c: i ? INK : WHITE, wt: 700, lh: 1.25, ls: -.02 }) + t(50, R[i] + 22.500, 92, 15, b, { c: i ? GREY : SOFT, lh: 1.35 })).join(''));
+  page('g mid shops', `<h2>Two shops.<br>Same street.</h2>
+    <div class="vs"><div>${ic('moon')}<h3>Shop A</h3><p>Types every bill.</p><p>Waits for reports.</p><p>Finds mistakes later.</p><p>Shuts late.</p></div><div class="b">${ic('sun')}<h3>Shop B</h3><p>Says it. Done.</p><p>Asks. Knows.</p><p>Checks as it goes.</p><p>Goes home.</p></div></div>
+    <h2>Which one<br><em>will win?</em></h2>`),
 
-/* ------------------------------------------------------------- 6. If something is wrong */
-const p6 = page(6, INK, 'What if something is wrong?', 'It stops and<br><mark>asks you.</mark>', `
-  ${[126, 164].map((y) => line(`M20 ${y}H190`, '#2A5A64', .5)).join('')}
-  ${rr(20, 211, 170, 56, 6, INK2)}${g(41, 236, 2, lock())}`,
-  `${[['A name it doesn’t know?', 'It asks which one you mean.'], ['The same bill again?', 'It won’t enter it twice.'], ['A strange price?', 'It warns you.']]
-    .map(([a, b], i) => t(20, 92 + i * 38, 170, 24, a, { c: WHITE, wt: 700, lh: 1.25, ls: -.02 }) + t(20, 104 + i * 38, 170, 20, b, { c: TEAL, wt: 500, lh: 1.35 })).join('')}
-   ${t(63, 218, 120, 20, 'Your Tally stays on your computer.', { c: WHITE, wt: 700, lh: 1.25, ls: -.015 })}
-   ${t(63, 237, 120, 13, 'Our cloud only carries the message. It keeps no copy of your books. Claude sees what you send it and the answers you ask for.', { c: SOFT, lh: 1.45 })}`, { on: 'dark' });
+  page('w start', `<p class="kick">How to start</p><h2>Ready in<br><em>one working day.</em></h2>
+    <ol class="steps">${[['user-plus', 'We make your account', 'You tell us your name and company.'], ['download', 'We set up your Tally computer', 'Our team does it with you.'], ['message-circle', 'You say your first entry', 'And see it come up in Tally.']]
+      .map(([i, a, b], n) => `<li><span class="n">${n + 1}</span><div><b>${a}</b><span>${b}</span></div>${tile(i, 'soft')}</li>`).join('')}</ol>
+    <p class="lead left">It takes about 4 to 5 hours.</p>
+    <h3 class="need">You only need</h3>
+    <div class="three">${[['monitor', 'blue', 'TallyPrime<br>on Windows'], ['wifi', 'green', 'Internet'], ['sparkles', 'orange', 'A Claude<br>account']].map(([i, c, a]) => `<div class="card">${tile(i, c)}<b>${a}</b></div>`).join('')}</div>`),
 
-/* ------------------------------------------------------------- 7. What it can do */
-/* Each big word finishes a sentence: "Enter" + "120+ bills in one go". The first
-   line of bubbles in each list is the large one. */
-const say = [
-  ['Enter', ['120+ bills in one go'], ['Sales', 'Purchases', 'Cash', 'Bank', 'Excel']],
-  ['Match', ['A whole year’s bank statement'], ['Any month’s statement', 'Your entries', 'TDS']],
-  ['See', ['Who owes you', 'What you owe'], ['How much is pending', 'Bills made today'], ['TDS you paid', 'Where TDS was cut']],
-  ['Make', ['Sales bills with GST'], ['Sales vouchers', 'LR copies', 'Ledgers in PDF'], ['Purchase orders', 'Reports in Excel']],
+  page('g price', `<p class="kick">What it costs</p><h2>First month <em>free.</em></h2><p class="lead left">Then choose a plan. Stay longer, pay less.</p>
+    <div class="plans">${pricing.plans.map((p) => `<div class="card${p.best ? ' best' : ''}"><h3>${p.name}</h3><p class="amt">${p.price}</p><p class="per">${pricing.per}</p><p class="per tt">${p.best ? 'Total, paid upfront' : `Total for ${p.name}`}</p><p class="sum">${p.totalText}</p>${p.saving ? `<p class="save">${p.saving.replace('You save', 'Save')}</p>` : ''}</div>`).join('')}</div>
+    <div class="extra"><div>${tile('calendar-check', 'deep')}<p><b>One-time setup: ${pricing.setupCost}</b><span>Paid once. Same for every plan.</span></p></div><div>${tile('settings', 'deep')}<p><b>Customisation</b><span>Charged on actuals.</span></p></div></div>
+    <p class="small left">GST is extra on all prices. Your Claude account is separate. Savings are for 12 months, compared with the 3 months plan.</p>
+    <div class="talk"><div><h2>The AI game has started.<br><em>Play now.</em></h2>
+      <p class="ph">${contact.phones.map((p) => `<a href="${p.href}">${p.label}</a>`).join('<br>')}</p>
+      <p class="web"><a href="${contact.demoMailto}">${contact.email}</a><br><a href="https://pontai.gaa-tha.com/">pontai.gaa-tha.com</a></p></div>
+      <div class="qr"><span>${read('tools/brochure/qr.svg')}</span>See it live.<br>Scan for a demo.</div>
+      <div class="end">${logo('dark')}<p>${name(footer.about)}<br>Names and numbers in this guide are examples. ${name(footer.smallPrint)}</p></div></div>`),
 ];
-const p7 = page(7, TEAL, 'What can it do?', 'Just say it.', '',
-  `${t(20, 50, 170, 16, 'Say any of these in Claude. Most take just a few seconds.', { wt: 500 })}
-   <div class="say">${say.map(([verb, ...lines]) => `<div class="row"><h3>${verb}</h3><div>${lines.map((l) => `<ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul>`).join('')}</div></div>`).join('')}</div>
-   ${t(20, 257, 172, 17, 'Thought of something else? Just ask.', { wt: 700, ls: -.01 })}
-   ${t(20, 266.500, 172, 10, 'TDS work starts from the 3 months plan.', { wt: 500 })}`, { on: 'teal' });
 
-/* ------------------------------------------------------------- 8. How to start */
-const p8 = page(8, MIST, 'How do I start?', 'Ready in<br><mark>one working day.</mark>', `
-  ${[0, 1, 2].map((i) => `<circle cx="28" cy="${98 + i * 25}" r="8" fill="${INK}"/>${st(28, 101.100 + i * 25, i + 1, 22, { a: 'middle', w: 700, fill: WHITE })}`).join('')}
-  ${rr(20, 184, 170, 62, 6, WHITE)}
-  ${[0, 1, 2, 3, 4].map((i) => tick(32.500 + (i % 2) * 78, 210.500 + Math.floor(i / 2) * 11.500, 3)).join('')}`,
-  `${['We make your account.', 'We set up your Tally computer.', 'You say your first entry.'].map((a, i) => t(43, 92.500 + i * 25, 148, 24, a, { wt: 600, lh: 1.25, ls: -.02 })).join('')}
-   ${t(20, 165, 170, 15, 'Our team does it with you, in about 4 to 5 hours.', { c: GREY, lh: 1.4 })}
-   ${t(29, 191, 150, 20, 'Made for everyone who uses Tally', { wt: 700, lh: 1.25, ls: -.015 })}
-   ${['Shops and businesses', 'Group companies', 'CAs', 'Accounting firms', 'Bookkeepers'].map((a, i) => t(38.500 + (i % 2) * 78, 206.800 + Math.floor(i / 2) * 11.500, 72, 15, a, { wt: 500, lh: 1.35 })).join('')}
-   ${t(20, 254, 172, 14, '<b>You need</b> TallyPrime on Windows, internet and a Claude account.', { lh: 1.45 })}`);
-
-/* ------------------------------------------------------------- 9. Price and contact */
-const cw = 54, cx = (i) => 20 + i * 58, cy = 70;
-const p9 = page(9, MIST, 'What does it cost?', 'First month <mark>free.</mark>', `
-  ${pricing.plans.map((p, i) => rr(cx(i), cy, cw, 66, 6, p.best ? INK : WHITE) + (p.saving ? rr(cx(i) + 5, cy + 52, cw - 10, 9, 4.500, p.best ? TEAL : TINT) : '')).join('')}
-  <rect x="0" y="186" width="210" height="111" fill="${INK}"/>
-  ${rr(142, 199, 48, 48, 5, WHITE)}<svg x="147" y="204" width="38" height="38" viewBox="0 0 29 29">${inner(qr)}</svg>
-  ${logoAt(20, 263, 8.500, 'dark')}`,
-  `${t(20, 52, 172, 17, 'Then choose a plan. Stay longer, pay less.', { wt: 500, lh: 1.35 })}
-   ${pricing.plans.map((p, i) => { const c = p.best ? WHITE : INK, m = p.best ? SOFT : GREY, x = cx(i) + 6; return `
-     ${t(x, cy + 6, 44, 16, p.name, { c, wt: 600, lh: 1.25 })}
-     ${t(x, cy + 14, 48, 30, p.price, { c, wt: 700, lh: 1.1, ls: -.035 })}
-     ${t(x, cy + 26.500, 44, 11, 'per month + GST', { c: m, wt: 500, lh: 1.3 })}
-     ${t(x, cy + 37, 46, 11, p.best ? 'Total, paid upfront' : `Total for ${p.name}`, { c: m, wt: 500, lh: 1.3 })}
-     ${t(x, cy + 41.800, 44, 15, p.totalText, { c, wt: 700, lh: 1.3, ls: -.015 })}
-     ${p.saving ? t(cx(i) + 5, cy + 54, cw - 10, 10.500, p.saving.replace('You save', 'Save'), { wt: 700, a: 'center', lh: 1.35 }) : ''}`; }).join('')}
-   ${t(20, 144, 172, 19, `One-time setup cost: <mark>${pricing.setupCost}</mark>`, { wt: 700, lh: 1.35, ls: -.015 })}
-   ${t(20, 155, 172, 14, 'If you need any customisation, it is charged on actuals.', { lh: 1.4 })}
-   ${t(20, 167, 170, 10, 'GST is extra on all prices. Your Claude account is separate. Savings are for 12 months, compared with the 3 months plan.', { c: GREY, lh: 1.5 })}
-   ${h(20, 196, 120, 35, 'Come, see it work.', { c: WHITE })}
-   ${contact.phones.map((p, i) => t(20, 214 + i * 10.500, 110, 22, `<a href="${p.href}">${p.label}</a>`, { c: WHITE, wt: 600, lh: 1.2, ls: -.01 })).join('')}
-   ${t(20, 238, 110, 15, `<a href="${contact.demoMailto}">${contact.email}</a>`, { c: TEAL, wt: 600, lh: 1.3 })}
-   ${t(20, 246, 110, 15, `<a href="https://pontai.gaa-tha.com/">pontai.gaa-tha.com</a>`, { c: TEAL, wt: 600, lh: 1.3 })}
-   ${t(142, 249.500, 48, 11, 'Scan to book a demo', { c: WHITE, wt: 500, a: 'center' })}
-   ${t(78, 262.500, 112, 9, footer.about, { c: SOFT, lh: 1.45 })}
-   ${t(20, 278, 170, 7.500, footer.smallPrint, { c: SOFT, lh: 1.45 })}`, { size: 54 });
-
-/* ------------------------------------------------------------- document */
-const faces = [400, 500, 600, 700].map((w) => `@font-face{font-family:Poppins;font-weight:${w};src:url(data:font/woff2;base64,${read(`assets/fonts/poppins-${w}.woff2`, 'base64')}) format('woff2')}`).join('');
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PONT AI brochure</title><style>${faces}
-@page{size:210mm 297mm;margin:0}*{box-sizing:border-box;margin:0}
-html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Poppins,sans-serif;color:${INK};width:210mm}
-.pg{position:relative;width:210mm;height:297mm;overflow:hidden;break-after:page;break-inside:avoid}.pg:last-child{break-after:auto}
-.art{position:absolute;inset:0;width:210mm;height:297mm;font-family:Poppins,sans-serif}
-.pg>p,.pg>h1,.pg>h2{position:absolute}b{font-weight:700}a{color:inherit;text-decoration:none}
-mark{position:relative;z-index:0;background:none;color:inherit;padding:0 .12em;margin:0 -.04em}mark::before{content:'';position:absolute;z-index:-1;inset:15% 0 9%;background:#8FDDD4;border-radius:.06em}.dark mark{color:${INK}}.dark mark::before{background:${TEAL}}
-.say{position:absolute;left:20mm;top:69mm;width:170mm;height:178mm;display:flex;flex-direction:column;justify-content:space-between}
-.row{display:flex;align-items:flex-start}.row h3{width:45mm;flex:none;font-size:38pt;font-weight:700;letter-spacing:-.035em;line-height:1;padding-top:.6mm}
-.row ul{list-style:none;padding:0;display:flex;gap:2.6mm}.row ul+ul{margin-top:2.6mm}
-.row li{background:${WHITE};font-size:13pt;font-weight:500;line-height:1.2;padding:2.6mm 4mm;border-radius:5mm 5mm 5mm 1mm;white-space:nowrap}
-.row ul:first-child li{background:${INK};color:${WHITE};font-size:17pt;font-weight:600;letter-spacing:-.015em;padding:3.4mm 5.4mm}
-</style></head><body>${[p1, p2, p3, p4, p5, p6, p7, p8, p9].join('\n')}</body></html>`;
-
-const bad = html.replace(/base64,[^)]+/g, '').match(/[–—]/);
-if (bad) throw new Error('House rule: no em or en dashes in the brochure.');
+/* ------------------------------------------------------------- styles */
+const font = (w, f, r) => `@font-face{font-family:Inter;font-weight:${w};src:url(data:font/woff2;base64,${read(`tools/brochure/fonts/${f}-${w}.woff2`, 'base64')}) format('woff2');unicode-range:${r}}`;
+const css = `${[400, 500, 600, 700].map((w) => font(w, 'inter', 'U+0-20B8,U+20BA-FFFF') + font(w, 'inter-rupee', 'U+20B9')).join('')}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-decoration:none}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Inter,sans-serif;color:#1D1D1F;width:210mm;line-height:1.35;--grey:#66666C;--teal:#0B8F83}
+.pg{width:210mm;height:297mm;padding:20mm 18mm 16mm;overflow:hidden;break-after:page;display:flex;flex-direction:column;position:relative}.pg:last-child{break-after:auto}
+.w{background:#fff}.g{background:#F4F4F7}.ink{background:#08313A;color:#fff;--grey:#B4C8CB;--teal:#2DD4C3}
+.mid{text-align:center;align-items:center}.left{text-align:left}
+h1{font-size:84pt;line-height:1.02;letter-spacing:-.045em;font-weight:700}h2{font-size:50pt;line-height:1.07;letter-spacing:-.04em;font-weight:700}h3{font-size:22pt;letter-spacing:-.025em;font-weight:700;line-height:1.2}
+em{font-style:normal;color:var(--teal)}b{font-weight:600}
+.lead{font-size:19pt;color:var(--grey);letter-spacing:-.012em}.lead b{color:#1D1D1F}.big{font-size:22pt;font-weight:600;letter-spacing:-.02em}.small{font-size:11.500pt;color:var(--grey);line-height:1.45}
+.kick{font-size:17pt;font-weight:600;color:var(--teal);margin-bottom:3mm}
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.logo{height:13mm;display:block}
+.tile{width:14mm;height:14mm;border-radius:3.400mm;display:grid;place-items:center;color:#fff;font-size:22pt;flex:none}
+.orange{background:#F58A07}.blue{background:#0A7CF0}.purple{background:#8553EE}.pink{background:#F0325A}.green{background:#22A94B}.slate{background:#86868B}.inkt{background:#08313A}.teal{background:#12B5A6}.deep{background:#DDF1EE;color:#0B7F75}.soft{background:#E8F5F3;color:#0B7F75}.dim{background:#0F424D;color:#2DD4C3}
+.tick{width:1.500em;height:1.500em;border-radius:50%;background:#22A94B;color:#fff;display:inline-grid;place-items:center;flex:none}.tick .i{width:.850em;height:.850em;stroke-width:3}
+.card{background:#fff;border-radius:6mm}.w .card{background:#F4F4F7}
+.say{align-self:flex-end;background:#08313A;color:#fff;font-size:20pt;font-weight:500;letter-spacing:-.015em;padding:5mm 7mm;border-radius:7mm 7mm 1.500mm 7mm;text-align:left}
+.ans{align-self:flex-start;background:#E9E9EC;font-size:20pt;font-weight:500;letter-spacing:-.015em;padding:5mm 7mm;border-radius:7mm 7mm 7mm 1.500mm;display:flex;gap:3.500mm;align-items:center}
+/* 1 */ .cover{padding-top:24mm}.cover h1{margin:25mm 0 9mm}.cover .lead{font-size:23pt}.chat{align-self:stretch;display:flex;flex-direction:column;gap:5mm;margin-top:20mm}.pill{margin-top:auto;font-size:16pt;font-weight:600;color:#0B7F75;background:#DDF1EE;padding:3.400mm 8mm;border-radius:20mm}
+/* 2 */ .calc{padding-top:30mm}.ages{margin:20mm 0 auto}.ages li{display:flex;align-items:center;gap:6mm;font-weight:600;letter-spacing:-.025em}.ages li:nth-child(1){font-size:27pt;color:#7F979C;margin-bottom:10mm}.ages li:nth-child(2){font-size:35pt;color:#A4B7BB;margin-bottom:11mm}.ages li:nth-child(3){font-size:45pt;color:#D0DBDD;margin-bottom:14mm}.ages .ai{background:#12B5A6;color:#fff;font-size:88pt;line-height:1;padding:10mm 14mm;border-radius:9mm;width:max-content;font-weight:700}.ages .ai .i{stroke-width:1.800}.calc .lead{font-size:21pt;line-height:1.5;padding-bottom:12mm}
+/* 3 */ .what{padding-top:26mm}.what h2{margin-bottom:5mm}.bridge{width:150mm;margin-top:12mm}.ends{display:flex;justify-content:space-between;width:172mm;margin:4mm 0 auto}.ends>div{width:46mm;display:flex;flex-direction:column;align-items:center}.ends .tile{width:25mm;height:25mm;border-radius:6mm;font-size:38pt;margin-bottom:4mm}.ends b{font-size:22pt;letter-spacing:-.02em}.ends span:last-child{font-size:17pt;color:var(--grey)}.app{width:32mm;height:32mm;margin-top:3mm}.what .big{font-size:25pt;line-height:1.4;margin-bottom:6mm}.what .small{margin-top:16mm;font-size:13pt}
+/* 4 */ .time h2{margin-bottom:10mm}.race{flex:1;display:flex;flex-direction:column}.r{display:grid;grid-template-columns:1fr 32mm 39mm;align-items:center;gap:3mm;flex:1;border-top:.3mm solid #E3E3E8}.head{flex:none;border:0;font-size:12.500pt;font-weight:600;color:var(--grey);padding-bottom:2mm;text-align:center}.job{display:flex;align-items:center;gap:4.500mm;font-size:17pt;letter-spacing:-.018em;line-height:1.25}.old{text-align:center;font-size:18pt;font-weight:600;color:#86868B;text-decoration:line-through;text-decoration-thickness:.5mm;text-decoration-color:#D4472F}.new{text-align:center;background:#12B5A6;color:#08313A;font-size:20pt;font-weight:700;letter-spacing:-.02em;border-radius:5mm;padding:4.200mm 0}.time .big{margin:7mm 0 2mm;font-size:25pt}
+/* 5, 7 */ .pg>.say{margin:12mm 0 7mm}.bill{padding:9mm 10mm}.bill .top{display:flex;justify-content:space-between;align-items:center;font-size:15pt;color:var(--grey);margin-bottom:3mm}.ok{display:flex;align-items:center;gap:2mm;background:#DCF3E2;color:#14702F;font-weight:600;padding:1.800mm 4.500mm;border-radius:9mm}.ok .i{stroke-width:3}.bill h3{font-size:30pt;margin-bottom:5mm}dl div{display:flex;justify-content:space-between;font-size:20pt;padding:5mm 0;border-top:.3mm solid #E3E3E8;letter-spacing:-.015em}dl dd{font-weight:500}.bill>dl:first-child div:first-child{border:0}dl .tot{font-size:25pt;font-weight:700;padding-bottom:0}.tot dd{font-weight:700}.bill+.lead{margin-top:auto;padding-bottom:14mm;font-size:21pt;line-height:1.5}
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:9mm}.asks li{background:#DDF1EE;color:#08313A;font-size:16.500pt;font-weight:600;text-align:center;padding:5mm 2mm;border-radius:12mm;letter-spacing:-.015em}
+/* 6 */ .show h2{margin-bottom:16mm}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;align-self:stretch}.three .card{padding:10mm 4mm;display:flex;flex-direction:column;align-items:center;gap:6mm;text-align:center;font-size:18pt;line-height:1.3;letter-spacing:-.015em}.show .tile{width:25mm;height:25mm;border-radius:6mm;font-size:38pt}.down{font-size:46pt;color:#12B5A6;margin:13mm 0}.done{display:flex;align-items:center;gap:5mm;background:#DCF3E2;font-size:30pt;font-weight:700;letter-spacing:-.03em;padding:7mm 14mm 7mm 9mm;border-radius:20mm}.show .lead{margin-top:auto;padding-bottom:14mm}
+/* 8 */ .jobs h2{font-size:44pt;margin-bottom:8mm}.six{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:4.500mm;flex:1}.six .card{padding:5.500mm 6.500mm}.six h3{display:flex;align-items:center;gap:4mm;font-size:23pt;margin-bottom:3.200mm}.six .tile{width:12mm;height:12mm;font-size:19pt;border-radius:3mm}.six li{font-size:13.500pt;line-height:1.36;letter-spacing:-.01em}.jobs .big{margin:6mm 0 1mm}
+/* 9 */ .care{padding-top:28mm}.rows{flex:1;display:flex;flex-direction:column;margin-top:12mm}.rows li{flex:1;display:flex;align-items:center;gap:7mm;border-top:.3mm solid #1F505B}.rows li:first-child{border:0}.rows .tile{width:18mm;height:18mm;border-radius:4.500mm;font-size:28pt}.rows b{display:block;font-size:23pt;letter-spacing:-.025em}.rows div span{font-size:17pt;color:var(--grey)}
+/* 10 */ .shield{width:24mm;height:24mm;border-radius:6mm;background:#0B8F83;color:#fff;font-size:40pt;display:grid;place-items:center;margin-bottom:6mm}.safe h2{margin-bottom:9mm}.two{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:4.500mm;flex:1}.safe .card{padding:5mm;display:flex;gap:4mm;align-items:flex-start}.safe .card b{display:block;font-size:15pt;line-height:1.25;letter-spacing:-.018em;margin:1mm 0 1.500mm}.safe .card div span{font-size:13pt;line-height:1.38;color:var(--grey);display:block}.safe>.small{margin-top:6mm;font-size:13pt}
+/* 11 */ .made h2{margin-bottom:4mm}.tall{margin-top:9mm}.tall .card{padding:7mm;display:flex;flex-direction:column}.tall .tile{width:17mm;height:17mm;border-radius:4mm;font-size:26pt;margin-bottom:5mm}.tall b{font-size:19pt;letter-spacing:-.02em;margin-bottom:1.500mm}.tall .card>span:last-child{font-size:15pt;line-height:1.4;color:var(--grey)}
+/* 12 */ .shops{padding-top:28mm;justify-content:space-between;padding-bottom:30mm}.vs{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-self:stretch}.vs>div{background:#E6E6EB;border-radius:8mm;padding:12mm 4mm;color:#55555B;font-size:18pt;line-height:2.050;letter-spacing:-.015em}.vs .i{font-size:34pt;margin:0 auto 5mm}.vs h3{font-size:28pt;color:#1D1D1F;margin-bottom:3mm}.vs .b{background:#0B7F75;color:#fff}.vs .b h3{color:#fff}
+/* 13 */ .steps{margin:10mm 0 6mm;display:flex;flex-direction:column;gap:4.500mm}.steps li{display:flex;align-items:center;gap:6mm;background:#F4F4F7;border-radius:6mm;padding:6.500mm 7mm}.steps .n{font-size:34pt;font-weight:700;color:#0B8F83;width:11mm;letter-spacing:-.04em;line-height:1}.steps div{flex:1}.steps b{display:block;font-size:20pt;letter-spacing:-.022em}.steps div span{font-size:15pt;color:var(--grey)}.steps .tile{width:16mm;height:16mm;font-size:25pt}.need{margin:auto 0 5mm;font-size:25pt}.start .three .card{padding:8mm 3mm;gap:4mm;font-size:16pt;height:52mm}.start .three .tile{width:16mm;height:16mm;font-size:25pt}
+/* 14 */ .price{padding-top:17mm}.price .lead{margin-top:2.500mm}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:4.500mm;margin-top:7mm}.plans .card{padding:6mm;height:67mm;display:flex;flex-direction:column}.plans h3{font-size:16pt;font-weight:600}.amt{font-size:30pt;font-weight:700;letter-spacing:-.045em;line-height:1.2}.per{font-size:11.500pt;color:var(--grey);font-weight:500}.tt{margin-top:3.500mm}.sum{font-size:16pt;font-weight:700;letter-spacing:-.02em}.save{margin-top:auto;background:#DDF1EE;color:#08313A;font-size:10.500pt;font-weight:700;text-align:center;border-radius:9mm;padding:1.900mm 0;letter-spacing:-.02em}.best{background:#08313A;color:#fff;--grey:#B4C8CB}.best .save{background:#2DD4C3}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:4.500mm;margin:6mm 0 4mm}.extra>div{display:flex;gap:4mm;align-items:center}.extra b{display:block;font-size:15pt;letter-spacing:-.02em}.extra p span{font-size:11.500pt;color:var(--grey)}.price>.small{font-size:9.500pt}
+.talk{position:absolute;left:0;right:0;bottom:0;height:112mm;background:#08313A;color:#fff;--teal:#2DD4C3;padding:11mm 18mm 0;display:grid;grid-template-columns:1fr 42mm;grid-template-rows:auto 1fr;gap:0 8mm}.talk h2{font-size:25pt;line-height:1.15}.ph{font-size:23pt;font-weight:600;letter-spacing:-.02em;line-height:1.32;margin-top:5mm}.web{font-size:15pt;font-weight:600;color:#2DD4C3;line-height:1.45;margin-top:2.500mm}.qr{font-size:11.500pt;font-weight:500;text-align:center;line-height:1.4}.qr span{display:block;background:#fff;border-radius:5mm;padding:4.500mm;margin-bottom:2.500mm}.qr svg{display:block;width:100%}.end{grid-column:1/-1;display:grid;grid-template-columns:38mm 1fr;gap:7mm;align-items:center;font-size:7.500pt;line-height:1.5;color:#B4C8CB}.end .logo{height:auto;width:38mm}`;
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pont AI: just talk to your Tally</title><style>${css}</style></head><body>${pages.join('\n')}</body></html>`;
+if (/[\u2013\u2014]/.test(pages.join(''))) throw new Error('House rule: no em or en dashes in the brochure.');
 
 const { chromium } = require('playwright');
-const out = join(root, 'brochure');
-mkdirSync(out, { recursive: true });
-if (process.env.BROCHURE_HTML) writeFileSync(process.env.BROCHURE_HTML, html);
+mkdirSync(join(root, 'brochure'), { recursive: true });
 const browser = await chromium.launch();
 const tab = await browser.newPage();
 await tab.setContent(html, { waitUntil: 'load' });
 await tab.evaluate(() => document.fonts.ready);
-await tab.pdf({ path: join(out, 'pont-ai-brochure.pdf'), preferCSSPageSize: true, printBackground: true, tagged: true });
+/* Nothing may spill past the page or out of its card. */
+const spill = await tab.evaluate(() => [...document.querySelectorAll('.pg')].flatMap((p, i) => {
+  const b = p.getBoundingClientRect();
+  const out = [...p.querySelectorAll('*')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.bottom > b.bottom - 15 || r.right > b.right - 30 || r.left < b.left + 30) && !e.closest('.talk'); });
+  const cards = [...p.querySelectorAll('.card')].filter((c) => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1);
+  return [...out, ...cards].map((e) => `page ${i + 1}: ${e.tagName}.${e.getAttribute('class')} ${e.textContent.slice(0, 40)}`);
+}));
+if (spill.length) { console.error(spill.join('\n')); process.exitCode = 1; }
+await tab.pdf({ path: join(root, 'brochure/pont-ai-brochure.pdf'), preferCSSPageSize: true, printBackground: true, tagged: true });
 await browser.close();
 console.log('Wrote pontai/brochure/pont-ai-brochure.pdf');

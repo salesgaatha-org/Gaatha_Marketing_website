@@ -15,6 +15,7 @@ the copy there, then run `node pontai/build.mjs`.
 | 7 | First month free, prices for 3 months, 6 months and 1 year, a one-time setup cost of ₹25,000, customisation charged on actuals, and the Claude account not included | Pricing section, FAQ, `llms.txt`, brochure (`pricing` in `src/site.mjs`) | Given by the team 2-Jan-2027. Confirm GST is extra on the setup cost, and when the setup cost is paid. Confirm the Claude line. |
 | 8 | Some features start from the 3 month or 6 month plan (approval before posting, client limits, TDS data, e-way bill details) | Features, FAQ, guides | The pricing section no longer lists features per plan (31-Dec-2026). Confirm these limits still apply. |
 | 9 | Unlike the sheet: four team roles, up to 1,000 lines, and "never edits" old entries. The sheet says two roles, 500 rows for bulk upload, and same-day correction when an Admin allows it | Features, Security, FAQ | Team to confirm which is right. |
+| 10 | Brochure only: LR copies, profit, stock left, best sellers, bank and TDS matching, "120+ bills in one go" in minutes, and the "Made for you" examples | Brochure pages 4, 7, 8 and 11 (`tools/make-brochure.mjs`) | Given by the team. The website's feature list doesn't mention most of them. Confirm each can be shown in a demo. |
 
 ## Also worth a look
 
