@@ -16,7 +16,7 @@ node pontai/build.mjs
 That writes `index.html`, `404.html`, `blogs/`, `faqs/`, `sitemap.xml`,
 `llms.txt` and `llms-full.txt` in this folder (commit them). The build has no
 dependencies (Node 18 or newer). It also refuses copy that breaks the house
-rules: it flags em and en dashes, "TallyBridge", the word "free", prices in blog posts, banned claims
+rules: it flags em and en dashes, "TallyBridge", the word "free" (except the first month offer), prices in blog posts, banned claims
 ("bank-grade", "100% secure" and so on), anything other than exactly one `h1`,
 and any internal link that points at a page or anchor that doesn't exist.
 
@@ -174,6 +174,17 @@ One-time setup, outside the repo:
    (grey cloud).
 2. **Netlify:** Domain management → add `pontai.gaa-tha.com` as a domain
    alias, then wait for HTTPS to cover it.
+
+## Brochure
+
+`brochure/pont-ai-brochure.pdf` is a 9 page A4 brochure: one question and one
+big answer per page, in words a ten year old understands. Its words and drawings
+live in `tools/make-brochure.mjs`; prices and contact details come from
+`src/site.mjs`. After changing either, rebuild it (needs Playwright):
+
+```bash
+node pontai/tools/make-brochure.mjs
+```
 
 ## Motion and accessibility
 

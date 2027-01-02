@@ -438,7 +438,16 @@ function pricingSec() {
       <h2 class="h2 split">${split(p.h2)}</h2>
       <p class="sub r">${esc(p.sub)}</p>
     </div>
-    <div class="plans">${p.plans.map((x) => `<article class="plan r3${x.best ? ' plan-best' : ''}">
+    <div class="plans"><article class="plan r3 plan-free">
+      <h3 class="plan-name">${esc(p.trial.name)}</h3>
+      <p class="plan-price"><b>${esc(p.trial.price)}</b> <span>${esc(p.trial.per)}</span></p>
+      <dl class="plan-sum">
+        <div><dt>${esc(p.trial.nowLabel)}</dt><dd class="num">${esc(p.trial.now)}</dd></div>
+        <div><dt>${esc(p.trial.nextLabel)}</dt><dd>${esc(p.trial.next)}</dd></div>
+      </dl>
+      <p class="plan-save">${esc(p.trial.save)}</p>
+      <a class="btn btn-ghost" href="#demo-form"><span>${esc(p.trial.button)}</span></a>
+    </article>${p.plans.map((x) => `<article class="plan r3${x.best ? ' plan-best' : ''}">
       <h3 class="plan-name">${esc(x.name)}</h3>
       <p class="plan-price"><b class="num">${esc(x.price)}</b> <span>${esc(p.per)}</span></p>
       <dl class="plan-sum">
@@ -1170,7 +1179,9 @@ function lint(html, name) {
   const problems = [];
   if (/[\u2013\u2014]/.test(html)) problems.push('em or en dash found');
   if (/tallybridge/i.test(html)) problems.push('"TallyBridge" found');
-  if (/free trial|\bfree\b/i.test(text)) problems.push('"free" found');
+  // The one offer the team approved (2-Jan-2027): the first month is free. Nothing else may be called free.
+  const noOffer = text.replace(/<article class="plan r3 plan-free">[\s\S]*?<\/article>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/first month is free/gi, '');
+  if (/\bfree\b/i.test(noOffer)) problems.push('"free" found');
   if (/bank-grade|military-grade|100% secure|zero impact|maker-checker|approval workflow/i.test(text)) problems.push('banned claim found');
   if (name.endsWith('.html') && (html.match(/<h1[\s>]/g) || []).length !== 1) problems.push('page must have exactly one h1');
   if (problems.length) { console.error(`${name}: ${problems.join('; ')}`); process.exitCode = 1; }

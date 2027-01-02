@@ -457,10 +457,9 @@ export const setup = {
    search data and llms.txt are all worked out from `perMonth` and `months`. */
 const inr = (n) => '₹' + n.toLocaleString('en-IN');
 const plans = [
-  { id: 'monthly', name: '1 month', months: 1, perMonth: 11500 },
-  { id: 'three', name: '3 months', months: 3, perMonth: 10000 },
-  { id: 'six', name: '6 months', months: 6, perMonth: 9000 },
-  { id: 'year', name: '1 year', months: 12, perMonth: 7500, best: true },
+  { id: 'three', name: '3 months', months: 3, perMonth: 11500 },
+  { id: 'six', name: '6 months', months: 6, perMonth: 10000 },
+  { id: 'year', name: '1 year', months: 12, perMonth: 9000, best: true },
 ].map((p) => ({
   ...p,
   price: inr(p.perMonth),
@@ -469,23 +468,27 @@ const plans = [
   totalText: inr(p.perMonth * p.months),
   yearly: inr(p.perMonth * 12),
 }));
-const monthly = plans[0].perMonth;
+const regular = plans[0].perMonth; // savings are measured against the shortest plan
+const setupCost = inr(25000);
 export const pricing = {
-  h2: 'Pay by the month. Save by the year.',
-  sub: 'The longer you stay, the less you pay each month.',
+  h2: 'Your first month is free.',
+  sub: 'Then choose how long you want to stay. The longer you stay, the less you pay each month.',
+  // The card before the plans.
+  trial: { name: 'First month', price: 'Free', per: 'no monthly charge', nowLabel: 'You pay for the month', now: inr(0), nextLabel: 'After the first month', next: 'Choose a plan', save: 'Every plan starts here', button: 'Start with a demo' },
+  setupCost,
   per: 'per month + GST',
-  // Yearly figures: 12 months at each plan's price, against 12 months on the 1 month plan.
-  plans: plans.map((p) => ({ ...p, saving: p.perMonth < monthly ? `You save ${inr((monthly - p.perMonth) * 12)} a year` : '' })),
+  // Yearly figures: 12 months at each plan's price, against 12 months on the 3 months plan.
+  plans: plans.map((p) => ({ ...p, saving: p.perMonth < regular ? `You save ${inr((regular - p.perMonth) * 12)} a year` : '' })),
   yearlyLabel: 'Yearly cost',
-  yearlyFull: inr(monthly * 12),
+  yearlyFull: inr(regular * 12),
   insteadOf: 'instead of',
   noSaving: 'Regular price',
-  note: 'GST is extra on all prices and totals. Yearly savings are compared with staying on the 1 month plan for 12 months.',
+  note: 'GST is extra on all prices and totals. Yearly cost is 12 months at that plan\'s price, and savings are compared with the 3 months plan.',
   choose: 'Choose',
   // The two lines under the cards.
   terms: [
-    { icon: 'receipt-rupee', title: 'One-time setup cost', text: 'Applies to every plan, on top of the prices above.' },
-    { icon: 'settings', title: 'Full customisation', text: 'Only on the 6 months and 1 year plans. Customisation is charged on actuals.' },
+    { icon: 'receipt-rupee', title: `One-time setup cost: ${setupCost}`, text: 'Paid once. Applies to every plan.' },
+    { icon: 'settings', title: 'Need any customisation?', text: 'It is charged on actuals.' },
   ],
   claude: 'You also need your own Claude account, which is not part of these prices.',
 };
@@ -507,7 +510,7 @@ export const faq = {
     ['Can my team use it?', 'Yes, with roles: Super Admin, Admin, User and Viewer. Viewers can look but can\'t post, and admins see everyone\'s activity.'],
     ['Which Claude plan do I need?', 'PONT AI connects to Claude as a custom connector, which works on every Claude plan. We\'ll help you pick the right one in the demo.'],
     ['Which Tally versions are supported?', 'PONT AI works with TallyPrime. Tell us your version and we\'ll confirm before setup.'],
-    ['How much does PONT AI cost?', `${pricing.plans[0].price} per month for 1 month, ${pricing.plans[1].price} per month for 3 months, ${pricing.plans[2].price} per month for 6 months, or ${pricing.plans[3].price} per month for 1 year. GST is extra, and a one-time setup cost applies to every plan. The 1 year plan is paid upfront for the full year. Full customisation is available only on the 6 months and 1 year plans, and is charged on actuals. ${pricing.claude}`],
+    ['How much does PONT AI cost?', `The first month is free. After that it is ${pricing.plans[0].price} per month for 3 months, ${pricing.plans[1].price} per month for 6 months, or ${pricing.plans[2].price} per month for 1 year. There is a one-time setup cost of ${pricing.setupCost}. GST is extra. The 1 year plan is paid upfront for the full year. If you need any customisation, it is charged on actuals. ${pricing.claude}`],
     // CLAIM: setup time, see CLAIMS.md item 5.
     ['How long does setup take?', 'About 4 to 5 hours, done with our team, in one working day.'],
     ['Does Tally slow down while PONT AI works?', 'Tally pauses briefly while it answers a request, usually a second or two, and a few seconds for very long vouchers.'],
